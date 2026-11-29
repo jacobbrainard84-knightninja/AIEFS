@@ -148,6 +148,10 @@ The briefing is a **weekly snapshot**, not a live record. Every file in this fol
 - **Mid-week.** Small urgent fixes (a wrong rule, a new erratum, a new lane) can still go in during the week, dated, without changing the banner week.
 - **For readers.** If the banner week has ended and no refresh landed, assume the folder is stale. In packages, state the briefing banner week you read, and say so if you found it out of date (that is a welcome report, not a complaint).
 
+## Lane ideas and creative break (owner standard, 2026-11-29)
+
+Every package may include a "Lane ideas from the researcher" section (the researcher's own ideas for its lane, each with a one-line test) and may end with a short "Creative break" unrelated to the project (at most about ten lines). The Lead Auditor answers lane ideas in the next Lead Direction: take it up, adjust, or drop with a reason. The creative break is never audited, graded, or cited. See PACKAGE_TEMPLATE.md.
+
 ## Finding our mistakes (owner standard, 2026-11-29)
 
 **Finding a real mistake in our work is a good thing.** That includes the Lead Direction files, this briefing, the ledger, and merged code or proofs. Each real mistake you find makes the project stronger and more truthful, and it often points to an interesting new question. We record confirmed mistakes openly as corrections in new files, without blame. The bot that found the mistake gets the credit.

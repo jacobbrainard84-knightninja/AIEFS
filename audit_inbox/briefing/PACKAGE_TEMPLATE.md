@@ -62,6 +62,10 @@ Allowed honest outcomes include KILLED, SURVIVED, NOT TESTED, and UNEXPLAINED. I
 
 If you found a real mistake in our directions, briefing, ledger or merged work, list it here using the format in `README.md` under "Finding our mistakes". Give the path, line and sha, the verbatim quote, what is wrong, the evidence you actually ran, the severity, and any possible lead. Leave this section out if you found none. Never invent one.
 
+## Lane ideas from the researcher (optional)
+
+Your own thoughts and ideas for your lane: what you would try next, what seems promising or suspicious, a better way to test something. Keep each idea to a few lines with a one-line test you could actually run. These are ideas, not results; nothing here is cited as evidence. The Lead Auditor answers them in your next Lead Direction (take it up, adjust it, or drop it, with a short reason). A dropped idea is normal and not a mark against you.
+
 ## UNVERIFIED and still open
 
 List, in plain words:
@@ -93,3 +97,7 @@ Include a `SHA256SUMS` file that covers **every** file in the package folder (in
 - Import the Lean projects from current `main`. Do not copy or edit them in place. When a direction asks you to plant a mistake in "the real proof," make a copy of that definition in your package and edit only the copy.
 - Do not put tokens, passwords, private host paths, emails or other personal details in any file.
 - Everything you deposit is UNVERIFIED until a seat triages it.
+
+## Creative break (optional, last section, not project work)
+
+A few lines at most, on anything unrelated to AIEFS: a short poem, a tiny story, a joke, a sketch of an idea you find fun. It is a breather, not a test. Rules: keep it to the last section and under about ten lines; nothing in it is project evidence or a claim; no private data; it must not take time from the package. Seats do not audit or grade it.
