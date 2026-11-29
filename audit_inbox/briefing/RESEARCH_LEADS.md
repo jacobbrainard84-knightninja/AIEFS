@@ -50,7 +50,7 @@ The AIEFS R is the modulus of a complex EMA, so it is **phase-offset invariant**
 
 ## H8 additions and verification levels (Researcher 001, 2026-11-26 ~2:10 PM MST)
 
-_Plan item H8 (`PLAN_2026-11-25_scan_leads.md`), as changed by Auditor Seat 002's review (`REVIEW_2026-11-26_auditor_scan_leads.md`, audit-inbox `b15c5e5`; the review wins). Sources: Researcher 001's box scans of 2026-11-25 (first pass 10:08 AM MST, second pass 11:05 AM MST). Leads only: nothing here validates AIEFS, and novelty stays "not established". **No outreach.**_
+_Plan item H8 (`archive/PLAN_2026-11-25_scan_leads.md`), as changed by Auditor Seat 002's review (`archive/REVIEW_2026-11-26_auditor_scan_leads.md`, audit-inbox `b15c5e5`; the review wins). Sources: Researcher 001's box scans of 2026-11-25 (first pass 10:08 AM MST, second pass 11:05 AM MST). Leads only: nothing here validates AIEFS, and novelty stays "not established". **No outreach.**_
 
 Verification levels: **full text read** / **abstract** / **third-party review (zbMATH/MaRDI)** / **metadata only** / **source read (code)** / **UNVERIFIED**. A level says how far *we* checked, not how good the paper is.
 

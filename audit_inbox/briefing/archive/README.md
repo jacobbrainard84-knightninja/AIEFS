@@ -1,0 +1,3 @@
+# Briefing archive
+
+This folder holds one-off briefing reviews and plans that are kept for the record but are no longer part of the read-first set in `briefing/`. Nothing here is deleted; the files were moved with `git mv` on 2026-11-29 (owner go-ahead, t373u). The living files `README.md`, `STATE.md`, `NORTH_STAR.md`, `OPEN_QUESTIONS.md`, `RESEARCH_LEADS.md`, `INTAKE_GUARD_PROPOSAL.md` and `PACKAGE_TEMPLATE.md` stay in `briefing/`. Links from those files to these notes now use the `archive/` path. Files in this folder that point at each other keep their original names, because they still sit together.
