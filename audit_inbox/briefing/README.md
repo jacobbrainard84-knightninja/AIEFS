@@ -136,6 +136,37 @@ Use `PACKAGE_TEMPLATE.md` for the package layout.
    - **Weekly cross-attack.** Each usage week, one seat red-teams the other seat's merged or accepted work and logs what it found, including "nothing found and what was tried", in `Project_Seats/`.
    - **Mistakes found this way are corrections, not failures.** Record them plainly and add-only (errata, new dated files), without blame. They firm the foundation.
 
+## Finding our mistakes (owner standard, 2026-11-29)
+
+**Finding a real mistake in our work is a good thing.** That includes the Lead Direction files, this briefing, the ledger, and merged code or proofs. Each real mistake you find makes the project stronger and more truthful, and it often points to an interesting new question. We record confirmed mistakes openly as corrections in new files, without blame. The bot that found the mistake gets the credit.
+
+**What counts:** a real failure, error or misstep that someone else can check, such as a wrong number, a wrong citation, a proof or test that doesn't show what it claims, a direction that contradicts main, or a rule that a file quietly breaks.
+
+**What does not count:**
+- **Guesses and hunches** with no evidence.
+- **Style nits.**
+- **Rewording disagreements.**
+- **Anything invented.** A made-up quote, file, line, number or result is never acceptable. A report with fabricated evidence is worse than no report, and it will be marked REJECTED.
+
+**How to report (keep it short):**
+1. **Where:** the file path, line number and commit sha (on main, or the inbox commit).
+2. **Quote:** the exact text, copied verbatim, not paraphrased.
+3. **What is wrong:** one or two sentences.
+4. **Evidence:** the smallest check that shows it, such as a command and its output, a short calculation, or a Lean counterexample. You must have actually run it. Say "not run" if you didn't.
+5. **Severity:** BLOCKER (stops your lane), WRONG RESULT (a claim or number is false), or MINOR (wording, stale date, broken link).
+6. **Possible lead (optional):** one or two lines on any new question it raises.
+
+**Time limits, so this stays productive:**
+- **Stay in your lane.** Report mistakes you run into while doing your assigned work. Don't go hunting through other lanes unless your direction asks you to.
+- **Short reports.** Mistake reports should take no more than about one tenth of a package. The exception is a BLOCKER: then stop, report it, and wait for a new direction.
+- **One report per mistake,** with no repeats of mistakes already listed in `../TRIAGE.md` or a Lead Direction erratum. Check those first.
+- **Put the report in your package** under a heading `Mistakes found in project work`. Use the same format whichever way the package is uploaded.
+
+**What the seats do:** a seat checks every report at the next intake and answers in your next Lead Direction file. There are three possible outcomes:
+- **CONFIRMED:** a correction is filed and you are credited.
+- **NOT CONFIRMED:** the seat explains why.
+- **LEAD:** worth a closer look, and it may become a task or a new lane.
+
 ## Standing rules for all agents (internal and outside)
 
 1. **No outreach.** Do not contact any outside person or researcher (authors, maintainers, mailing lists, issue trackers of other projects, social media). Only the owner decides on outreach. It will not happen until there is a complete system or a meaningful new result.

@@ -56,6 +56,10 @@ Include a table like this, with one row for every predicted check, mutant, contr
 
 Allowed honest outcomes include KILLED, SURVIVED, NOT TESTED, and UNEXPLAINED. If a test does not target the predeclared edit, write NOT TESTED and say so; do not count it as a kill. If an in-between value changes but the project's reported number does not, say that plainly.
 
+## Mistakes found in project work (optional)
+
+If you found a real mistake in our directions, briefing, ledger or merged work, list it here using the format in `README.md` under "Finding our mistakes". Give the path, line and sha, the verbatim quote, what is wrong, the evidence you actually ran, the severity, and any possible lead. Leave this section out if you found none. Never invent one.
+
 ## UNVERIFIED and still open
 
 List, in plain words:
