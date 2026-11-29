@@ -1,0 +1,36 @@
+import AIEFGateCore.Capacity
+import AIEFGateCore.EngineWitness
+
+/-!
+# A3: feasible Fin 3 gate stretch candidate
+
+Scope: exact reals with frozen parameter values, finite symmetric states satisfying
+row capacity; the row condition alone does not prove either state lies on an
+engine trajectory. This file does not assert Python or floating-point refinement.
+-/
+set_option autoImplicit false
+open scoped BigOperators
+namespace AIEFGate.A3ReachableGate
+open AIEFGate.MatrixForm AIEFGate.Capacity AIEFGate.EngineWitness AIEFGate
+noncomputable section
+
+def B : Fin 3 → Fin 3 → ℝ := ![![0, 137/220, 1/330], ![137/220, 0, 7/660], ![1/330, 7/660, 0]]
+def B' : Fin 3 → Fin 3 → ℝ :=
+  ![![0, 137/220, 1/330], ![137/220, 0, 7/660 - 1/660000], ![1/330, 7/660 - 1/660000, 0]]
+def R : Fin 3 → Fin 3 → ℝ := ![![0, 17/50, 3/20], ![17/50, 0, 73/100], ![3/20, 73/100, 0]]
+def D (i j : Fin 3) : ℝ := 0
+
+def l1 (X Y : Fin 3 → Fin 3 → ℝ) : ℝ := ∑ i, ∑ j, |X i j - Y i j|
+
+theorem witness_gate_on : GateOnM pE D B ∧ GateOnM pE D B' := by
+  constructor
+  · refine ⟨1, ?_⟩
+    norm_num [Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail, GateOnM, rowM, symM, clipM, preM, D, R, B, pE, Fin.sum_univ_three]
+    norm_num [show (1 : Fin 3) ≠ 2 by decide]
+  · refine ⟨1, ?_⟩
+    norm_num [Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail, GateOnM, rowM, symM, clipM, preM, D, R, B', pE, Fin.sum_univ_three]
+    all_goals norm_num [show (1 : Fin 3) ≠ 2 by decide]
+
+
+end
+end AIEFGate.A3ReachableGate

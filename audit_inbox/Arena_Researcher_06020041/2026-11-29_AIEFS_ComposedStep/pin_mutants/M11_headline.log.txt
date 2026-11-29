@@ -1,0 +1,40 @@
+=== M11_headline: first build the mutated producer, then independently compile the unchanged consumer ===
+COMMAND: unshare -rn lake build AIEFGateCore.A3PinSurface
+⚠ [2032/2033] Replayed AIEFGateCore.A3ReachableGate
+warning: AIEFGateCore/A3ReachableGate.lean:30:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:48:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:51:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: AIEFGateCore/A3ReachableGate.lean:68:0: 'AIEFGate.A3ReachableGate.witness_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:69:0: 'AIEFGate.A3ReachableGate.witness_drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:70:0: 'AIEFGate.A3ReachableGate.witness_gate_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:71:0: 'AIEFGate.A3ReachableGate.witness_initial_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:72:0: 'AIEFGate.A3ReachableGate.witness_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2033/2033] Built AIEFGateCore.A3PinSurface (110s)
+Build completed successfully (2033 jobs).
+PRODUCER_EXIT=0
+COMMAND: unshare -rn lake env lean AIEFGateCore/A3StatementPins.lean
+AIEFGateCore/A3StatementPins.lean:12:2: error: Type mismatch
+  headline
+has type
+  1 * l1 B B' < l1 (stepM pE D B) (stepM pE D B')
+but is expected to have type
+  6 / 5 * l1 B B' < l1 (stepM pE D B) (stepM pE D B')
+'AIEFGate.A3StatementPins.pin_headline' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AIEFGate.A3StatementPins.pin_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIEFGate.A3StatementPins.pin_edge_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CONSUMER_EXIT=1

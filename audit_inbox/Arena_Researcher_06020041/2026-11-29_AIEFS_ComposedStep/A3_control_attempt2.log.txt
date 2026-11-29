@@ -1,0 +1,37 @@
+✖ [2032/2032] Building AIEFGateCore.A3GateOffControl (110s)
+trace: .> LEAN_PATH=<LEAN_PROJECT>/.lake/packages/Cli/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/batteries/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/Qq/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/aesop/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/proofwidgets/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/importGraph/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/plausible/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/mathlib/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/build/lib/lean <ELAN>/toolchains/leanprover--lean4---v4.33.1/bin/lean <LEAN_PROJECT>/AIEFGateCore/A3GateOffControl.lean -o <LEAN_PROJECT>/.lake/build/lib/lean/AIEFGateCore/A3GateOffControl.olean -i <LEAN_PROJECT>/.lake/build/lib/lean/AIEFGateCore/A3GateOffControl.ilean -c <LEAN_PROJECT>/.lake/build/ir/AIEFGateCore/A3GateOffControl.c --setup <LEAN_PROJECT>/.lake/build/ir/AIEFGateCore/A3GateOffControl.setup.json --json
+error: AIEFGateCore/A3GateOffControl.lean:59:36: Application type mismatch: The argument
+  abs_nonneg ?m.92
+has type
+  @OfNat.ofNat ?m.87 0 (@Zero.toOfNat0 ?m.87 SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.toZero) ≤ |?m.92|
+but is expected to have type
+  @OfNat.ofNat ?m.74 0 (@Zero.toOfNat0 ?m.74 MulZeroClass.toZero) ≤ ?m.77
+in the application
+  mul_nonneg ?m.86 (abs_nonneg ?m.92)
+warning: AIEFGateCore/A3GateOffControl.lean:58:21: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [symM, sub_self, abs_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A3GateOffControl.lean:58:33: This simp argument is unused:
+  sub_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [symM, if_pos rfl, abs_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A3GateOffControl.lean:58:43: This simp argument is unused:
+  abs_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [symM, if_pos rfl, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: AIEFGateCore/A3GateOffControl.lean:74:0: 'AIEFGate.A3GateOffControl.nonpositive_drive_gate_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3GateOffControl.lean:75:0: 'AIEFGate.A3GateOffControl.gate_off_entry_lipschitz' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A3GateOffControl
+error: build failed

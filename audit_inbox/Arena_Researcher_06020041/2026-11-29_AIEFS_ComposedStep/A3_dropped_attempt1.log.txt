@@ -1,0 +1,37 @@
+⚠ [2032/2034] Replayed AIEFGateCore.A3ReachableGate
+warning: AIEFGateCore/A3ReachableGate.lean:30:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:48:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:51:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: AIEFGateCore/A3ReachableGate.lean:68:0: 'AIEFGate.A3ReachableGate.witness_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:69:0: 'AIEFGate.A3ReachableGate.witness_drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:70:0: 'AIEFGate.A3ReachableGate.witness_gate_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:71:0: 'AIEFGate.A3ReachableGate.witness_initial_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:72:0: 'AIEFGate.A3ReachableGate.witness_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2033/2034] Built AIEFGateCore.A3GateOffControl (128s)
+warning: AIEFGateCore/A3GateOffControl.lean:58:4: `simp [symM]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: AIEFGateCore/A3GateOffControl.lean:59:4: `positivity`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 58!
+info: AIEFGateCore/A3GateOffControl.lean:74:0: 'AIEFGate.A3GateOffControl.nonpositive_drive_gate_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3GateOffControl.lean:75:0: 'AIEFGate.A3GateOffControl.gate_off_entry_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2034/2034] Built AIEFGateCore.A3DroppedHypotheses (120s)
+info: AIEFGateCore/A3DroppedHypotheses.lean:46:0: 'AIEFGate.A3DroppedHypotheses.false_feasible_always_gate_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3DroppedHypotheses.lean:47:0: 'AIEFGate.A3DroppedHypotheses.false_zero_drive_gate_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3DroppedHypotheses.lean:48:0: 'AIEFGate.A3DroppedHypotheses.false_row_only_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2034 jobs).

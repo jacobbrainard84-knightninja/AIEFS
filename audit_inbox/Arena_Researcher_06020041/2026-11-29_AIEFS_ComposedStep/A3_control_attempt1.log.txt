@@ -1,0 +1,40 @@
+✖ [2032/2032] Building AIEFGateCore.A3GateOffControl (111s)
+trace: .> LEAN_PATH=<LEAN_PROJECT>/.lake/packages/Cli/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/batteries/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/Qq/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/aesop/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/proofwidgets/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/importGraph/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/plausible/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/mathlib/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/build/lib/lean <ELAN>/toolchains/leanprover--lean4---v4.33.1/bin/lean <LEAN_PROJECT>/AIEFGateCore/A3GateOffControl.lean -o <LEAN_PROJECT>/.lake/build/lib/lean/AIEFGateCore/A3GateOffControl.olean -i <LEAN_PROJECT>/.lake/build/lib/lean/AIEFGateCore/A3GateOffControl.ilean -c <LEAN_PROJECT>/.lake/build/ir/AIEFGateCore/A3GateOffControl.c --setup <LEAN_PROJECT>/.lake/build/ir/AIEFGateCore/A3GateOffControl.setup.json --json
+warning: AIEFGateCore/A3GateOffControl.lean:14:0: automatically included section variable(s) unused in theorem `AIEFGate.A3GateOffControl.sym_le_input`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AIEFGateCore/A3GateOffControl.lean:14:0: `sym_le_input` does not use the following hypothesis in its type:
+  • [Fintype V] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: AIEFGateCore/A3GateOffControl.lean:38:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+error: AIEFGateCore/A3GateOffControl.lean:56:2: unsolved goals
+case pos
+V : Type u_1
+inst✝¹ : Fintype V
+inst✝ : LinearOrder V
+D B C : V → V → ℝ
+hsD : ∀ (i j : V), D i j = D j i
+hsB : ∀ (i j : V), B i j = B j i
+hsC : ∀ (i j : V), C i j = C j i
+hB : ¬GateOnM pE D B
+hC : ¬GateOnM pE D C
+i : V
+⊢ 0 ≤ |1 - pE.γ * pE.dt| * |B i i - C i i|
+info: AIEFGateCore/A3GateOffControl.lean:72:0: 'AIEFGate.A3GateOffControl.nonpositive_drive_gate_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3GateOffControl.lean:73:0: 'AIEFGate.A3GateOffControl.gate_off_entry_lipschitz' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A3GateOffControl
+error: build failed
