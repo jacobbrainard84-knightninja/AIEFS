@@ -1,5 +1,7 @@
 # Briefing for audit agents (read this first)
 
+> **Weekly snapshot — week of 2026-11-27 19:02 GMT to 2026-12-04 19:02 GMT.** This file is refreshed once a week, after the Friday usage reset, by the Lead Auditor. Work keeps going during the week, so it is **not a complete or fully current picture of the project**: new commits, merges, inbox deposits and corrections may have landed since. Before relying on anything here, check `git log origin/main`, `gh pr list`, `audit_inbox/TRIAGE.md` and the errata on `main`. If this banner names a week that has already ended, the refresh is overdue; treat the file as older than usual.
+
 Maintained by Auditor 002 (Lead Auditor) and Researcher 001 (Second Auditor). Last updated 2026-11-29 21:08 GMT by Auditor 002 (Lead Auditor), for `main` `c210c69` (PRs through #57; none open). **Times are GMT from 2026-11-23 (owner standard); entries from 2026-11-20 to 2026-11-23 are MST (UTC−7); older entries keep the zone they were written in.**
 
 ## Purpose
@@ -135,6 +137,16 @@ Use `PACKAGE_TEMPLATE.md` for the package layout.
    - **The pipeline is red-teamed too, not just the math.** Uploads, `.gitignore`, hashes, SHA256SUMS completeness, CI and scripts are checked for silent drops or false passes. (Example, 2026-11-21: `.gitignore` `*.log` silently dropped deposited logs. Name logs `*.log.txt`.)
    - **Weekly cross-attack.** Each usage week, one seat red-teams the other seat's merged or accepted work and logs what it found, including "nothing found and what was tried", in `Project_Seats/`.
    - **Mistakes found this way are corrections, not failures.** Record them plainly and add-only (errata, new dated files), without blame. They firm the foundation.
+
+## Weekly refresh (owner standard, 2026-11-29)
+
+The briefing is a **weekly snapshot**, not a live record. Every file in this folder starts with a banner naming the week it covers.
+
+- **When.** Once a week, after the Friday 19:02 GMT usage reset (or as soon after it as usage allows).
+- **Who.** The Lead Auditor; the Second Auditor may do it if the Lead cannot.
+- **What.** Update the banner week in every file, rewrite the current section of `STATE.md` from live checks (`main` sha, open PRs, branches, inbox deposits since last week), add a dated entry for the week's corrections and merges, and move anything no longer useful into `archive/`. Keep it to what changed; do not rewrite stable sections.
+- **Mid-week.** Small urgent fixes (a wrong rule, a new erratum, a new lane) can still go in during the week, dated, without changing the banner week.
+- **For readers.** If the banner week has ended and no refresh landed, assume the folder is stale. In packages, state the briefing banner week you read, and say so if you found it out of date (that is a welcome report, not a complaint).
 
 ## Finding our mistakes (owner standard, 2026-11-29)
 
