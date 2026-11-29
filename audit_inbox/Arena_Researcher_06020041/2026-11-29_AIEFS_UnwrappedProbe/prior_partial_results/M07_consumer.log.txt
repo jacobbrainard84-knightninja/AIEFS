@@ -1,0 +1,4 @@
+AIEFGateCore/M07Consumer.lean:6:2: error: linarith failed to find a contradiction
+a✝ : 2 * Real.pi ≤ 2 * Real.pi
+⊢ False
+failed

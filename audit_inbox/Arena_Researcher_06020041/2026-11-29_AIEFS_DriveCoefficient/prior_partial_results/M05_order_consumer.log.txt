@@ -1,0 +1,24 @@
+AIEFGateCore/A1OrderPins.lean:7:97: error: Tactic `rfl` failed: The left-hand side
+  M05 c s i
+is not definitionally equal to the right-hand side
+  phaseLift c s i
+
+V : Type u_1
+inst✝¹ : Fintype V
+inst✝ : LinearOrder V
+d : ℕ
+c : Config V
+s : EngineState V d
+i : V
+⊢ M05 c s i = phaseLift c s i
+AIEFGateCore/A1OrderPins.lean:10:0: warning: automatically included section variable(s) unused in theorem `AIEFGate.A1OrderPins.M09_pin`:
+  [Fintype V]
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AIEFGate.A1OrderPins.M05_pin' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AIEFGate.A1OrderPins.M06_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIEFGate.A1OrderPins.M08_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIEFGate.A1OrderPins.M09_pin' depends on axioms: [propext, Classical.choice, Quot.sound]

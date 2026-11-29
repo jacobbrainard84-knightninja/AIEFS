@@ -1,0 +1,6 @@
+AIEFGateCore/M07Consumer.lean:5:2: error: Type mismatch
+  (AIEFGate.WrapBridge.wrapPhase_mem_Ico (2 * Real.pi)).right
+has type
+  AIEFGate.Phase.wrapPhase (2 * Real.pi) < 2 * Real.pi
+but is expected to have type
+  M07 (2 * Real.pi) < 2 * Real.pi

@@ -1,0 +1,20 @@
+ℹ [2226/2229] Replayed AIEFGateCore.A1ComposedStep
+info: AIEFGateCore/A1ComposedStep.lean:136:0: 'AIEFGate.A1ComposedStep.all_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:137:0: 'AIEFGate.A1ComposedStep.all_phase_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:138:0: 'AIEFGate.A1ComposedStep.all_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:139:0: 'AIEFGate.A1ComposedStep.all_drive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2228/2229] Built AIEFGateCore.A1UnwrappedMutant (150s)
+⚠ [2229/2229] Built AIEFGateCore.A1UnwrappedProbe (138s)
+warning: AIEFGateCore/A1UnwrappedProbe.lean:27:48: This simp argument is unused:
+  Fin.sum_univ_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [crossingCfg, crossingState, oldest, pE]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: AIEFGateCore/A1UnwrappedProbe.lean:43:0: 'AIEFGate.A1UnwrappedProbe.initial_theta_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1UnwrappedProbe.lean:44:0: 'AIEFGate.A1UnwrappedProbe.initial_history_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1UnwrappedProbe.lean:45:0: 'AIEFGate.A1UnwrappedProbe.unwrapped_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1UnwrappedProbe.lean:46:0: 'AIEFGate.A1UnwrappedProbe.M07_range_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1UnwrappedProbe.lean:47:0: 'AIEFGate.A1UnwrappedProbe.M07_full_step_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2229 jobs).
