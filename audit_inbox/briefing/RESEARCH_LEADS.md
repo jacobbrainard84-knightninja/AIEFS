@@ -135,3 +135,26 @@ _Each line below corrects or supersedes text above, which is left in place. Wher
      abstract** (SIADS 15, https://doi.org/10.1137/15M101484X, re-read 2026-11-27), which introduced Model A.
    - Whether the 2018 conservation law is that same property is **UNVERIFIED** (full text not read). The row's level
      stays **abstract**; that sentence is now attributed to the 2016 abstract, not to the 2018 one.
+
+## LEAD-SR-01: stochastic resonance probe and the "changing shared field" idea (owner idea, 2026-11-29 22:05 GMT; added by Lead Auditor; candidate lane, not yet assigned; nothing here is a result)
+
+**Origin.** Owner question (t378/t379): if the individual "fibers" each have their own dynamics but are linked by a shared field or potential that can slowly change shape, does that change measurably affect each fiber? And can stochastic resonance be used to test or characterize our system's dynamics?
+
+**How it maps onto AIEFS (Lead's reading, unverified).** The oscillator phases are the "fibers". The adaptive coupling matrix B, seen through the min-endpoint capacity gate, plays the role of the shared field: it links every oscillator and slowly reshapes itself under the Hebbian law. Candidate measures of its "shape" are the spectrum of the gated coupling matrix (e.g. its Laplacian eigenvalues) and the controller fiber and kernel structure already partly formalized in Lean (NORTH_STAR goal 6).
+
+**Part 1: literature research (do first, keep it short).** Survey and cite real sources only (author, year, venue, DOI or arXiv id; mark anything not opened as UNREAD). Cover:
+- stochastic resonance and coherence resonance in Kuramoto and other coupled-oscillator networks, especially with delay and with adaptive or plastic coupling;
+- noise-driven switching and threshold detection in networks with Hebbian or STDP-like plasticity;
+- adaptive networks where a slowly evolving coupling "geometry" acts on fast node dynamics (slow-fast, co-evolutionary networks), and how that geometry is measured (spectra, curvature, effective potentials);
+- other ways these ideas could apply to AIEFS that we have not thought of (list them as leads, each with a one-line test idea).
+Keep it to the sources that would change what we test; no padding.
+
+**Part 2: test plan (write it; do not claim results).**
+1. Add noise only in a temp copy outside the repo. The engine `aief_experiment_engine_v1.py` is SHA-256-locked and must never be edited.
+2. Drive the system with a weak periodic signal that is too faint to show on its own.
+3. Sweep the noise strength from low to high; measure how well R and B track the drive (e.g. spectral power at the drive frequency, or signal-to-noise ratio).
+4. Predeclare what counts as a resonance peak before running.
+5. Controls: noise only (no drive), drive only (no noise), wrong-frequency drive, and a check that any peak is not just the noise timescale matching the R EMA timescale or the delay τ = 0.5.
+6. Anything that cannot be explained is labeled UNEXPLAINED. This is numerical evidence only; no Lean claim follows from it.
+
+**Status.** Candidate lane. The Lead Auditor will assign it in a dated Lead Direction after the 2026-12-04 19:02 GMT usage reset. Packages follow PACKAGE_TEMPLATE.md and the README rules, including "prepared for the owner to upload" for bots without a GitHub connector.
