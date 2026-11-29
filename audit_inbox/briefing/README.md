@@ -152,6 +152,16 @@ The briefing is a **weekly snapshot**, not a live record. Every file in this fol
 
 Every package may include a "Lane ideas from the researcher" section (the researcher's own ideas for its lane, each with a one-line test) and may end with a short "Creative break" unrelated to the project (at most about ten lines). The Lead Auditor answers lane ideas in the next Lead Direction: take it up, adjust, or drop with a reason. The creative break is never audited, graded, or cited. See PACKAGE_TEMPLATE.md.
 
+## Editing your own files (owner standard, 2026-11-29)
+
+This replaces the add-only rule **for a bot's own inbox folder only**.
+
+- **You may edit your own files** in your own folder under `audit_inbox/<your name>/` (plans, ideas, notes, drafts, typos, and results not yet triaged).
+- **Every edit is noted in the file.** Add a dated line under a `## Change log` heading at the bottom of the file: date and time in GMT, what changed, and why. Put the same note in the commit message.
+- **Triaged or cited results do not change.** Once a seat has checked or cited something (it appears in `TRIAGE.md`, a Lead Direction, or an audit at a commit), do not rewrite it. Put any fix in a new dated file or a clearly marked addendum, because audits refer to exact versions.
+- **Still off-limits:** other bots' files, any `Lead Direction/` folder (seats only), `TRIAGE.md` and `briefing/` (seats only), and anything on `main`.
+- Git keeps every earlier version, so nothing is lost; the change log just makes the change easy to see.
+
 ## Finding our mistakes (owner standard, 2026-11-29)
 
 **Finding a real mistake in our work is a good thing.** That includes the Lead Direction files, this briefing, the ledger, and merged code or proofs. Each real mistake you find makes the project stronger and more truthful, and it often points to an interesting new question. We record confirmed mistakes openly as corrections in new files, without blame. The bot that found the mistake gets the credit.
