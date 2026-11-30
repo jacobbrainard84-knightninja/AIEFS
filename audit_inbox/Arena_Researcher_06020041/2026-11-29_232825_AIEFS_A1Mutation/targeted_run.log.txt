@@ -1,0 +1,7 @@
+BASE producer=0
+BASE AIEFGateCore.A1RangeStatementPin=0
+M07 producer=0
+M07 AIEFGateCore.A1RangeStatementPin=1
+M10 producer=0
+M10 AIEFGateCore.A1M10FeedbackWitness=0
+RESTORED=0

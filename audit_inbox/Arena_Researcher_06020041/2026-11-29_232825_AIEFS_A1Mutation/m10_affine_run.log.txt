@@ -1,0 +1,4 @@
+M10 affine producer=0
+M10 affine witness=0
+M10 unchanged consumer=1
+RESTORED=0

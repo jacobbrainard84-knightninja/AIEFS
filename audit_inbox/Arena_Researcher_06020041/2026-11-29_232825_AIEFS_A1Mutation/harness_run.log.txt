@@ -1,0 +1,44 @@
+BASE consumer=0
+M05 producer=0
+M05 consumer=1 target=AIEFGateCore.A1ProbeState
+✖ [2230/2230] Building AIEFGateCore.A1ProbeState (135s)
+error: AIEFGateCore/A1ProbeState.lean:30:2: 'change' tactic failed, pattern
+error: Lean exited with code 1
+error: build failed
+M06 producer=0
+M06 consumer=1 target=AIEFGateCore.A1ExactProbe
+✖ [2228/2228] Building AIEFGateCore.A1ExactProbe (138s)
+error: AIEFGateCore/A1ExactProbe.lean:30:2: `simp` made no progress
+error: Lean exited with code 1
+error: build failed
+M07 producer=0
+M07 consumer=1 target=AIEFGateCore.A1ProbeState
+✖ [2230/2230] Building AIEFGateCore.A1ProbeState (137s)
+error: AIEFGateCore/A1ProbeState.lean:40:2: 'change' tactic failed, pattern
+error: Lean exited with code 1
+error: build failed
+M08 producer=0
+M08 consumer=1 target=AIEFGateCore.A1ProbeState
+✖ [2230/2230] Building AIEFGateCore.A1ProbeState (137s)
+error: AIEFGateCore/A1ProbeState.lean:27:41: Tactic `rfl` failed: The left-hand side
+error: Lean exited with code 1
+error: build failed
+M09 producer=0
+M09 consumer=1 target=AIEFGateCore.A1InputQueue
+✖ [2227/2227] Building AIEFGateCore.A1InputQueue (132s)
+error: AIEFGateCore/A1InputQueue.lean:30:2: 'change' tactic failed, pattern
+error: Lean exited with code 1
+error: build failed
+M10 producer=0
+M10 consumer=1 target=AIEFGateCore.A1ExactProbe
+✖ [2228/2228] Building AIEFGateCore.A1ExactProbe (143s)
+error: AIEFGateCore/A1ExactProbe.lean:29:19: Tactic `unfold` failed to unfold `sourceDrive` in
+error: Lean exited with code 1
+error: build failed
+M12 producer=0
+M12 consumer=1 target=AIEFGateCore.A1ExactProbe
+✖ [2228/2228] Building AIEFGateCore.A1ExactProbe (140s)
+error: AIEFGateCore/A1ExactProbe.lean:29:19: Tactic `unfold` failed to unfold `sourceDrive` in
+error: Lean exited with code 1
+error: build failed
+RESTORED consumer=0
