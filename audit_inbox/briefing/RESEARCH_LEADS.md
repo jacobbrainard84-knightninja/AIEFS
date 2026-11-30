@@ -158,3 +158,20 @@ Keep it to the sources that would change what we test; no padding.
 6. Anything that cannot be explained is labeled UNEXPLAINED. This is numerical evidence only; no Lean claim follows from it.
 
 **Status.** Candidate lane. The Lead Auditor will assign it in a dated Lead Direction after the 2026-12-04 19:02 GMT usage reset. Packages follow PACKAGE_TEMPLATE.md and the README rules, including "prepared for the owner to upload" for bots without a GitHub connector.
+
+## LEAD-ASYM-01: asymmetric (non-reciprocal) coupling weights (owner idea, 2026-11-30 00:01 GMT; added by Lead Auditor; candidate lane, not yet assigned; nothing here is a result)
+
+**Origin.** Owner question (t383/t384): would looking at asymmetric weights do anything for the project?
+
+**Why (Lead's reading, unverified; check against the engine source before relying on it).** As far as the Lead understands, the current model is symmetric: the Hebbian target uses pairwise coherence R (same both ways) and the capacity gate uses min(s_i, s_j) (same both ways). Symmetric coupling usually gives gradient-like ("potential landscape") behavior, and several Lean structure results may rely on symmetry. Letting B_ij differ from B_ji is a direct red-team of which findings actually need symmetry, and may show behavior a symmetric model cannot (traveling waves, endless drift, frustration). Real plastic networks (e.g. spike-timing rules) are usually asymmetric.
+
+**Part 1: literature research (short, real citations only; mark unopened sources UNREAD).** Non-reciprocal and asymmetric Kuramoto models; directed and asymmetric adaptive networks; spike-timing-dependent plasticity in oscillator networks; non-reciprocal phase transitions; how symmetry breaking changes gradient and Lyapunov arguments. List other applications to AIEFS as leads, each with a one-line test.
+
+**Part 2: test plan (no claimed results).**
+1. Run only in a temp copy outside the repo; the engine `aief_experiment_engine_v1.py` is SHA-256-locked and must never be edited.
+2. Introduce asymmetry with one tunable strength parameter (e.g. B_ij = B_sym,ij + ε·A_ij with A antisymmetric, or a directed Hebbian term), so ε = 0 reproduces the current engine exactly (check this first).
+3. Sweep ε; predeclare which observables change (final R, B support, freezing, phase drift, locking) before running.
+4. **Symmetry audit:** for each Lean result and ledger claim touched, state whether its statement assumes symmetry, explicitly or silently. Report a missing symmetry hypothesis as a mistake report (README section "Finding our mistakes"), not as a refutation.
+5. Anything unexplained is labeled UNEXPLAINED. Numerical evidence only; no Lean claim follows.
+
+**Status.** Candidate lane, paired with LEAD-SR-01. The Lead Auditor assigns it in a dated Lead Direction after the 2026-12-04 19:02 GMT usage reset.
