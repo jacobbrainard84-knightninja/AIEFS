@@ -1,0 +1,3 @@
+ℹ [2227/2227] Built AIEFGateCore.A1TransposePin (136s)
+info: AIEFGateCore/A1TransposePin.lean:26:0: 'AIEFGate.A1TransposePin.transpose_phase_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2227 jobs).

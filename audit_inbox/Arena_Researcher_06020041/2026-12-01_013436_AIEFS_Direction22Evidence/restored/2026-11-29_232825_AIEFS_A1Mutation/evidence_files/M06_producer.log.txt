@@ -1,0 +1,8 @@
+⚠ [2226/2226] Built AIEFGateCore.A1ComposedStep (137s)
+warning: AIEFGateCore/A1ComposedStep.lean:44:15: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (2226 jobs).

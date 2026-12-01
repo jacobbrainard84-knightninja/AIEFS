@@ -1,0 +1,14 @@
+⚠ [2226/2228] Replayed AIEFGateCore.A1ComposedStep
+warning: AIEFGateCore/A1ComposedStep.lean:44:15: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [2227/2228] Built AIEFGateCore.A1M06Fixture (134s)
+ℹ [2228/2228] Built AIEFGateCore.A1M06ActualWitness (143s)
+info: AIEFGateCore/A1M06ActualWitness.lean:28:0: 'AIEFGate.A1M06ActualWitness.stale_drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M06ActualWitness.lean:29:0: 'AIEFGate.A1M06ActualWitness.stale_gate_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M06ActualWitness.lean:30:0: 'AIEFGate.A1M06ActualWitness.actual_mutant_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M06ActualWitness.lean:31:0: 'AIEFGate.A1M06ActualWitness.differs_from_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2228 jobs).

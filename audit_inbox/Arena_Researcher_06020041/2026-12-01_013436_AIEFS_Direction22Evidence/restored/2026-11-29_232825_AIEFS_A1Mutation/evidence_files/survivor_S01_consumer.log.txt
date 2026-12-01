@@ -1,0 +1,7 @@
+⚠ [2226/2227] Replayed AIEFGateCore.A1ComposedStep
+warning: AIEFGateCore/A1ComposedStep.lean:51:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [2227/2227] Built AIEFGateCore.A1SurvivorPins (131s)
+info: AIEFGateCore/A1SurvivorPins.lean:29:0: 'AIEFGate.A1SurvivorPins.restricted_phase_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2227 jobs).
