@@ -1,0 +1,13 @@
+ℹ [2227/2229] Built AIEFGateCore.A1ComposedStep (137s)
+info: AIEFGateCore/A1ComposedStep.lean:136:0: 'AIEFGate.A1ComposedStep.all_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:137:0: 'AIEFGate.A1ComposedStep.all_phase_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:138:0: 'AIEFGate.A1ComposedStep.all_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:139:0: 'AIEFGate.A1ComposedStep.all_drive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2228/2229] Built AIEFGateCore.A1M07CrossingFixture (143s)
+info: AIEFGateCore/A1M07CrossingFixture.lean:21:0: 'AIEFGate.A1M07CrossingFixture.initial_theta_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M07CrossingFixture.lean:22:0: 'AIEFGate.A1M07CrossingFixture.initial_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M07CrossingFixture.lean:23:0: 'AIEFGate.A1M07CrossingFixture.initial_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M07CrossingFixture.lean:24:0: 'AIEFGate.A1M07CrossingFixture.initial_history_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2229/2229] Built AIEFGateCore.A1M07BaselineWitness (140s)
+info: AIEFGateCore/A1M07BaselineWitness.lean:9:0: 'AIEFGate.A1M07BaselineWitness.baseline_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2229 jobs).

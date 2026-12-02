@@ -1,0 +1,4 @@
+AIEFGateCore/A3M04_stretch_twoConsumer.lean:9:61: error: unsolved goals
+h : GateOnM pE D B
+h' : GateOnM pE D B'
+⊢ False

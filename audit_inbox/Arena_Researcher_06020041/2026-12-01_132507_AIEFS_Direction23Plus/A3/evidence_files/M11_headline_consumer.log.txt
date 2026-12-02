@@ -1,0 +1,9 @@
+AIEFGateCore/A3StatementPins.lean:12:2: error: Type mismatch
+  headline
+has type
+  1 * l1 B B' < l1 (stepM pE D B) (stepM pE D B')
+but is expected to have type
+  6 / 5 * l1 B B' < l1 (stepM pE D B) (stepM pE D B')
+'AIEFGate.A3StatementPins.pin_headline' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AIEFGate.A3StatementPins.pin_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIEFGate.A3StatementPins.pin_edge_step' depends on axioms: [propext, Classical.choice, Quot.sound]

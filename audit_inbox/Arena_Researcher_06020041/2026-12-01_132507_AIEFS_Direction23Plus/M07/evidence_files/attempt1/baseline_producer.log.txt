@@ -1,0 +1,6 @@
+✔ [2222/2226] Built AIEFGateCore.HistoryBuffer (646ms)
+✔ [2223/2226] Built AIEFGateCore.PhaseIncrement (141s)
+✔ [2224/2226] Built AIEFGateCore.WrapBridge (212s)
+✔ [2225/2226] Built AIEFGateCore.PhaseCoherence (214s)
+✔ [2226/2226] Built AIEFGateCore.A1ComposedStep (142s)
+Build completed successfully (2226 jobs).

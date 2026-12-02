@@ -1,0 +1,9 @@
+ℹ [2228/2229] Built AIEFGateCore.A1M07CrossingFixture (139s)
+info: AIEFGateCore/A1M07CrossingFixture.lean:21:0: 'AIEFGate.A1M07CrossingFixture.initial_theta_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M07CrossingFixture.lean:22:0: 'AIEFGate.A1M07CrossingFixture.initial_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M07CrossingFixture.lean:23:0: 'AIEFGate.A1M07CrossingFixture.initial_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M07CrossingFixture.lean:24:0: 'AIEFGate.A1M07CrossingFixture.initial_history_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2229/2229] Built AIEFGateCore.A1M07ActualWitness (144s)
+info: AIEFGateCore/A1M07ActualWitness.lean:15:0: 'AIEFGate.A1M07ActualWitness.mutant_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M07ActualWitness.lean:16:0: 'AIEFGate.A1M07ActualWitness.mutant_out_of_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2229 jobs).

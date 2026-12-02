@@ -1,0 +1,17 @@
+ℹ [2228/2229] Replayed AIEFGateCore.A1M07CrossingFixture
+info: AIEFGateCore/A1M07CrossingFixture.lean:21:0: 'AIEFGate.A1M07CrossingFixture.initial_theta_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M07CrossingFixture.lean:22:0: 'AIEFGate.A1M07CrossingFixture.initial_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M07CrossingFixture.lean:23:0: 'AIEFGate.A1M07CrossingFixture.initial_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M07CrossingFixture.lean:24:0: 'AIEFGate.A1M07CrossingFixture.initial_history_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2229/2229] Building AIEFGateCore.A1M07ActualWitness (137s)
+trace: .> LEAN_PATH=<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Cli/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/batteries/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Qq/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/aesop/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/proofwidgets/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/importGraph/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/plausible/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/mathlib/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean <elan>/toolchains/leanprover--lean4---v4.33.1/bin/lean <disposable-checkout>/lean/AIEFGateCore/AIEFGateCore/A1M07ActualWitness.lean -o <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1M07ActualWitness.olean -i <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1M07ActualWitness.ilean -c <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1M07ActualWitness.c --setup <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1M07ActualWitness.setup.json --json
+error: AIEFGateCore/A1M07ActualWitness.lean:8:2: 'change' tactic failed, pattern
+  phaseLift cfg state 0 = ?m.36
+is not definitionally equal to target
+  (engineStep cfg state).theta 0 = 2 * Real.pi + 1 / 200
+info: AIEFGateCore/A1M07ActualWitness.lean:15:0: 'AIEFGate.A1M07ActualWitness.mutant_crossing' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M07ActualWitness.lean:16:0: 'AIEFGate.A1M07ActualWitness.mutant_out_of_range' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A1M07ActualWitness
+error: build failed

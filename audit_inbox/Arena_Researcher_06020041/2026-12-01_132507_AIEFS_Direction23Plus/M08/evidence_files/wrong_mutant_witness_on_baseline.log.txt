@@ -1,0 +1,57 @@
+⚠ [2227/2229] Replayed AIEFGateCore.A1InputQueue
+warning: AIEFGateCore/A1InputQueue.lean:16:0: automatically included section variable(s) unused in theorem `AIEFGate.A1InputQueue.actual_input`:
+  [Fintype V]
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AIEFGateCore/A1InputQueue.lean:16:0: `actual_input` does not use the following hypothesis in its type:
+  • [Fintype V] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+info: AIEFGateCore/A1InputQueue.lean:53:0: 'AIEFGate.A1InputQueue.actual_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:54:0: 'AIEFGate.A1InputQueue.actual_coherence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:55:0: 'AIEFGate.A1InputQueue.queue_is_history_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:56:0: 'AIEFGate.A1InputQueue.queue_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2229/2229] Building AIEFGateCore.A1M08ActualWitness (133s)
+trace: .> LEAN_PATH=<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Cli/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/batteries/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Qq/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/aesop/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/proofwidgets/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/importGraph/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/plausible/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/mathlib/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean <elan>/toolchains/leanprover--lean4---v4.33.1/bin/lean <disposable-checkout>/lean/AIEFGateCore/AIEFGateCore/A1M08ActualWitness.lean -o <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1M08ActualWitness.olean -i <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1M08ActualWitness.ilean -c <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1M08ActualWitness.c --setup <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1M08ActualWitness.setup.json --json
+warning: AIEFGateCore/A1M08ActualWitness.lean:10:31: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [state, delayed, theta, Matrix.vecHead, Matrix.vecTail, Real.pi_ne_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1M08ActualWitness.lean:10:52: This simp argument is unused:
+  Matrix.vecHead
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [state, delayed, theta, Matrix.cons_val_two, Matrix.vecTail, Real.pi_ne_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1M08ActualWitness.lean:10:68: This simp argument is unused:
+  Matrix.vecTail
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [state, delayed, theta, Matrix.cons_val_two, Matrix.vecHead, Real.pi_ne_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: AIEFGateCore/A1M08ActualWitness.lean:19:2: 'change' tactic failed, pattern
+  ↑(1 / 2) * 0 + ↑(1 - 1 / 2) * phasor (theta 0 - theta 1 - (omega 0 + omega 1) / 2 * Real.pi) = ?m.85
+is not definitionally equal to target
+  ↑cfg.alpha * state.coherence 0 1 +
+      ↑(1 - cfg.alpha) * phasor (state.theta 0 - oldest state 1 - (cfg.omega 0 + cfg.omega 1) / 2 * cfg.tau) =
+    -(Complex.I / 2)
+info: AIEFGateCore/A1M08ActualWitness.lean:32:0: 'AIEFGate.A1M08ActualWitness.history_slots_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M08ActualWitness.lean:33:0: 'AIEFGate.A1M08ActualWitness.actual_mutant_coherence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: AIEFGateCore/A1M08ActualWitness.lean:34:0: 'AIEFGate.A1M08ActualWitness.differs_from_baseline' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A1M08ActualWitness
+error: build failed

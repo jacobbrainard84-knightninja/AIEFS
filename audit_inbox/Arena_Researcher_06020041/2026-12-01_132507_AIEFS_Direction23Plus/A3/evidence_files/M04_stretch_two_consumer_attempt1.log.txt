@@ -1,0 +1,1 @@
+AIEFGateCore/A3M04_stretch_twoConsumer.lean:1:0: error: object file '<disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A3M04_stretch_twoProducer.olean' of module AIEFGateCore.A3M04_stretch_twoProducer does not exist

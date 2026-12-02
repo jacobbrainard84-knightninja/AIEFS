@@ -1,0 +1,6 @@
+AIEFGateCore/A3M03_zero_driveConsumer.lean:10:2: error: unsolved goals
+case left
+⊢ False
+AIEFGateCore/A3M03_zero_driveConsumer.lean:13:2: error: unsolved goals
+case right
+⊢ False

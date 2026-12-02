@@ -1,0 +1,25 @@
+AIEFGateCore/A3StatementPins.lean:19:2: error: Tactic `rfl` failed: The left-hand side
+  edgeExpression p D B i j
+is not definitionally equal to the right-hand side
+  if i = j then 0 else symM p D B i j * min (scale p (rowM p D B i)) (scale p (rowM p D B j))
+
+V : Type u_1
+inst✝¹ : Fintype V
+inst✝ : LinearOrder V
+p : Params
+D B : V → V → ℝ
+i j : V
+⊢ edgeExpression p D B i j = if i = j then 0 else symM p D B i j * min (scale p (rowM p D B i)) (scale p (rowM p D B j))
+AIEFGateCore/A3StatementPins.lean:23:50: error: unsolved goals
+V : Type u_1
+inst✝¹ : Fintype V
+inst✝ : LinearOrder V
+p : Params
+D B : V → V → ℝ
+i j : V
+on : GateOnM p D B
+⊢ (if i = j then 0 else symM p D B i j * min (scale p (rowM p D B i)) (scale p (rowM p D B j))) =
+    if i = j then 0 else symM p D B i j * (scale p (rowM p D B i) * scale p (rowM p D B j))
+'AIEFGate.A3StatementPins.pin_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIEFGate.A3StatementPins.pin_edge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AIEFGate.A3StatementPins.pin_edge_step' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
