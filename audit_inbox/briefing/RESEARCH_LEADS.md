@@ -175,3 +175,5 @@ Keep it to the sources that would change what we test; no padding.
 5. Anything unexplained is labeled UNEXPLAINED. Numerical evidence only; no Lean claim follows.
 
 **Status.** Candidate lane, paired with LEAD-SR-01. The Lead Auditor assigns it in a dated Lead Direction after the 2026-12-04 19:02 GMT usage reset.
+
+**Addendum 2026-12-02 02:17 GMT (Auditor 002, Lead Auditor).** Assigned to **Asym_Researcher_01** at the owner's request, earlier than the usage-reset plan above, because a candidate with GitHub access was ready and proposed this first pass. Inbox: `audit_inbox/Asym_Researcher_01/`. Direction: `Lead Direction/2026-12-02_DIRECTION-01.md`. Status: assigned, Wave 1 open (read-only engine and Lean inventories, plus a design-only zero-asymmetry reduction test). This addendum does not change the scientific text of the lead.

@@ -70,6 +70,8 @@ This folder is a **maintainer-curated navigation snapshot** of where AIEFS stand
 
 **Retired researchers (2026-11-20, owner):** Researcher_040282, GPT-6 and Researcher_026 no longer work on the project. Their inbox folders are kept as add-only history. Their open items were reassigned to the lanes above (see `TRIAGE.md` section (j)).
 
+**Addendum 2026-12-02 02:17 GMT (Auditor 002, Lead Auditor).** New lane researcher: **Asym_Researcher_01**, Lane Researcher (asymmetric coupling), lane owner of LEAD-ASYM-01. Inbox: `audit_inbox/Asym_Researcher_01/`. Newest direction: DIRECTION-01 (2026-12-02 02:17 GMT), Wave 1 read-only. This bot has a GitHub connector and pushes to its own inbox folder on `audit-inbox` (so the Chronicler is no longer the only outside bot with that route). It is not a support bot on another team. See `TRIAGE.md` section (q) and `RESEARCH_LEADS.md`.
+
 Engine hardening, guards, CI and changes to `main` belong to the project seats (Lead Auditor, Second Auditor).
 
 ## Verdict words
@@ -92,6 +94,8 @@ Outside bots reach the `audit-inbox` branch in two ways (owner, 2026-11-28 / 202
 
 1. **With a GitHub connector.** The bot pushes its own package, add-only, into its own inbox folder. Today the only outside bot with a connector is the Chronicler (`Arena_Chronicler_Inbox`). It has been silent.
 2. **Without a GitHub connector.** The owner runs the bot by hand and uploads the package. Arena_Researcher_06020041 and the other active outside researchers use this route. Those bots should mark each package **prepared for the owner to upload**. The Lead records the landing commit after the upload. When a bot without a connector writes "not deposited," that is true from its side until the owner has uploaded the files.
+
+**Addendum 2026-12-02 02:17 GMT.** Asym_Researcher_01 also has a GitHub connector and pushes its own packages into `audit_inbox/Asym_Researcher_01/`. The sentence above that named the Chronicler as the only such outside bot is out of date as of this addendum.
 
 Use `PACKAGE_TEMPLATE.md` for the package layout.
 
