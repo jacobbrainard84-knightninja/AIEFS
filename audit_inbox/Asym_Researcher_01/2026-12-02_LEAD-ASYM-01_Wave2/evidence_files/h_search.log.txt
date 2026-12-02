@@ -1,0 +1,28 @@
+$ git ls-tree -r --name-only c210c69 | grep -c ...
+Python: 296
+Lean: 60
+
+$ git grep -nEi 'coherence_acc|coherenceAccumulator|Cacc|C_acc' c210c69 -- '*.py' '*.lean' | wc -l
+354
+
+$ git grep -nEi 'hermitian|conjTranspose|\.conj\(\)|\.conjugate\(\)|np\.conj\(|\beig(h|valsh)?\(|\btriu(_indices)?\(|\btril(_indices)?\(' c210c69 -- '*.py' '*.lean' | wc -l
+211
+
+$ git grep -nEi '\b(C|C_mat|C0|acc|coherence)(\s*\+\s*|\.T|\s*\[\s*(iu|edges|triu)|.*(hermitian|hermiticity))|coherence_matrix_final' c210c69 -- '*.py' '*.lean' | wc -l
+40
+
+$ git grep -nEi 'hermitian|conjTranspose|IsSelfAdjoint|Complex\.conj|\bstar\b' c210c69 -- '*.lean'
+git grep exit 1 (1 = no matching lines)
+
+$ git grep -nE '^[[:space:]]*[^#]*(eig|eigvals|eigh|eigvalsh|triu|tril|conj|conjugate)\([^\n]*(C_mat|coherence|\bC\b)' c210c69 -- '*.py'
+c210c69:AIEF_1_4_radial_observable_subsystem_analysis.py:11:    A = Re(conj(C) z),
+c210c69:Older files/aief_1_4_slow_subspace_projection.py:220:            2.0*(np.real(np.conj(state.coherence_acc[2,7])*inter["phase_factor"][2,7])
+c210c69:Older files/aief_1_4_slow_subspace_projection.py:221:                 - np.real(np.conj(state.coherence_acc[7,11])*inter["phase_factor"][7,11]))
+c210c69:research/lean_gate/tests/test_engine_metamorphic.py:19:  4. omega flip              theta, history -> -theta, omega -> -omega, C -> conj(C), B unchanged
+c210c69:research/lean_gate/tests/test_engine_metamorphic.py:187:                       coherence_acc=np.conj(s0.coherence_acc) if conj_C else s0.coherence_acc,
+c210c69:research/lean_gate/tests/test_engine_metamorphic.py:270:       theta -> -theta (mod 2pi), every history slot -> -slot (mod 2pi), omega -> -omega, C -> conj(C), B -> B.
+c210c69:research/lean_gate/tests/test_engine_metamorphic.py:273:    E2: C'^S = alpha conj(C) + (1 - alpha) conj(z) = conj(C') (alpha real).
+c210c69:research/lean_gate/tests/test_engine_metamorphic.py:274:    E3: |conj(C')| = |C'|, so R^S = R. The shuffle permutes R's edge values with the rng only, so with
+
+$ git grep -nEi '\b(eigvals|schur|adjoint)\b|\.H\b|conjugate.transpose' c210c69 -- '*.py' '*.lean' | wc -l
+102

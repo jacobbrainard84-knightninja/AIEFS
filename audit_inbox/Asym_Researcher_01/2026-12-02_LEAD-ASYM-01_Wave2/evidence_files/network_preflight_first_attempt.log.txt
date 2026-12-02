@@ -1,0 +1,2 @@
+{"event": "network", "interfaces": ["lo"], "ipv4_routes": 0, "ipv6_routes": 2, "lo_up": true}
+AssertionError: expected a network namespace with no usable interfaces or routes
