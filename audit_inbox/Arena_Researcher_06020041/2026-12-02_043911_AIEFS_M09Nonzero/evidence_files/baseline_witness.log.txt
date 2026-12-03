@@ -1,0 +1,70 @@
+✔ [2228/2229] Built AIEFGateCore.A1M09NonzeroFixture (137s)
+⚠ [2229/2229] Built AIEFGateCore.A1M09NonzeroBaselineWitness (143s)
+warning: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:45:2: Unused tactic linter: `all_goals split_ifs <;> norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:45:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:59:52: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phaseLift, oldest, state, cfg, omega, pE, Matrix.vecHead, Matrix.vecTail]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:59:73: This simp argument is unused:
+  Matrix.vecHead
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phaseLift, oldest, state, cfg, omega, pE, Matrix.cons_val_two, Matrix.vecTail]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:59:89: This simp argument is unused:
+  Matrix.vecTail
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phaseLift, oldest, state, cfg, omega, pE, Matrix.cons_val_two, Matrix.vecHead]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:59:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:65:52: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phaseLift, oldest, state, cfg, omega, pE, Matrix.vecHead, Matrix.vecTail]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:65:73: This simp argument is unused:
+  Matrix.vecHead
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phaseLift, oldest, state, cfg, omega, pE, Matrix.cons_val_two, Matrix.vecTail]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:65:89: This simp argument is unused:
+  Matrix.vecTail
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phaseLift, oldest, state, cfg, omega, pE, Matrix.cons_val_two, Matrix.vecHead]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:65:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:66:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:70:0: 'AIEFGate.A1M09NonzeroBaselineWitness.probe_drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:71:0: 'AIEFGate.A1M09NonzeroBaselineWitness.gate_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:72:0: 'AIEFGate.A1M09NonzeroBaselineWitness.B01' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:73:0: 'AIEFGate.A1M09NonzeroBaselineWitness.B10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:74:0: 'AIEFGate.A1M09NonzeroBaselineWitness.phase0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:75:0: 'AIEFGate.A1M09NonzeroBaselineWitness.phase1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:77:0: 'AIEFGate.A1M09NonzeroBaselineWitness.C01' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:78:0: 'AIEFGate.A1M09NonzeroBaselineWitness.C10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:79:0: 'AIEFGate.A1M09NonzeroBaselineWitness.R01' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:80:0: 'AIEFGate.A1M09NonzeroBaselineWitness.R10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2229 jobs).
