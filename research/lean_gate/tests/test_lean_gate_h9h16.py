@@ -84,7 +84,7 @@ def test_block_mutants_exact_shape():
     assert len(BLOCK) == N_BLOCK_STATEMENT and len(BLOCK_DEF) == N_BLOCK_DEF
     assert [num(m[0]) for m in BLOCK] == list(range(300, 313)) + [317, 318]
     assert [num(m[0]) for m in BLOCK_DEF] == list(range(313, 317)) + [319, 320]
-    assert (len(mc.MUTANTS), len(mc.DEF_MUTANTS)) == (135, 91)          # after merging main H17 (120 + 85)
+    assert (len(mc.MUTANTS), len(mc.DEF_MUTANTS)) == (143, 95)          # after merging main H17 (120 + 85) = (135, 91); + H13 M800-M811 (8 + 4, SPEC §19)
     # separate block: no mutant from another file sits in 300-320 (H17 uses M700-M703)
     assert all(not (300 <= num(m[0]) <= 320) for m in mc.MUTANTS + mc.DEF_MUTANTS if m[1] not in FILES)
     for name, f, thm, edits, closure, term, eterm in BLOCK:
@@ -127,7 +127,7 @@ def test_block_def_mutants_and_probes():
         thm = {"M319": "binding_witness_l1", "M320": "stepM_edge_envelope_pE"}[name[:4]]
         s, e = mc.theorem_span(SRC[f], thm)
         assert edits[0][0].split(" := by")[0] in SRC[f][s:e], name   # the edit lies inside the theorem STATEMENT
-    assert len(mc.DEF_MUTANTS) - len(mc.STATEMENT_PIN_MUTANTS) == 89     # definition mutants proper (85 main + 4 §18)
+    assert len(mc.DEF_MUTANTS) - len(mc.STATEMENT_PIN_MUTANTS) == 93     # definition mutants proper (85 main + 4 §18 + 4 H13 §19)
     hm = (HERE.parent / "lean_mutation_check.py").read_text()
     assert "of which statement pins" in hm and "n_pin += killed and name in STATEMENT_PIN_MUTANTS" in hm
     # the one documented survivor (predeclared SURVIVE): a TRUE strengthening of the 6/5 constant

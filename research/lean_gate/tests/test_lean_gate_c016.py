@@ -352,8 +352,11 @@ def test_p6_mutants_exact_counts_and_numbering():
     # H17 (WrapBridge.lean, SPEC §18): M700-M703 statement mutants (Researcher 001 block M700 ff.)
     h17 = nums([m for m in mc.MUTANTS + mc.DEF_MUTANTS if m[1] == "WrapBridge.lean"])
     assert sorted(h17) == list(range(700, 704))
-    assert len(allnums) == len(set(allnums)) == 226 == len(mc.MUTANTS) + len(mc.DEF_MUTANTS)
-    assert (len(mc.MUTANTS), len(mc.DEF_MUTANTS)) == (135, 91)                    # main 120 + 85, plus §18 15 + 6
+    # H13 DiscreteHalanay (SPEC §19): M800-M811, not in FILE_OPENS (bundle range unchanged)
+    h13 = nums([m for m in mc.MUTANTS + mc.DEF_MUTANTS if m[1] == "DiscreteHalanay.lean"])
+    assert sorted(h13) == list(range(800, 812))
+    assert len(allnums) == len(set(allnums)) == 238 == len(mc.MUTANTS) + len(mc.DEF_MUTANTS)
+    assert (len(mc.MUTANTS), len(mc.DEF_MUTANTS)) == (143, 95)                    # main 135 + 91, plus H13 (§19) 8 + 4
     assert [c[0].split("_")[0] for c in P6_EQUIV] == ["E12", "E13", "E14", "E15"]   # E11 is C014's
     eqn = [c[0].split("_")[0] for c in mc.EQUIV_CONTROLS + mc.TYPO_CONTROLS]
     assert len(eqn) == len(set(eqn)) == 27                                          # unique across ports: E1-E23, T1-T4

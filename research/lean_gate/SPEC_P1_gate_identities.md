@@ -2058,3 +2058,204 @@ Pins recomputed from the merged harness: statement mutants 120 (main, including 
 M318) = **135**, definition mutants 85 + 6 (M313–M316, M319, M320) = **91** (89 definition mutants proper + 2
 statement pins), total **226**; `KNOWN_SURVIVORS` holds M321 only; equivalence/typo controls unchanged (23, 4).
 The earlier counts in §18.4–§18.8 (including 222 after the `10b8065` merge in §18.7) are kept as written.
+
+## 19. Discrete Halanay (branch `research/h13-discrete-halanay`, from `main` `daa977ac`; numbered after §17, mutants M800–M808)
+
+### 19.1 What it is
+An abstract discrete Halanay inequality for a real sequence `u : ℕ → ℝ` and a fixed delay `d`.
+If `0 ≤ a`, `0 ≤ b`, `a + b < 1`, the delayed inequality
+
+  `u (n + 1) ≤ a * u n + b * windowMax u n d`
+
+holds for every `n ≥ d`, and the initial-window maximum `M := initMax u d` (the max of `u` on the inclusive
+window `0..d`) satisfies `0 ≤ M`, then
+
+  `u n ≤ M * (a + b) ^ (n / (d + 1))`
+
+with natural-number (floor) division (`blockPow`). Production `d = 50` (`FROZEN_DELAY_STEPS`) is the
+intended parameter; the lemma is for general `d`.
+
+**Hypothesis `0 ≤ M`, not `u ≥ 0` everywhere.** Researcher 001 suggested dropping `u ≥ 0` as unused.
+That change is wrong for the written bound when `M < 0`. The counterexample `d = 1`, `u 0 = u 1 = -1`
+(so `M = -1`), `u 2 = -q`, `u 3 = -q^2` with `q = a + b ∈ (0, 1)` obeys the delayed inequality, but
+`u 3 = -q^2 > -q = M * q ^ (3 / 2)` (exact rationals `a = 1/2`, `b = 1/3`, `q = 5/6`,
+`-25/36 > -5/6`, difference `5/36`; Lean witness `false_bound_neg_initMax`). The earlier signed-sample
+probe (16 random mixed-sign initial windows, 16/16 held) was too weak to find this: it never sat `M`
+strictly below 0 with the equality tail. Researcher 001 later formally withdrew change (1) and accepts `0 ≤ M`. Correction, not blame. The weakest correct hypothesis used
+here is `0 ≤ initMax u d`. Pointwise nonnegativity of `u` is a corollary (`discrete_halanay_of_nonneg`).
+For `M ≥ 0` the block bounds `M * q ^ k` are nonincreasing, which is what the block induction uses
+(windows of length `d + 1`).
+
+**Not progress on O1; no engine claim.** This is an abstract lemma about a real sequence. It does not
+assert that any engine phase, frequency, `R`, or `B` quantity satisfies the delayed inequality, and it
+is not a synchronization or basin result. The engine `B` law is delay-free
+(`WeightUpdate.stepM_scalar_recurrence`). A Halanay hypothesis on a fully nonlinear phase diameter is
+essentially O1 and is unproven. Application to AIEFS dynamics is a later, separately audited item
+(NORTH_STAR step 8).
+
+The `d = 0` corollary `discrete_halanay_d0` is `AIEFGate.Freeze.upper_geom` with `β = 0` (and
+`ρ = a + b`). GateCore already imports `Freeze`, so the corollary is proved by applying
+`Freeze.upper_geom`. That form does *not* need `0 ≤ u 0`. When `0 ≤ u 0`, the `d = 0` case of the
+main theorem agrees with this corollary (`discrete_halanay_d0_of_initMax`). *(Corrected in §19.8: the
+corollary no longer takes `a + b < 1` and no longer applies `upper_geom`.)*
+
+Killable decay: `discrete_halanay_decay` gives `∃ ρ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ n, u n ≤ M * ρ ^ (n / (d + 1))`
+(witness `ρ = a + b`). The geometric form `discrete_halanay_geom` uses `ρ = Real.rpow q (1 / (d + 1))`
+and `0 < q < 1` to write `u n ≤ M * (ρ ^ n / ρ ^ d)`. The constant sequence at `a + b = 1` kills the
+decay claim (`false_decay_at_q_one`). A weakening of `a + b < 1` to `a + b ≤ 1` on the *written*
+bound of `discrete_halanay` is predicted to **SURVIVE** (at `a + b = 1` the bound is `M`, and
+`u n ≤ M` still holds). It is not registered as a mutant and is not placed in `KNOWN_SURVIVORS`.
+*(See §19.8 for `discrete_halanay_geom`, which is not a decay control.)*
+
+### 19.2 Statement mutants M800–M804 (rule as §5)
+| Mutant | Change | Refuted by |
+|---|---|---|
+| M800 | `discrete_halanay`: `0 ≤ initMax u d` := True | `false_bound_neg_initMax` (`M = -1`, `u 3 = -25/36 > -5/6`) |
+| M801 | exponent `n / (d + 1)` → `n / d` | `false_bound_wrong_exponent` (constant window, fails at `n = d`) |
+| M802 | bound uses `initMax u (d - 1)` | `false_bound_short_window` (unique max at index `d`) |
+| M803 | `discrete_halanay_decay`: `a + b < 1` → `a + b ≤ 1` | `false_decay_at_q_one` (constant `u ≡ 1`) |
+| M804 | delayed inequality starts at `d + 1 ≤ n` | `false_step_starts_late` (unconstrained jump at `n = d + 1`) |
+
+Refutations use the qualified name `DiscreteHalanay.false_* H`. `DiscreteHalanay.lean` is **not** added
+to `FILE_OPENS`, so the arena-bundle pin `range(131, 191)` is unchanged.
+
+### 19.3 Definition mutants M805–M808 (rule as §11.3)
+| Mutant | Definition | Change | Killed by |
+|---|---|---|---|
+| M805 | `initMax` | window `0..(d - 1)` | `probe_initMax_spike` (spike at 50, `d = 50`) |
+| M806 | `windowMax` | current point only | `probe_windowMax_values` (spike at 0 on `[0, 1]`) |
+| M807 | `blockPow` | exponent `n / d` | `probe_blockPow_values` (`50 / 50 = 1`, not `50 / 51 = 0`) |
+| M808 | `initMax` | only `u 0` | `probe_initMax_spike` |
+
+### 19.4 Tests and pins
+`research/lean_gate/tests/test_lean_gate_h13.py`: import and hash pin, no escape hatches, an axioms
+print for every theorem, the exact shape of M800–M808, the consumer caveat and the `0 ≤ M`
+correction, and the counterexample / exponent / decay controls in exact rationals. Pins move:
+P4b `len(MUTANTS)` 105 → 110 and `MUTANTS[38:]` gains `DiscreteHalanay.lean`; P5
+`N_STATEMENT_MUTANTS` 105 → 110, `N_DEF_MUTANTS` 85 → 89, total 190 → 199; c016 unique numbers
+190 → 199, `(105, 85) → (110, 89)`, plus `M800–M808`, with `KNOWN_SURVIVORS` still empty and the
+bundle range unchanged. *(Superseded by §19.10: 113 + 89 = 202 after M809–M811.)*
+
+### 19.5 Results (2026-11-27 GMT)
+
+- `SKIP_CACHE=1 unshare -rn ./check_lean_gate.sh`: RESULT PASS. Build 2354 jobs, 0 warnings;
+  SHA256SUMS verified (43 files); escape-hatch scan 39 files, 0 hits; step 7 audited
+  **1271 project declarations**, standard axioms only (propext, Classical.choice, Quot.sound).
+- Full unfiltered `lean_mutation_check.py` (offline): **110/110 statement** rejected (the one
+  name-reference note is M31's, pre-existing), **89/89 definition** killed, **199/199 total**,
+  23/23 equivalence controls not killed, 4/4 typo controls flagged invalid, RESULT PASS.
+  M800–M808 all rejected/killed as predeclared; `a+b≤1` on the written bound was not registered.
+  *(Corrected in §19.7: "as predeclared" holds only for M801–M803; see there.)*
+- pytest: `research/lean_gate/tests` 202 passed (8 subtests), `tools/ci/tests` 246 passed;
+  v4.1 analysis tests 45 passed; modular platform 60 passed, 2 skipped, 2 xfailed.
+  All repository checkers rc 0 after the inventory rebuild. *(Corrected in §19.7: this did not reproduce on a
+  clean checkout of `badac0c`.)*
+- No engine claim; H13 is not progress on O1.
+
+### 19.6 Predeclaration of M809–M811 (2026-11-27 21:05 GMT; this commit, before any wiring or run)
+This commit adds text only. It registers no mutant, adds no Lean, and records no outcome. The mutants
+are wired and run in a later commit; their outcomes go in a later subsection.
+
+| Mutant | Theorem | Change | Predicted | Planned refuter |
+|---|---|---|---|---|
+| M809 | `discrete_halanay` | `(ha : 0 ≤ a)` := `True` | **KILLED** | `false_bound_no_a_nonneg` (`a = -1`, `b = 0`, `d = 0`, `u = 1, -5, 5, -5, …`; fails at `n = 2`) |
+| M810 | `discrete_halanay` | `(hb : 0 ≤ b)` := `True` | **KILLED** | `false_bound_no_b_nonneg` (`a = 0`, `b = -1/2`, `d = 0`, `u 0 = 1`, `u n = -10·(-1/2)^(n-1)`; fails at `n = 2`) |
+| M811 | `discrete_halanay` | conclusion base `a + b` → `a` | **KILLED** | `false_bound_base_a` (`a = 0`, `b = 1/2`, `d = 0`, `u n = (1/2)^n`; fails at `n = 1`) |
+
+"KILLED" means rejected in all three senses of §5: the kept proof fails with a real proof error, the
+refuter elaborates with standard axioms only, and the refuter term fails on the unmutated statement.
+
+Provenance, stated plainly: these three are Researcher 001's X3, X4 and X5 from its audit of `badac0c`.
+Researcher 001 had already compiled the three refuters in its own scratch files (standard axioms) before
+this predeclaration. So the prediction about step (b) is informed by a known result, not blind. What is
+not yet known, and is predicted here, is that the full harness run (steps (a), (b) and (c) together, at
+the registered edits) rejects all three. Credit: Researcher 001 (refuters and witnesses reused).
+
+Survivors kept as documented, unregistered survivors (both proved true in Lean by Researcher 001, X1 and
+X6): `a + b < 1` → `a + b ≤ 1` on the written bound of `discrete_halanay`, and `a + b < 1` dropped from
+`discrete_halanay_d0`.
+
+### 19.7 Correction: predeclaration timing (audit B2) and the inventory (audit B1), 2026-11-27 GMT
+Recorded plainly as corrections, found by Researcher 001's audit of `badac0c`.
+
+- **B2.** `badac0c` is a single commit that holds the mutant predeclaration ("Predeclaration in this first
+  commit…"), the mutants, the refuters and the results ("M800–M808 all rejected/killed as predeclared").
+  Git cannot show that any prediction came before its result. The agreed target required "predeclare
+  kill/survive in the first commit"; that was not done. Prior written predictions exist (target note,
+  2026-11-26 20:48 GMT, outside git) only for M801, M802, M803 and the `a + b ≤ 1` survivor. M800 was declared after its counterexample was found, so its
+  "prediction" holds by construction. M804 and the definition mutants M805–M808 had no earlier written
+  prediction. Their outcomes stand as results, not as confirmed predictions. No history was rewritten.
+  M809–M811 were predeclared in a separate, earlier, text-only commit (§19.6) and wired afterwards.
+- **B1.** The inventory in `badac0c` was built before `git add`, so `DiscreteHalanay.lean` and
+  `test_lean_gate_h13.py` were `NOT_INVENTORIED`, and `check_current_inventory.py` /
+  `verify_inventory_current.py` failed (rc 1) on a clean checkout. The §19.5 claim "checkers rc 0" did not
+  reproduce. Fixed by rebuilding after `git add`; checked on a fresh clone of the pushed tip (§19.11).
+
+### 19.8 Corrections to `_geom` and `_d0` wording and hypotheses (audit F2, F3)
+- **F2.** The `discrete_halanay_geom` docstring called it "the `Real.rpow` spelling of the decay control".
+  That is wrong. With `a + b < 1` weakened to `a + b ≤ 1` it stays true: at `a + b = 1`, `u ≡ M`, `ρ = 1`,
+  and the bound `M · 1^n / 1^d = M` holds with equality for every `n`. `discrete_halanay_geom` is not mutated:
+  its statement contains `let`, which the harness's `theorem_span` does not mutate, and a `≤ 1` mutant would
+  survive anyway. M803 on `discrete_halanay_decay` is kept as the only control that tells `a + b < 1` apart from `a + b ≤ 1`.
+  (As mathematics `_decay` is a two-line corollary of `discrete_halanay` with `ρ = a + b`.)
+- **F3.** `discrete_halanay_d0` carried `a + b < 1`, which its conclusion never used (Researcher 001 proved
+  the statement without it, X6). The hypothesis is dropped and the proof is a direct induction (as in X6);
+  `Freeze.upper_geom` needs `ρ < 1`, so it is no longer applied, and the corollary only has its conclusion
+  at `β = 0`. The corollary still asks `0 ≤ a` and `0 ≤ b` separately, which is more than `upper_geom`'s
+  `0 ≤ ρ`; only `0 ≤ a + b` is used. This is not a strengthening of any claim about the main theorem.
+- Documented survivors (not registered, both proved true in Lean by Researcher 001): X1 (`a + b ≤ 1` on
+  the written bound of `discrete_halanay`) and X6 (`a + b < 1` dropped from `_d0`, now the stated form).
+
+### 19.9 How loose the rate is (audit F4)
+The floor-exponent rate `(a + b)^(1/(d+1))` per step is genuine exponential decay but can be far slower
+than the sharp Halanay rate, the root `λ ∈ (0, 1)` of `λ^(d+1) = a·λ^d + b`. At the target note's gated
+typical consumer values `a = 2981/3000`, `b = 19/33000` (`a + b = 3281/3300`), `d = 50`: the easy rate
+`≈ 0.9998868` gives a half-life of 6122 steps, against 124 for the sharp root `λ ≈ 0.9944280`
+(about 49× slower). On the adversarial sequence (constant window `u = 1` on `0..50`, then equality in
+the recurrence) the true value is `u 3000 ≈ 6.9e-8`, and it tracks `λ^(n−d)` (max ratio 1, up to float
+rounding), while the floor bound allows `0.715` (`(3281/3300)^58`). Other rows (same check): `a = 1/2`,
+`b = 1/3`, `d = 1`: half-lives 7.6 / 5.4; `d = 50`: 194 / 89. Numbers from Researcher 001's audit,
+re-verified independently (60-digit decimal recurrence and bisection; pinned in
+`test_f4_rate_looseness_numbers_match_spec`). **The target note's comparison of `0.9998868` with
+`1 − γ dt = 0.99985` (half-life about 4621 steps) uses this loose rate, not the true one**; on the sharp
+rate the comparison is different (124 steps). This changes no Lean statement. A sharp-rate theorem is a
+possible later item. No engine claim.
+
+### 19.10 Statement mutants M809–M811, tests and pins
+| Mutant | Change | Refuted by |
+|---|---|---|
+| M809 | `discrete_halanay`: `0 ≤ a` := True | `false_bound_no_a_nonneg` (`a = -1`, `b = 0`, `d = 0`) |
+| M810 | `discrete_halanay`: `0 ≤ b` := True | `false_bound_no_b_nonneg` (`a = 0`, `b = -1/2`, `d = 0`) |
+| M811 | `discrete_halanay`: base `a + b` → `a` | `false_bound_base_a` (`a = 0`, `b = 1/2`, `d = 0`) |
+
+Refuters are Researcher 001's X3–X5 (credit), predeclared KILLED in §19.6. Pins: P4b `len(MUTANTS)`
+110 → 113; P5 `N_STATEMENT_MUTANTS` 110 → 113, total 199 → 202; c016 unique numbers 199 → 202,
+`(110, 89) → (113, 89)`, H13 numbers `800..811`. `test_lean_gate_h13.py` now parses `aE`, `bE`, the
+witness sequences `uNeg`, `uHold1`, `uSpike1`, the `*_initMax` / `uNeg_two` / `uNeg_three` values, the three
+`probe_*` statements and the docstring numbers (Lean, this SPEC, harness, README), and recomputes them from a
+Python model of the definitions in exact rationals. It adds the sampled-bound check the target asked for:
+400 random `(a, b, d, window)` with `a, b ≥ 0`, `a + b < 1`, `d ≤ 5`, `M ≥ 0`, including the adversarial
+constant-window equality tail (tight on `0..d+1`), with wrong-variant controls (`n / d`, base `a`, short
+window, `M < 0`) that must each fail on some samples, plus a sampled `ρ < 1` check at `a + b = 1`.
+
+### 19.11 Results after the audit fixes (2026-11-27 GMT; run at `92e4fe7`, recorded in the next commit)
+- `SKIP_CACHE=1 STRICT_ORPHANS=1 unshare -rn ./check_lean_gate.sh` at `92e4fe7` (dirty 0): RESULT PASS.
+  Build 2354 jobs, 0 warnings; SHA256SUMS verified (43 files); escape-hatch scan 39 files, 0 hits;
+  step 7 audited **1274 project declarations** (1271 + the three new refuters), standard axioms only.
+- Full unfiltered `unshare -rn python3 research/lean_gate/lean_mutation_check.py`: **113/113 statement**
+  rejected (the one name-reference note is M31's, pre-existing), **89/89 definition** killed, **202/202
+  total**, 23/23 equivalence controls not killed, 4/4 typo controls flagged invalid, RESULT PASS.
+- **M809, M810, M811: KILLED, as predeclared in §19.6** (`908d7e0`, pushed before the wiring commit
+  `92e4fe7`): each build REJECTED with a real proof failure, refuted by its `false_*` with standard axioms,
+  and the refuter term fails on the unmutated statement. (As §19.6 says, the refuters were already known to
+  compile, so this confirms the registered three-sense outcome, not a blind guess.) M800–M808 unchanged.
+- pytest: `research/lean_gate/tests` 210 passed (8 subtests); `tools/ci/tests` 246 passed. Every
+  `tools/ci` checker and `audits/engineering/verify_inventory_current.py` rc 0, also on a fresh checkout
+  of the pushed tip.
+- pytest red team of `test_lean_gate_h13.py` (temp copies outside the repo, SHA256SUMS regenerated after
+  each Lean edit): 24 hostile edits plus a baseline, all as expected. Now caught (they passed at `badac0c`):
+  a changed Lean witness value (`uNeg 3`, `aE`, `uNeg 1`), changed probe values (`blockPow`, `initMax`
+  spike index, `windowMax`), and changed docstring numbers (Lean, SPEC, harness, README, the new refuter
+  docstrings, the §19.9 rate numbers). Also caught: the `_geom` correction reverted, `a + b < 1` put back on
+  `_d0`, the §19.7 correction removed, a swapped M809 refuter, and a no-op M811 edit.
+- No engine claim; H13 is not progress on O1.

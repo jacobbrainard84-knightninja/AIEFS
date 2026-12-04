@@ -138,7 +138,8 @@ def test_p4b_mutants_shape():
     # + 26 (M131-M156: Arena bundle, SPEC §17) + 11 (M191-M201: bundle audit follow-up N5, SPEC §17.7)
     # + 13 (M300-M312: H9(b)/H16, SPEC §18, see test_lean_gate_h9h16.py) + 2 (M317, M318: its audit follow-up, §18.6)
     # + 4 (M700-M703: H17 WrapBridge.lean statement mutants, see test_lean_gate_h17.py)
-    assert len(names) == 135                                     # the single exact pin (P4a test: >= 23; 120 + 15 after merging H17 and §18/§18.6; 116 before H17, 105 before §17.7, 79 before §17, 70 before §16)
+    # + 8 (M800-M804, M809-M811: H13 DiscreteHalanay.lean statement mutants, SPEC §19, see test_lean_gate_h13.py)
+    assert len(names) == 143                                     # the single exact pin (P4a test: >= 23; 135 + 8 after merging H13 (§19); 120 + 15 after merging H17 and §18/§18.6; 116 before H17, 105 before §17.7, 79 before §17, 70 before §16)
     assert names[23].startswith("M24") and names[35].startswith("M36")
     assert names[36].startswith("M57") and names[37].startswith("M58")
     assert {m[1] for m in mc.MUTANTS[23:36]} == {"WeightUpdate.lean"}
@@ -149,7 +150,8 @@ def test_p4b_mutants_shape():
                                               "FrequencyLock.lean", "DelayRoots.lean",
                                               "CommonRootSimple.lean", "EngineStepRef.lean", "WrapBridge.lean",
                                               "ReachableQueue.lean", "QueueComposition.lean", "MatrixPhaseBridge.lean", "EmaNearUnit.lean", "EmaWrapInvariant.lean", "CausalEMATracking.lean", "EMAFiniteSum.lean", "TransientBridge.lean", "TransientParameter.lean", "WindowMax.lean", "HeteroStepRef.lean", "HeteroGuard.lean",
-                                              "GronwallEnvelope.lean", "GateContraction.lean"}
+                                              "GronwallEnvelope.lean", "GateContraction.lean",
+                                              "DiscreteHalanay.lean"}
     assert len([m for m in mc.MUTANTS if m[1] == "DelayRoots.lean"]) == 12
     assert len([m for m in mc.MUTANTS if m[1] == "TrajectoryInvariants.lean"]) == 3
     assert len([m for m in mc.MUTANTS if m[1] == "CoherenceMotion.lean"]) == 11
