@@ -35,8 +35,8 @@ That sentence was **UNVERIFIED**, and worse than the reviewer could see: the Wav
 root package lives in, i.e. my working tree at its base `a7024c8`, not `main`.
 
 ```
-$ cd /home/user/AIEFS && PYTHONPATH=.../2026-12-04_wave1/A_toolkit_fix python3 -c "import chronicler; print(chronicler.__file__)"
-/home/user/AIEFS/chronicler/__init__.py
+$ cd <repo> && PYTHONPATH=.../2026-12-04_wave1/A_toolkit_fix python3 -c "import chronicler; print(chronicler.__file__)"
+<repo>/chronicler/__init__.py
 ```
 
 That is why `toolkit_check_before_root.txt` and `toolkit_check_after.txt` are byte-identical: they are the same

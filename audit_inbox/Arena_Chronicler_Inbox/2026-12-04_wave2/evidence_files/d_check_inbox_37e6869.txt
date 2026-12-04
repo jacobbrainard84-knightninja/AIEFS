@@ -1,7 +1,7 @@
 # toolkit run for DIRECTION-02 item (d)
-# cwd=/tmp (neutral: from a repo root, python imports that root's chronicler/ instead of the copy)
-# CHRONICLER_REPO=/tmp/wt_tip
-# chronicler module: /home/user/AIEFS/audit_inbox/Arena_Chronicler_Inbox/2026-12-04_wave2/A_toolkit/chronicler/__init__.py
+# cwd=<scratch> (neutral: from a repo root, python imports that root's chronicler/ instead of the copy)
+# CHRONICLER_REPO=<scratch>/wt_tip
+# chronicler module: <wave2>/A_toolkit/chronicler/__init__.py
 # ref requested: 37e6869 (37e6869710bd2dad69019e4dad5a507cf6bc0a37)
 
 <frozen runpy>:128: RuntimeWarning: 'chronicler.cli' found in sys.modules after import of package 'chronicler', but prior to execution of 'chronicler.cli'; this may result in unpredictable behaviour

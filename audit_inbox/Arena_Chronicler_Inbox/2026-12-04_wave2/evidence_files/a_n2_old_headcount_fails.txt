@@ -1,5 +1,5 @@
 # (a) fixed N2 test against a mutant that keeps the new signature but counts HEAD (old behaviour)
-# cwd /tmp/old_a2 | the only change: rev-list --count ref -> --count HEAD
+# cwd <scratch>/old_a2 | the only change: rev-list --count ref -> --count HEAD
 
 test_history_depth_counts_the_ref_under_test (chronicler.tests.test_chronicler.TestHistoryDepth.test_history_depth_counts_the_ref_under_test) ... FAIL
 
@@ -7,7 +7,7 @@ test_history_depth_counts_the_ref_under_test (chronicler.tests.test_chronicler.T
 FAIL: test_history_depth_counts_the_ref_under_test (chronicler.tests.test_chronicler.TestHistoryDepth.test_history_depth_counts_the_ref_under_test)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/tmp/old_a2/chronicler/tests/test_chronicler.py", line 619, in test_history_depth_counts_the_ref_under_test
+  File "<scratch>/old_a2/chronicler/tests/test_chronicler.py", line 619, in test_history_depth_counts_the_ref_under_test
     self.assertEqual(short["commits"], 2)
 AssertionError: 4 != 2
 

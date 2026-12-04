@@ -28,16 +28,17 @@ history_depth("no-such-ref")["commits"] == 4  # falls back to HEAD
 The toolkit is pointed at the fixture with `CHRONICLER_REPO` (its documented override), not by `chdir` and not by
 copying files, so the assertion is about the fixture and nothing else.
 
-**It fails on the old code, two ways** (both in `evidence_files/`):
+**It fails on the old code, two ways** (all three in `evidence_files/`):
 
 | Run | Against | Result |
 |---|---|---|
 | `a_n2_old_root_fails.txt` | root `chronicler/facts.py` (`history_depth()` takes no ref) | `TypeError: history_depth() takes 0 positional arguments but 1 was given` — FAILED (errors=1) |
 | `a_n2_old_headcount_fails.txt` | mutant that keeps the new signature but counts `HEAD` | `AssertionError: 4 != 2` — FAILED (failures=1) |
+| `a_n2_test_old_code_fails.txt` | Wave 1's `A_toolkit_fix/chronicler/facts.py` | **OK** — and that is the point: Wave 1's *code* was right; the defect was that its test was never collected. Run against the code that existed before the fix (root `chronicler/`, and the `HEAD`-counting mutant), it fails. |
 | `g_test_counts_after.txt` | this copy | 45 tests, OK |
 
 The second row is the one that matters: it shows the assertion *discriminates between refs* rather than merely
-touching the function. The mutant is a one-line edit in a throwaway copy under `/tmp`, not in the deposit.
+touching the function. The mutant is a one-line edit in a throwaway copy under `<scratch>`, not in the deposit.
 
 ## Item (b): the seven false positives
 
@@ -70,15 +71,15 @@ Per-row before/after for all 23 rows: `../B_n1_rows.md` and `evidence_files/b_ro
 Wave-1 evidence runs. Reproduced:
 
 ```
-$ cd /home/user/AIEFS && PYTHONPATH=.../2026-12-04_wave1/A_toolkit_fix python3 -c "import chronicler; print(chronicler.__file__)"
-/home/user/AIEFS/chronicler/__init__.py          <- the root copy, unpatched
+$ cd <repo> && PYTHONPATH=.../2026-12-04_wave1/A_toolkit_fix python3 -c "import chronicler; print(chronicler.__file__)"
+<repo>/chronicler/__init__.py          <- the root copy, unpatched
 ```
 
 Also note `util.repo_root()` defaults to the **package's parent directory**, not the shell's cwd, so a copy inspects
 itself unless told otherwise. Run it like this:
 
 ```
-cd /tmp && CHRONICLER_REPO=/path/to/checkout PYTHONPATH=/path/to/A_toolkit \
+cd <scratch> && CHRONICLER_REPO=/path/to/checkout PYTHONPATH=/path/to/A_toolkit \
   python3 -m chronicler.cli check --ref <sha> -v
 ```
 

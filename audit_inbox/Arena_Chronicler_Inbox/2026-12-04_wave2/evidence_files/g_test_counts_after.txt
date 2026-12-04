@@ -1,8 +1,8 @@
 # (g) test counts, AFTER: A_toolkit in this wave
 # command: cd A_toolkit && python3 -m unittest discover -s chronicler/tests -v
-# cwd: /home/user/AIEFS/audit_inbox/Arena_Chronicler_Inbox/2026-12-04_wave2/A_toolkit
+# cwd: <wave2>/A_toolkit
 
-module: /home/user/AIEFS/audit_inbox/Arena_Chronicler_Inbox/2026-12-04_wave2/A_toolkit/chronicler/__init__.py
+module: <wave2>/A_toolkit/chronicler/__init__.py
 test_commit_citation_is_found (test_chronicler.TestCitationExtraction.test_commit_citation_is_found) ... ok
 test_english_words_are_not_commits (test_chronicler.TestCitationExtraction.test_english_words_are_not_commits) ... ok
 test_run_ids_are_not_commits (test_chronicler.TestCitationExtraction.test_run_ids_are_not_commits) ... ok

@@ -2,8 +2,9 @@
 
 Row prose is REVIEW-3's, verbatim where it quotes the sentence. `before` = `checks.py` as merged in PR #63;
 `after` = `A_toolkit/checks.py` in this wave. Each row is one synthetic one-line document fed through
-`checks.rule_citations` with `kind: bare`; the script is reproduced at the bottom. Raw log:
-`evidence_files/b_rows_before_after.txt`.
+`checks.rule_citations` with `kind: bare`; the script is reproduced at the bottom. Raw logs:
+`evidence_files/b_rows_before_after.txt` (the table) and `evidence_files/b_rows_on_wave1_checks_fail.txt` (the same two tests run against PR #63's
+`checks.py`: 7 subtest failures, R9 passing there because that file tests the probe rows, not the output rows).
 
 | # | Sentence | Must be | PR #63 | This wave |
 |---|---|---|---|---|
