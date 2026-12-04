@@ -1,0 +1,8 @@
+# (f) git apply --check of F_readme_proposal.patch against main 17305c9:README.md
+# command: git apply --check -v -p1 <patch> in a scratch dir holding 17305c9:README.md
+
+Checking patch README.md...
+CHECK_EXIT=0
+APPLY_EXIT=0
+67:  phase-coherence steps, trajectory invariants, frequency lock (assuming a locked pair), delay roots, plus its own mutation
+48:  parameters. It is not an emergent constant, and it is not a derivation of the rate law: the residual below is unexplained. Over 292 slow components (k = 2: 1, 3: 88, 4: 24, 5: 179) in 200 replays the measured `κ_k`

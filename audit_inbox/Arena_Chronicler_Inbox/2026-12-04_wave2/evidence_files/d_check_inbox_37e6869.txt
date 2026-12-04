@@ -1,0 +1,93 @@
+# toolkit run for DIRECTION-02 item (d)
+# cwd=<scratch> (neutral: from a repo root, python imports that root's chronicler/ instead of the copy)
+# CHRONICLER_REPO=<scratch>/wt_tip
+# chronicler module: <wave2>/A_toolkit/chronicler/__init__.py
+# ref requested: 37e6869 (37e6869710bd2dad69019e4dad5a507cf6bc0a37)
+
+<frozen runpy>:128: RuntimeWarning: 'chronicler.cli' found in sys.modules after import of package 'chronicler', but prior to execution of 'chronicler.cli'; this may result in unpredictable behaviour
+[HIGH    ] DOC-MISSING            OPERATING_MANUAL.md
+           Maintained document is missing: OPERATING_MANUAL.md
+           OPERATING_MANUAL.md is registered in docs_manifest.json but absent at 37e6869.
+           - ref 37e6869
+[HIGH    ] DOC-MISSING            docs/REVIEWING.md
+           Maintained document is missing: docs/REVIEWING.md
+           docs/REVIEWING.md is registered in docs_manifest.json but absent at 37e6869.
+           - ref 37e6869
+[HIGH    ] DOC-MISSING            docs/architecture/EPISTEMIC_GOVERNANCE_AND_LAYOUT.md
+           Maintained document is missing: docs/architecture/EPISTEMIC_GOVERNANCE_AND_LAYOUT.md
+           docs/architecture/EPISTEMIC_GOVERNANCE_AND_LAYOUT.md is registered in docs_manifest.json but absent at 37e6869.
+           - ref 37e6869
+[HIGH    ] DOC-MISSING            registry/README.md
+           Maintained document is missing: registry/README.md
+           registry/README.md is registered in docs_manifest.json but absent at 37e6869.
+           - ref 37e6869
+[HIGH    ] DOC-PATH-MISSING       PROJECT_CHRONICLER_AGENT.md:157
+           PROJECT_CHRONICLER_AGENT.md points at 1 path(s) that do not exist
+           Missing references: docs/architecture/EPISTEMIC_GOVERNANCE_AND_LAYOUT.md
+           - PROJECT_CHRONICLER_AGENT.md:157: `docs/architecture/EPISTEMIC_GOVERNANCE_AND_LAYOUT.md`
+[HIGH    ] VOCAB-MISSING          registry/README.md
+           The status vocabulary block is missing or unparsable
+           No fenced list was found under '## Status vocabulary'. tools/ci/lint_claims.py parses exactly that block and falls back to an intentionally empty placeholder file.
+           - registry/README.md: heading '## Status vocabulary' with a ```text fence was not found
+[HIGH    ] DOC-MISSING            README.md
+           Maintained document is missing: README.md
+           README.md is registered in docs_manifest.json but absent at 37e6869.
+           - ref 37e6869
+[HIGH    ] DOC-MISSING            CURRENT_STATUS.md
+           Maintained document is missing: CURRENT_STATUS.md
+           CURRENT_STATUS.md is registered in docs_manifest.json but absent at 37e6869.
+           - ref 37e6869
+[HIGH    ] DOC-PATH-MISSING       audit_inbox/briefing/STATE.md:107
+           audit_inbox/briefing/STATE.md points at 10 path(s) that do not exist
+           Missing references: Analysis/ODE/DiscreteGronwall.lean, Kuramoto/Hebbian.lean, Mathlib/Algebra/Order/ToIntervalMod.lean, Topology/MetricSpace/Contracting.lean, research/hebbian_contrast/NOTE.md, research/lean_gate/tests, research/lean_gate/tests/test_engine_step_order.py, research/northstar/AIEFS_NORTHSTAR_EVALUATION_2026-11-08.md ...
+           - audit_inbox/briefing/STATE.md:107: `Analysis/ODE/DiscreteGronwall.lean`
+           - audit_inbox/briefing/STATE.md:107: `Kuramoto/Hebbian.lean`
+           - audit_inbox/briefing/STATE.md:108: `review_r001/h8_control/RESEARCH_LEADS_review_copy.md`
+           - audit_inbox/briefing/STATE.md:110: `Mathlib/Algebra/Order/ToIntervalMod.lean`
+           - audit_inbox/briefing/STATE.md:124: `research/hebbian_contrast/NOTE.md`
+           - audit_inbox/briefing/STATE.md:126: `Topology/MetricSpace/Contracting.lean`
+[HIGH    ] DOC-MISSING            ERRATA_2026-10-28.md
+           Maintained document is missing: ERRATA_2026-10-28.md
+           ERRATA_2026-10-28.md is registered in docs_manifest.json but absent at 37e6869.
+           - ref 37e6869
+[MEDIUM  ] DOC-WATCH-MISSING      AI_AGENT_HANDOFF_PROMPT.md
+           Staleness signal is broken: AI_AGENT_HANDOFF_PROMPT.md watches a missing file
+           AI_AGENT_HANDOFF_PROMPT.md is supposed to track registry/claims.csv, which does not exist at 37e6869.
+           - docs_manifest.json: AI_AGENT_HANDOFF_PROMPT.md.watch includes registry/claims.csv
+[MEDIUM  ] DOC-BRANCH-DRIFT       audit_inbox/briefing/STATE.md
+           audit_inbox/briefing/STATE.md quotes stale branch tips
+           1 branch tip(s) moved since this snapshot: main: doc 1c30ca5 vs live 17305c9. Also listed but absent from origin (merged and deleted, or never pushed): fix/lean-mutation-step-guard, fix/manifest-nonempty, research/aiefs-northstar-evaluation, research/engine-step-order, research/lean-gate-c014, research/lean-gate-p5
+           - audit_inbox/briefing/STATE.md:161: `main` | `1c30ca5` (live 17305c9)
+[MEDIUM  ] DOC-WATCH-MISSING      audit_inbox/briefing/STATE.md
+           Staleness signal is broken: audit_inbox/briefing/STATE.md watches a missing file
+           audit_inbox/briefing/STATE.md is supposed to track ERRATA_2026-10-28.md, which does not exist at origin/audit-inbox.
+           - docs_manifest.json: audit_inbox/briefing/STATE.md.watch includes ERRATA_2026-10-28.md
+[MEDIUM  ] DOC-WATCH-MISSING      audit_inbox/briefing/STATE.md
+           Staleness signal is broken: audit_inbox/briefing/STATE.md watches a missing file
+           audit_inbox/briefing/STATE.md is supposed to track registry/claims.csv, which does not exist at origin/audit-inbox.
+           - docs_manifest.json: audit_inbox/briefing/STATE.md.watch includes registry/claims.csv
+[MEDIUM  ] DOC-WATCH-MISSING      AIEF_1_4_FORWARD_PLAN.md
+           Staleness signal is broken: AIEF_1_4_FORWARD_PLAN.md watches a missing file
+           AIEF_1_4_FORWARD_PLAN.md is supposed to track registry/claims.csv, which does not exist at 37e6869.
+           - docs_manifest.json: AIEF_1_4_FORWARD_PLAN.md.watch includes registry/claims.csv
+[MEDIUM  ] DOC-WATCH-MISSING      AIEF_HISTORIC_UNFOLDING.md
+           Staleness signal is broken: AIEF_HISTORIC_UNFOLDING.md watches a missing file
+           AIEF_HISTORIC_UNFOLDING.md is supposed to track ERRATA_2026-10-28.md, which does not exist at 37e6869.
+           - docs_manifest.json: AIEF_HISTORIC_UNFOLDING.md.watch includes ERRATA_2026-10-28.md
+[LOW     ] DOC-BARE-REF           audit_inbox/briefing/README.md:45
+           audit_inbox/briefing/README.md names 2 bare filename(s) with no matching file
+           Bare filenames are often run outputs rather than repo files, so this is only a prompt to check: YYYY-MM-DD_DIRECTION-N.md, YYYY-MM-DD_TEAM-ROLLUP.md
+           - audit_inbox/briefing/README.md:45: `YYYY-MM-DD_DIRECTION-N.md`
+           - audit_inbox/briefing/README.md:131: `YYYY-MM-DD_TEAM-ROLLUP.md`
+[LOW     ] DOC-BARE-REF           audit_inbox/briefing/STATE.md:33
+           audit_inbox/briefing/STATE.md names 2 bare filename(s) with no matching file
+           Bare filenames are often run outputs rather than repo files, so this is only a prompt to check: DiscreteGronwall.lean, check_study_paths.py
+           - audit_inbox/briefing/STATE.md:33: `DiscreteGronwall.lean`
+           - audit_inbox/briefing/STATE.md:95: `check_study_paths.py`
+[INFO    ] DOC-HASH-PINNED        AI_AGENT_HANDOFF_PROMPT.md
+           AI_AGENT_HANDOFF_PROMPT.md is hash-pinned: correct it via errata, not by editing
+           AI_AGENT_HANDOFF_PROMPT.md appears in AI Agent Audits/evidence/audit_manifest.json. Editing it breaks the audit pins.
+           - AI Agent Audits/evidence/audit_manifest.json pins AI_AGENT_HANDOFF_PROMPT.md
+
+summary: high 10 · medium 6 · low 2 · info 1
+EXIT=1

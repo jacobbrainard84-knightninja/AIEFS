@@ -1,0 +1,11 @@
+# (a) the fixed N2 test run against Wave 1's facts.py (history_depth counts HEAD)
+# cwd: <scratch>/old_a  |  file: chronicler/facts.py from wave1/A_toolkit_fix
+# command: python3 -m unittest chronicler.tests.test_chronicler.TestHistoryDepth -v
+
+test_history_depth_counts_the_ref_under_test (chronicler.tests.test_chronicler.TestHistoryDepth.test_history_depth_counts_the_ref_under_test) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.054s
+
+OK
+EXIT=0

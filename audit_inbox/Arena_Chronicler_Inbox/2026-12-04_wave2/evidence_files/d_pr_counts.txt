@@ -1,0 +1,23 @@
+# (d) reproducible PR counts for main, instead of the Wave-1 '46 PRs'
+# command: gh pr list --state merged --base main --limit 300 --json number,mergedAt
+#          then count mergedAt > 2026-10-23T00:00:00Z
+
+merged into main since 2026-10-23: 52
+created since 2026-10-23: 63
+
+# all merged PRs into main (number, mergedAt):
+#46 2026-11-20T19:47:36Z
+#47 2026-11-20T22:57:31Z
+#48 2026-11-21T00:38:06Z
+#49 2026-11-21T18:54:04Z
+#50 2026-11-22T14:39:45Z
+#52 2026-11-26T05:03:32Z
+#53 2026-11-27T21:33:11Z
+#54 2026-11-28T00:02:55Z
+#55 2026-11-27T22:50:11Z
+#56 2026-11-28T01:19:22Z
+#57 2026-11-28T07:40:15Z
+#61 2026-12-04T21:45:13Z
+
+# days from 2026-10-23 to 2026-12-04:
+42 days = 6.0 weeks
