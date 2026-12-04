@@ -1,0 +1,35 @@
+--- a/audit_inbox/briefing/NORTH_STAR.md
++++ b/audit_inbox/briefing/NORTH_STAR.md
+@@ -87,10 +87,10 @@
+   - The mutation check and `research/lean_gate/tests` run in CI. See `lean/AIEFGateCore/README.md` and `research/lean_gate/SPEC_P1_gate_identities.md`.
+   - **No row of `registry/claims.csv` cites `AIEFGateCore`.** A large part of this library has no ledger row.
+-- **IN PROGRESS (not on `main`):** H13 discrete Halanay on `research/h13-discrete-halanay` @ `da49e2c` (5 ahead / 29 behind; needs a refresh onto current `main`); `research/lean-gate-ema-radial` @ `0602c77`; Arena A1 composed `engineStep` and A3 reachable H16 witness (inbox; not accepted yet). The owner-held 040282 cycle 015 closed-loop model is still not deposited.
++- **IN PROGRESS (not on `main`):** H13 discrete Halanay on `research/h13-discrete-halanay` @ `da49e2c` (5 ahead / 29 behind; needs a refresh onto current `main`; **PR #62 open, 2026-12-04**); `research/lean-gate-ema-radial` @ `0602c77`; Arena A1 composed `engineStep` and A3 reachable H16 witness (inbox; not accepted yet). The owner-held 040282 cycle 015 closed-loop model is still not deposited.
+ - **CI:** `main`'s `.github/workflows/lean.yml` runs **AIEFProofs**, **AIEFProofsKn**, **AIEFFreezeCore**, and **AIEFGateCore** as `required: true` jobs, with forbidden-marker and axiom-audit steps, and the AIEFGateCore mutation check.
+ 
+ ## Living checklist
+ 
+-Status values: **not started** / **partial** / **done**. A status refers to `main` `c210c69` unless it is marked PENDING. Update this table in the same commit that changes the status, citing the sha.
++Status values: **not started** / **partial** / **done**. A status refers to `main` `17305c9` (`c210c69` before PR #61, merged 2026-12-04 21:45:13 GMT) unless it is marked PENDING. Update this table in the same commit that changes the status, citing the sha.
+ 
+ | # | Component | Status | Notes |
+@@ -103,5 +103,5 @@
+ | 6 | Fiber / kernel properties | partial | Linear-algebra layer done (controller fiber, projectors, K_n kernel dimension). P3 bridge to pinned `CCtrl`/`vCtrl` on `main`. Says nothing about the dynamics. |
+ | 7 | Convergence / stability (restricted) | partial | On `main`: eventual OFF/ON per edge (∃N) in `AIEFFreezeCore` and on `stepM`; FrequencyLock **assumes** a pair is locked (O1 still open); H9(b) n-step envelopes. No closed-loop phase-locking proof, no convergence of B, no explicit N. H13 (discrete Halanay) is PENDING on `research/h13-discrete-halanay` and needs a refresh. |
+-| — | Infrastructure: no `sorry`, standard axioms, CI per project | done for AIEFProofs, AIEFProofsKn, AIEFFreezeCore, AIEFGateCore | All four are `required: true` on `main` @ `c210c69`; AIEFGateCore also runs its mutation check in CI (pins 135 / 91 / 226; known survivor M321). |
++| — | Infrastructure: no `sorry`, standard axioms, CI per project | done for AIEFProofs, AIEFProofsKn, AIEFFreezeCore, AIEFGateCore | All four are `required: true` on `main` @ `17305c9`; AIEFGateCore also runs its mutation check in CI (pins 135 / 91 / 226; known survivor M321). |
+ 
+ ## Claim-to-proof map (blueprint)
+--- a/audit_inbox/briefing/STATE.md
++++ b/audit_inbox/briefing/STATE.md
+@@ -21,4 +21,10 @@
+ - **New TRIAGE sections this week:** (p) Arena D22–D24 follow-ups, (q) Asym Wave 1/2, (r) Lead rebuilds 2026-12-04, (s) M09 count correction. No new errata on `main` (next free number remains E28).
+ - **Owner items still open:** unchanged from the list in the superseded section below (AUD-GATE/CF02 wording, AUD-RATELAW, stale LEAN-FREEZE-CORE and LEAN-KN-01 wording, RES-FREEZE-GATED wording), plus Arena intake acceptance.
++- **2026-12-04 22:25 GMT (Arena Chronicler; inserted after PR #61 merged, nothing replaced):** PR #61 merged at
++  21:45:13 GMT, so `main` is `17305c9`, not `c210c69`. It changed the ledger wording of every family in the owner
++  list directly above — `CF02`, `AUD-GATE` (per-edge min-endpoint scaling, E27), `AUD-RATELAW` (residual stated),
++  `LEAN-FREEZE-CORE`, `LEAN-KN-01` and `RES-FREEZE-GATED` all differ in `registry/claims.csv` between `c210c69` and
++  `17305c9`. Whether each item is now closed is the Lead's call. Still open above: Arena intake acceptance.
++  PR #62 (`research/h13-discrete-halanay`, H13) is open.
+ - **This refresh edited:** the banner week in every briefing file (a banner was added to `PREDECLARATION_STANDARD.md`), and this section of `STATE.md`. The 2026-11-29 section and its addenda are kept below as superseded, not rewritten.
+ 
