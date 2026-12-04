@@ -1,0 +1,8 @@
+DERIVED_REAL|Real output of magnitudes, weight projection fed by reported coherence, or a downstream real diagnostic|93 205 985 1176 1287 1416 1429 1482 1551 2254 2422 2561 2680 2693 4205 4233 5308 5343 5577 6239 6370 6435 7244 7302 9731 11035 12288 12811 12970 13099 13880 14099 14388 14466 14819 14924 15038 15403 15497 15507 15544 15564 15853 16022 16218 16548 16600 17647 18132
+NOT_C|Explicit phase/history or weight component, indices, static metadata, or configuration rather than an operation on raw C|29 60 895 1336 2937 3017 3118 4173 4243 4693 4896 6456 6898 8365 9015 9620 10031 10262 10717 11075 12090 12134 12738 12757 13716 16230 16326 16394 16544 16869 16988 17166 17906
+SCALAR|Ordered complex scalar extraction or component of named scalar diagnostic; no reverse identification|2258 5864 6342 13083 13653 14763 15189
+RAW_SAFE|Both directions retained by copy, ordered EMA/tuple path, or whole array equality|1707 4507 5898 8670 13358 13506 15116 15205 15235
+NAME_ONLY|Literal accumulator snapshot field name; the full-array operation is separately inspectable|5055 9470 15216
+TEST_FIXTURE|Metamorphic state/run setup, not requiring raw C symmetry; random C or flipped comparison is a distinct execution|18160 18233 18277
+STRUCTURAL|Container membership, append/export, or storage operation; no matrix reconstruction at this site|2031 2102 3332 3423 3425 3724 5845 7805 8055 8433 8447 9130 10285 10392 10547 11577 12383
+UNEXPLAINED|Generic local or call/selection does not resolve operand from inspected line/context|6545 9358

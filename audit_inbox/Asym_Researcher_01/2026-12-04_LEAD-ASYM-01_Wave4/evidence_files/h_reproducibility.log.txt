@@ -1,0 +1,18 @@
+Original pinned records: 18293
+Re-run output and summary: byte-identical
+Wave 3 UNEXPLAINED: 17330
+Wave 4 UNEXPLAINED: 10114
+UNEXPLAINED -> DERIVED_REAL: 121
+UNEXPLAINED -> NOT_C: 1034
+UNEXPLAINED -> SCALAR: 150
+UNEXPLAINED -> STRUCTURAL: 6172
+UNEXPLAINED -> TEST_FIXTURE: 131
+UNEXPLAINED -> UNEXPLAINED: 9722
+does not assume -> DERIVED_REAL: 55
+does not assume -> NAME_ONLY: 108
+does not assume -> NOT_C: 52
+does not assume -> RAW_SAFE: 288
+does not assume -> SCALAR: 22
+does not assume -> STRUCTURAL: 32
+does not assume -> TEST_FIXTURE: 14
+does not assume -> UNEXPLAINED: 392

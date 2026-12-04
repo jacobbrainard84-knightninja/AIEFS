@@ -1,0 +1,4 @@
+--- baseline_locked.py
++++ M3.py
+@@ -746,0 +747 @@
++    pair = np.real(state.coherence_acc[0, 1] + state.coherence_acc[1, 0])  # by Hermiticity this is lossless, or 2*Re(C[0,1])
