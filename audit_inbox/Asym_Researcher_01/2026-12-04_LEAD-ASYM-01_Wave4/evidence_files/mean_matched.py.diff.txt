@@ -1,0 +1,28 @@
+--- baseline_locked.py
++++ mean_matched.py
+@@ -759,0 +760,3 @@
++    *,
++    asymmetry: float = 0.0,
++    directed_pair: tuple[int, int] = (0, 1),
+@@ -771,0 +775,3 @@
++    asymmetry = float(asymmetry)
++    if not math.isfinite(asymmetry) or not 0.0 <= asymmetry <= 1.0:
++        raise ValueError("asymmetry must be finite and in [0, 1]")
+@@ -772,0 +779,4 @@
++    if N >= 2:
++        i, j = directed_pair
++        if not all(isinstance(k, (int, np.integer)) and not isinstance(k, (bool, np.bool_)) for k in (i, j)) or i == j or not (0 <= i < N and 0 <= j < N):
++            raise ValueError("directed_pair must contain two distinct in-range integer indices")
+@@ -796,2 +806,10 @@
+-    B_unprojected = 0.5 * (B_unprojected + B_unprojected.T)
+-    np.fill_diagonal(B_unprojected, 0.0)
++    if asymmetry == 0.0 or N == 1:
++        B_unprojected = 0.5 * (B_unprojected + B_unprojected.T)
++        np.fill_diagonal(B_unprojected, 0.0)
++    else:
++        symmetric = 0.5 * (B_unprojected + B_unprojected.T)
++        np.fill_diagonal(symmetric, 0.0)
++        directed = symmetric.copy()
++        directed[i, j] += 2.0 ** -5
++        directed[j, i] -= 2.0 ** -5
++        B_unprojected = (1.0 - asymmetry) * symmetric + asymmetry * directed
