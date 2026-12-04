@@ -54,10 +54,12 @@ departure from the locked state, persistence with moving `R` or non-uniform scal
 steps as in `lean/AIEFFreezeCore/check_lean_freeze.sh`: toolchain, pins (`AIEF_LEAN_GATE_SOURCE_SHA256SUMS.txt`),
 step 2b (P3: `Pinned/` must pass `tools/ci/check_pinned_restatement.py`), imports/orphans (strict), cache, clean
 build with 0 warnings, forbidden markers, axiom audit (only propext, Classical.choice, Quot.sound). Local result
-2026-11-09 (P3, `SKIP_CACHE=1`): PASS, 2149 jobs, 0 warnings, 14 source files, 439 declarations audited, 239
-theorems printed with `#print axioms`, 0 disallowed.
+2026-11-09 (P3 stage only, `SKIP_CACHE=1`; **a historical snapshot, not the current size of the project**): PASS, 2149 jobs, 0 warnings,
+14 source files, 439 declarations audited, 239 theorems printed with `#print axioms`, 0 disallowed. The project has grown since
+(41 `.lean` files on `main` c210c69); the current job and declaration counts are in the output of `check_lean_gate.sh` and the log
+of the required `lean (AIEFGateCore)` CI job, and are not restated here.
 Cross-check against the pinned engine: `research/lean_gate/lean_gate_crosscheck_v1.py`; mutation check:
-`research/lean_gate/lean_mutation_check.py`. Mutation check (SPEC §7.3, §8.4, §9.3, §10.4, §12.2, §13.4): 86 mutants (52 statement mutants: M1–M36, M57–M69, M71–M73; 34 definition mutants: M37–M56, M70, M74–M86), run in CI on the required `lean (AIEFGateCore)` job since PR #27, each statement mutant must (a) fail to build with the kept
+`research/lean_gate/lean_mutation_check.py`. Mutation check (SPEC §7.3, §8.4, §9.3, §10.4, §12.2, §13.4): **86 mutants at the P6 stage** (52 statement mutants: M1–M36, M57–M69, M71–M73; 34 definition mutants: M37–M56, M70, M74–M86); later packages (listed below) added more. On `main` c210c69, `research/lean_gate/lean_mutation_check.py` lists 135 entries in `MUTANTS`, 91 in `DEF_MUTANTS`, 23 `EQUIV_CONTROLS`, 4 `TYPO_CONTROLS` and 1 `KNOWN_SURVIVORS` (counted by importing the script; this is a list size, not a fresh mutation run). The check is run in CI on the required `lean (AIEFGateCore)` job since PR #27, each statement mutant must (a) fail to build with the kept
 proof by a real proof failure (since P3 a failure made only of `Unknown identifier`/`unknown constant` errors does
 not count; a classifier negative control checks this), (b) be refuted by a proved negation theorem (no `sorry`,
 standard axioms only, checked with `#print axioms`; a `sorry` and an `axiom` refutation are rejected as negative

@@ -2,7 +2,7 @@
 
 AIEFS is a research repository about a small adaptive oscillator network: 12 delayed Kuramoto
 oscillators, an exponentially averaged coherence `R`, Hebbian edge weights `B`, and a capacity gate.
-It holds simulation code, frozen run outputs, analyses, a small Lean 4 proof, and four rounds of
+It holds simulation code, frozen run outputs, analyses, four Lean 4 projects (`lean/AIEFProofs`, `AIEFGateCore`, `AIEFFreezeCore`, `AIEFProofsKn`), and four rounds of
 independent audits.
 
 > **Status of this README (2026-10-28).** This README was rebuilt during a local merge of the
@@ -44,9 +44,10 @@ independent audits.
 - **Rate law.** On complete, saturated, phase-locked components with equal controlling scales, the
   one-step multiplier on the unsigned-incidence controller kernel (row-sum-preserving edge kernel) `K = ker A_J` is `λ = (1−γdt)s_J`. Under the
   further ideal hypotheses (R = 1, row sum c) it is `λ_k = (1−γdt)c/(c+dt(kη−γc)+ε)`, and per
-  component `κ_k = kη/c − 1/T_w` (k = 2…5). This is a *conditional* closed form fixed by parameters,
-  not an emergent constant. `κ_k` matches the discrete rate within 5.3e-6 over 292 slow components
-  (k = 2: 1, 3: 88, 4: 24, 5: 179) in 200 replays; `2η/c − 1/T_w = 0.069182` (T_w = 17.503) is the k = 2
+  component `κ_k := r_B,k − 1/T_w` (k = 2…5; `r_B,k` the fiber B-rate). This is a *conditional* closed form fixed by parameters,
+  not an emergent constant. Over 292 slow components (k = 2: 1, 3: 88, 4: 24, 5: 179) in 200 replays the measured `κ_k`
+  matches the discrete closed form within 5.3e-6 and the continuous form `kη/c − 1/T_w` within 4.5e-4. Because `1/T_w` is
+  subtracted exactly, this tests only the `kη/c` component. `2η/c − 1/T_w = 0.069182` (T_w = 17.503) is the continuous k = 2
   value and applies only to the single exceptional K3. Round-4 bounds: 264 two-sided fibers to κ 2.1e-6,
   and 110 all-tied K3 one-sided rays to κ 1.7e-5; a ~2e-8 relative gap in λ is unexplained. A within-step
   response of R to B is ruled out by the engine's update order (`ERRATA_2026-10-28.md` E5). Finite-difference/rounding error
@@ -54,12 +55,15 @@ independent audits.
   E22): on that component the exact multiplier equals the state formula to 4e-13 and the float error scales as 1/δ, but
   the predeclared rule did not close the gap on-branch (2.17e-10 against a 2.1e-10 bound), so the label stays unexplained
   (`AUD-RATELAW`, `AUD-KAPPA-TW`, `AUD-CYCLE-KERNEL`).
-- **Capacity gate.** `s_i = min(1, c/(q_i+ε))` is multiplicative normalisation. It is idempotent
-  but **not** a projection (`AUD-GATE`).
+- **Capacity gate.** Each edge `(i, j)` is scaled by `min(s_i, s_j)`, with `s_i = min(1, c/(q_i+ε))`: per-edge
+  min-endpoint capacity scaling (`ERRATA_2026-10-28.md` E27), which equals per-node multiplicative normalisation only
+  where the endpoint scales on a row are equal. It is idempotent but **not** a projection (`AUD-GATE`).
 - **Lean proof.** `lean/AIEFProofs/AIEFProofs/ControllerFiber.lean` checks a 2×3 kernel identity.
   It is correct but trivial linear algebra and says nothing about the dynamics (`LEAN-CF-01`). The
   round-4 package (Lean `v4.33.1`, 6 modules, 115 declarations, standard axioms only) passed the audit's
-  `check_lean.sh` run (`LEAN-R4`).
+  `check_lean.sh` run (`LEAN-R4`). Three later Lean projects are on `main` and are required CI rows in
+  `.github/workflows/lean.yml`: `lean/AIEFProofsKn` (`LEAN-KN-01`), `lean/AIEFFreezeCore` (`LEAN-FREEZE-CORE`) and
+  `lean/AIEFGateCore` (one-step gate algebra; see its README). Their scope is stated in their ledger rows and READMEs.
 
 ## Scope limits and retired claims
 

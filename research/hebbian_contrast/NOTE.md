@@ -44,8 +44,8 @@ it:
 
 ## 3. Red team (non-degenerate regime: τ = 0, fixed production α ∈ (0,1), gate inactive)
 `energy_redteam_h12.py` loads a **copy** of the SHA-locked engine (sha checked). It sets τ = 0 with
-`dataclasses.replace`; `ModelConfig.validate()` would reject τ = 0, so this regime is outside the validated domain
-(disclosed). It then evaluates the exact continuous-time rate s = ∇E·F of the LeanPool-shaped candidate:
+`dataclasses.replace`; `ModelConfig.validate()` would reject τ = 0, so this regime is outside the domain that `validate()`
+accepts (disclosed). It then evaluates the exact continuous-time rate s = ∇E·F of the LeanPool-shaped candidate:
 - E(θ, B) = −Σ w_i θ_i − Σ_{i<j} B_ij cos(θj−θi) + (1/c) Σ_{i<j}(μB_ij + γB_ij²/2), with c = η+μ.
 - s is evaluated at every engine state before the first gate trigger, 5 seeds.
 - F_B is projected to 0 at clipped edges.
@@ -72,7 +72,13 @@ How to read this:
   - The engine-legal sibling τ = dt = 0.01 (delay_steps = 1) passes `validate()` and gives **3469 increases out of
     8792 states** (`tau_dt_observation()`; observation added in the audit follow-up, not predeclared; reproduced
     by Researcher 001 and pinned in the test). It is an approximation: the candidate uses the undelayed rate while the
-    phase law reads a one-step-delayed state. So the result does not depend on leaving the validated domain. N600 shows the computation is right
+    phase law reads a one-step-delayed state. So the increases are not confined to the τ = 0 point that `validate()` rejects: they also
+    appear at one engine-legal point, τ = dt. **Tested domain, exactly** (nothing else was run): every case uses the engine's
+    `DEFAULT_MODEL_CONFIG` (N = 12, dt = 0.01, η = 0.04, γ = 0.015, μ = 0.03, T_window = 17.502917152858814, and a, q, δ, B_c, B_init_scale, scale_epsilon at their default values) with
+    only τ and ω changed; seeds 0–4; at most 9000 steps, counting only steps before the first gate trigger; τ ∈ {0, dt = 0.01};
+    ω = the mean of the production ω in all 12 nodes (rotating frame) or the production heterogeneous ω (lab frame, τ = 0 only); the
+    τ = dt sibling is identical-ω, rotating frame only. No other τ, ω, α/T_window, η, γ, μ, capacity, N or seed was run, so nothing here
+    is claimed outside that grid. N600 shows the computation is right
   where the energy must decrease, and N601 shows the detector can fire.
 - The likely mechanism is obstruction 1 (weights grow on pairs locked at an offset). It is consistent with the data
   but **not separately verified** pair by pair.
