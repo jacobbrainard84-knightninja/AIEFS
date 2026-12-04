@@ -1,0 +1,33 @@
+# (b) every row: expected / Wave-1 checks.py (PR #63) / wave2 A_toolkit/checks.py
+# script: reads one synthetic one-line doc per row through checks.rule_citations (kind=bare)
+# BEFORE: A_toolkit copy with chronicler/checks.py from 2026-12-04_wave1/A_toolkit_fix (= PR #63)
+# AFTER:  A_toolkit/checks.py as delivered in this wave
+# ids: S = must be suppressed, R = must be reported
+
+row|expect|before(PR63)|after(wave2)
+S1|suppressed|reported|suppressed
+S2|suppressed|reported|suppressed
+S3|suppressed|reported|suppressed
+S4|suppressed|reported|suppressed
+S5|suppressed|reported|suppressed
+S6|suppressed|reported|suppressed
+S7|suppressed|reported|suppressed
+S8|suppressed|suppressed|suppressed
+S9|suppressed|suppressed|suppressed
+S10|suppressed|suppressed|suppressed
+R1|reported|reported|reported
+R2|reported|reported|reported
+R3|reported|reported|reported
+R4|reported|reported|reported
+R5|reported|reported|reported
+R6|reported|reported|reported
+R7|reported|reported|reported
+R8|reported|reported|reported
+R9|reported|suppressed|reported
+R10|reported|reported|reported
+R11|reported|reported|reported
+R12|reported|reported|reported
+R13|reported|reported|reported
+
+BEFORE mismatches: 8
+AFTER  mismatches: 0

@@ -1,0 +1,17 @@
+# (d) registry vocabulary: what the file defines vs what the 80 rows use
+# command: git show 17305c9:registry/README.md | sed -n '52,74p'   (Axis 1 and Axis 2 tables)
+#          git cat-file -p 17305c9:registry/claims.csv | python3 -c 'csv + Counter'
+
+## Axis 1 artifact_status values defined:
+7
+## Axis 2 evidence_scope values defined:
+6
+
+## claims.csv artifact_status usage (80 rows):
+rows: 80 | distinct values used: 6
+  Supported: 35
+  Superseded: 18
+  Incomplete: 11
+  Exploratory: 7
+  Rejected: 6
+  Frozen: 3

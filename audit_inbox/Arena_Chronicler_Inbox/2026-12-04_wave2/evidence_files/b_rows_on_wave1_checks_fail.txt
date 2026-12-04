@@ -1,0 +1,81 @@
+# (b) the two new rejecting tests against WAVE 1 checks.py (7 documented false positives)
+# cwd /tmp/old_b | chronicler/checks.py from wave1/A_toolkit_fix
+
+FFFFFFFF
+======================================================================
+FAIL: test_b2_review_rows_are_suppressed (chronicler.tests.test_chronicler.TestRules.test_b2_review_rows_are_suppressed) (token='FAILED_manifest.json', line='Write `FAILED_manifest.json` in the run directory when a job fails.')
+REVIEW-3 (b): outputs and examples, not pointers. Fails on the Wave-1 cue list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/old_b/chronicler/tests/test_chronicler.py", line 220, in test_b2_review_rows_are_suppressed
+    self.assertFalse(self._bare_reported(line, token), line)
+AssertionError: True is not false : Write `FAILED_manifest.json` in the run directory when a job fails.
+
+======================================================================
+FAIL: test_b2_review_rows_are_suppressed (chronicler.tests.test_chronicler.TestRules.test_b2_review_rows_are_suppressed) (token='run_report.json', line='Create `run_report.json` at the end of each run.')
+REVIEW-3 (b): outputs and examples, not pointers. Fails on the Wave-1 cue list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/old_b/chronicler/tests/test_chronicler.py", line 220, in test_b2_review_rows_are_suppressed
+    self.assertFalse(self._bare_reported(line, token), line)
+AssertionError: True is not false : Create `run_report.json` at the end of each run.
+
+======================================================================
+FAIL: test_b2_review_rows_are_suppressed (chronicler.tests.test_chronicler.TestRules.test_b2_review_rows_are_suppressed) (token='job_out.csv', line='Each job will emit `job_out.csv` from the summary step.')
+REVIEW-3 (b): outputs and examples, not pointers. Fails on the Wave-1 cue list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/old_b/chronicler/tests/test_chronicler.py", line 220, in test_b2_review_rows_are_suppressed
+    self.assertFalse(self._bare_reported(line, token), line)
+AssertionError: True is not false : Each job will emit `job_out.csv` from the summary step.
+
+======================================================================
+FAIL: test_b2_review_rows_are_suppressed (chronicler.tests.test_chronicler.TestRules.test_b2_review_rows_are_suppressed) (token='out.json', line='Output: `out.json`.')
+REVIEW-3 (b): outputs and examples, not pointers. Fails on the Wave-1 cue list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/old_b/chronicler/tests/test_chronicler.py", line 220, in test_b2_review_rows_are_suppressed
+    self.assertFalse(self._bare_reported(line, token), line)
+AssertionError: True is not false : Output: `out.json`.
+
+======================================================================
+FAIL: test_b2_review_rows_are_suppressed (chronicler.tests.test_chronicler.TestRules.test_b2_review_rows_are_suppressed) (token='res.txt', line='Results (see below) are written to `res.txt`.')
+REVIEW-3 (b): outputs and examples, not pointers. Fails on the Wave-1 cue list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/old_b/chronicler/tests/test_chronicler.py", line 220, in test_b2_review_rows_are_suppressed
+    self.assertFalse(self._bare_reported(line, token), line)
+AssertionError: True is not false : Results (see below) are written to `res.txt`.
+
+======================================================================
+FAIL: test_b2_review_rows_are_suppressed (chronicler.tests.test_chronicler.TestRules.test_b2_review_rows_are_suppressed) (token='example.csv', line='e.g. `example.csv` or similar')
+REVIEW-3 (b): outputs and examples, not pointers. Fails on the Wave-1 cue list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/old_b/chronicler/tests/test_chronicler.py", line 220, in test_b2_review_rows_are_suppressed
+    self.assertFalse(self._bare_reported(line, token), line)
+AssertionError: True is not false : e.g. `example.csv` or similar
+
+======================================================================
+FAIL: test_b2_review_rows_are_suppressed (chronicler.tests.test_chronicler.TestRules.test_b2_review_rows_are_suppressed) (token='notes_x.md', line='Hand-written notes go to `notes_x.md`')
+REVIEW-3 (b): outputs and examples, not pointers. Fails on the Wave-1 cue list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/old_b/chronicler/tests/test_chronicler.py", line 220, in test_b2_review_rows_are_suppressed
+    self.assertFalse(self._bare_reported(line, token), line)
+AssertionError: True is not false : Hand-written notes go to `notes_x.md`
+
+======================================================================
+FAIL: test_b2_assertive_rows_still_reported (chronicler.tests.test_chronicler.TestRules.test_b2_assertive_rows_still_reported) (token='ghost5.md', line='Do not write anything. Full details: `ghost5.md`.')
+Removing ``in``/``at``/``from`` from the cues must not hide a pointer.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/old_b/chronicler/tests/test_chronicler.py", line 245, in test_b2_assertive_rows_still_reported
+    self.assertTrue(self._bare_reported(line, token), line)
+AssertionError: False is not true : Do not write anything. Full details: `ghost5.md`.
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (failures=8)
+EXIT=1

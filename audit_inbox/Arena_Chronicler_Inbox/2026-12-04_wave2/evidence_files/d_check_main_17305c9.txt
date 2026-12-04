@@ -1,0 +1,70 @@
+# toolkit run for DIRECTION-02 item (d)
+# cwd=/tmp (neutral: from a repo root, python imports that root's chronicler/ instead of the copy)
+# CHRONICLER_REPO=/tmp/wt_main
+# chronicler module: /home/user/AIEFS/audit_inbox/Arena_Chronicler_Inbox/2026-12-04_wave2/A_toolkit/chronicler/__init__.py
+# ref requested: 17305c9 (17305c9bd11e092382c599446c97e36e617909c0)
+
+<frozen runpy>:128: RuntimeWarning: 'chronicler.cli' found in sys.modules after import of package 'chronicler', but prior to execution of 'chronicler.cli'; this may result in unpredictable behaviour
+[HIGH    ] DOC-MISSING            PROJECT_CHRONICLER_AGENT.md
+           Maintained document is missing: PROJECT_CHRONICLER_AGENT.md
+           PROJECT_CHRONICLER_AGENT.md is registered in docs_manifest.json but absent at HEAD.
+           - ref HEAD
+[HIGH    ] DOC-PATH-MISSING       CURRENT_STATUS.md:46
+           CURRENT_STATUS.md points at 2 path(s) that do not exist
+           Missing references: aief_1_4_jacobian_step_convergence, aief_1_4_k3_fiber_audit
+           - CURRENT_STATUS.md:46: `aief_1_4_jacobian_step_convergence`
+           - CURRENT_STATUS.md:47: `aief_1_4_k3_fiber_audit`
+[HIGH    ] DOC-PATH-MISSING       audit_inbox/briefing/STATE.md:107
+           audit_inbox/briefing/STATE.md points at 6 path(s) that do not exist
+           Missing references: Analysis/ODE/DiscreteGronwall.lean, Kuramoto/Hebbian.lean, Mathlib/Algebra/Order/ToIntervalMod.lean, Topology/MetricSpace/Contracting.lean, research/northstar/AIEFS_NORTHSTAR_EVALUATION_2026-11-08.md, review_r001/h8_control/RESEARCH_LEADS_review_copy.md
+           - audit_inbox/briefing/STATE.md:107: `Analysis/ODE/DiscreteGronwall.lean`
+           - audit_inbox/briefing/STATE.md:107: `Kuramoto/Hebbian.lean`
+           - audit_inbox/briefing/STATE.md:108: `review_r001/h8_control/RESEARCH_LEADS_review_copy.md`
+           - audit_inbox/briefing/STATE.md:110: `Mathlib/Algebra/Order/ToIntervalMod.lean`
+           - audit_inbox/briefing/STATE.md:126: `Topology/MetricSpace/Contracting.lean`
+           - audit_inbox/briefing/STATE.md:175: `research/northstar/AIEFS_NORTHSTAR_EVALUATION_2026-11-08.md`
+[HIGH    ] DOC-STALE-VS-SOURCE    CURRENT_STATUS.md:3
+           CURRENT_STATUS.md is older than the sources it describes
+           CURRENT_STATUS.md declares 2026-10-23 (line 3), but registry/claims.csv has changed since that stamp. No 'last changed' date is published here: this clone is shallow (3 commit(s)), so `git log` returns the clone boundary rather than the file's last change.
+           - CURRENT_STATUS.md:3: declares 2026-10-23
+           - registry/claims.csv: changed after 2026-10-23 (date withheld: shallow clone)
+           - ref tip 17305c9 dated 2026-12-04
+[HIGH    ] DOC-PATH-MISSING       ERRATA_2026-10-28.md:643
+           ERRATA_2026-10-28.md points at 2 path(s) that do not exist
+           Missing references: audit_inbox/2026-11-09_auditor-seat-002_v41-p1-reproduction, x/..
+           - ERRATA_2026-10-28.md:643: `audit_inbox/2026-11-09_auditor-seat-002_v41-p1-reproduction`
+           - ERRATA_2026-10-28.md:685: `x/..`
+[MEDIUM  ] DOC-AGED               registry/README.md:11
+           registry/README.md has not been refreshed in 38 days
+           Last stamp 2026-10-28 (38 days ago) exceeds the 14-day freshness budget for instruction documents.
+           - registry/README.md:11: 2026-10-28
+[MEDIUM  ] DOC-AGED               README.md:8
+           README.md has not been refreshed in 38 days
+           Last stamp 2026-10-28 (38 days ago) exceeds the 14-day freshness budget for introduction documents.
+           - README.md:8: 2026-10-28
+[MEDIUM  ] DOC-BRANCH-DRIFT       audit_inbox/briefing/STATE.md
+           audit_inbox/briefing/STATE.md quotes stale branch tips
+           1 branch tip(s) moved since this snapshot: main: doc 1c30ca5 vs live 17305c9. Also listed but absent from origin (merged and deleted, or never pushed): fix/lean-mutation-step-guard, fix/manifest-nonempty, research/aiefs-northstar-evaluation, research/engine-step-order, research/lean-gate-c014, research/lean-gate-p5
+           - audit_inbox/briefing/STATE.md:161: `main` | `1c30ca5` (live 17305c9)
+[LOW     ] DOC-BARE-REF           audit_inbox/briefing/README.md:45
+           audit_inbox/briefing/README.md names 2 bare filename(s) with no matching file
+           Bare filenames are often run outputs rather than repo files, so this is only a prompt to check: YYYY-MM-DD_DIRECTION-N.md, YYYY-MM-DD_TEAM-ROLLUP.md
+           - audit_inbox/briefing/README.md:45: `YYYY-MM-DD_DIRECTION-N.md`
+           - audit_inbox/briefing/README.md:131: `YYYY-MM-DD_TEAM-ROLLUP.md`
+[LOW     ] DOC-BARE-REF           CURRENT_STATUS.md:46
+           CURRENT_STATUS.md names 3 bare filename(s) with no matching file
+           Bare filenames are often run outputs rather than repo files, so this is only a prompt to check: aief_1_4_branch_tangent_comparison.py, aief_1_4_full_state_tangent_operator.py, aief_1_4_history_cocycle_test.py
+           - CURRENT_STATUS.md:46: `aief_1_4_full_state_tangent_operator.py`
+           - CURRENT_STATUS.md:46: `aief_1_4_history_cocycle_test.py`
+           - CURRENT_STATUS.md:46: `aief_1_4_branch_tangent_comparison.py`
+[LOW     ] DOC-BARE-REF           audit_inbox/briefing/STATE.md:33
+           audit_inbox/briefing/STATE.md names 1 bare filename(s) with no matching file
+           Bare filenames are often run outputs rather than repo files, so this is only a prompt to check: DiscreteGronwall.lean
+           - audit_inbox/briefing/STATE.md:33: `DiscreteGronwall.lean`
+[INFO    ] DOC-HASH-PINNED        AI_AGENT_HANDOFF_PROMPT.md
+           AI_AGENT_HANDOFF_PROMPT.md is hash-pinned: correct it via errata, not by editing
+           AI_AGENT_HANDOFF_PROMPT.md appears in AI Agent Audits/evidence/audit_manifest.json. Editing it breaks the audit pins.
+           - AI Agent Audits/evidence/audit_manifest.json pins AI_AGENT_HANDOFF_PROMPT.md
+
+summary: high 5 · medium 3 · low 3 · info 1
+EXIT=1

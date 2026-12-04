@@ -1,0 +1,19 @@
+# (a) fixed N2 test against the ROOT chronicler/facts.py (audit-inbox 37e6869): history_depth() takes no ref
+# cwd /tmp/old_a | command: python3 -m unittest chronicler.tests.test_chronicler.TestHistoryDepth -v
+
+test_history_depth_counts_the_ref_under_test (chronicler.tests.test_chronicler.TestHistoryDepth.test_history_depth_counts_the_ref_under_test) ... ERROR
+
+======================================================================
+ERROR: test_history_depth_counts_the_ref_under_test (chronicler.tests.test_chronicler.TestHistoryDepth.test_history_depth_counts_the_ref_under_test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/old_a/chronicler/tests/test_chronicler.py", line 608, in test_history_depth_counts_the_ref_under_test
+    short = facts.history_depth("short")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: history_depth() takes 0 positional arguments but 1 was given
+
+----------------------------------------------------------------------
+Ran 1 test in 0.046s
+
+FAILED (errors=1)
+EXIT=1
