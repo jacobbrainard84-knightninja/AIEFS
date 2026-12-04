@@ -10,7 +10,7 @@ Items marked **PENDING** have not landed on `main`. Do not cite them as results.
 
 Times are GMT (owner standard since 2026-11-23). The usage week began Friday 2026-11-27 19:02 GMT and resets Friday 2026-12-04 19:02 GMT.
 
-- 2026-12-02 03:05 GMT: Arena EngineInit wave (740a365) static pass OK; Lead rebuild deferred to after reset; intake not accepted.
+- 2026-12-04 11:22 GMT: Predeclaration standard adopted (briefing/PREDECLARATION_STANDARD.md, from an Asym_Researcher_01 proposal); applies to new predeclarations only.
 - **`main` = `c210c69`** (`c210c69d1fce6cde5f7791120ced4f78cc5d5215`). Last merge: PR #57 (H9(b)+H16 envelopes, `research/h9b-h16-envelopes`) at 2026-11-28 07:40 GMT. Just before it, on 2026-11-27/28: #53 Arena-bundle audit follow-up (21:33 GMT), #55 H12 Hebbian contrast (22:50 GMT), #54 H10 gate properties (2026-11-28 00:02 GMT), #56 H17 WrapBridge (01:19 GMT). **Open PRs: none** (`gh pr list --state open` empty). PR #51 stays closed unmerged; the `audit-inbox` branch stays out of `main`.
 - **Lean on `main` `c210c69`.** `AIEFProofs`, `AIEFProofsKn`, `AIEFFreezeCore` and `AIEFGateCore` are all required CI rows. GateCore now includes P5, c014, c016, FrequencyLock, DelayRoots, `EngineStepRef`, the Arena bundle (SPEC §17), WrapBridge (H17), and H9(b)+H16 (`GronwallEnvelope`, `GateContraction`). Mutation pins: 135 statement + 91 definition = 226; `KNOWN_SURVIVORS` is M321 only. Details and the claim-to-proof map: `NORTH_STAR.md`. The standing "Lean gate package" section further down was written against an earlier `main` and is stale; use this bullet and NORTH_STAR instead.
 - **Branches awaiting work (none is a PR; branch verdicts are agent ratings, input only):**
