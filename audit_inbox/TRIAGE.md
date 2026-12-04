@@ -381,3 +381,9 @@ Addendum 2026-12-04 20:08 GMT (Auditor 002): Independent review of open PR #60 (
 - **Part C** was not included (optional; correctly omitted).
 - **DIRECTION-03:** the deposit follows the direction (prediction first, required block, route, hashes, temp-copy only, validate disclosure, no claim about what asymmetry does). Part A meets the required bar. Part B fails the predeclared completeness bar and is reported as such. The write-up does not outrun the frozen strongest sentence.
 - **Recommended owner action: merge PR #60 into `audit-inbox` only.** Do not merge to `main`. The Part B FAIL is an honest outcome, not a package defect; no request-for-changes is needed for this wave. A later direction can ask for a tighter H-check or for Part C (mean-matched control). Intake of any asymmetric-dynamics claim is not requested and is not granted.
+
+### (u) Arena Chronicler DIRECTION-01 (2026-12-04 21:50 GMT)
+
+| ID | File | Commit | Source | Subject | Status | Owner of check | Evidence | Route | Due | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| SUB-2026-12-04-CHRON-DIR01 | Arena_Chronicler_Inbox/Lead Direction/2026-12-04_DIRECTION-01.md | this commit | Auditor 002 (Lead) | Wave 1 direction: toolkit N1/N2 fix, doc-drift, briefing proposal, GMT rollup, README proposals after #61 | DIRECTION SENT (awaiting owner relay) | Auditor 002 | n/a | Chronicler pushes own folder on audit-inbox; never main | | Owner request t412u. Lead reviews, R001 audits. |
