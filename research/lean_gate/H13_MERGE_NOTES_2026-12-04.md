@@ -76,3 +76,13 @@ main's `[M321]` only. `DiscreteHalanay.lean` stays out of `FILE_OPENS`.
 `git show <merge> --cc` shows only the combined hunks. Per parent: `git diff c210c69 <merge>` should show only H13
 additions plus the pin/comment edits above; `git diff da49e2c <merge>` should show only main's 29 commits plus
 the same edits. Run results are in the merge commit message.
+
+## Second merge of main (PR #61), 2026-12-04 22:11 GMT — add-only
+
+- Merge commit f26b22c: origin/main 17305c9 (PR #61 wording fixes) merged into research/h13-discrete-halanay e426e88 with a normal merge commit (no rebase, no force-push).
+- Only conflict: registry/artifacts_current.csv. Resolved by regenerating with registry/reconciliation/build_current_inventory.py (3514 rows), not by hand. lean/AIEFGateCore/README.md auto-merged.
+- README check: #61's sentence gives list sizes on main c210c69 (135/91), which stays true as a dated statement. One sentence added after it: with H13 merged the lists are 143 MUTANTS and 95 DEF_MUTANTS (238), checked by importing lean_mutation_check.py.
+- No .lean, lakefile or toolchain file changed in the merge, so the full AIEFGateCore Lean build was not rerun; CI's lean job covers it.
+- registry/claims.csv: reconciliation script rerun on the merged tree reproduces it byte-for-byte.
+- Fast checks on the merged tree: CI tool self-tests OK; lint_claims, hygiene, manifest, SHA256SUMS (8 files, 107 entries), artifact pins, modes --strict, current inventory, study paths, pinned restatement, verify_inventory_current all PASS; research/lean_gate/tests 244 passed; v4.1 held-event + trust-anchor 45 passed; tests_modular 60 passed, 2 skipped, 2 xfailed.
+- Author: Lead Auditor. Non-author check by the Second Auditor still needed.
