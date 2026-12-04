@@ -1,0 +1,9 @@
+⚠ [2032/2032] Built AIEFGateCore.A3GateOffControl (113s)
+warning: AIEFGateCore/A3GateOffControl.lean:58:4: `simp [symM]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: AIEFGateCore/A3GateOffControl.lean:59:4: `positivity`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 58!
+info: AIEFGateCore/A3GateOffControl.lean:74:0: 'AIEFGate.A3GateOffControl.nonpositive_drive_gate_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3GateOffControl.lean:75:0: 'AIEFGate.A3GateOffControl.gate_off_entry_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2032 jobs).

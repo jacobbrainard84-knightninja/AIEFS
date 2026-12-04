@@ -1,0 +1,16 @@
+AIEFGateCore/A1OrderPins.lean:10:89: error: Tactic `rfl` failed: The left-hand side
+  M09 c s
+is not definitionally equal to the right-hand side
+  coherenceNext c s
+
+V : Type u_1
+inst✝¹ : Fintype V
+inst✝ : LinearOrder V
+d : ℕ
+c : Config V
+s : EngineState V d
+⊢ M09 c s = coherenceNext c s
+'AIEFGate.A1OrderPins.M05_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIEFGate.A1OrderPins.M06_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIEFGate.A1OrderPins.M08_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIEFGate.A1OrderPins.M09_pin' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

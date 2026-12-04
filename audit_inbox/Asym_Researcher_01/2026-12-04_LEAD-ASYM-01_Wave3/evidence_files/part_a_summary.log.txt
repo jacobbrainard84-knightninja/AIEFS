@@ -1,0 +1,17 @@
+regression-Z0 {'PASS': 1}
+regression-ZS {'PASS': 1}
+regression-ZF {'PASS': 1}
+regression-ZG {'PASS': 1}
+regression-D1 {'PASS': 1}
+regression-W0 {'PASS': 1}
+ZF-all {'PASS': 132}
+D1-all {'PASS': 132}
+W0-all {'PASS': 132}
+ZF3-ZF {'PASS': 2}
+ZF3-D1 {'PASS': 2}
+ZF3-W0 {'PASS': 2}
+ZG3-ZF {'PASS': 2}
+ZG3-D1 {'PASS': 2}
+ZG3-W0 {'PASS': 2}
+bit-flip {'PASS': 3}
+Regression records equal to accepted Wave 2: True records 152 152

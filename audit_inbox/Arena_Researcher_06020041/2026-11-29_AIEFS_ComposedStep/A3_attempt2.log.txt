@@ -1,0 +1,151 @@
+✖ [2032/2032] Building AIEFGateCore.A3ReachableGate (124s)
+trace: .> LEAN_PATH=<LEAN_PROJECT>/.lake/packages/Cli/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/batteries/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/Qq/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/aesop/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/proofwidgets/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/importGraph/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/plausible/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/mathlib/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/build/lib/lean <ELAN>/toolchains/leanprover--lean4---v4.33.1/bin/lean <LEAN_PROJECT>/AIEFGateCore/A3ReachableGate.lean -o <LEAN_PROJECT>/.lake/build/lib/lean/AIEFGateCore/A3ReachableGate.olean -i <LEAN_PROJECT>/.lake/build/lib/lean/AIEFGateCore/A3ReachableGate.ilean -c <LEAN_PROJECT>/.lake/build/ir/AIEFGateCore/A3ReachableGate.c --setup <LEAN_PROJECT>/.lake/build/ir/AIEFGateCore/A3ReachableGate.setup.json --json
+warning: AIEFGateCore/A3ReachableGate.lean:30:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: AIEFGateCore/A3ReachableGate.lean:47:2: unsolved goals
+case left
+⊢ 1 - 3 / 2 * (13696581 / 22000000 + if 1 = 2 then 0 else 713821 / 66000000) < 1 / 20
+error: AIEFGateCore/A3ReachableGate.lean:49:2: unsolved goals
+case right
+⊢ 1 - 3 / 2 * (13696581 / 22000000 + if 1 = 2 then 0 else 47581401 / 4400000000) < 1 / 20
+error: AIEFGateCore/A3ReachableGate.lean:58:65: unsolved goals
+h : GateOnM pE D B
+h' : GateOnM pE D B'
+⊢ 1 / 275000 <
+    |13696581 / 22000000 *
+                min (min 1 (19 / 30 / ((13696581 / 22000000 + if 0 = 2 then 0 else 1871 / 660000) + 1 / 1000000000000)))
+                  (min 1
+                    (19 / 30 / ((13696581 / 22000000 + if 1 = 2 then 0 else 713821 / 66000000) + 1 / 1000000000000))) -
+              13696581 / 22000000 *
+                min (min 1 (19 / 30 / ((13696581 / 22000000 + if 0 = 2 then 0 else 1871 / 660000) + 1 / 1000000000000)))
+                  (min 1
+                    (19 / 30 /
+                      ((13696581 / 22000000 + if 1 = 2 then 0 else 47581401 / 4400000000) + 1 / 1000000000000)))| +
+          |(if 0 = 2 then 0
+              else
+                if 0 = 2 then 0
+                else
+                  1871 / 660000 *
+                    min
+                      (min 1
+                        (19 / 30 / ((13696581 / 22000000 + if 0 = 2 then 0 else 1871 / 660000) + 1 / 1000000000000)))
+                      (min 1
+                        (19 / 30 /
+                          (((if 2 = 0 then 0 else 1871 / 660000) + if 2 = 1 then 0 else 713821 / 66000000) +
+                            1 / 1000000000000)))) -
+              if 0 = 2 then 0
+              else
+                if 0 = 2 then 0
+                else
+                  1871 / 660000 *
+                    min
+                      (min 1
+                        (19 / 30 / ((13696581 / 22000000 + if 0 = 2 then 0 else 1871 / 660000) + 1 / 1000000000000)))
+                      (min 1
+                        (19 / 30 /
+                          (((if 2 = 0 then 0 else 1871 / 660000) + if 2 = 1 then 0 else 47581401 / 4400000000) +
+                            1 / 1000000000000)))| +
+        (|13696581 / 22000000 *
+                min
+                  (min 1
+                    (19 / 30 / ((13696581 / 22000000 + if 1 = 2 then 0 else 713821 / 66000000) + 1 / 1000000000000)))
+                  (min 1 (19 / 30 / ((13696581 / 22000000 + if 0 = 2 then 0 else 1871 / 660000) + 1 / 1000000000000))) -
+              13696581 / 22000000 *
+                min
+                  (min 1
+                    (19 / 30 /
+                      ((13696581 / 22000000 + if 1 = 2 then 0 else 47581401 / 4400000000) + 1 / 1000000000000)))
+                  (min 1
+                    (19 / 30 / ((13696581 / 22000000 + if 0 = 2 then 0 else 1871 / 660000) + 1 / 1000000000000)))| +
+          |(if 1 = 2 then 0
+              else
+                if 1 = 2 then 0
+                else
+                  713821 / 66000000 *
+                    min
+                      (min 1
+                        (19 / 30 /
+                          ((13696581 / 22000000 + if 1 = 2 then 0 else 713821 / 66000000) + 1 / 1000000000000)))
+                      (min 1
+                        (19 / 30 /
+                          (((if 2 = 0 then 0 else 1871 / 660000) + if 2 = 1 then 0 else 713821 / 66000000) +
+                            1 / 1000000000000)))) -
+              if 1 = 2 then 0
+              else
+                if 1 = 2 then 0
+                else
+                  47581401 / 4400000000 *
+                    min
+                      (min 1
+                        (19 / 30 /
+                          ((13696581 / 22000000 + if 1 = 2 then 0 else 47581401 / 4400000000) + 1 / 1000000000000)))
+                      (min 1
+                        (19 / 30 /
+                          (((if 2 = 0 then 0 else 1871 / 660000) + if 2 = 1 then 0 else 47581401 / 4400000000) +
+                            1 / 1000000000000)))|) +
+      (|(if 2 = 0 then 0
+            else
+              if 2 = 0 then 0
+              else
+                1871 / 660000 *
+                  min
+                    (min 1
+                      (19 / 30 /
+                        (((if 2 = 0 then 0 else 1871 / 660000) + if 2 = 1 then 0 else 713821 / 66000000) +
+                          1 / 1000000000000)))
+                    (min 1
+                      (19 / 30 / ((13696581 / 22000000 + if 0 = 2 then 0 else 1871 / 660000) + 1 / 1000000000000)))) -
+            if 2 = 0 then 0
+            else
+              if 2 = 0 then 0
+              else
+                1871 / 660000 *
+                  min
+                    (min 1
+                      (19 / 30 /
+                        (((if 2 = 0 then 0 else 1871 / 660000) + if 2 = 1 then 0 else 47581401 / 4400000000) +
+                          1 / 1000000000000)))
+                    (min 1
+                      (19 / 30 / ((13696581 / 22000000 + if 0 = 2 then 0 else 1871 / 660000) + 1 / 1000000000000)))| +
+        |(if 2 = 1 then 0
+            else
+              if 2 = 1 then 0
+              else
+                713821 / 66000000 *
+                  min
+                    (min 1
+                      (19 / 30 /
+                        (((if 2 = 0 then 0 else 1871 / 660000) + if 2 = 1 then 0 else 713821 / 66000000) +
+                          1 / 1000000000000)))
+                    (min 1
+                      (19 / 30 /
+                        ((13696581 / 22000000 + if 1 = 2 then 0 else 713821 / 66000000) + 1 / 1000000000000)))) -
+            if 2 = 1 then 0
+            else
+              if 2 = 1 then 0
+              else
+                47581401 / 4400000000 *
+                  min
+                    (min 1
+                      (19 / 30 /
+                        (((if 2 = 0 then 0 else 1871 / 660000) + if 2 = 1 then 0 else 47581401 / 4400000000) +
+                          1 / 1000000000000)))
+                    (min 1
+                      (19 / 30 /
+                        ((13696581 / 22000000 + if 1 = 2 then 0 else 47581401 / 4400000000) + 1 / 1000000000000)))|)
+info: AIEFGateCore/A3ReachableGate.lean:64:0: 'AIEFGate.A3ReachableGate.witness_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:65:0: 'AIEFGate.A3ReachableGate.witness_drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:66:0: 'AIEFGate.A3ReachableGate.witness_gate_on' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:67:0: 'AIEFGate.A3ReachableGate.witness_initial_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:68:0: 'AIEFGate.A3ReachableGate.witness_stretch' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A3ReachableGate
+error: build failed

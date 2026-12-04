@@ -1,0 +1,29 @@
+⚠ [2032/2034] Replayed AIEFGateCore.A3ReachableGate
+warning: AIEFGateCore/A3ReachableGate.lean:30:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:48:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:51:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3ReachableGate.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: AIEFGateCore/A3ReachableGate.lean:68:0: 'AIEFGate.A3ReachableGate.witness_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:69:0: 'AIEFGate.A3ReachableGate.witness_drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:70:0: 'AIEFGate.A3ReachableGate.witness_gate_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:71:0: 'AIEFGate.A3ReachableGate.witness_initial_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3ReachableGate.lean:72:0: 'AIEFGate.A3ReachableGate.witness_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2034/2034] Built AIEFGateCore.A3StatementPins (108s)
+info: AIEFGateCore/A3StatementPins.lean:26:0: 'AIEFGate.A3StatementPins.pin_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3StatementPins.lean:27:0: 'AIEFGate.A3StatementPins.pin_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A3StatementPins.lean:28:0: 'AIEFGate.A3StatementPins.pin_edge_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2034 jobs).

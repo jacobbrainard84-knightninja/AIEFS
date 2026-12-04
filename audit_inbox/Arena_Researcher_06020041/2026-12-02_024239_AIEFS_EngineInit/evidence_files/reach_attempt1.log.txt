@@ -1,0 +1,79 @@
+ℹ [2226/2230] Replayed AIEFGateCore.A1ComposedStep
+info: AIEFGateCore/A1ComposedStep.lean:136:0: 'AIEFGate.A1ComposedStep.all_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:137:0: 'AIEFGate.A1ComposedStep.all_phase_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:138:0: 'AIEFGate.A1ComposedStep.all_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:139:0: 'AIEFGate.A1ComposedStep.all_drive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2227/2230] Replayed AIEFGateCore.A1InputQueue
+warning: AIEFGateCore/A1InputQueue.lean:16:0: automatically included section variable(s) unused in theorem `AIEFGate.A1InputQueue.actual_input`:
+  [Fintype V]
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AIEFGateCore/A1InputQueue.lean:16:0: `actual_input` does not use the following hypothesis in its type:
+  • [Fintype V] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+info: AIEFGateCore/A1InputQueue.lean:53:0: 'AIEFGate.A1InputQueue.actual_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:54:0: 'AIEFGate.A1InputQueue.actual_coherence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:55:0: 'AIEFGate.A1InputQueue.queue_is_history_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:56:0: 'AIEFGate.A1InputQueue.queue_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2228/2230] Replayed AIEFGateCore.A1EngineInit
+warning: AIEFGateCore/A1EngineInit.lean:18:0: automatically included section variable(s) unused in theorem `AIEFGate.A1EngineInit.engineInit_shaped`:
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: AIEFGateCore/A1EngineInit.lean:74:0: 'AIEFGate.A1EngineInit.engineInit_shaped' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1EngineInit.lean:75:0: 'AIEFGate.A1EngineInit.history_is_shiftAppend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1EngineInit.lean:76:0: 'AIEFGate.A1EngineInit.queue_from_engineInit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1EngineInit.lean:77:0: 'AIEFGate.A1EngineInit.queue_index_from_engineInit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1EngineInit.lean:78:0: 'AIEFGate.A1EngineInit.init_all_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1EngineInit.lean:79:0: 'AIEFGate.A1EngineInit.init_all_phase_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1EngineInit.lean:80:0: 'AIEFGate.A1EngineInit.init_all_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1EngineInit.lean:81:0: 'AIEFGate.A1EngineInit.init_all_reported_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1EngineInit.lean:82:0: 'AIEFGate.A1EngineInit.init_all_drive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2229/2230] Built AIEFGateCore.A1M06Fixture (136s)
+⚠ [2230/2230] Built AIEFGateCore.A1Reachability_M05_M06 (138s)
+warning: AIEFGateCore/A1Reachability_M05_M06.lean:12:31: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [state, delayed, theta, Matrix.vecHead, Matrix.vecTail, Real.pi_ne_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1Reachability_M05_M06.lean:12:52: This simp argument is unused:
+  Matrix.vecHead
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [state, delayed, theta, Matrix.cons_val_two, Matrix.vecTail, Real.pi_ne_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1Reachability_M05_M06.lean:12:68: This simp argument is unused:
+  Matrix.vecTail
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [state, delayed, theta, Matrix.cons_val_two, Matrix.vecHead, Real.pi_ne_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1Reachability_M05_M06.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A1Reachability_M05_M06.lean:26:67: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [engineStep, coherenceNext, coherenceStep, engineInit, cfg, input_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: AIEFGateCore/A1Reachability_M05_M06.lean:36:0: 'AIEFGate.A1Reachability_M05_M06.fixture_history_slots_differ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AIEFGateCore/A1Reachability_M05_M06.lean:37:0: 'AIEFGate.A1Reachability_M05_M06.fixture_not_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1Reachability_M05_M06.lean:38:0: 'AIEFGate.A1Reachability_M05_M06.one_step_coherence_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1Reachability_M05_M06.lean:39:0: 'AIEFGate.A1Reachability_M05_M06.fixture_not_after_one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2230 jobs).

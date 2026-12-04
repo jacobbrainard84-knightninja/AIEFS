@@ -1,0 +1,42 @@
+ℹ [2226/2230] Built AIEFGateCore.A1ComposedStep (135s)
+info: AIEFGateCore/A1ComposedStep.lean:136:0: 'AIEFGate.A1ComposedStep.all_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:137:0: 'AIEFGate.A1ComposedStep.all_phase_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:138:0: 'AIEFGate.A1ComposedStep.all_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:139:0: 'AIEFGate.A1ComposedStep.all_drive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2227/2230] Built AIEFGateCore.A1M06Fixture (201s)
+⚠ [2228/2230] Built AIEFGateCore.A1InputQueue (202s)
+warning: AIEFGateCore/A1InputQueue.lean:16:0: automatically included section variable(s) unused in theorem `AIEFGate.A1InputQueue.actual_input`:
+  [Fintype V]
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AIEFGateCore/A1InputQueue.lean:16:0: `actual_input` does not use the following hypothesis in its type:
+  • [Fintype V] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+info: AIEFGateCore/A1InputQueue.lean:53:0: 'AIEFGate.A1InputQueue.actual_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:54:0: 'AIEFGate.A1InputQueue.actual_coherence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:55:0: 'AIEFGate.A1InputQueue.queue_is_history_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:56:0: 'AIEFGate.A1InputQueue.queue_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2229/2230] Built AIEFGateCore.A1ExactProbe (143s)
+warning: AIEFGateCore/A1ExactProbe.lean:24:50: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coherenceNext, coherenceStep, state, cfg, input_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: AIEFGateCore/A1ExactProbe.lean:55:0: 'AIEFGate.A1ExactProbe.probe_coherence_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ExactProbe.lean:56:0: 'AIEFGate.A1ExactProbe.probe_drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ExactProbe.lean:57:0: 'AIEFGate.A1ExactProbe.probe_gate_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ExactProbe.lean:58:0: 'AIEFGate.A1ExactProbe.probe_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2230/2230] Built AIEFGateCore.A1M12BaselineWitness (143s)
+warning: AIEFGateCore/A1M12BaselineWitness.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: AIEFGateCore/A1M12BaselineWitness.lean:13:0: 'AIEFGate.A1M12BaselineWitness.baseline_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2230 jobs).

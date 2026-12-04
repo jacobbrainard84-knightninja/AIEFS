@@ -1,0 +1,5 @@
+ℹ [2227/2227] Built AIEFGateCore.A1M09ReportedSurvivor (135s)
+info: AIEFGateCore/A1M09ReportedSurvivor.lean:30:0: 'AIEFGate.A1M09ReportedSurvivor.mutant_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09ReportedSurvivor.lean:31:0: 'AIEFGate.A1M09ReportedSurvivor.original_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09ReportedSurvivor.lean:32:0: 'AIEFGate.A1M09ReportedSurvivor.same_reported_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2227 jobs).

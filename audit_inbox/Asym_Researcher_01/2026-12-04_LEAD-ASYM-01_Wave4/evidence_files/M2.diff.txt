@@ -1,0 +1,5 @@
+--- baseline_locked.py
++++ M2.py
+@@ -746,0 +747,2 @@
++    upper = np.triu(state.coherence_acc, 1)
++    state.coherence_acc[:] = upper + upper.T.conj()  # reconstruct as the whole C

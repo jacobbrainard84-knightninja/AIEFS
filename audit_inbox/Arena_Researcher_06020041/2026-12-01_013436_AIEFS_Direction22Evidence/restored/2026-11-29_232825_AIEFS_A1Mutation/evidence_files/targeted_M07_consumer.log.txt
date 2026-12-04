@@ -1,0 +1,13 @@
+✖ [2227/2227] Building AIEFGateCore.A1RangeStatementPin (131s)
+trace: .> LEAN_PATH=<LEAN_PROJECT>/.lake/packages/Cli/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/batteries/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/Qq/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/aesop/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/proofwidgets/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/importGraph/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/plausible/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/mathlib/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/build/lib/lean <ELAN>/toolchains/leanprover--lean4---v4.33.1/bin/lean <LEAN_PROJECT>/AIEFGateCore/A1RangeStatementPin.lean -o <LEAN_PROJECT>/.lake/build/lib/lean/AIEFGateCore/A1RangeStatementPin.olean -i <LEAN_PROJECT>/.lake/build/lib/lean/AIEFGateCore/A1RangeStatementPin.ilean -c <LEAN_PROJECT>/.lake/build/ir/AIEFGateCore/A1RangeStatementPin.c --setup <LEAN_PROJECT>/.lake/build/ir/AIEFGateCore/A1RangeStatementPin.setup.json --json
+error: AIEFGateCore/A1RangeStatementPin.lean:9:2: Type mismatch
+  WrapBridge.wrapPhase_mem_Ico ?m.26
+has type
+  0 ≤ Phase.wrapPhase ?m.26 ∧ Phase.wrapPhase ?m.26 < 2 * Real.pi
+but is expected to have type
+  0 ≤ (engineStep c s).theta i ∧ (engineStep c s).theta i < 2 * Real.pi
+info: AIEFGateCore/A1RangeStatementPin.lean:10:0: 'AIEFGate.A1RangeStatementPin.range_pin' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A1RangeStatementPin
+error: build failed

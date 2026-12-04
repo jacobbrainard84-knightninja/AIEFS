@@ -1,0 +1,14 @@
+⚠ [2032/2032] Built AIEFGateCore.A3M03_zero_driveProducer (108s)
+warning: AIEFGateCore/A3M03_zero_driveProducer.lean:21:7: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: AIEFGateCore/A3M03_zero_driveProducer.lean:21:9: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (2032 jobs).

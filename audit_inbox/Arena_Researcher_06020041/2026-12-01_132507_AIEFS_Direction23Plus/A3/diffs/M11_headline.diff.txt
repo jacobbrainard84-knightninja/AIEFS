@@ -1,0 +1,11 @@
+--- A3PinSurface
++++ M11_headline
+@@ -7,7 +7,7 @@
+ open AIEFGate AIEFGate.MatrixForm AIEFGate.EngineWitness AIEFGate.A3ReachableGate
+ noncomputable section
+ 
+-theorem headline : (6 / 5 : ℝ) * l1 B B' < l1 (stepM pE D B) (stepM pE D B') := by
++theorem headline : (1 : ℝ) * l1 B B' < l1 (stepM pE D B) (stepM pE D B') := by
+   have h := witness_stretch
+   have d : 0 < l1 B B' := by rw [witness_initial_distance]; norm_num
+   linarith

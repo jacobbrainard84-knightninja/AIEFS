@@ -1,0 +1,134 @@
+{
+  "baseline": {
+    "coherence_re_im": [
+      [
+        [
+          "0",
+          "-1/2"
+        ],
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "0",
+          "1/2"
+        ]
+      ],
+      [
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "0",
+          "1/2"
+        ],
+        [
+          "-1/2",
+          "0"
+        ]
+      ],
+      [
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "0",
+          "1/2"
+        ],
+        [
+          "-1/2",
+          "0"
+        ]
+      ]
+    ],
+    "reported": [
+      [
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "0",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "0"
+      ]
+    ],
+    "proposal_rows": [
+      "140019/400000",
+      "180013/400000",
+      "60011/200000"
+    ],
+    "gate_on": false,
+    "weights": [
+      [
+        "0",
+        "20001/80000",
+        "20007/200000"
+      ],
+      [
+        "20001/80000",
+        "0",
+        "10001/50000"
+      ],
+      [
+        "20007/200000",
+        "10001/50000",
+        "0"
+      ]
+    ],
+    "phase_quarter_pi": [
+      0,
+      1,
+      2
+    ],
+    "phase_rational_residual": [
+      "0",
+      "10001/5000000",
+      "179993/20000000"
+    ],
+    "next_history_oldest_quarter_pi": [
+      0,
+      1,
+      2
+    ],
+    "next_history_newest_quarter_pi": [
+      0,
+      1,
+      2
+    ],
+    "next_history_newest_rational_residual": [
+      "0",
+      "10001/5000000",
+      "179993/20000000"
+    ]
+  },
+  "mutant_differing_fields": {
+    "pre_gate": [
+      "next_history_newest_rational_residual",
+      "phase_rational_residual"
+    ],
+    "newest_delay": [
+      "coherence_re_im",
+      "next_history_newest_rational_residual",
+      "phase_rational_residual"
+    ],
+    "missing_offset": [
+      "coherence_re_im"
+    ],
+    "old_R": [
+      "next_history_newest_rational_residual",
+      "phase_rational_residual",
+      "proposal_rows",
+      "reported",
+      "weights"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+✔ [2021/2034] Built AIEFGateCore.HistoryBuffer (759ms)
+✔ [2221/2224] Built AIEFGateCore.Freeze (202s)
+✔ [2222/2224] Built AIEFGateCore.PhaseIncrement (200s)
+✔ [2223/2224] Built AIEFGateCore.PhaseCoherence (205s)
+✔ [2224/2224] Built AIEFGateCore.WeightUpdate (207s)
+Build completed successfully (2224 jobs).

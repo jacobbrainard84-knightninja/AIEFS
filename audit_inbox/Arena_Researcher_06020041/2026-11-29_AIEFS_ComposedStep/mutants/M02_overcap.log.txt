@@ -1,0 +1,9 @@
+=== M02_overcap ===
+Command: unshare -rn lake env lean <mutant source>
+<PACKAGE>/mutants/M02_overcap.lean:31:2: error: unsolved goals
+case right.«0»
+⊢ False
+
+case right.«1»
+⊢ False
+EXIT_STATUS=1

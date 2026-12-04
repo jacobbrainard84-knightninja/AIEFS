@@ -1,0 +1,7 @@
+baseline_producer=0
+baseline_witness=0
+wrong_mutant_witness_on_baseline=1
+mutant_producer=0
+mutant_witness=1
+wrong_baseline_witness_on_mutant=1
+restored_baseline=0

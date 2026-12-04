@@ -1,0 +1,12 @@
+ℹ [2226/2227] Replayed AIEFGateCore.A1ComposedStep
+info: AIEFGateCore/A1ComposedStep.lean:136:0: 'AIEFGate.A1ComposedStep.all_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:137:0: 'AIEFGate.A1ComposedStep.all_phase_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:138:0: 'AIEFGate.A1ComposedStep.all_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:139:0: 'AIEFGate.A1ComposedStep.all_drive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2227/2227] Building AIEFGateCore.A1NumericMutantProducer (135s)
+trace: .> LEAN_PATH=<LEAN_PROJECT>/.lake/packages/Cli/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/batteries/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/Qq/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/aesop/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/proofwidgets/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/importGraph/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/plausible/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/mathlib/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/build/lib/lean <ELAN>/toolchains/leanprover--lean4---v4.33.1/bin/lean <LEAN_PROJECT>/AIEFGateCore/A1NumericMutantProducer.lean -o <LEAN_PROJECT>/.lake/build/lib/lean/AIEFGateCore/A1NumericMutantProducer.olean -i <LEAN_PROJECT>/.lake/build/lib/lean/AIEFGateCore/A1NumericMutantProducer.ilean -c <LEAN_PROJECT>/.lake/build/ir/AIEFGateCore/A1NumericMutantProducer.c --setup <LEAN_PROJECT>/.lake/build/ir/AIEFGateCore/A1NumericMutantProducer.setup.json --json
+error: AIEFGateCore/A1NumericMutantProducer.lean:5:23: Unknown identifier `AIEFGate.WrapBridge.wrapPhase`
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A1NumericMutantProducer
+error: build failed

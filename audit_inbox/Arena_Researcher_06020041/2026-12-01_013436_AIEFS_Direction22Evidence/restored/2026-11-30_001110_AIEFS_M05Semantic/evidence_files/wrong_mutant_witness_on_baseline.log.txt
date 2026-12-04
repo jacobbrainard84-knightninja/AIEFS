@@ -1,0 +1,47 @@
+⚠ [2227/2230] Replayed AIEFGateCore.A1InputQueue
+warning: AIEFGateCore/A1InputQueue.lean:16:0: automatically included section variable(s) unused in theorem `AIEFGate.A1InputQueue.actual_input`:
+  [Fintype V]
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AIEFGateCore/A1InputQueue.lean:16:0: `actual_input` does not use the following hypothesis in its type:
+  • [Fintype V] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+info: AIEFGateCore/A1InputQueue.lean:53:0: 'AIEFGate.A1InputQueue.actual_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:54:0: 'AIEFGate.A1InputQueue.actual_coherence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:55:0: 'AIEFGate.A1InputQueue.queue_is_history_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:56:0: 'AIEFGate.A1InputQueue.queue_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2228/2230] Replayed AIEFGateCore.A1ExactProbe
+warning: AIEFGateCore/A1ExactProbe.lean:24:50: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coherenceNext, coherenceStep, state, cfg, input_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: AIEFGateCore/A1ExactProbe.lean:55:0: 'AIEFGate.A1ExactProbe.probe_coherence_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ExactProbe.lean:56:0: 'AIEFGate.A1ExactProbe.probe_drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ExactProbe.lean:57:0: 'AIEFGate.A1ExactProbe.probe_gate_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ExactProbe.lean:58:0: 'AIEFGate.A1ExactProbe.probe_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2230/2230] Building AIEFGateCore.A1M05ActualWitness (133s)
+trace: .> LEAN_PATH=<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Cli/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/batteries/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Qq/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/aesop/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/proofwidgets/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/importGraph/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/plausible/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/mathlib/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean <elan>/toolchains/leanprover--lean4---v4.33.1/bin/lean <disposable-checkout>/lean/AIEFGateCore/AIEFGateCore/A1M05ActualWitness.lean -o <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1M05ActualWitness.olean -i <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1M05ActualWitness.ilean -c <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1M05ActualWitness.c --setup <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1M05ActualWitness.setup.json --json
+error: AIEFGateCore/A1M05ActualWitness.lean:18:2: 'change' tactic failed, pattern
+  theta 1 + pE.dt * (omega 1 + ∑ j, initialB 1 j * Real.sin (delayed j - theta 1)) = ?m.51
+is not definitionally equal to target
+  state.theta 1 + pE.dt * (cfg.omega 1 + ∑ j, weightsNext cfg state 1 j * Real.sin (oldest state j - state.theta 1)) =
+    Real.pi / 2 + 1 / 500
+info: AIEFGateCore/A1M05ActualWitness.lean:34:0: 'AIEFGate.A1M05ActualWitness.actual_mutant_lift' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M05ActualWitness.lean:35:0: 'AIEFGate.A1M05ActualWitness.actual_mutant_step' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M05ActualWitness.lean:36:0: 'AIEFGate.A1M05ActualWitness.differs_from_baseline_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A1M05ActualWitness
+error: build failed

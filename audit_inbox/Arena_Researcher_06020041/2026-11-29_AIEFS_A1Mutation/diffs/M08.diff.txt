@@ -1,0 +1,11 @@
+--- A1ComposedStep_defs_baseline
++++ M08
+@@ -35,7 +35,7 @@
+   omega : V → ℝ
+   tau : ℝ
+ 
+-def oldest (s : EngineState V d) : V → ℝ := s.history ⟨0, Nat.zero_lt_succ d⟩
++def oldest (s : EngineState V d) : V → ℝ := s.history ⟨d, Nat.lt_succ_self d⟩
+ 
+ def coherenceNext (c : Config V) (s : EngineState V d) : V → V → ℂ :=
+   coherenceStep c.alpha s.coherence 1 (oldest s)

@@ -1,0 +1,60 @@
+ℹ [2226/2229] Replayed AIEFGateCore.A1ComposedStep
+info: AIEFGateCore/A1ComposedStep.lean:136:0: 'AIEFGate.A1ComposedStep.all_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:137:0: 'AIEFGate.A1ComposedStep.all_phase_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:138:0: 'AIEFGate.A1ComposedStep.all_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:139:0: 'AIEFGate.A1ComposedStep.all_drive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2227/2229] Replayed AIEFGateCore.A1InputQueue
+warning: AIEFGateCore/A1InputQueue.lean:16:0: automatically included section variable(s) unused in theorem `AIEFGate.A1InputQueue.actual_input`:
+  [Fintype V]
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AIEFGateCore/A1InputQueue.lean:16:0: `actual_input` does not use the following hypothesis in its type:
+  • [Fintype V] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+info: AIEFGateCore/A1InputQueue.lean:53:0: 'AIEFGate.A1InputQueue.actual_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:54:0: 'AIEFGate.A1InputQueue.actual_coherence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:55:0: 'AIEFGate.A1InputQueue.queue_is_history_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:56:0: 'AIEFGate.A1InputQueue.queue_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2228/2229] Replayed AIEFGateCore.A1WrapInvariance
+warning: AIEFGateCore/A1WrapInvariance.lean:36:0: `wrapped_coherence` does not use the following hypothesis in its type:
+  • [Fintype V] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: AIEFGateCore/A1WrapInvariance.lean:44:0: `wrapped_reported` does not use the following hypothesis in its type:
+  • [Fintype V] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+info: AIEFGateCore/A1WrapInvariance.lean:82:0: 'AIEFGate.A1WrapInvariance.wrapped_difference_phasor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1WrapInvariance.lean:83:0: 'AIEFGate.A1WrapInvariance.wrapped_difference_sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1WrapInvariance.lean:84:0: 'AIEFGate.A1WrapInvariance.wrap_is_integer_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1WrapInvariance.lean:85:0: 'AIEFGate.A1WrapInvariance.wrapped_coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1WrapInvariance.lean:86:0: 'AIEFGate.A1WrapInvariance.wrapped_reported' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1WrapInvariance.lean:87:0: 'AIEFGate.A1WrapInvariance.wrapped_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1WrapInvariance.lean:88:0: 'AIEFGate.A1WrapInvariance.wrapped_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1WrapInvariance.lean:89:0: 'AIEFGate.A1WrapInvariance.wrap_add_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1WrapInvariance.lean:90:0: 'AIEFGate.A1WrapInvariance.wrapped_next_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2229/2229] Building AIEFGateCore.A1WrapStep (112s)
+trace: .> LEAN_PATH=<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Cli/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/batteries/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Qq/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/aesop/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/proofwidgets/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/importGraph/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/plausible/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/mathlib/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean <elan>/toolchains/leanprover--lean4---v4.33.1/bin/lean <disposable-checkout>/lean/AIEFGateCore/AIEFGateCore/A1WrapStep.lean -o <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1WrapStep.olean -i <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1WrapStep.ilean -c <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1WrapStep.c --setup <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1WrapStep.setup.json --json
+error: AIEFGateCore/A1WrapStep.lean:13:2: Type mismatch: After simplification, term
+  phase_next_range c s i
+ has type
+  0 ≤ (engineStep c s).theta i ∧ (engineStep c s).theta i < 2 * Real.pi
+but is expected to have type
+  phaseNext c s i ∈ Set.Ico 0 (2 * Real.pi)
+info: AIEFGateCore/A1WrapStep.lean:42:0: 'AIEFGate.A1WrapStep.phaseNext_already_wrapped' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1WrapStep.lean:43:0: 'AIEFGate.A1WrapStep.history_wrap_step' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1WrapStep.lean:44:0: 'AIEFGate.A1WrapStep.engineStep_wrapState' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A1WrapStep
+error: build failed

@@ -1,0 +1,105 @@
+ℹ [2226/2228] Replayed AIEFGateCore.A1ComposedStep
+info: AIEFGateCore/A1ComposedStep.lean:136:0: 'AIEFGate.A1ComposedStep.all_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:137:0: 'AIEFGate.A1ComposedStep.all_phase_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:138:0: 'AIEFGate.A1ComposedStep.all_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:139:0: 'AIEFGate.A1ComposedStep.all_drive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2227/2228] Replayed AIEFGateCore.A1InputQueue
+warning: AIEFGateCore/A1InputQueue.lean:16:0: automatically included section variable(s) unused in theorem `AIEFGate.A1InputQueue.actual_input`:
+  [Fintype V]
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AIEFGateCore/A1InputQueue.lean:16:0: `actual_input` does not use the following hypothesis in its type:
+  • [Fintype V] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+info: AIEFGateCore/A1InputQueue.lean:53:0: 'AIEFGate.A1InputQueue.actual_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:54:0: 'AIEFGate.A1InputQueue.actual_coherence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:55:0: 'AIEFGate.A1InputQueue.queue_is_history_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:56:0: 'AIEFGate.A1InputQueue.queue_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2228/2228] Building AIEFGateCore.A1ExactProbe (133s)
+trace: .> LEAN_PATH=<LEAN_PROJECT>/.lake/packages/Cli/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/batteries/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/Qq/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/aesop/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/proofwidgets/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/importGraph/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/plausible/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/packages/mathlib/.lake/build/lib/lean:<LEAN_PROJECT>/.lake/build/lib/lean <ELAN>/toolchains/leanprover--lean4---v4.33.1/bin/lean <LEAN_PROJECT>/AIEFGateCore/A1ExactProbe.lean -o <LEAN_PROJECT>/.lake/build/lib/lean/AIEFGateCore/A1ExactProbe.olean -i <LEAN_PROJECT>/.lake/build/lib/lean/AIEFGateCore/A1ExactProbe.ilean -c <LEAN_PROJECT>/.lake/build/ir/AIEFGateCore/A1ExactProbe.c --setup <LEAN_PROJECT>/.lake/build/ir/AIEFGateCore/A1ExactProbe.setup.json --json
+error: AIEFGateCore/A1ExactProbe.lean:27:9: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑(1 / 2)‖
+in the target expression
+  ‖↑(1 / 2) * 0 +
+        ↑(1 / 2) *
+          coherenceInput 1
+            (oldest { theta := theta, history := ![delayed, theta], coherence := fun x x_1 ↦ 0, weights := initialB })
+            (fun x i ↦
+              theta i -
+                oldest { theta := theta, history := ![delayed, theta], coherence := fun x x_1 ↦ 0, weights := initialB }
+                  i)
+            omega Real.pi 1 i j‖ =
+    1 / 2
+
+i j : Fin 3
+h : ↑(1 - 1 / 2) = ↑(1 / 2)
+⊢ ‖↑(1 / 2) * 0 +
+        ↑(1 / 2) *
+          coherenceInput 1
+            (oldest { theta := theta, history := ![delayed, theta], coherence := fun x x_1 ↦ 0, weights := initialB })
+            (fun x i ↦
+              theta i -
+                oldest { theta := theta, history := ![delayed, theta], coherence := fun x x_1 ↦ 0, weights := initialB }
+                  i)
+            omega Real.pi 1 i j‖ =
+    1 / 2
+warning: AIEFGateCore/A1ExactProbe.lean:24:55: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coherenceNext, coherenceStep, state, cfg, zero_add, norm_mul, input_norm, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1ExactProbe.lean:24:65: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coherenceNext, coherenceStep, state, cfg, zero_mul, norm_mul, input_norm, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1ExactProbe.lean:24:75: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coherenceNext, coherenceStep, state, cfg, zero_mul, zero_add, input_norm, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1ExactProbe.lean:25:4: This simp argument is unused:
+  input_norm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coherenceNext, coherenceStep, state, cfg, zero_mul, zero_add, norm_mul, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AIEFGateCore/A1ExactProbe.lean:25:16: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coherenceNext, coherenceStep, state, cfg, zero_mul, zero_add, norm_mul, input_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: AIEFGateCore/A1ExactProbe.lean:35:77: unsolved goals
+case «2»
+⊢ 1 / 20 ≤
+    1 -
+      3 / 2 *
+        (60011 / 200000 +
+          if ⟨2, ⋯⟩ = 2 then 0
+          else
+            (max (if ⟨2, ⋯⟩ = 2 then -(3 / 10000) else 1 / 20000) 0 +
+                max (if 2 = ⟨2, ⋯⟩ then -(3 / 10000) else 1 / 20000) 0) /
+              2)
+info: AIEFGateCore/A1ExactProbe.lean:56:0: 'AIEFGate.A1ExactProbe.probe_coherence_norm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ExactProbe.lean:57:0: 'AIEFGate.A1ExactProbe.probe_drive' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ExactProbe.lean:58:0: 'AIEFGate.A1ExactProbe.probe_gate_off' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ExactProbe.lean:59:0: 'AIEFGate.A1ExactProbe.probe_weights' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A1ExactProbe
+error: build failed

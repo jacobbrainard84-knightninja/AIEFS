@@ -1,0 +1,26 @@
+[HIGH    ] DOC-PATH-MISSING       CURRENT_STATUS.md:46
+           CURRENT_STATUS.md points at 2 path(s) that do not exist
+[HIGH    ] DOC-PATH-MISSING       audit_inbox/briefing/STATE.md:35
+           audit_inbox/briefing/STATE.md points at 1 path(s) that do not exist
+[HIGH    ] DOC-STALE-VS-SOURCE    CURRENT_STATUS.md:3
+           CURRENT_STATUS.md is older than the sources it describes
+[HIGH    ] DOC-PATH-MISSING       ERRATA_2026-10-28.md:685
+           ERRATA_2026-10-28.md points at 2 path(s) that do not exist
+[MEDIUM  ] DOC-AGED               audit_inbox/briefing/README.md:3
+           audit_inbox/briefing/README.md has not been refreshed in 24 days
+[MEDIUM  ] DOC-AGED               registry/README.md:11
+           registry/README.md has not been refreshed in 38 days
+[MEDIUM  ] DOC-AGED               README.md:8
+           README.md has not been refreshed in 38 days
+[MEDIUM  ] DOC-AGED               audit_inbox/briefing/STATE.md:1
+           audit_inbox/briefing/STATE.md has not been refreshed in 24 days
+[MEDIUM  ] DOC-BRANCH-DRIFT       audit_inbox/briefing/STATE.md
+           audit_inbox/briefing/STATE.md quotes stale branch tips
+[LOW     ] DOC-BARE-REF           CURRENT_STATUS.md:46
+           CURRENT_STATUS.md names 3 bare filename(s) with no matching file
+[LOW     ] DOC-BARE-REF           ERRATA_2026-10-28.md:725
+           ERRATA_2026-10-28.md names 2 bare filename(s) with no matching file
+[INFO    ] DOC-HASH-PINNED        AI_AGENT_HANDOFF_PROMPT.md
+           AI_AGENT_HANDOFF_PROMPT.md is hash-pinned: correct it via errata, not by editing
+
+summary: high 4 · medium 5 · low 2 · info 1

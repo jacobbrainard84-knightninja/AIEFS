@@ -1,0 +1,15 @@
+BASE_producer=0
+BASE_consumer=0
+M02_overcap_producer=0
+M02_overcap_consumer=1
+M03_zero_drive_producer=0
+M03_zero_drive_consumer=1
+M04_stretch_two_producer=1
+M04_stretch_two_consumer=1
+M01_row_only_producer=0
+M01_row_only_consumer=1
+M11_product_producer=0
+M11_product_consumer=1
+M11_headline_producer=0
+M11_headline_consumer=1
+RESTORED_consumer=0

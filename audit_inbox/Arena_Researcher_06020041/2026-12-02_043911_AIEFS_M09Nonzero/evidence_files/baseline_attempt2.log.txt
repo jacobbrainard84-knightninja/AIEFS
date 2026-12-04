@@ -1,0 +1,12 @@
+ℹ [2226/2229] Replayed AIEFGateCore.A1ComposedStep
+info: AIEFGateCore/A1ComposedStep.lean:136:0: 'AIEFGate.A1ComposedStep.all_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:137:0: 'AIEFGate.A1ComposedStep.all_phase_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:138:0: 'AIEFGate.A1ComposedStep.all_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:139:0: 'AIEFGate.A1ComposedStep.all_drive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2228/2229] Built AIEFGateCore.A1M09NonzeroFixture (138s)
+ℹ [2229/2229] Built AIEFGateCore.A1M09NonzeroBaselineWitness (141s)
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:33:0: 'AIEFGate.A1M09NonzeroBaselineWitness.C01' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:34:0: 'AIEFGate.A1M09NonzeroBaselineWitness.C10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:35:0: 'AIEFGate.A1M09NonzeroBaselineWitness.R01' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M09NonzeroBaselineWitness.lean:36:0: 'AIEFGate.A1M09NonzeroBaselineWitness.R10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2229 jobs).

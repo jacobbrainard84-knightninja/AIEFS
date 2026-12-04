@@ -1,0 +1,2 @@
+'AIEFGate.A3PinSurface.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIEFGate.A3PinSurface.edgeExpression' depends on axioms: [propext, Classical.choice, Quot.sound]

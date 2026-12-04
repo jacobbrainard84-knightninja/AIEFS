@@ -1,0 +1,59 @@
+⚠ [2227/2227] Built AIEFGateCore.A1SurvivorPins (135s)
+warning: AIEFGateCore/A1SurvivorPins.lean:13:5: Variable name `hself` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hself
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: AIEFGateCore/A1SurvivorPins.lean:19:4: Unused tactic linter: `unfold phaseLift` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:20:4: Unused tactic linter: `congr 2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:21:4: Unused tactic linter: `congr 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:22:4: Unused tactic linter: `apply Finset.sum_congr rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:23:4: Unused tactic linter: `intro j hj` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:24:4: Unused tactic linter: `by_cases h : i = j` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:25:4: Unused tactic linter: `·
+  subst j
+  simp [hself i]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:27:4: Unused tactic linter: `· simp [h]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:19:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:20:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:21:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:22:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:23:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:24:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:25:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1SurvivorPins.lean:27:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+info: AIEFGateCore/A1SurvivorPins.lean:29:0: 'AIEFGate.A1SurvivorPins.restricted_phase_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2227 jobs).

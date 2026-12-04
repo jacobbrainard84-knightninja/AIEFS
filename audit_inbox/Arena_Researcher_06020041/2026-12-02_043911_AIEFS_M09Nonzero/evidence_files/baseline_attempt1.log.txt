@@ -1,0 +1,26 @@
+✔ [2223/2229] Built AIEFGateCore.HistoryBuffer (685ms)
+✔ [2224/2229] Built AIEFGateCore.PhaseIncrement (141s)
+✔ [2225/2229] Built AIEFGateCore.WrapBridge (207s)
+✔ [2226/2229] Built AIEFGateCore.PhaseCoherence (209s)
+ℹ [2227/2229] Built AIEFGateCore.A1ComposedStep (140s)
+info: AIEFGateCore/A1ComposedStep.lean:136:0: 'AIEFGate.A1ComposedStep.all_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:137:0: 'AIEFGate.A1ComposedStep.all_phase_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:138:0: 'AIEFGate.A1ComposedStep.all_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:139:0: 'AIEFGate.A1ComposedStep.all_drive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2228/2229] Building AIEFGateCore.A1M09NonzeroFixture (143s)
+trace: .> LEAN_PATH=<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Cli/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/batteries/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Qq/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/aesop/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/proofwidgets/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/importGraph/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/plausible/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/mathlib/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean <elan>/toolchains/leanprover--lean4---v4.33.1/bin/lean <disposable-checkout>/lean/AIEFGateCore/AIEFGateCore/A1M09NonzeroFixture.lean -o <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1M09NonzeroFixture.olean -i <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1M09NonzeroFixture.ilean -c <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1M09NonzeroFixture.c --setup <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1M09NonzeroFixture.setup.json --json
+error: AIEFGateCore/A1M09NonzeroFixture.lean:15:66: unsolved goals
+w : Fin 2 → ℝ
+i j : Fin 2
+⊢ phasor (wrapPhase 0 - (w i + w j) / 2 * Real.pi) = phasor (-((w i + w j) / 2 * Real.pi))
+warning: AIEFGateCore/A1M09NonzeroFixture.lean:19:28: This simp argument is unused:
+  phasor_wrap
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [oldest, state, cfg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A1M09NonzeroFixture
+error: build failed

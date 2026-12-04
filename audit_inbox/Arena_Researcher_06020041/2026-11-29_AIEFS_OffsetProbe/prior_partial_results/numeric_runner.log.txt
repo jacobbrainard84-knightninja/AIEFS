@@ -1,0 +1,6 @@
+BASE producer 0
+M07 BASE consumer 0
+M12 BASE consumer 0
+MUTANT producer 0
+M07 MUTANT consumer 1
+M12 MUTANT consumer 1

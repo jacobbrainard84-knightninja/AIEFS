@@ -1,0 +1,350 @@
+$ git grep -nEi 'hermitian|conjTranspose|conjugat|\btranspose\b|\bissymm\b|\bsymmetric\b|\bsymm[A-Z_]|symM| ∀ i j,.* i j = .* j i|edgeIdx|edgeOf' c210c69 -- 'lean/AIEFGateCore/*.lean' 'lean/AIEFProofs/*.lean'
+c210c69:lean/AIEFGateCore/AIEFGateCore/Bridge.lean:72:  · exact absurd (h1.trans h2.symm) (hl e)
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:16:of copying the source model: `Params`, `scale`, `EngineGate`, `symM`, `GateOnM`, `stepM`. Every
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:20:The matrix gate is factored as `stepM p D Bm = gateM p (symM p D Bm)` (`stepM_eq_gateM`, by `rfl`
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:30:* `kernel_row_upper`, `kernel_row_lower`, `kernel_le_input`, `kernel_nonneg`, `kernel_symm`.
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:32:  `gateM_idempotent`, `gateM_nonneg`, `gateM_le_input`, `gateM_symm`, `gateM_diag`,
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:34:* On `stepM` (no symmetry hypothesis on `D`, `Bm` is needed for these): `stepM_row_le_cap`,
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:36:* Port bridge to the cycle-003 proposal form: `symM_eq_convex`, `stepM_eq_gateM_convex`. For
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:37:  `γ ≠ 0`, `preM = (1 - γ dt) B + γ dt (D/γ)`, so `stepM` is the gate of the symmetrised clip of
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:46:`false_diff_without_equal_rows`, `false_kernel_lower_no_hyp`, `false_gateM_symm_no_hs`,
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:72:/-- Gate test of an arbitrary matrix (as `GateOnM`, with `X` in place of `symM p D Bm`). -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:85:/-- `stepM` is the gate of the symmetrised proposal. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:87:    stepM p D Bm = gateM p (symM p D Bm) := rfl
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:104:  · have hpos : 0 < r + p.ε := lt_of_le_of_ne (by linarith) (Ne.symm h0)
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:156:theorem kernel_symm {X : V → V → ℝ} (hs : ∀ i j, X i j = X j i) (i j : V) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:161:  · rw [if_neg h, if_neg (Ne.symm h), hs i j, min_comm]
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:204:theorem gateM_symm {X : V → V → ℝ} (hs : ∀ i j, X i j = X j i) (i j : V) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:208:  · exact kernel_symm p hs i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:265:theorem symM_nonneg (D Bm : V → V → ℝ) (i j : V) : 0 ≤ symM p D Bm i j := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:266:  unfold symM clipM
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:271:/-- **The engine step respects the capacity** (`EngineGate p`; no symmetry hypothesis needed). -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:275:  exact gateM_feasible p hp (symM p D Bm) (symM_nonneg p D Bm) i
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:280:  exact gateM_nonneg p (symM_nonneg p D Bm) hp.cap_pos.le hp.eps_pos.le i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:295:theorem symM_eq_convex (hγ : p.γ ≠ 0) (D Bm : V → V → ℝ) (i j : V) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:296:    symM p D Bm i j =
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:300:  unfold symM clipM
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:303:/-- `stepM` is the guarded gate of the symmetrised clip of the proposal
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:315:  exact symM_eq_convex p hγ D Bm i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:354:/-- Symmetric `2 × 2` matrix with zero diagonal and off-diagonal entries `a`. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:362:theorem Xo_symm (a : ℝ) (i j : Fin 2) : Xo a i j = Xo a j i := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:472:/-- A nonsymmetric matrix with row sums `≤ cap`. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:483:/-- `gateM_symm` needs symmetry of the input. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:484:theorem false_gateM_symm_no_hs : ¬ gateM pE Xn 0 1 = gateM pE Xn 1 0 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:511:  have hs : symM pB (Xo 75) (fun _ _ => (0 : ℝ)) = Xo (3 / 4) := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:513:    fin_cases i <;> fin_cases j <;> simp [symM, clipM, preM, Xo, pB] <;> norm_num
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:556:    symM pE (Xo 100) (fun _ _ => (0 : ℝ)) = Xo 1 ∧
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:557:    stepM pE (Xo 100) (fun _ _ => (0 : ℝ)) ≠ symM pE (Xo 100) (fun _ _ => (0 : ℝ)) ∧
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:559:  have hs : symM pE (Xo 100) (fun _ _ => (0 : ℝ)) = Xo 1 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:561:    fin_cases i <;> fin_cases j <;> simp [symM, clipM, preM, Xo, pE]
+c210c69:lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean:23:input `z` and `0 ≤ α ≤ 1`, the reported coherence `R` (the symmetrised modulus,
+c210c69:lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean:50:`-1` everywhere) and so do not exercise the `|C i j|` vs `|C j i|` symmetrisation of `reported`;
+c210c69:lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean:69:* new: `probe_diagonal_zero`; `probe_asym_state` (N2, asymmetric state `C0 0 1 = 1`, other
+c210c69:lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean:401:/-! (N2) Asymmetric-state probe. `C0 0 1 = 1` and every other entry `0`, so `‖C0 0 1‖ = 1` and
+c210c69:lean/AIEFGateCore/AIEFGateCore/DelayRoots.lean:15:* `P(λ) = λ^(d+1) - (1-a) λ^d - a` with `0 < a < 1` (phase inside the symmetric subspace):
+c210c69:lean/AIEFGateCore/AIEFGateCore/DelayRoots.lean:41:  have hn : ‖z‖ = 1 := le_antisymm hle hz
+c210c69:lean/AIEFGateCore/AIEFGateCore/FrequencyLock.lean:153:/-- Under a pair lock, the reported (symmetrised) coherence of that pair is at least `1 − 2 α^k`, so
+c210c69:lean/AIEFGateCore/AIEFGateCore/FrequencyLock.lean:164:    (fun n hn => (hlock n hn).symm) ha0 ha1 hC k
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:41:* `stepM_entry_lipschitz_gate_off`, `stepM_entry_lipschitz_gate_off_symm` (the true version where it
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:43:  `(1 - γ dt)` times the input change of that entry (symmetrised). This is a per-pair statement, not
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:56:  `false_entry_lipschitz_gamma_dt_gt_one`, `false_lipschitz_symm_no_symm`,
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:90:symmetrised input change. No symmetry or sign hypothesis on `B`, `B'`, `D`. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:105:  unfold symM
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:134:  unfold symM
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:148:/-- Symmetric states: `|ΔstepM i j| ≤ (1 - γ dt) |ΔB i j|` when the gate is off at both. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:149:theorem stepM_entry_lipschitz_gate_off_symm (hh1 : p.γ * p.dt ≤ 1) (D B B' : V → V → ℝ)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:150:    (hB : ∀ i j, B i j = B j i) (hB' : ∀ i j, B' i j = B' j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:222:/-- With no drive the symmetrised proposal is the decayed state (nonnegative, symmetric, zero
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:224:theorem symM_zero_drive (Bm : Fin 3 → Fin 3 → ℝ) (hB : ∀ i j, Bm i j = Bm j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:227:    symM pE (fun _ _ => 0) Bm i j = 19997 / 20000 * Bm i j := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:228:  unfold symM clipM preM
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:234:theorem B3_symm (i j : Fin 3) : B3 i j = B3 j i := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:236:theorem B3'_symm (i j : Fin 3) : B3' i j = B3' j i := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:243:theorem symM_B3 (i j : Fin 3) : symM pE (fun _ _ => 0) B3 i j = 19997 / 20000 * B3 i j :=
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:244:  symM_zero_drive B3 B3_symm (fun i => by fin_cases i <;> simp [B3]) B3_nonneg i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:245:theorem symM_B3' (i j : Fin 3) : symM pE (fun _ _ => 0) B3' i j = 19997 / 20000 * B3' i j :=
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:246:  symM_zero_drive B3' B3'_symm (fun i => by fin_cases i <;> simp [B3']) B3'_nonneg i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:249:  unfold rowM; simp only [symM_B3, Fin.sum_univ_three]
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:256:  unfold rowM; simp only [symM_B3', Fin.sum_univ_three]
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:283:      symM p D Bm i j * min (scale p (rowM p D Bm i)) (scale p (rowM p D Bm j)) := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:298:  rw [stepM_of_gateOn pE _ _ gateOn_B3 hij, symM_B3, rowM_B3, rowM_B3, min_self, scale_rA]
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:302:  rw [stepM_of_gateOn pE _ _ gateOn_B3' (by decide), symM_B3', rowM_B3', rowM_B3']
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:310:  rw [stepM_of_gateOn pE _ _ gateOn_B3' hi, symM_B3', rowM_B3', rowM_B3']
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:344:theorem step_symm (X : Fin 3 → Fin 3 → ℝ) (i j : Fin 3) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:345:    stepM pE (fun _ _ => 0) X i j = stepM pE (fun _ _ => 0) X j i := stepM_symm pE _ _ i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:356:    step_symm B3 1 0, step_symm B3' 1 0, step_symm B3 2 0, step_symm B3' 2 0,
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:357:    step_symm B3 2 1, step_symm B3' 2 1,
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:388:    step_symm B3 1 0, step_symm B3' 1 0, step_symm B3 2 0, step_symm B3' 2 0,
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:389:    step_symm B3 2 1, step_symm B3' 2 1,
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:439:      simp only [pH, rowM, symM, Fin.zero_eta, Fin.mk_one, Fin.isValue, clipM, preM, Xo, one_div,
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:447:  norm_num [symM, clipM, preM, Xo, pH] at h
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:449:/-- `stepM_entry_lipschitz_gate_off_symm` needs symmetric states: at `pE`, `D = 0`, changing only
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:452:theorem false_lipschitz_symm_no_symm :
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:460:    fin_cases i <;> simp [hZ, rowM, symM, clipM, preM, pE] at hi <;> norm_num at hi
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:463:    fin_cases i <;> simp [hZ, hA, rowM, symM, clipM, preM, Fin.sum_univ_two, pE] at hi <;>
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:468:  simp [hZ, hA, symM, clipM, preM, pE] at h
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:472:#print axioms stepM_entry_lipschitz_gate_off_symm
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateContraction.lean:485:#print axioms false_lipschitz_symm_no_symm
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateMap.lean:49:symmetric 12 × 12 matrix; one step only. Nothing here is about phases, delay, the EMA, persistence
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:172:theorem edge_recurrence (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:173:    (hB : ∀ i j, Bm i j = Bm j i) {i j : V} (hij : i ≠ j) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:175:      appliedFactor p (symM p D Bm) i j * max 0 ((1 - p.γ * p.dt) * Bm i j + p.dt * D i j) :=
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:183:    (hB0s : ∀ i j, B 0 i j = B 0 j i) {i j : V} (hij : i ≠ j) (hB0 : 0 ≤ B 0 i j) (n : ℕ) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:186:  have hs := trajectory_symmetric p B D hrec hB0s
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:188:    (fun n => appliedFactor p (symM p (D n) (B n)) i j) (fun n => p.dt * D n i j)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:197:    (hB0s : ∀ i j, B 0 i j = B 0 j i) {i j : V} (hij : i ≠ j) (hκ0 : ∀ n, 0 ≤ κ n)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:198:    (hκ : ∀ n, κ n ≤ appliedFactor p (symM p (D n) (B n)) i j) (n : ℕ) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:202:  have hs := trajectory_symmetric p B D hrec hB0s
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:204:    (fun n => appliedFactor p (symM p (D n) (B n)) i j) κ (fun n => p.dt * D n i j)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:217:    (hB0s : ∀ i j, B 0 i j = B 0 j i) {i j : V} (hij : i ≠ j) (hB0 : 0 ≤ B 0 i j) (n : ℕ) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:220:  have hs := trajectory_symmetric p B D hrec hB0s
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:222:    (fun n => appliedFactor p (symM p (D n) (B n)) i j) (fun n => p.dt * D n i j) (1 - p.γ * p.dt)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:224:    (fun n => appliedFactor_nonneg p hp (symM_nonneg p (D n) (B n)) i j)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:240:  have h1 : (1 - ρ) ≠ 0 := sub_ne_zero.mpr (Ne.symm hρ)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:255:    (hB0s : ∀ i j, B 0 i j = B 0 j i) {i j : V} (hij : i ≠ j) (hB0 : 0 ≤ B 0 i j)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:282:    (fun _ i j => Xo_symm _ i j)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:283:    (fun i j => Xo_symm 1 i j) (i := 0) (j := 1) (by decide) (by norm_num [orbitPE, Xo])
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:326:  have h1 : (1 - ρ) ≠ 0 := sub_ne_zero.mpr (Ne.symm hρ1)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:426:    (fun n => rfl) (fun _ _ _ => rfl) (fun i j => Xo_symm 1 i j) (i := 0) (j := 1)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:429:    have hsym : symM pH 0 (Xo 1) = fun _ _ => 0 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:431:      fin_cases a <;> fin_cases b <;> simp [symM, clipM, preM, Xo, pH]
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:438:theorem symM_pH_zero_drive (X : Fin 2 → Fin 2 → ℝ) (hX : ∀ a b, 0 ≤ X a b) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:439:    symM pH 0 X = fun _ _ => 0 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:441:  unfold symM clipM preM
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:454:  rw [stepM_eq_mul_appliedFactor, symM_pH_zero_drive _ (Xo_nonneg (by norm_num))]; simp
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:460:    symM_pH_zero_drive _ (by rw [orbitPH_one]; intro _ _; exact le_rfl)]
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:473:      (∀ n, 0 ≤ κ n) → (∀ n, κ n ≤ appliedFactor pH (symM pH (D n) (B n)) i j) → ∀ n,
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:479:      appliedFactor pH (symM pH ((fun _ => (0 : Fin 2 → Fin 2 → ℝ)) n) (orbitPH n)) 0 1 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:483:      rw [show orbitPH 0 = Xo 1 from rfl, symM_pH_zero_drive _ (Xo_nonneg (by norm_num)),
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:487:        symM_pH_zero_drive _ (fun _ _ => le_rfl), appliedFactor_pH_zero]
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:491:        (fun a b => by unfold symM clipM; split_ifs <;> positivity) 0 1
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:493:    (fun _ _ _ => rfl) (fun i j => Xo_symm 1 i j) (i := 0) (j := 1) (by decide)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:504:        max 0 (appliedFactor pE (symM pE D Bm) i j * ((1 - pE.γ * pE.dt) * Bm i j) +
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:507:  have h := H (Xo 1) (Xo 1) (fun i j => Xo_symm 1 i j) (fun i j => Xo_symm 1 i j) (i := 0) (j := 1)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:509:  rw [edge_recurrence pE _ _ (fun i j => Xo_symm 1 i j) (fun i j => Xo_symm 1 i j) (by decide)] at h
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:510:  have hsym : symM pE (Xo 1) (Xo 1) = Xo (1 - pE.γ * pE.dt + pE.dt) := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean:512:    fin_cases a <;> fin_cases b <;> simp [symM, clipM, preM, Xo, pE] <;> norm_num
+c210c69:lean/AIEFGateCore/AIEFGateCore/HeteroStepRef.lean:50:      rw [hB i j (Ne.symm (Finset.ne_of_mem_erase hj))]
+c210c69:lean/AIEFGateCore/AIEFGateCore/K3.lean:154:  · intro h'; exact G3_src_ne_dst e (h.trans h'.symm)
+c210c69:lean/AIEFGateCore/AIEFGateCore/K3.lean:239:      · rw [h, hsc_c, hsc_o _ (fun h' => G3_src_ne_dst e (h.trans h'.symm))]
+c210c69:lean/AIEFGateCore/AIEFGateCore/K3.lean:241:      · rw [h, hsc_c, hsc_o _ (fun h' => G3_src_ne_dst e (h'.trans h.symm))]
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:13:`max(B + dt((η+μ)R − μ − γB), 0)`, symmetrisation `0.5 (x + xᵀ)`, zero diagonal, row sums, scales,
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:16:edge-vector `stepB` on the complete graph `KG V` (edges = pairs `i < j`), for symmetric `B` and
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:17:symmetric drive (`stepM_eq_stepB`); the matrix output is symmetric with zero diagonal
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:18:(`stepM_symm`, `stepM_diag`), so it is determined by its edge values.
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:20:The symmetry hypotheses are needed: `false_matrix_no_symm` refutes the statement without them.
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:23:arbitrary symmetric matrix (the engine's is `(η+μ)R − μ` with `R` symmetric). The diagonal of `B`
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:46:  exact (Finset.sum_subtype _ (by simp) f).symm
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:62:/-- Row sum of a symmetric zero-diagonal matrix = unsigned incidence action on its edge vector. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:63:theorem rowSum_eq_incAct (x : V → V → ℝ) (hs : ∀ i j, x i j = x j i) (hd : ∀ i, x i i = 0)
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:84:/-- Symmetrised proposal with zero diagonal (engine `:796-797`). -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:85:def symM (D Bm : V → V → ℝ) (i j : V) : ℝ :=
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:90:  ∑ j, symM p D Bm i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:98:the gate fires, else the symmetrised proposal. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:101:    (if i = j then 0 else symM p D Bm i j * min (scale p (rowM p D Bm i)) (scale p (rowM p D Bm j)))
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:102:  else symM p D Bm i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:105:theorem symM_symm (D Bm : V → V → ℝ) (i j : V) : symM p D Bm i j = symM p D Bm j i := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:106:  unfold symM
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:109:  · rw [if_neg h, if_neg (Ne.symm h)]; ring
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:112:theorem symM_diag (D Bm : V → V → ℝ) (i : V) : symM p D Bm i i = 0 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:113:  simp [symM]
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:115:/-- **The matrix output is symmetric.** -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:116:theorem stepM_symm (D Bm : V → V → ℝ) (i j : V) : stepM p D Bm i j = stepM p D Bm j i := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:120:  · exact absurd h1.symm h2
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:121:  · exact absurd h2.symm h1
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:122:  · rw [symM_symm p D Bm i j, min_comm]
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:123:  · exact symM_symm p D Bm i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:127:  unfold stepM; split_ifs <;> simp [symM_diag]
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:130:/-- For symmetric `B` and drive, the symmetrised matrix proposal restricted to edges is the
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:132:theorem toEdge_symM (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i) (hB : ∀ i j, Bm i j = Bm j i) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:133:    toEdge (symM p D Bm) = prop p (toEdge D) (toEdge Bm) := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:136:  simp only [toEdge, symM, if_neg hne, clipM, preM, prop, pre, hD e.1.2 e.1.1, hB e.1.2 e.1.1]
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:139:theorem rowM_eq_incAct (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:140:    (hB : ∀ i j, Bm i j = Bm j i) (i : V) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:142:  rw [rowM, rowSum_eq_incAct _ (symM_symm p D Bm) (symM_diag p D Bm), toEdge_symM p D Bm hD hB]
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:144:theorem gateOnM_iff (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:145:    (hB : ∀ i j, Bm i j = Bm j i) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:150:/-- **(P2) Matrix form = edge-vector form.** For symmetric `B` and symmetric drive `D`, the engine's
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:152:with edge-vector inputs `toEdge D`, `toEdge B`. With `stepM_symm` and `stepM_diag` this determines
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:155:theorem stepM_eq_stepB (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:156:    (hB : ∀ i j, Bm i j = Bm j i) (e : CE V) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:159:  have hx : symM p D Bm e.1.1 e.1.2 = prop p (toEdge D) (toEdge Bm) e :=
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:160:    congrFun (toEdge_symM p D Bm hD hB) e
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:175:/-- A non-symmetric `B` on two nodes: `B₀₁ = 1`, `B₁₀ = 0`. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:178:/-- **The symmetry hypotheses of `stepM_eq_stepB` are needed.** For the non-symmetric `Bns` (zero
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:181:theorem false_matrix_no_symm : ¬ ∀ (D Bm : Fin 2 → Fin 2 → ℝ) (e : CE (Fin 2)),
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:185:  have hsym : ∀ i j : Fin 2, symM pT 0 Bns i j = if i = j then 0 else 9 / 20 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:186:    intro i j; fin_cases i <;> fin_cases j <;> simp [symM, clipM, preM, Bns, pT] <;> norm_num
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean:57:          W i i * Real.sin (x d i - x 0 i) := he.symm
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean:62:        rw [hW.2 i j (Ne.symm (Finset.mem_erase.mp hj).1)]
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean:107:      exact (hc i).symm
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean:112:fixed. No symmetry, positivity or zero diagonal is needed for this identity. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean:134:/-- Symmetric three-node test matrix with edge weights 1, 2, 3. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/PersistenceWitness.lean:29:edges tied, so this is the symmetric (`+vRay 2`, `t > 0`) side only; the `-vRay 2` side leaves the
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:21:* N1: `reported_symm`, `reported_offdiag` and the asymmetric, node-dependent probe
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:30:* N5: the asymmetric probe starts from `C0 = 0`, like the engine (`coherence_acc` is
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:35:mean(omega) tau`, EMA `alpha C + (1 - alpha) z`, `abs`, symmetrisation `0.5 (R + R^T)`, zero
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:41:(`np.maximum`, symmetrisation of `B`) and `shuffle_driver`.
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:232:/-- (N1) The reported coherence is symmetric (engine `0.5 * (R + R.T)`), although `C` need not
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:234:theorem reported_symm (C : V → V → ℂ) (i j : V) : reported C i j = reported C j i := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:237:  · rw [reported_offdiag C h, reported_offdiag C (Ne.symm h), add_comm]
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:242:theorem sourceDrive_symm (eta mu : ℝ) (C : V → V → ℂ) (i j : V) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:244:  simp only [sourceDrive, reported_symm C i j]
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:264:/-- The phase drive satisfies the symmetry hypothesis of `main`'s `stepM_eq_stepB`: the matrix
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:268:    (omega : V → ℝ) (tau : ℝ) (n : ℕ) (B : V → V → ℝ) (hB : ∀ i j, B i j = B j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:276:  AIEFGate.MatrixForm.stepM_eq_stepB p _ B (sourceDrive_symm _ _ _) hB e
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:341:/-- (N2) Asymmetric-`ω` value of the coherence input: `ω = (1, 0)`, `τ = π`, no increments, read
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:466:/-! (N1, N5) Asymmetric, node-dependent probe with the engine's zero initial coherence.
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:493:/-- The two directed magnitudes differ on the asymmetric probe: `√5/4` against `3/4`. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:517:    calc (5 : ℝ) = Real.sqrt 5 ^ 2 := (Real.sq_sqrt (by norm_num)).symm
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:521:/-- (N1) The reported value is the symmetrised average `(3 + √5)/8`, strictly between the two
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseIncrement.lean:145:/-- (N2) Asymmetric-`ω` value probe of the static offset `(ω_i + ω_j)/2 · τ`: `D = 1`, `x0 = 0`, no
+c210c69:lean/AIEFGateCore/AIEFGateCore/Pinned/ControllerFiberProjector.lean:116:/-- Entrywise symmetry of `PPar`. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/Pinned/ControllerFiberProjector.lean:117:theorem PPar_symmetric (i j : Fin 3) : PPar i j = PPar j i :=
+c210c69:lean/AIEFGateCore/AIEFGateCore/Pinned/ControllerFiberProjector.lean:120:/-- Entrywise symmetry of `PPerp`. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/Pinned/ControllerFiberProjector.lean:121:theorem PPerp_symmetric (i j : Fin 3) : PPerp i j = PPerp j i := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/Pinned/ControllerFiberProjector.lean:194:            (PPar_selfAdjoint (PPar *ᵥ x) y).symm
+c210c69:lean/AIEFGateCore/AIEFGateCore/QueueComposition.lean:116:  exact Real.Angle.pi_ne_zero (by simpa using h.symm)
+c210c69:lean/AIEFGateCore/AIEFGateCore/ReachableQueue.lean:142:  exact Real.Angle.pi_ne_zero (by simpa using h.symm)
+c210c69:lean/AIEFGateCore/AIEFGateCore/ReachableQueue.lean:160:  exact Real.Angle.pi_ne_zero (by simpa using h.symm)
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:21:`stepM` weight state after time 0 is structural (non-negative, symmetric, zero diagonal; needs only
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:32:only to show each ingredient (clip, symmetrise, zero diagonal, gate) is needed.
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:56:/-- Deliberately omit symmetrisation. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:65:def noGate (p : Params) (D B : Weights V) : Weights V := symM p D B
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:78:No restriction, invariant, symmetry or future-tail premise is imposed on F/U. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:102:No structural/feasibility/symmetry premise on D or B, no gamma/dt stability guard. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:109:    exact Capacity.gateM_nonneg p (Capacity.symM_nonneg p D B) hc he i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:110:  · exact stepM_symm p D B
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:242:private theorem wide_sym_zero (B : Weights (Fin 2)) : symM pWide (X 0) B = X 0 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:244:  fin_cases i <;> fin_cases j <;> simp [symM, clipM, wide_pre, Capacity.Xo]
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:246:private theorem wide_sym_one (B : Weights (Fin 2)) : symM pWide (X 1) B = X 1 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:248:  fin_cases i <;> fin_cases j <;> simp [symM, clipM, wide_pre, Capacity.Xo]
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:345:theorem noSym_asymmetric :
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:357:  norm_num [Counterfactual.noGate, Capacity.rowS, symM, clipM, preM,
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:364:row 3 to `cap · 3 / (3 + ε) = 3/4` (a gate-bypass `weightUpdate := symM` gives 3).
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:376:private theorem tight_sym_three (B : Weights (Fin 2)) : symM pTight (X 3) B = X 3 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:378:  fin_cases i <;> fin_cases j <;> simp [symM, clipM, tight_pre, Capacity.Xo]
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:473:#print axioms AIEFGate.TrajectorySafety.noSym_asymmetric
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:18:`EngineGate`, `symM`, `rowM`, `stepM`, `Capacity.appliedFactor`) and written afresh; the source file
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:19:was used as a statement list only. The source's own `weightStep c ε h B u` is, for symmetric `B`,
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:22:`symM_eq_source_proposal`;
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:33:  needs no hypothesis on `B 0` at all (one step already gives a symmetric, nonnegative,
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:36:* new (not in the source): `trajectory_symmetric`, `trajectory_zero_diag` (the source never proves
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:38:  stays symmetric, it assumes it), `Good` and `good_step`, the exact ON-threshold `onGap_iff`
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:41:Content (hypotheses stated in each theorem; `B`, `D` symmetric, `B ≥ 0` where noted):
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:46:* `Good`, `good_step`, `trajectory_symmetric`, `trajectory_zero_diag`, `trajectory_nonneg`,
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:69:Negations and non-vacuity: `false_rowM_upper_no_hh1`, `false_recurrence_no_symm`,
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:71:`false_factor_lower_no_drivebounds`, `false_trajectory_symmetric_no_start`,
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:125:/-- On symmetric `B`, `D` the symmetrised proposal is the clipped proposal off the diagonal. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:126:theorem symM_eq_clip (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:127:    (hB : ∀ i j, Bm i j = Bm j i) {i j : V} (hij : i ≠ j) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:128:    symM p D Bm i j = max 0 ((1 - p.γ * p.dt) * Bm i j + p.dt * D i j) := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:131:  unfold symM
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:139:theorem symM_eq_source_proposal (hγ : p.γ ≠ 0) (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:140:    (hB : ∀ i j, Bm i j = Bm j i) {i j : V} (hij : i ≠ j) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:141:    symM p D Bm i j =
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:143:  rw [symM_eq_clip p D Bm hD hB hij]
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:148:theorem symM_entry_upper (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:149:    (hB : ∀ i j, Bm i j = Bm j i) (hdt : 0 ≤ p.dt) (hh1 : p.γ * p.dt ≤ 1)
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:151:    symM p D Bm i j ≤ (1 - p.γ * p.dt) * Bm i j + p.dt * pdrive D i j := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:155:    simp only [symM, pdrive, if_true, mul_zero, add_zero]
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:157:  · rw [symM_eq_clip p D Bm hD hB hij]
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:162:/-- **Lemma 1, upper sandwich of the proposal row sum.** For symmetric `B ≥ 0` and symmetric `D`,
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:164:theorem rowM_le_upper (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:165:    (hB : ∀ i j, Bm i j = Bm j i) (hdt : 0 ≤ p.dt) (hh1 : p.γ * p.dt ≤ 1)
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:169:  calc ∑ j, symM p D Bm i j ≤ ∑ j, ((1 - p.γ * p.dt) * Bm i j + p.dt * pdrive D i j) :=
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:170:        Finset.sum_le_sum fun j _ => symM_entry_upper p D Bm hD hB hdt hh1 hB0 i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:176:theorem rowM_le_envelope (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:177:    (hB : ∀ i j, Bm i j = Bm j i) (hdt : 0 ≤ p.dt) (hh1 : p.γ * p.dt ≤ 1)
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:198:    stepM p D Bm i j = symM p D Bm i j * appliedFactor p (symM p D Bm) i j := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:200:  exact gateM_eq_mul_appliedFactor p _ (symM_diag p D Bm) i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:202:/-- **Scalar recurrence of one edge** (`i ≠ j`, symmetric `B`, `D`):
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:204:theorem stepM_scalar_recurrence (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:205:    (hB : ∀ i j, Bm i j = Bm j i) {i j : V} (hij : i ≠ j) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:207:      appliedFactor p (symM p D Bm) i j *
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:209:  rw [stepM_eq_mul_appliedFactor, symM_eq_clip p D Bm hD hB hij, mul_comm]
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:258:/-- **Gate-factor floor from drive bounds.** For feasible symmetric `B ≥ 0`, symmetric `D` and
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:263:    (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i) (hB : ∀ i j, Bm i j = Bm j i)
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:266:    edgeFloor p Si Sj ≤ appliedFactor p (symM p D Bm) i j :=
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:267:  appliedFactor_lower p hp (symM_nonneg p D Bm) i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:273:/-- The regular states of the engine matrix: nonnegative, symmetric, zero diagonal, row sums `≤
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:280:  ⟨stepM_nonneg p hp D Bm, stepM_symm p D Bm, stepM_diag p D Bm, stepM_row_le_cap p hp D Bm⟩
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:284:/-- **B stays symmetric.** If `B 0` is symmetric, every `B n` is (`B (n+1)` is symmetric
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:286:theorem trajectory_symmetric (hrec : ∀ n, B (n + 1) = stepM p (D n) (B n))
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:287:    (hB0 : ∀ i j, B 0 i j = B 0 j i) : ∀ n i j, B n i j = B n j i := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:291:  | succ n => intro i j; rw [hrec n]; exact stepM_symm p _ _ i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:336:    (fun n => appliedFactor p (symM p (D (T + n)) (B (T + n))) i j) (p.γ * p.dt) (p.dt * U) Bc
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:339:  · exact appliedFactor_nonneg p hp (symM_nonneg p _ _) i j
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:360:    (fun n => appliedFactor p (symM p (D (T + n)) (B (T + n))) i j) (p.γ * p.dt)
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:521:    simp [rowM, symM, clipM, preM, Fin.sum_univ_two, Xo, pH]
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:525:/-- A non-symmetric `B` with row sums `≤ cap`. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:526:theorem symM_pE_Xn : symM pE (Xo 0) Xn = fun i j => if i = j then 0 else 99985 / 2000000 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:528:  fin_cases i <;> fin_cases j <;> simp [symM, clipM, preM, Xo, Xn, pE] <;> norm_num
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:530:theorem not_gateOn_symM_Xn : ¬ GateOnX pE (symM pE (Xo 0) Xn) := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:531:  rw [gateOnX_iff pE engineGate_pE, symM_pE_Xn]
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:535:/-- The symmetry of `B` is needed for the scalar recurrence. -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:536:theorem false_recurrence_no_symm :
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:538:      appliedFactor pE (symM pE (Xo 0) Xn) 0 1 *
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:541:  have hf : appliedFactor pE (symM pE (Xo 0) Xn) 0 1 = 1 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:542:    unfold appliedFactor; rw [if_neg not_gateOn_symM_Xn]
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:543:  have hs : stepM pE (Xo 0) Xn = symM pE (Xo 0) Xn := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:546:      rw [symM_pE_Xn]; fin_cases i <;> simp [rowS, Fin.sum_univ_two] <;> norm_num [pE])
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:547:  rw [hs, hf, symM_pE_Xn] at h
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:578:    ¬ edgeFloor pE 0 0 ≤ appliedFactor pE (symM pE (Xo 100) (fun _ _ => (0 : ℝ))) 0 1 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:580:  have hs : symM pE (Xo 100) (fun _ _ => (0 : ℝ)) = Xo 1 := witness_stepM_active.1
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:593:/-- Without the hypothesis on `B 0` the orbit need not be symmetric (`n = 0`). -/
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:594:theorem false_trajectory_symmetric_no_start :
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:632:symmetric
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:637:    (by norm_num [pE]) (by norm_num [pE]) (fun n => rfl) (fun n i j => Xo_symm _ i j) 0 1
+c210c69:lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean:648:    (by norm_num [pE]) (by norm_num [pE]) (fun n => rfl) (fun n i j => Xo_symm _ i j) 0 1
+c210c69:lean/AIEFProofs/AIEFProofs/ControllerFiberProjector.lean:116:/-- Entrywise symmetry of `PPar`. -/
+c210c69:lean/AIEFProofs/AIEFProofs/ControllerFiberProjector.lean:117:theorem PPar_symmetric (i j : Fin 3) : PPar i j = PPar j i :=
+c210c69:lean/AIEFProofs/AIEFProofs/ControllerFiberProjector.lean:120:/-- Entrywise symmetry of `PPerp`. -/
+c210c69:lean/AIEFProofs/AIEFProofs/ControllerFiberProjector.lean:121:theorem PPerp_symmetric (i j : Fin 3) : PPerp i j = PPerp j i := by
+c210c69:lean/AIEFProofs/AIEFProofs/ControllerFiberProjector.lean:194:            (PPar_selfAdjoint (PPar *ᵥ x) y).symm
+
+$ git grep -nEi '(def|theorem) [^ ]*([Aa]sym|reported|sourceDrive|[Ww]eights|Uniform|matrix_)' c210c69 -- 'lean/AIEFGateCore/*.lean'
+c210c69:lean/AIEFGateCore/AIEFGateCore/Capacity.lean:319:theorem convex_weights_iff :
+c210c69:lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean:109:theorem reported_nonneg (C : V → V → ℂ) (i j : V) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean:117:theorem reported_step_bounds (alpha : ℝ) (C : V → V → ℂ) (d : ℕ)
+c210c69:lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean:147:theorem reported_step_signed (alpha : ℝ) (C : V → V → ℂ) (d : ℕ)
+c210c69:lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean:158:theorem reported_step_abs_state_bound (alpha : ℝ) (C : V → V → ℂ) (d : ℕ)
+c210c69:lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean:412:theorem probe_asym_state : RvalA (1/2) 0 = 1/2 ∧ RvalA (1/2) 1 = 1/4 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/FrequencyLock.lean:155:theorem reported_of_pairLock
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateMap.lean:317:theorem stepB_sub_eq_smul_of_uniform_on (drive B h : E → ℝ) (t s : ℝ) (ctrl : E → V)
+c210c69:lean/AIEFGateCore/AIEFGateCore/GateMap.lean:335:theorem stepB_sub_eq_smul_of_uniform (drive B h : E → ℝ) (t s : ℝ) (ctrl : E → V)
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean:181:theorem false_matrix_no_symm : ¬ ∀ (D Bm : Fin 2 → Fin 2 → ℝ) (e : CE (Fin 2)),
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean:42:def Uniform (n : ℕ) (W : Fin n → Fin n → ℝ) (b : ℝ) : Prop :=
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean:47:theorem matrix_to_scalar (n d : ℕ) (dt omega b : ℝ)
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean:94:theorem matrix_circle_bridge (n d k : ℕ) (dt omega : ℝ)
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean:113:theorem matrix_head_direction (n d : ℕ) (dt omega Omega theta : ℝ)
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean:148:theorem probeW_nonuniform : probeW 0 1 ≠ probeW 0 2 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean:152:theorem nonuniform_counterexample :
+c210c69:lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean:234:theorem false_scalar_no_uniform :
+c210c69:lean/AIEFGateCore/AIEFGateCore/Persistence.lean:43:def UniformBranch (drive B h : E → ℝ) (t s : ℝ) (ctrl : E → V) : Prop :=
+c210c69:lean/AIEFGateCore/AIEFGateCore/Persistence.lean:52:theorem stepB_add_smul_of_uniformBranch (drive B h : E → ℝ) (t s : ℝ) (ctrl : E → V)
+c210c69:lean/AIEFGateCore/AIEFGateCore/PersistenceWitness.lean:160:theorem uniformBranch_cst (b a : ℝ) (hb : Inv b) (ha0 : 0 ≤ a) (ha1 : a ≤ 1 / 10) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:77:def reported (C : V → V → ℂ) (i j : V) : ℝ :=
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:81:def sourceDrive (eta mu : ℝ) (C : V → V → ℂ) (i j : V) : ℝ :=
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:161:theorem reported_bounds (C : V → V → ℂ) (hC : ∀ i j, ‖C i j‖ ≤ 1) (i j : V) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:224:theorem reported_diag (C : V → V → ℂ) (i : V) : reported C i i = 0 := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:228:theorem reported_offdiag (C : V → V → ℂ) {i j : V} (h : i ≠ j) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:234:theorem reported_symm (C : V → V → ℂ) (i j : V) : reported C i j = reported C j i := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:239:theorem sourceDrive_diag (eta mu : ℝ) (C : V → V → ℂ) (i : V) : sourceDrive eta mu C i i = -mu := by
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:242:theorem sourceDrive_symm (eta mu : ℝ) (C : V → V → ℂ) (i j : V) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:344:theorem probe_coherence_input_asym_omega :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:355:theorem probe_reported_second :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:475:private theorem asym_input_zero (i j : Fin 2) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:479:private theorem asym_input_one (i j : Fin 2) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:484:theorem probe_asym_coherence_values (j : Fin 2) :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:494:theorem probe_asym_directed_magnitudes :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:510:theorem probe_asym_directed_ne :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:525:theorem probe_asym_reported :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:532:theorem probe_asym_reported_swapped :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:539:theorem probe_asym_drive :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean:546:theorem probe_asym_reported_diag :
+c210c69:lean/AIEFGateCore/AIEFGateCore/PhaseIncrement.lean:150:theorem probe_input_asym_omega_value :
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:91:def weightsTrace (p : ℕ → Params) (F : ℕ → S → Weights V → Weights V)
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:95:theorem weightsTrace_succ (p : ℕ → Params) (F : ℕ → S → Weights V → Weights V)
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:229:def asymDrive : Weights (Fin 2) := fun i j => if i = 0 ∧ j = 1 then 2 else 0
+c210c69:lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean:345:theorem noSym_asymmetric :

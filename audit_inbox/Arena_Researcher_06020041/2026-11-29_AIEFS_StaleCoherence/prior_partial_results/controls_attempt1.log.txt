@@ -1,0 +1,17 @@
+ℹ [2226/2228] Replayed AIEFGateCore.A1ComposedStep
+info: AIEFGateCore/A1ComposedStep.lean:136:0: 'AIEFGate.A1ComposedStep.all_weights_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:137:0: 'AIEFGate.A1ComposedStep.all_phase_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:138:0: 'AIEFGate.A1ComposedStep.all_coherence_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1ComposedStep.lean:139:0: 'AIEFGate.A1ComposedStep.all_drive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2227/2228] Built AIEFGateCore.A1MutantControlProducer (132s)
+⚠ [2228/2228] Built AIEFGateCore.A1MutationControls (134s)
+warning: AIEFGateCore/A1MutationControls.lean:20:0: automatically included section variable(s) unused in theorem `AIEFGate.A1MutationControls.S02_survives`:
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: AIEFGateCore/A1MutationControls.lean:35:0: 'AIEFGate.A1MutationControls.S01_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1MutationControls.lean:36:0: 'AIEFGate.A1MutationControls.S02_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1MutationControls.lean:37:0: 'AIEFGate.A1MutationControls.false_arbitrary_feedback_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2228 jobs).

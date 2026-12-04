@@ -1,0 +1,169 @@
+$ git --version
+git version 2.39.5
+
+$ git rev-parse c210c69 e87718a
+c210c69d1fce6cde5f7791120ced4f78cc5d5215
+e87718abca88641bc96a5d714d96b181778f3c19
+
+$ git show c210c69:aief_experiment_engine_v1.py | sha256sum
+ca4593fda86a1b0a3d450d68b5ce4bddd08583fdb93deaf17db20dd6b1acdede  -
+
+$ git show c210c69:aief_experiment_engine_v1.py | wc -l
+2819
+
+$ git show c210c69:lean/AIEFGateCore/lean-toolchain
+leanprover/lean4:v4.33.1
+
+$ git show c210c69:lean/AIEFProofs/lean-toolchain
+leanprover/lean4:v4.33.1
+
+$ git show c210c69:lean/AIEFGateCore/lake-manifest.json | head -12
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/mathlib4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "name": "mathlib",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v4.33.1",
+   "inherited": false,
+
+$ git show c210c69:lean/AIEFProofs/lake-manifest.json | head -12
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/mathlib4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "name": "mathlib",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v4.33.1",
+   "inherited": false,
+
+$ git grep -nE '\.T\b|transpose|symmetr|triu|tril|conj|edges\]|\.validate\(|validate_B_matrix|def (simulate|initialize|advance|compute_R)|seed:' c210c69 -- aief_experiment_engine_v1.py
+c210c69:aief_experiment_engine_v1.py:373:        _EDGES_CACHE[N] = np.triu_indices(N, k=1)
+c210c69:aief_experiment_engine_v1.py:387:def validate_B_matrix(B: np.ndarray, N: int, eps: float = FROZEN_ZERO_TOL) -> None:
+c210c69:aief_experiment_engine_v1.py:388:    """Validate B matrix: symmetric, nonnegative, zero diagonal."""
+c210c69:aief_experiment_engine_v1.py:392:    if not np.allclose(B, B.T, rtol=0.0, atol=eps):
+c210c69:aief_experiment_engine_v1.py:393:        raise ValueError("B is not symmetric")
+c210c69:aief_experiment_engine_v1.py:461:def make_seed_sequence(seed: int, child_index: int) -> int:
+c210c69:aief_experiment_engine_v1.py:472:def make_prefix_rng(seed: int) -> np.random.Generator:
+c210c69:aief_experiment_engine_v1.py:490:def make_branch_rngs(seed: int, branch_order: tuple[str, ...]) -> dict[str, np.random.Generator]:
+c210c69:aief_experiment_engine_v1.py:620:        - B matrix is symmetric, zero-diagonal, non-negative
+c210c69:aief_experiment_engine_v1.py:668:        # Check B symmetry
+c210c69:aief_experiment_engine_v1.py:670:        if not np.allclose(self.B, self.B.T, rtol=0.0, atol=FROZEN_ZERO_TOL):
+c210c69:aief_experiment_engine_v1.py:671:            raise RuntimeError("B matrix is not symmetric")
+c210c69:aief_experiment_engine_v1.py:686:def initialize_state(
+c210c69:aief_experiment_engine_v1.py:687:    seed: int,
+c210c69:aief_experiment_engine_v1.py:702:    # Initialize B: small random symmetric matrix
+c210c69:aief_experiment_engine_v1.py:704:    B = 0.5 * (B + B.T)
+c210c69:aief_experiment_engine_v1.py:721:def compute_R(
+c210c69:aief_experiment_engine_v1.py:747:    # Compute magnitude and symmetrize
+c210c69:aief_experiment_engine_v1.py:749:    result = 0.5 * (result + result.T)
+c210c69:aief_experiment_engine_v1.py:755:def advance_state(
+c210c69:aief_experiment_engine_v1.py:783:        values = R_physical[edges].copy()
+c210c69:aief_experiment_engine_v1.py:786:        R_driver[edges] = values
+c210c69:aief_experiment_engine_v1.py:796:    B_unprojected = 0.5 * (B_unprojected + B_unprojected.T)
+c210c69:aief_experiment_engine_v1.py:859:def simulate_prefix(
+c210c69:aief_experiment_engine_v1.py:860:    seed: int,
+c210c69:aief_experiment_engine_v1.py:900:            state.validate(config, step)
+c210c69:aief_experiment_engine_v1.py:948:    # Ensure symmetry
+c210c69:aief_experiment_engine_v1.py:949:    state.B = 0.5 * (state.B + state.B.T)
+c210c69:aief_experiment_engine_v1.py:953:def simulate_future(
+c210c69:aief_experiment_engine_v1.py:1084:            state.validate(config, step)
+c210c69:aief_experiment_engine_v1.py:1147:            density = float(np.count_nonzero(state.B[edges] > config.B_c) / len(edges[0]))
+c210c69:aief_experiment_engine_v1.py:1151:            B_vec = state.B[edges]
+c210c69:aief_experiment_engine_v1.py:1152:            B_ref_vec = B_reference[edges]
+c210c69:aief_experiment_engine_v1.py:1192:    final_weights = state.B[edges]
+c210c69:aief_experiment_engine_v1.py:1196:    split_selected = prefix["selected_at_split"][edges].astype(bool)
+c210c69:aief_experiment_engine_v1.py:1199:    p_late_edges_ema = P_ema["late"][edges]
+c210c69:aief_experiment_engine_v1.py:1212:    p_late_edges_fixed = P_fixed["late"][edges]
+c210c69:aief_experiment_engine_v1.py:1265:        "P_mean_full": float(np.mean(P_ema["full"][edges])),
+c210c69:aief_experiment_engine_v1.py:1266:        "P_mean_immediate": float(np.mean(P_ema["immediate"][edges])),
+c210c69:aief_experiment_engine_v1.py:1267:        "P_mean_recovery": float(np.mean(P_ema["recovery"][edges])),
+c210c69:aief_experiment_engine_v1.py:1268:        "P_mean_late": float(np.mean(P_ema["late"][edges])),
+c210c69:aief_experiment_engine_v1.py:1271:        "P_mean_full_fixed_physical": float(np.mean(P_fixed["full"][edges])),
+c210c69:aief_experiment_engine_v1.py:1272:        "P_mean_immediate_fixed_physical": float(np.mean(P_fixed["immediate"][edges])),
+c210c69:aief_experiment_engine_v1.py:1273:        "P_mean_recovery_fixed_physical": float(np.mean(P_fixed["recovery"][edges])),
+c210c69:aief_experiment_engine_v1.py:1274:        "P_mean_late_fixed_physical": float(np.mean(P_fixed["late"][edges])),
+c210c69:aief_experiment_engine_v1.py:1277:        "P_mean_full_normalized_EMA": float(np.mean(P_ema["full"][edges])),
+c210c69:aief_experiment_engine_v1.py:1278:        "P_mean_immediate_normalized_EMA": float(np.mean(P_ema["immediate"][edges])),
+c210c69:aief_experiment_engine_v1.py:1279:        "P_mean_recovery_normalized_EMA": float(np.mean(P_ema["recovery"][edges])),
+c210c69:aief_experiment_engine_v1.py:1280:        "P_mean_late_normalized_EMA": float(np.mean(P_ema["late"][edges])),
+c210c69:aief_experiment_engine_v1.py:1302:        "Corr_Rpast_Pfull": safe_corr(prefix["R_physical_past"][edges], P_ema["full"][edges]),
+c210c69:aief_experiment_engine_v1.py:1303:        "Corr_Rpast_Plate": safe_corr(prefix["R_physical_past"][edges], P_ema["late"][edges]),
+c210c69:aief_experiment_engine_v1.py:1304:        "Corr_Rpast_Pfull_fixed_physical": safe_corr(prefix["R_physical_past"][edges], P_fixed["full"][edges]),
+c210c69:aief_experiment_engine_v1.py:1305:        "Corr_Rpast_Plate_fixed_physical": safe_corr(prefix["R_physical_past"][edges], P_fixed["late"][edges]),
+c210c69:aief_experiment_engine_v1.py:1306:        "Corr_Rpast_Pfull_normalized_EMA": safe_corr(prefix["R_physical_past"][edges], P_ema["full"][edges]),
+c210c69:aief_experiment_engine_v1.py:1307:        "Corr_Rpast_Plate_normalized_EMA": safe_corr(prefix["R_physical_past"][edges], P_ema["late"][edges]),
+c210c69:aief_experiment_engine_v1.py:1353:    x = np.asarray(reference[edges], dtype=float)
+c210c69:aief_experiment_engine_v1.py:1354:    y = np.asarray(current[edges], dtype=float)
+c210c69:aief_experiment_engine_v1.py:1373:    x = reference[edges] > threshold
+c210c69:aief_experiment_engine_v1.py:1374:    y = current[edges] > threshold
+c210c69:aief_experiment_engine_v1.py:1805:        config.validate()
+c210c69:aief_experiment_engine_v1.py:1816:        protocol.validate(config)
+c210c69:aief_experiment_engine_v1.py:2705:    seed: int,
+c210c69:aief_experiment_engine_v1.py:2721:    config.validate()
+c210c69:aief_experiment_engine_v1.py:2722:    protocol.validate(config)
+c210c69:aief_experiment_engine_v1.py:2809:    config.validate()
+c210c69:aief_experiment_engine_v1.py:2811:    protocol.validate(config)
+
+$ git ls-tree -r --name-only c210c69 lean/AIEFGateCore lean/AIEFProofs lean/AIEFFreezeCore | grep -E '\.lean$|lean-toolchain$'
+lean/AIEFFreezeCore/AIEFFreezeCore.lean
+lean/AIEFFreezeCore/AIEFFreezeCore/FreezeCore.lean
+lean/AIEFFreezeCore/lean-toolchain
+lean/AIEFGateCore/AIEFGateCore.lean
+lean/AIEFGateCore/AIEFGateCore/Bridge.lean
+lean/AIEFGateCore/AIEFGateCore/Capacity.lean
+lean/AIEFGateCore/AIEFGateCore/CausalEMATracking.lean
+lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean
+lean/AIEFGateCore/AIEFGateCore/CommonRootSimple.lean
+lean/AIEFGateCore/AIEFGateCore/DelayRoots.lean
+lean/AIEFGateCore/AIEFGateCore/EMAFiniteSum.lean
+lean/AIEFGateCore/AIEFGateCore/EmaNearUnit.lean
+lean/AIEFGateCore/AIEFGateCore/EmaWrapInvariant.lean
+lean/AIEFGateCore/AIEFGateCore/EngineRedTeam.lean
+lean/AIEFGateCore/AIEFGateCore/EngineStepRef.lean
+lean/AIEFGateCore/AIEFGateCore/EngineWitness.lean
+lean/AIEFGateCore/AIEFGateCore/Freeze.lean
+lean/AIEFGateCore/AIEFGateCore/FrequencyLock.lean
+lean/AIEFGateCore/AIEFGateCore/GateContraction.lean
+lean/AIEFGateCore/AIEFGateCore/GateMap.lean
+lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean
+lean/AIEFGateCore/AIEFGateCore/HeteroGuard.lean
+lean/AIEFGateCore/AIEFGateCore/HeteroStepRef.lean
+lean/AIEFGateCore/AIEFGateCore/HistoryBuffer.lean
+lean/AIEFGateCore/AIEFGateCore/K3.lean
+lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean
+lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean
+lean/AIEFGateCore/AIEFGateCore/Persistence.lean
+lean/AIEFGateCore/AIEFGateCore/PersistenceWitness.lean
+lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean
+lean/AIEFGateCore/AIEFGateCore/PhaseIncrement.lean
+lean/AIEFGateCore/AIEFGateCore/Pinned/CompleteGraphIncidence.lean
+lean/AIEFGateCore/AIEFGateCore/Pinned/ControllerFiber.lean
+lean/AIEFGateCore/AIEFGateCore/Pinned/ControllerFiberProjector.lean
+lean/AIEFGateCore/AIEFGateCore/Pinned/ControllerFiberQuotient.lean
+lean/AIEFGateCore/AIEFGateCore/QueueComposition.lean
+lean/AIEFGateCore/AIEFGateCore/ReachableQueue.lean
+lean/AIEFGateCore/AIEFGateCore/RedTeam.lean
+lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean
+lean/AIEFGateCore/AIEFGateCore/TransientBridge.lean
+lean/AIEFGateCore/AIEFGateCore/TransientParameter.lean
+lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean
+lean/AIEFGateCore/AIEFGateCore/WindowMax.lean
+lean/AIEFGateCore/AIEFGateCore/WrapBridge.lean
+lean/AIEFGateCore/lean-toolchain
+lean/AIEFProofs/AIEFProofs.lean
+lean/AIEFProofs/AIEFProofs/Basic.lean
+lean/AIEFProofs/AIEFProofs/CompleteGraphIncidence.lean
+lean/AIEFProofs/AIEFProofs/ControllerFiber.lean
+lean/AIEFProofs/AIEFProofs/ControllerFiberProjector.lean
+lean/AIEFProofs/AIEFProofs/ControllerFiberQuotient.lean
+lean/AIEFProofs/AIEFProofs/Smoke.lean
+lean/AIEFProofs/lean-toolchain

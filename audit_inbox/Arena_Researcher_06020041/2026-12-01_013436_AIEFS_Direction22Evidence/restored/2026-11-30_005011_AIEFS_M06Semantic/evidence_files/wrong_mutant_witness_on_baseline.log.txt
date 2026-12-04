@@ -1,0 +1,19 @@
+✖ [2228/2228] Building AIEFGateCore.A1M06ActualWitness (135s)
+trace: .> LEAN_PATH=<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Cli/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/batteries/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Qq/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/aesop/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/proofwidgets/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/importGraph/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/plausible/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/mathlib/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean <elan>/toolchains/leanprover--lean4---v4.33.1/bin/lean <disposable-checkout>/lean/AIEFGateCore/AIEFGateCore/A1M06ActualWitness.lean -o <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1M06ActualWitness.olean -i <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1M06ActualWitness.ilean -c <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1M06ActualWitness.c --setup <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1M06ActualWitness.setup.json --json
+error: AIEFGateCore/A1M06ActualWitness.lean:8:78: unsolved goals
+i j : Fin 3
+⊢ ¬i = j →
+    25⁻¹ + 3 / 100 = 0 ∨
+      ‖coherenceNext cfg
+              { theta := theta, history := ![delayed, theta], coherence := fun x x_1 ↦ 0, weights := initialB } i j‖ +
+          ‖coherenceNext cfg
+              { theta := theta, history := ![delayed, theta], coherence := fun x x_1 ↦ 0, weights := initialB } j i‖ =
+        0
+info: AIEFGateCore/A1M06ActualWitness.lean:28:0: 'AIEFGate.A1M06ActualWitness.stale_drive' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M06ActualWitness.lean:29:0: 'AIEFGate.A1M06ActualWitness.stale_gate_off' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M06ActualWitness.lean:30:0: 'AIEFGate.A1M06ActualWitness.actual_mutant_edge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M06ActualWitness.lean:31:0: 'AIEFGate.A1M06ActualWitness.differs_from_baseline' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A1M06ActualWitness
+error: build failed

@@ -1,0 +1,48 @@
+✔ [2227/2229] Built AIEFGateCore.A1M06Fixture (193s)
+⚠ [2228/2229] Built AIEFGateCore.A1InputQueue (193s)
+warning: AIEFGateCore/A1InputQueue.lean:16:0: automatically included section variable(s) unused in theorem `AIEFGate.A1InputQueue.actual_input`:
+  [Fintype V]
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AIEFGateCore/A1InputQueue.lean:16:0: `actual_input` does not use the following hypothesis in its type:
+  • [Fintype V] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+info: AIEFGateCore/A1InputQueue.lean:53:0: 'AIEFGate.A1InputQueue.actual_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:54:0: 'AIEFGate.A1InputQueue.actual_coherence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:55:0: 'AIEFGate.A1InputQueue.queue_is_history_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1InputQueue.lean:56:0: 'AIEFGate.A1InputQueue.queue_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2229/2229] Building AIEFGateCore.A1M12ActualWitness (139s)
+trace: .> LEAN_PATH=<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Cli/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/batteries/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Qq/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/aesop/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/proofwidgets/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/importGraph/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/plausible/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/mathlib/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean <elan>/toolchains/leanprover--lean4---v4.33.1/bin/lean <disposable-checkout>/lean/AIEFGateCore/AIEFGateCore/A1M12ActualWitness.lean -o <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1M12ActualWitness.olean -i <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1M12ActualWitness.ilean -c <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1M12ActualWitness.c --setup <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1M12ActualWitness.setup.json --json
+warning: AIEFGateCore/A1M12ActualWitness.lean:11:50: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coherenceNext, coherenceStep, state, cfg, input_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: AIEFGateCore/A1M12ActualWitness.lean:19:76: unsolved goals
+case «2»
+⊢ 1 / 20 ≤
+    1 -
+      3 / 2 *
+        (59951 / 200000 +
+          if ⟨2, ⋯⟩ = 2 then 0
+          else
+            (max (if ⟨2, ⋯⟩ = 2 then -(3 / 10000) else -(1 / 10000)) 0 +
+                max (if 2 = ⟨2, ⋯⟩ then -(3 / 10000) else -(1 / 10000)) 0) /
+              2)
+info: AIEFGateCore/A1M12ActualWitness.lean:36:0: 'AIEFGate.A1M12ActualWitness.probe_coherence_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M12ActualWitness.lean:37:0: 'AIEFGate.A1M12ActualWitness.weak_drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M12ActualWitness.lean:38:0: 'AIEFGate.A1M12ActualWitness.weak_gate_off' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M12ActualWitness.lean:39:0: 'AIEFGate.A1M12ActualWitness.actual_mutant_edge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: AIEFGateCore/A1M12ActualWitness.lean:40:0: 'AIEFGate.A1M12ActualWitness.differs_from_baseline' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A1M12ActualWitness
+error: build failed

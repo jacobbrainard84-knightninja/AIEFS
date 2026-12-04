@@ -1,0 +1,26 @@
+✖ [2227/2227] Building AIEFGateCore.A1TransposePin (136s)
+trace: .> LEAN_PATH=<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Cli/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/batteries/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/Qq/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/aesop/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/proofwidgets/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/importGraph/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/plausible/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/packages/mathlib/.lake/build/lib/lean:<disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean <elan>/toolchains/leanprover--lean4---v4.33.1/bin/lean <disposable-checkout>/lean/AIEFGateCore/AIEFGateCore/A1TransposePin.lean -o <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1TransposePin.olean -i <disposable-checkout>/lean/AIEFGateCore/.lake/build/lib/lean/AIEFGateCore/A1TransposePin.ilean -c <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1TransposePin.c --setup <disposable-checkout>/lean/AIEFGateCore/.lake/build/ir/AIEFGateCore/A1TransposePin.setup.json --json
+error: AIEFGateCore/A1TransposePin.lean:19:4: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.83 ?m.80 = Finset.sum ?m.83 ?m.81
+with the goal
+  c.omega i + ∑ j, weightsNext c s j i * Real.sin (oldest s j - s.theta i) =
+    c.omega i + ∑ j, weightsNext c s i j * Real.sin (oldest s j - s.theta i)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.83, ?m.80 x = ?m.81 x) → Finset.sum ?m.83 ?m.80 = Finset.sum ?m.83 ?m.81
+
+case e_a.e_a
+V : Type u_1
+inst✝¹ : Fintype V
+inst✝ : LinearOrder V
+d : ℕ
+c : Config V
+s : EngineState V d
+i : V
+⊢ c.omega i + ∑ j, weightsNext c s j i * Real.sin (oldest s j - s.theta i) =
+    c.omega i + ∑ j, weightsNext c s i j * Real.sin (oldest s j - s.theta i)
+info: AIEFGateCore/A1TransposePin.lean:25:0: 'AIEFGate.A1TransposePin.transpose_phase_pin' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- AIEFGateCore.A1TransposePin
+error: build failed

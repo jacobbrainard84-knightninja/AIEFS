@@ -1,0 +1,6 @@
+AIEFGateCore/A3M02_overcapConsumer.lean:14:2: error: unsolved goals
+case right.«0»
+⊢ False
+
+case right.«1»
+⊢ False

@@ -1,0 +1,31 @@
+# DIRECTION-20 mutation follow-up — PARTIAL, UNVERIFIED
+
+Predeclaration is `4653d4a19c85c12596124087f09de2f365f38825`, verified as an ancestor of audit-inbox HEAD before testing. User explicitly confirmed it counts. Its prediction file is unchanged. The predeclaration and these results are separated in history if this follow-up commit is pushed. The earlier A3 deposit is `0ef1442`; M04 cutoff 2 is **post-hoc**, not a clean pre-results mutation. Prior M01–M04 and M11 results were known before this predeclaration; do not describe them as blinded. A1 has not been submitted for intake.
+
+Main base `4325e45856ba4b54a60c267d0c994717d265c678`; Lean 4.33.1. Locked `aief_experiment_engine_v1.py` SHA-256 `ca4593fda86a1b0a3d450d68b5ce4bddd08583fdb93deaf17db20dd6b1acdede`; checked unchanged, not run or modified. Lean builds and tests were network-isolated with `unshare -rn`; dependencies were downloaded beforehand. Only standard axioms reported for the successful control theorems and baseline pins. Failed declarations can print `sorryAx` as a consequence of failed elaboration; these are not accepted proofs.
+
+## Results against the seven predictions and two controls
+
+| ID | Outcome and exact scope |
+|---|---|
+| M05 | **Interface pin killed:** isolated producer uses pre-update B; producer exit 0, unchanged `M05_pin` consumer exit 1 at `rfl`. Exact probe against mutated composition **not run**. |
+| M06 | **Interface pin killed:** isolated producer uses stale coherence in `sourceDrive`; producer 0, unchanged `M06_pin` consumer 1 at `rfl`. Mutated probe weights **not run**. The definition refines original ambiguous M06 as announced in predeclaration. |
+| M07 | **Numeric surface pin killed:** unwrapped input `2π` violates strict next-phase range; baseline producer/consumer 0/0, mutant producer/consumer 0/1. This is a wrap-function crossing check, not a reachability proof for a composed engine state. |
+| M08 | **Interface pin killed:** phase surface reads last slot instead of oldest; producer 0, unchanged `M08_pin` consumer 1 at `rfl`. Distinct-endpoint exact probe **not run**; the coherence read was not separately mutated. |
+| M09 | **Interface pin killed:** zero omega supplied to coherence input, eliminating the frequency-delay offset; producer 0, unchanged `M09_pin` consumer 1 at `rfl`. Unequal-frequency exact probe **not run**. |
+| M10 | **Concrete false-control evidence:** Lean proves `¬ ∀ r, (1/25+3/100)*r−3/100 ≤ 1/25` by taking `r=2`; arbitrary-feedback numeric consumer fails at that value. No separately compiled mutation of the whole composed feedback implementation or baseline-passing unchanged consumer has been shown; count as **incomplete**, not a full mutation kill. |
+| M12 | **Numeric surface pin killed:** `ηR−μ` gives a value unequal to the baseline `1/200` at `R=1/2`; baseline producer/consumer 0/0, mutant producer/consumer 0/1. Full composed probe weights and independent full formula pin **not run**. |
+| S01 | **Restricted survivor:** separately built producer and consumer prove equality when diagonal weights are changed and `oldest s i = s.theta i` for all i; otherwise delayed self-coupling need not vanish. |
+| S02 | **Restricted survivor:** same consumer proves equality after transposing a symmetric B. |
+
+Four interface failures are failures of definitional `rfl` pins, not proofs that the universal equality is false and not exact semantic-probe kills. The mutated order surface is a local interface, not the locked engine or modified `engineStep`. The two numeric surface checks are similarly local; their baseline and mutants are not full-engine mutation tests. S01/S02 are separately checked mathematical identities for these isolated surfaces, not tests over an evolved trajectory. Thus the suite is **not complete under the full predeclared semantic targets**, and no acceptance/≥8 clean kills is claimed. The prediction-first ordering is visible for these newly executed tests, but baseline proof and hand-coded variants were already known.
+
+## Reproduction and evidence
+
+`A1ComposedStep.lean` is included as the local dependency, copied into `AIEFGateCore/` in a fresh checkout of the pinned main and built offline. `A1MutantControlProducer.lean` and `A1MutationControls.lean` compile as separate modules: `controls_attempt1.log.txt`, 2,228 jobs, proves both restricted survivors and `false_arbitrary_feedback_bound`; one unused-instance warning. `A1OrderSurface_BASE.lean` is installed as `A1OrderSurface.lean`; `run_order_interface.sh` builds baseline then each individually changed producer, compiles the unchanged `A1OrderPins.lean` consumer, and restores the baseline. The four mutant producer snapshots and per-test logs are included. `run_numeric_baseline.sh` installs the baseline and the isolated mutated numeric surfaces in turn and compiles the two unchanged consumers. `M10Consumer.lean` was additionally compiled against the mutant numeric surface. The initial numeric baseline build had an incorrect Lean namespace and failed; its log is retained under `attempt1_`, as are its subsequent mutant attempts. Later corrected baseline and mutant results are in `numeric_runner.log.txt`. All `.log.txt` files are included in SHA256SUMS.
+
+The runner scripts expect to be invoked with working directory `lean/AIEFGateCore` in the disposable project and use copies alongside the script. They are provided for inspection; audit policy says auditors will not execute deposited scripts. Tests did not modify main or the locked engine. Producer snapshots deliberately share Lean module names and are not intended to be compiled together. The three `M*Consumer.lean` files are intentionally failing against mutant surfaces.
+
+## UNVERIFIED / OPEN
+
+Complete exact probe tests for M05, M06, M08, M09 and M12; full-composition mutation for M07 and M10; engine-shaped initial state and substantive block-order pins, all-time lifted/wrapped equivalence, further A1 false controls, and A1 full statement-pin suite. Probe-state reachability, A3 engine-initialization trajectory reachability and EMA realization of D, executable Python refinement, and floating-point behavior remain open. A2 and other deferred DIRECTION-19 topics remain out of scope. Independent sandboxed review is required.

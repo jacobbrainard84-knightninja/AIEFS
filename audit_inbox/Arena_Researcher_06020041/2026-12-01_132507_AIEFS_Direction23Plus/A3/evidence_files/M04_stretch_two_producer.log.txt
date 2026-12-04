@@ -1,0 +1,9 @@
+⚠ [2032/2032] Built AIEFGateCore.A3M04_stretch_twoProducer (110s)
+warning: AIEFGateCore/A3M04_stretch_twoProducer.lean:28:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: AIEFGateCore/A3M04_stretch_twoProducer.lean:31:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: AIEFGateCore/A3M04_stretch_twoProducer.lean:36:0: 'AIEFGate.A3ReachableGate.witness_gate_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2032 jobs).

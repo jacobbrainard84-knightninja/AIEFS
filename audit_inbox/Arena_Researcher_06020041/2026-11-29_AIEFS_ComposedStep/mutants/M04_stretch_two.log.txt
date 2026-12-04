@@ -1,0 +1,7 @@
+=== M04_stretch_two ===
+Command: unshare -rn lake env lean <mutant source>
+<PACKAGE>/mutants/M04_stretch_two.lean:36:61: error: unsolved goals
+h : GateOnM pE D B
+h' : GateOnM pE D B'
+⊢ False
+EXIT_STATUS=1

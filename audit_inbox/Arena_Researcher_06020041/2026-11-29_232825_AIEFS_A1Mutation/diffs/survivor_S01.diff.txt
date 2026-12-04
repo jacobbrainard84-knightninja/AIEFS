@@ -1,0 +1,11 @@
+--- A1ComposedStep_defs_baseline
++++ S01
+@@ -48,7 +48,7 @@
+   stepM pE (driveNext c s) s.weights
+ 
+ def phaseLift (c : Config V) (s : EngineState V d) (i : V) : ℝ :=
+-  s.theta i + pE.dt * (c.omega i + ∑ j, weightsNext c s i j *
++  s.theta i + pE.dt * (c.omega i + ∑ j, (if i = j then weightsNext c s i j + 1 else weightsNext c s i j) *
+     Real.sin (oldest s j - s.theta i))
+ 
+ def phaseNext (c : Config V) (s : EngineState V d) (i : V) : ℝ :=

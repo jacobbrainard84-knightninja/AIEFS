@@ -1,0 +1,10 @@
+--- A3PinSurface
++++ M01_row_only
+@@ -15,6 +15,6 @@
+ def edgeExpression {V : Type*} [Fintype V] [LinearOrder V]
+     (p : Params) (D B : V → V → ℝ) (i j : V) : ℝ :=
+   if i = j then 0 else
+-    symM p D B i j * min (scale p (rowM p D B i)) (scale p (rowM p D B j))
++    symM p D B i j * (scale p (rowM p D B i))
+ end
+ end AIEFGate.A3PinSurface

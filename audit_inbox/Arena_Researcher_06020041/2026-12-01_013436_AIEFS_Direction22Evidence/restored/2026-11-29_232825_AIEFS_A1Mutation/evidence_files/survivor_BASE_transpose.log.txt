@@ -1,0 +1,46 @@
+⚠ [2227/2227] Built AIEFGateCore.A1TransposePin (135s)
+warning: AIEFGateCore/A1TransposePin.lean:17:4: Unused tactic linter: `unfold phaseLift` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1TransposePin.lean:18:4: Unused tactic linter: `congr 2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1TransposePin.lean:19:4: Unused tactic linter: `congr 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1TransposePin.lean:20:4: Unused tactic linter: `apply Finset.sum_congr rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1TransposePin.lean:21:4: Unused tactic linter: `intro j hj` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1TransposePin.lean:22:4: Unused tactic linter: `have hs : weightsNext c s j i = weightsNext c s i j := by
+  exact stepM_symm pE _ _ j i` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1TransposePin.lean:24:4: Unused tactic linter: `rw [hs]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AIEFGateCore/A1TransposePin.lean:17:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1TransposePin.lean:18:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1TransposePin.lean:19:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1TransposePin.lean:20:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1TransposePin.lean:21:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1TransposePin.lean:22:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AIEFGateCore/A1TransposePin.lean:24:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+info: AIEFGateCore/A1TransposePin.lean:26:0: 'AIEFGate.A1TransposePin.transpose_phase_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2227 jobs).
