@@ -1,0 +1,160 @@
+{
+  "origin/main": {
+    "lean_files": 55,
+    "findings": {
+      "A": [],
+      "B": [
+        {
+          "check": "B. citation completeness",
+          "claim": "LEAN-KN-01",
+          "detail": "claim asserts ['n(n-3)/2', 'C(n,2)', 'dim ker']; 3 uncited Lean file(s) mention them",
+          "candidates": [
+            {
+              "path": "lean/AIEFGateCore/AIEFGateCore/Pinned/CompleteGraphIncidence.lean",
+              "matches": [
+                "dim ker"
+              ]
+            },
+            {
+              "path": "lean/AIEFProofs/AIEFProofs/CompleteGraphIncidence.lean",
+              "matches": [
+                "dim ker"
+              ]
+            },
+            {
+              "path": "lean/AIEFProofsKn/AIEFProofsKn/KernelDimFormula.lean",
+              "matches": [
+                "n(n-3)/2",
+                "C(n,2)",
+                "dim ker"
+              ]
+            }
+          ]
+        }
+      ],
+      "C": [],
+      "D": [],
+      "E": [],
+      "F": [
+        {
+          "check": "F. package coverage",
+          "package": "AIEFFreezeCore",
+          "lean_files": 2,
+          "detail": "2 Lean files, cited by 0 LEAN-* claims"
+        },
+        {
+          "check": "F. package coverage",
+          "package": "AIEFGateCore",
+          "lean_files": 41,
+          "detail": "41 Lean files, cited by 0 LEAN-* claims"
+        }
+      ]
+    },
+    "bridge": {
+      "check": "G. engine bridge",
+      "python_frozen_constants": {
+        "N": "12",
+        "DT": "0.01",
+        "TAU": "0.5",
+        "OMEGA": "np.array([",
+        "A": "1.0",
+        "Q": "1.5",
+        "DELTA": "0.05",
+        "ETA": "0.04",
+        "GAMMA": "0.015",
+        "MU": "0.03",
+        "B_C": "0.12",
+        "B_INIT_SCALE": "0.0005",
+        "ZERO_TOL": "1e-12",
+        "PROJECTION_NORM_TOL": "1e-14",
+        "GAP_TOL": "1e-9",
+        "MEAN_OMEGA": "float(np.mean(FROZEN_OMEGA))",
+        "T_STAR": "25.0 / FROZEN_MEAN_OMEGA",
+        "T_WINDOW": "FROZEN_T_STAR",
+        "ALPHA": "float(np.exp(-FROZEN_DT / FROZEN_T_WINDOW))",
+        "CAPACITY": "(FROZEN_A - FROZEN_DELTA) / FROZEN_Q",
+        "T_SIM": "800.0",
+        "N_STEPS": "int(round(FROZEN_T_SIM / FROZEN_DT))",
+        "BURN_END": "int(0.20 * FROZEN_N_STEPS)",
+        "HIST_END": "int(0.60 * FROZEN_N_STEPS)",
+        "FUTURE_STEPS": "FROZEN_N_STEPS - FROZEN_HIST_END",
+        "DELAY_STEPS": "int(round(FROZEN_TAU / FROZEN_DT))",
+        "WINDOW_STEPS": "int(round(FROZEN_T_WINDOW / FROZEN_DT))",
+        "RECOVERY_END": "min(5 * FROZEN_WINDOW_STEPS, FROZEN_FUTURE_STEPS)",
+        "BRANCH_MATRIX_KEYS": "(",
+        "BRANCH_SCALAR_KEYS": "("
+      },
+      "lean_vs_python_parameters": {
+        "agree": {
+          "dt": {
+            "lean": "1/100",
+            "python": "1/100",
+            "match": true
+          },
+          "gamma": {
+            "lean": "3/200",
+            "python": "3/200",
+            "match": true
+          },
+          "epsilon": {
+            "lean": "1/1000000000000",
+            "python": "1/1000000000000",
+            "match": true
+          },
+          "a": {
+            "lean": "1",
+            "python": "1",
+            "match": true
+          },
+          "q": {
+            "lean": "3/2",
+            "python": "3/2",
+            "match": true
+          },
+          "delta": {
+            "lean": "1/20",
+            "python": "1/20",
+            "match": true
+          },
+          "cap": {
+            "lean": "19/30",
+            "python_derived": "19/30",
+            "match": true
+          }
+        },
+        "disagree": [],
+        "missing": [],
+        "verdict": "EXACT MATCH as rationals (all 7 parameters)",
+        "fail_closed": false
+      },
+      "lean_files_quoting_engine_constants": {
+        "lean/AIEFGateCore/AIEFGateCore/EngineWitness.lean": [
+          "0.04",
+          "0.015",
+          "0.03",
+          "0.05",
+          "1.5"
+        ],
+        "lean/AIEFGateCore/AIEFGateCore/GateContraction.lean": [
+          "1.5"
+        ],
+        "lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean": [
+          "0.04"
+        ],
+        "lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean": [
+          "0.04",
+          "0.05"
+        ]
+      },
+      "lean_engine_params_def": "\u27e81 / 100, 15 / 1000, (1 - 5 / 100) / (3 / 2), 1 / 10 ^ 12, 1, 3 / 2, 5 / 100\u27e9",
+      "note": "Constants can be compared mechanically. Whether a Lean `def` reproduces a Python function's BODY is layer 2 and is emitted to the review sheet, not judged here."
+    },
+    "unpackaged_lean": [
+      "AI Agent Audits/evidence/logs/lean_r4/7_axioms_check.lean",
+      "AI Agent Audits/lean_recovery/fixed/ControllerFiberProjector.v191.fixed.lean",
+      "AI Agent Audits/lean_recovery/fixed/ControllerFiberProjector.v303.fixed.lean",
+      "AI Agent Audits/lean_recovery/originals/ControllerFiberProjector.v191.original.lean",
+      "AI Agent Audits/lean_recovery/originals/ControllerFiberProjector.v303.original.lean"
+    ]
+  }
+}
