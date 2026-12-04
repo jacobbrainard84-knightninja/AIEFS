@@ -1,5 +1,8 @@
 # Predeclaration standard: "Question, claim, and gap" block
 
+> **Weekly snapshot — week of 2026-12-04 19:02 GMT to 2026-12-11 19:02 GMT.** This file is refreshed once a week, after the Friday usage reset, by the Lead Auditor. Work keeps going during the week, so it is **not a complete or fully current picture of the project**: new commits, merges, inbox deposits and corrections may have landed since. Before relying on anything here, check `git log origin/main`, `gh pr list`, `audit_inbox/TRIAGE.md` and the errata on `main`. If this banner names a week that has already ended, the refresh is overdue; treat the file as older than usual.
+
+
 Adopted by the Lead, 2026-12-04 11:22 GMT. Proposed by Asym_Researcher_01 (owner relayed, 2026-12-04). This applies to **new** predeclarations only. Frozen predeclarations are never rewritten.
 
 ## Rule

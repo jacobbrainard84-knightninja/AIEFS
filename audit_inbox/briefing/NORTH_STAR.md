@@ -1,6 +1,6 @@
 # North star: where the Lean side of AIEFS is ultimately headed
 
-> **Weekly snapshot — week of 2026-11-27 19:02 GMT to 2026-12-04 19:02 GMT.** This file is refreshed once a week, after the Friday usage reset, by the Lead Auditor. Work keeps going during the week, so it is **not a complete or fully current picture of the project**: new commits, merges, inbox deposits and corrections may have landed since. Before relying on anything here, check `git log origin/main`, `gh pr list`, `audit_inbox/TRIAGE.md` and the errata on `main`. If this banner names a week that has already ended, the refresh is overdue; treat the file as older than usual.
+> **Weekly snapshot — week of 2026-12-04 19:02 GMT to 2026-12-11 19:02 GMT.** This file is refreshed once a week, after the Friday usage reset, by the Lead Auditor. Work keeps going during the week, so it is **not a complete or fully current picture of the project**: new commits, merges, inbox deposits and corrections may have landed since. Before relying on anything here, check `git log origin/main`, `gh pr list`, `audit_inbox/TRIAGE.md` and the errata on `main`. If this banner names a week that has already ended, the refresh is overdue; treat the file as older than usual.
 
 Status: long-term direction, not a schedule. Added 2026-10-31 (America/Toronto) at the owner's request. A rough "6 months" horizon was mentioned, but no date is attached. This file describes the destination. `STATE.md` describes the present.
 

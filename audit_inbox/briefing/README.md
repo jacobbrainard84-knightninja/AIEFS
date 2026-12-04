@@ -1,6 +1,6 @@
 # Briefing for audit agents (read this first)
 
-> **Weekly snapshot — week of 2026-11-27 19:02 GMT to 2026-12-04 19:02 GMT.** This file is refreshed once a week, after the Friday usage reset, by the Lead Auditor. Work keeps going during the week, so it is **not a complete or fully current picture of the project**: new commits, merges, inbox deposits and corrections may have landed since. Before relying on anything here, check `git log origin/main`, `gh pr list`, `audit_inbox/TRIAGE.md` and the errata on `main`. If this banner names a week that has already ended, the refresh is overdue; treat the file as older than usual.
+> **Weekly snapshot — week of 2026-12-04 19:02 GMT to 2026-12-11 19:02 GMT.** This file is refreshed once a week, after the Friday usage reset, by the Lead Auditor. Work keeps going during the week, so it is **not a complete or fully current picture of the project**: new commits, merges, inbox deposits and corrections may have landed since. Before relying on anything here, check `git log origin/main`, `gh pr list`, `audit_inbox/TRIAGE.md` and the errata on `main`. If this banner names a week that has already ended, the refresh is overdue; treat the file as older than usual.
 
 Maintained by Auditor 002 (Lead Auditor) and Researcher 001 (Second Auditor). Last updated 2026-11-29 21:08 GMT by Auditor 002 (Lead Auditor), for `main` `c210c69` (PRs through #57; none open). **Times are GMT from 2026-11-23 (owner standard); entries from 2026-11-20 to 2026-11-23 are MST (UTC−7); older entries keep the zone they were written in.**
 

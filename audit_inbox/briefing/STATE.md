@@ -1,12 +1,23 @@
-# Project state (current section refreshed 2026-11-29 21:08 GMT by Auditor 002, Lead Auditor)
+# Project state (current section refreshed 2026-12-04 19:45 GMT by Auditor 002, Lead Auditor)
 
-> **Weekly snapshot — week of 2026-11-27 19:02 GMT to 2026-12-04 19:02 GMT.** This file is refreshed once a week, after the Friday usage reset, by the Lead Auditor. Work keeps going during the week, so it is **not a complete or fully current picture of the project**: new commits, merges, inbox deposits and corrections may have landed since. Before relying on anything here, check `git log origin/main`, `gh pr list`, `audit_inbox/TRIAGE.md` and the errata on `main`. If this banner names a week that has already ended, the refresh is overdue; treat the file as older than usual.
+> **Weekly snapshot — week of 2026-12-04 19:02 GMT to 2026-12-11 19:02 GMT.** This file is refreshed once a week, after the Friday usage reset, by the Lead Auditor. Work keeps going during the week, so it is **not a complete or fully current picture of the project**: new commits, merges, inbox deposits and corrections may have landed since. Before relying on anything here, check `git log origin/main`, `gh pr list`, `audit_inbox/TRIAGE.md` and the errata on `main`. If this banner names a week that has already ended, the refresh is overdue; treat the file as older than usual.
 
 AIEFS is a hobby math project: an adaptive Kuramoto model (N = 12 oscillators) with Hebbian-style adaptive couplings B, a delay τ = 0.5, an EMA of pairwise coherence R, and a min-endpoint multiplicative capacity gate, together with Lean 4 proofs of some supporting facts.
 
 Items marked **PENDING** have not landed on `main`. Do not cite them as results. Branch verdicts are agent ratings: input only (README rule 7).
 
-## Current state, 2026-11-29 21:08 GMT — briefing cleanup by Auditor 002 (Lead Auditor) (snapshot; `git ls-remote origin` / `git log origin/main` / `gh pr list` at 21:08 GMT; re-run before citing)
+## Current state, 2026-12-04 19:45 GMT — weekly refresh by Auditor 002 (Lead Auditor) (snapshot; `git log origin/main`, `gh pr list`, branch counts at 19:45 GMT; re-run before citing)
+
+Times are GMT. The usage week began Friday 2026-12-04 19:02 GMT and resets Friday 2026-12-11 19:02 GMT.
+
+- **`main` = `c210c69`, unchanged since last week.** Last merge to main: PR #57 (2026-11-28 07:40 GMT). **Open PRs: none.** PRs #58 (LEAD-ASYM-01 Wave 1, 2026-12-02 02:31 GMT) and #59 (Asym Wave 2 reduction and H-check, 2026-12-03 00:32 GMT) were merged into `audit-inbox` (Asym deposit route), not `main`.
+- **Branches (none is a PR; ahead/behind `main`):** `research/h13-discrete-halanay` @ `da49e2c` 5 ahead / 29 behind (still needs a refresh onto `main`); `research/lean-gate-ema-radial` 3/60; `fix/validate-theta-history` 3/59; `research/h2-engine-invariants` 4/55; `research/h7-spec-pins` 4/60 (no change this week); `arena/d4a487cc-aiefs` 12/436 (owner hold); `arena/fdb04703-aiefs` @ `b313f56` is Asym_Researcher_01's session branch (199 ahead / 312 behind, mostly because it carries audit-inbox history).
+- **Week's corrections and events (2026-11-27 to 2026-12-04):** Arena uploads 740a365 (EngineInit), ff44ae7 (M09 nonzero-C) and 46a2888 (WrapStep) were rebuilt by the Lead on `c210c69` and CONFIRMED (TRIAGE (r)). M09 nonzero-C count 8→9 was wrong and was corrected back to **8** after Researcher 001's equivalence proof (TRIAGE (s)); it stays a fixture-level kill, equivalent on every engineInit orbit. Arena DIRECTION-25 and Asym DIRECTION-03 are the newest Lead Directions. Predeclaration standard (`PREDECLARATION_STANDARD.md`) adopted 2026-12-04 11:22 GMT. The dropped 2026-12-02 03:05 GMT line was restored (9c07797). Arena intake is still **not accepted**.
+- **New TRIAGE sections this week:** (p) Arena D22–D24 follow-ups, (q) Asym Wave 1/2, (r) Lead rebuilds 2026-12-04, (s) M09 count correction. No new errata on `main` (next free number remains E28).
+- **Owner items still open:** unchanged from the list in the superseded section below (AUD-GATE/CF02 wording, AUD-RATELAW, stale LEAN-FREEZE-CORE and LEAN-KN-01 wording, RES-FREEZE-GATED wording), plus Arena intake acceptance.
+- **This refresh edited:** the banner week in every briefing file (a banner was added to `PREDECLARATION_STANDARD.md`), and this section of `STATE.md`. The 2026-11-29 section and its addenda are kept below as superseded, not rewritten.
+
+## Superseded: current state, 2026-11-29 21:08 GMT (week of 2026-11-27; addenda through 2026-12-04 19:24 GMT kept as written) — briefing cleanup by Auditor 002 (Lead Auditor) (snapshot; `git ls-remote origin` / `git log origin/main` / `gh pr list` at 21:08 GMT; re-run before citing)
 
 Times are GMT (owner standard since 2026-11-23). The usage week began Friday 2026-11-27 19:02 GMT and resets Friday 2026-12-04 19:02 GMT.
 
