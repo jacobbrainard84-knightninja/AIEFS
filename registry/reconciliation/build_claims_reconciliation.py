@@ -91,7 +91,10 @@ EXISTING = {
    "resp2 #1 (line 15) + §2.1; resp3 #5 (line 26) + §2.1; salvage row 4 (line 100)",
    "The audit independently found the clipped row interior (epsilon-level margin 6.7e-13). The arena wording 'projected output' used projection "
    "language the audit retired (the gate is node-strength multiplicative normalisation, not a metric/KL/Bregman projection); "
-   "reworded to 'gated (node-strength-normalised) output' on 2026-10-28."),
+   "reworded to 'gated (node-strength-normalised) output' on 2026-10-28. 2026-12-04 (wording fix, ERRATA_2026-10-28.md E27): the "
+   "label 'node-strength-normalised' read as per-cell multiplicative normalisation; the engine gate scales each edge by min(s_i, s_j) "
+   "(aief_experiment_engine_v1.py L811-812), so the statement now says 'per-edge min-endpoint capacity scaling'. Status and the "
+   "interior claim are unchanged (E27: CF02's interior claim holds)."),
  "CF03": (None, CFS, "not individually adjudicated; salvage row 5b (line 102)", "Single exceptional trajectory (1/40)."),
  "CF04": (None, CFS, "not individually adjudicated; salvage row 5b (line 102)", "Pure linear algebra; the audits did not re-check it."),
  "CF05": ("Supported", CFOBS, "not individually adjudicated; salvage §3.5 genericity (1/40); resp2 #2 (line 16)",
@@ -112,7 +115,7 @@ STATEMENT_OVERRIDE = {
  "EMP-AIEF14-02": "Under matched split-time phase configurations across 40 seeds (controlled exploratory analysis with fixed recorded design), "
    "the paired late-window contrast in Weighted_similarity_late is +0.064 [0.041, 0.089] (positive in 31/40 seeds), but P_mean_late is "
    "negative (-0.018 [-0.027, -0.009]) and the Retention_selected_late CI spans 0. No mediation (causal) claim is made.",
- "CF02": "A clipped row is strictly interior in the gated (node-strength-normalised) output at finite epsilon.",
+ "CF02": "A clipped row is strictly interior in the gated (per-edge min-endpoint capacity scaling, min(s_i, s_j)) output at finite epsilon.",
  "IMPL-MODULAR-01": "On an identical host/libm environment, aief_modular reproduces monolithic AIEF_1_4_Twindow_sensitivity.py across all "
    "344 condition arrays with max_abs_diff = 0.000e+00; across distinct Linux glibc versions (2.36 vs a second Linux host with glibc 2.40), "
    "discrete topology arrays remain exact (0.0) while continuous 80k-step DDE trajectories differ by <= 4.405e-13.",
@@ -153,12 +156,16 @@ NEW = [
   "(arena framed the topology as emergent from memory)", "Supported (audit-qualified)",
   "salvage §3 row 1 (line 95) + §3.1 (line 106) + §5 (i); resp1 ledger #1, #4 + §3 item 2 (line 41); audit.md H1",
   "Multistability on uniform random omega: mean pairwise Jaccard between seeds' final topologies 0.514; 1-4 distinct topologies per omega out of 4 seeds (salvage §3.1, line 121)."),
- ("AUD-GATE", A, "The capacity gate s_i = min(1, c/(q_i+eps)) is node-strength multiplicative normalisation. It is idempotent but it is "
-  "not a metric, KL or Bregman projection onto the capacity set (no-go over the stated domain).",
-  "Supported", "Conditional theorem", "AI Agent Audits/evidence/results/gate_idempotence.json;AI Agent Audits/AIEFS_audit_response_3.md §2.1",
+ ("AUD-GATE", A, "The capacity gate scales each edge (i, j) by min(s_i, s_j), with s_i = min(1, c/(q_i+eps)): per-edge min-endpoint capacity "
+  "scaling, min(s_i, s_j) (ERRATA_2026-10-28.md E27). It reduces to per-node multiplicative normalisation only where the endpoint scales on a "
+  "row are equal. It is idempotent but it is not a metric, KL or Bregman projection onto the capacity set (no-go over the stated domain).",
+  "Supported", "Conditional theorem", "AI Agent Audits/evidence/results/gate_idempotence.json;AI Agent Audits/AIEFS_audit_response_3.md §2.1;ERRATA_2026-10-28.md",
   "Domain stated in resp3 §2.1.", "(arena/1.4 docs: 'projection', 'Bregman', 'entropy geometry')", "Supported (audit-derived); projection framing Rejected",
   "salvage §3 row 4 (line 100) + §3.4 (line 133); resp1 §3 item 7 (line 46); resp2 #1 (line 15) + §2.1; resp3 #5 (line 26) + §2.1 (line 35)",
-  "Affects wording in CF02, S02, lineage rows 5-7, and HISTORIC_UNFOLDING terminology."),
+  "Affects wording in CF02, S02, lineage rows 5-7, and HISTORIC_UNFOLDING terminology. 2026-12-04 (wording fix, ERRATA E27): the label "
+  "'node-strength multiplicative normalisation' is replaced by 'per-edge min-endpoint capacity scaling, min(s_i, s_j)' (engine "
+  "aief_experiment_engine_v1.py L811-812; Miller-MacKay's rule is one factor per cell, which differs when endpoint scales differ). "
+  "Status and the idempotence / no-go content are unchanged (E27: both use the min form)."),
  ("AUD-SCOPE-1.4", A, "AIEF-1.4 has two scopes: the split-state memory ablation is a 40-seed cohort result; the operator / cocycle / "
   "Duhamel / biorthogonal / controller-fiber pipeline is a single-seed case study (one exceptional seed, 1 of 40).",
   "Supported", "Finite numerical observation", "AI Agent Audits/AIEFS_salvage.md §3.5",
@@ -185,8 +192,9 @@ NEW = [
  ("AUD-RATELAW", A, "On complete, saturated, phase-locked components, for h in the unsigned-incidence controller kernel (row-sum-preserving edge kernel) K = ker A_J the exact one-step "
   "multiplier is lambda = (1 - gamma*dt) s_J, under conditions (a) gate on, (b) clamp x >= 0 inactive, (c) R does not respond within the step, "
   "(d) delta below the untied gaps (no controller change), (e) equal controlling scales s_i = s_J on J. Under the further ideal hypotheses R = 1 and "
-  "row sum c at the controlling nodes, lambda_k = (1 - gamma*dt) c / (c + dt(k*eta - gamma*c) + eps); kappa_k = k*eta/c - 1/T_w is its "
-  "dt, eps -> 0 limit. Checked on 374 resolved components: 264 two-sided fibers (lambda to 2.1e-8 relative, kappa to 2.1e-6 absolute) and "
+  "row sum c at the controlling nodes, lambda_k = (1 - gamma*dt) c / (c + dt(k*eta - gamma*c) + eps); kappa_k := r_B,k - 1/T_w "
+  "(r_B,k the fiber B-rate, 1/T_w = r_g the EMA decay rate; resp2 section 2.2); the closed form k*eta/c - 1/T_w is the continuous "
+  "approximation of kappa_k that drops the dt and eps terms, and its measured gap is in AUD-KAPPA-TW. Checked on 374 resolved components: 264 two-sided fibers (lambda to 2.1e-8 relative, kappa to 2.1e-6 absolute) and "
   "110 all-tied K3s on one-sided controller-selection rays (lambda to 1.7e-7, kappa to 1.7e-5, 294 resolved rays). The observed ~2e-8 gap is "
   "unexplained (finite eps changes lambda by only ~1.6e-12; the audit says the gap is not isolated). Condition (c) holds automatically for a "
   "B-only perturbation: Engine v1 computes R from phase, history and EMA before B is updated, so a within-step R response is ruled out "
@@ -199,22 +207,37 @@ NEW = [
   "multiplier to 4.04e-13 relative and the float error scales as 1/delta (log-log slope -1.09), but the predeclared rule did not close "
   "it on-branch (2.17e-10 against the 2.1e-10 bound), so the label stays UNEXPLAINED.",
   "Supported", "Conditional theorem", "AI Agent Audits/evidence/results/rate_law_census_r4.json;AI Agent Audits/AIEFS_audit_response_3.md §2.2",
-  "40 fixed seeds x 5 T_w; not independent replications. 32 poorly resolved two-sided fibers (rho = 2) agree only to lambda 4.8e-6 / kappa 4.8e-4.",
-  "(stated more strongly in 1.4 docs)", "Supported (audit-derived, conditional)",
+  "40 fixed seeds x 5 T_w; not independent replications. 32 poorly resolved two-sided fibers (rho = 2) agree only to lambda 4.8e-6 / kappa 4.8e-4. "
+  "The ~2e-8 residual between the measured multiplier and the closed form stays UNEXPLAINED (ERRATA E22): 'Supported' covers the conditional "
+  "identity (a)-(e) and the numerical agreement within the stated bounds, not an explanation of the residual.",
+  "(stated more strongly in 1.4 docs)", "Supported (audit-derived, conditional; the ~2e-8 residual is UNEXPLAINED and is not part of what is Supported)",
   "resp3 #1-#2 (lines 22-23) + §2.2 (line 41) + §3 wording (line 109); salvage row 5c (line 103); resp1 ledger #9-#10",
   "kappa is a spectral gap of a conditional operator whose value is fixed by parameters, not an emergent constant (resp1 #10). "
   "Condition (e), h in ker A_J, the closed form and both bound sets added 2026-10-28 (MERGE_CHECK Q1). "
   "2026-10-28 (Arena AI review of d041c69, verified against aief_experiment_engine_v1.py:779, :743-745, :790-794, :823, :833-838): "
-  "resp3 line 62's candidate 'a within-step dependence of R on B' is ruled out by the update order; see ERRATA E5."),
- ("AUD-KAPPA-TW", A, "Per component, kappa_k(T_w) = k*eta/c - 1/T_w (k = number of controlling row edges, 2..5) matches the discrete "
-  "rate within 5.3e-6 over 292 slow components (k=2: 1, k=3: 88, k=4: 24, k=5: 179) in 200 replays (160 bit-exact; max diff 2.5e-14), and the "
-  "continuous form within 4.5e-4. 2*eta/c - 1/T_w (0.069182 at T_w = 17.503) is the k = 2 value and applies only to the single exceptional K3.",
+  "resp3 line 62's candidate 'a within-step dependence of R on B' is ruled out by the update order; see ERRATA E5. "
+  "2026-12-04 (wording fix, dual control): the statement's kappa_k line no longer calls k*eta/c - 1/T_w a 'dt, eps -> 0 limit' and now "
+  "uses the definition kappa_k := r_B,k - 1/T_w (kappa_exact = r_B_frozen - r_g in AI Agent Audits/evidence/scripts/analyze_kappa_tw.py); "
+  "the audited_qualifier and caveat now say the ~2e-8 residual is UNEXPLAINED, which the row already stated in its text. artifact_status is "
+  "not changed."),
+ ("AUD-KAPPA-TW", A, "Per component, kappa_k := r_B,k - 1/T_w (k = number of controlling row edges, 2..5; r_B,k the frozen-fiber B-rate, "
+  "1/T_w = r_g the EMA decay rate, which is set by the input T_w and is subtracted exactly, not measured). Over 292 slow components "
+  "(k=2: 1, k=3: 88, k=4: 24, k=5: 179) in 200 replays (160 bit-exact; max diff 2.5e-14), the measured kappa_k agrees with the discrete "
+  "closed form (r_B,k = ln(1 + dt*x)/dt, x = k*eta/(c(1 - gamma*dt)), R = 1) to within 5.3e-6, and with the continuous form "
+  "k*eta/c - 1/T_w to within 4.5e-4. Because the 1/T_w term is subtracted exactly, this tests only the k*eta/c component (r_B,k), not the "
+  "T_w dependence as a separate result. 2*eta/c - 1/T_w (0.069182 at T_w = 17.503) is the continuous k = 2 value and applies only to the "
+  "single exceptional K3.",
   "Supported", "Conditional theorem", "AI Agent Audits/evidence/results/kappa_tw_summary.json",
-  "Positive at all tested T_w; sign change below T_w ~7.9 (k = 2) is an untested prediction. Tighter bounds are in AUD-RATELAW.",
-  "(1.4 lineage row 21: envelope 0.06913)", "Supported (audit-verified, conditional)",
+  "Positive at all tested T_w; sign change below T_w ~7.9 (k = 2) is an untested prediction. Tighter bounds are in AUD-RATELAW. "
+  "Narrowed 2026-12-04: only the k*eta/c component of kappa_k is tested (five T_w values, rho = 0.5..2); the 1/T_w term is an input, so "
+  "agreement is not evidence about the 1/T_w term or about any other T_w.",
+  "(1.4 lineage row 21: envelope 0.06913)", "Supported (audit-verified, conditional; tests only the k*eta/c component of kappa_k)",
   "evidence/results/kappa_tw_summary.json (by_k {2:1, 3:88, 4:24, 5:179}; max_abs_err vs discrete 5.26e-6; vs continuous 4.47e-4; twin-vs-frozen median 9.9e-6); resp1 §3 item 6 (line 45); resp2 #2 (line 16) + §2.3 (line 40)",
   "The kappa_tw_summary field 'fully saturated no slow channel = 114' is superseded by the controller-kernel census (resp2 #2; AUD-CYCLE-KERNEL). "
-  "Per-k form replaces the earlier single 2*eta/c statement on 2026-10-28 (MERGE_CHECK Q1)."),
+  "Per-k form replaces the earlier single 2*eta/c statement on 2026-10-28 (MERGE_CHECK Q1). "
+  "2026-12-04 (wording fix, dual control): the two error bounds were attached to the wrong forms; per kappa_tw_summary.json "
+  "(max_abs_err_kappa_vs_disc 5.26e-6, max_abs_err_kappa_vs_cont 4.47e-4) the discrete closed form is the 5.3e-6 one and the continuous "
+  "k*eta/c - 1/T_w is the 4.5e-4 one. Numbers unchanged; kappa defined as r_B,k - 1/T_w as in the ledger/audit scripts."),
  ("AUD-FROZEN-TOPO", A, "After the split, 0 of 29,040 edges change threshold status, 0 of 29,040 have non-binary P_future, and 0 have a "
   "P_future label that differs from the split-state label, so B_split predicting the final topology is expected.",
   "Supported", "Finite numerical observation", "AI Agent Audits/evidence/results/frozen_topology_check.json",
@@ -417,7 +440,8 @@ NEW = [
   "Generalizes the n = 3..6 cases of CompleteGraphIncidence.lean (LEAN-R4). Supersedes 'only n = 3..6 are proved' in "
   "lean/AIEFProofs/README.md:105, which is hash-pinned (registry/artifacts.csv ART-0748) and is not edited; see ERRATA "
   "E11. Separate Lake project lean/AIEFProofsKn that imports the pinned lean/AIEFProofs unchanged (path dependency); "
-  "it is not yet built by .github/workflows/lean.yml."),
+  "it was not built by .github/workflows/lean.yml when this row was written; as of main c210c69 it is built there as the required "
+  "'lean (AIEFProofsKn)' matrix row (.github/workflows/lean.yml; lean/AIEFProofsKn/README.md), corrected 2026-12-04 (wording fix, dual control)."),
  # ---- Research branch research/freezing, 2026-10-29 (Researcher 001; local, not a repo audit round) ----
  # The former single row RES-FREEZE-01 was split into the 4 rows below on 2026-10-29, following the external
  # review by Researcher 026 (Arena AI), which also found the Corollary 4 gap fixed in research/freezing/REPORT.md.
@@ -430,19 +454,20 @@ NEW = [
   "Supported", "Formalized theorem",
   "lean/AIEFFreezeCore/AIEFFreezeCore/FreezeCore.lean;lean/AIEFFreezeCore/check_lean_freeze.sh;"
   "lean/AIEFFreezeCore/AIEF_LEAN_FREEZE_SOURCE_SHA256SUMS.txt;research/freezing/audit/AUDIT_R002.md",
-  "Covers only the per-edge exists-N core. Not formalized: Lemma 1 (gate row sums), Theorem 3, Corollary 4, the explicit N, "
-  "the link from lambda to the engine gate, and anything about phases, delay or the EMA. Branch-only: lean/AIEFFreezeCore is "
-  "on research/freezing and not yet on main; on this branch it is a required row of the .github/workflows/lean.yml matrix "
-  "(since main was merged in on 2026-10-31).",
+  "Covers only the per-edge exists-N core. Not formalized in lean/AIEFFreezeCore: Lemma 1 (gate row sums), Theorem 3, Corollary 4, the explicit N, "
+  "the link from lambda to the engine gate, and anything about phases, delay or the EMA (lean/AIEFGateCore later restates this core and adds "
+  "partial Lemma 1 results; see RES-FREEZE-GATED). On main (merged via PR #3, merge 2e55eb5): lean/AIEFFreezeCore is in the tree at main c210c69 "
+  "and is a required row of the .github/workflows/lean.yml matrix ('lean (AIEFFreezeCore)'). The earlier 'branch-only, not yet on main' "
+  "wording was corrected on 2026-12-04.",
   "(new; split from RES-FREEZE-01 on 2026-10-29)",
-  "Supported (formalized per-edge exists-N core only; explicit N paper-level; branch-only, not yet on main)",
+  "Supported (formalized per-edge exists-N core only; explicit N paper-level; on main, required CI row)",
   "not from audit rounds 1-4; Auditor Seat 002 audit 2026-10-28 (research/freezing/audit/AUDIT_R002.md §FreezeCore.lean: "
   "independent build, standard axioms only); external review by Researcher 026 (Arena AI) 2026-10-29",
   "Split from RES-FREEZE-01 on 2026-10-29 per the external review. research/freezing/lean/check.sh with SKIP_CACHE=1 on "
   "2026-10-29: steps 1-3 and 5-7 PASS (build 0 warnings, 5 declarations on standard axioms), step 4 (cache) skipped."),
  ("RES-FREEZE-GATED", A,
   "Conditional finite-time support freezing for the discrete AIEF weight map (default engine path, real arithmetic): if from "
-  "some step T on (T >= 1, or row sums <= c at start; the engine init satisfies this) every edge's coherence R_e stays in a band satisfying one of three strict certificate inequalities (OFF, "
+  "some step T on (T >= 1, or row sums <= c at start; the engine init satisfies this only at the production config, B_init_scale = 5e-4, and does not enforce it: REPORT.md (H0)) every edge's coherence R_e stays in a band satisfying one of three strict certificate inequalities (OFF, "
   "ON, gated-OFF; REPORT.md Thms 2-3), every edge's status B_e > B_c is constant for all n >= T + N, N explicit (paper-level). "
   "The min-endpoint capacity gate is handled uniformly (Lemma 1). Corollary 4 (limit form, revised 2026-10-29) gives eventual "
   "constancy when the limsup/liminf data satisfy the inequalities strictly; its proof uses the state-free lower bound "
@@ -457,7 +482,10 @@ NEW = [
   "needs an R spread <~ 2e-4. Corollary 4 was revised on 2026-10-29 after Researcher 026 found that the old proof relied on "
   "B_f(T) converging; Auditor Seat 002 re-audited the revision on 2026-10-31 and found it correct "
   "(research/freezing/audit/AUDIT_R002_d9c03ef.md). Lemma 1 and Thms 2 (ON) and 3 need T >= 1, or row sums <= c at start "
-  "(for an arbitrary B(0) the step-0 gate factor can fall below the 1/g floor); Cor 4 is unaffected. Not in Lean except the per-edge core (LEAN-FREEZE-CORE).",
+  "(for an arbitrary B(0) the step-0 gate factor can fall below the 1/g floor); Cor 4 is unaffected. Lean coverage is partial: the per-edge core (LEAN-FREEZE-CORE) and, in lean/AIEFGateCore, its restatement in additive-drive form "
+  "on the engine matrix step (Freeze.lean) plus the Lemma 1 upper sandwich of the proposal row sum and per-edge exists-N OFF/ON on that step "
+  "(WeightUpdate.lean; the hypotheses on D are infinite-tail bands the engine is not shown to meet). Thms 2-3 as stated, the explicit N and Cor 4 "
+  "are not in Lean.",
   "(new; split from RES-FREEZE-01 on 2026-10-29)",
   "Exploratory (conditional paper proofs of Lemma 1, Thms 2-3 and revised Cor 4; revised Cor 4 re-audited correct 2026-10-31; "
   "any promotion is the owner's decision)",
@@ -647,7 +675,7 @@ def lineage_verdict(seq):
         return (ND, "not adjudicated", "40-seed cohort descriptive result.")
     if seq in (5, 6, 7):
         return ("Framing retired; replay facts " + ND, "salvage row 4 (line 100) + §3.4; resp3 #5 + §2.1",
-                "Projection / mirror / entropy-geometry / 'soft regulariser' framing is retired: the gate is multiplicative normalisation, not a projection. "
+                "Projection / mirror / entropy-geometry / 'soft regulariser' framing is retired: the gate is per-edge min-endpoint capacity scaling (ERRATA_2026-10-28.md E27), not a projection. "
                 "The underlying numerical replay facts were not re-checked.")
     if seq == 8:
         return (ND + " (scope consistent with audit)", "salvage §3.5 (line 139)",
@@ -662,7 +690,7 @@ def lineage_verdict(seq):
         18: "Augmented-state pipeline was not re-run on other seeds (resp1 §6).",
         19: "Duhamel pipeline not re-run on other seeds (resp1 §6).",
         20: "Duhamel pipeline not re-run on other seeds (resp1 §6).",
-        21: "The 0.06913 envelope equals the k = 2 value kappa_2 = 2eta/c - 1/T_w = 0.069182 (conditional closed form; see AUD-KAPPA-TW, AUD-RATELAW; resp2 §2.3 gives 0.0691196 vs cf 0.0691217 at T_w 17.50). 'Nearly rank one' not adjudicated.",
+        21: "The 0.06913 envelope is close to, not equal to, the continuous k = 2 closed form kappa_2 = 2eta/c - 1/T_w = 0.069182 (conditional closed form; see AUD-KAPPA-TW, AUD-RATELAW; resp2 §2.3 gives 0.0691196 vs cf 0.0691217 at T_w 17.50). 'Nearly rank one' not adjudicated.",
         22: "'Spectral gap' = gap of a conditional operator fixed by parameters (resp1 #10). See S09.",
         29: "'Resonance mode' = repeated-root EMA term, not physical resonance (salvage §4 line 199). See S12.",
         30: "See S13.", 31: "'Resonant tracking' naming caveat as row 29.", 32: "See S18.",
