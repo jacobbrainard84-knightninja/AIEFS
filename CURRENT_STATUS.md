@@ -90,11 +90,11 @@ Retired (`S01–S18`, `Superseded`), `Rejected` and Quarantined (`AUD-SLOWPOLE`)
   - The gate is min-endpoint: `s_i = min(1, c/(q_i+ε))`, `B'_ij = x_ij·min(s_i, s_j)`, with
     `c = (A−δ)/Q = 0.6333` (A = 1, Q = 1.5, δ = 0.05). Sources: `AI Agent Audits/AIEFS_audit_response_2.md`
     line 29 and `AI Agent Audits/AIEFS_salvage.md` line 38.
-  - It is node-strength normalisation, not a projection (AUD-GATE).
+  - It is per-edge min-endpoint capacity scaling, `min(s_i, s_j)` (`ERRATA_2026-10-28.md` E27), not a projection (AUD-GATE). It equals per-node multiplicative normalisation only where the endpoint scales on a row are equal.
 - **Rate law: exact only under conditions (AUD-RATELAW, AUD-KAPPA-TW).**
   - The one-step multiplier `λ = (1 − γ·dt)·s_J` on the unsigned-incidence controller kernel (row-sum-preserving edge kernel) is exact only under conditions
     (a)–(e), including (e) equal controlling scales.
-  - The closed form `κ_k = kη/c − 1/T_w` needs further ideal hypotheses.
+  - The closed form `kη/c − 1/T_w` approximates `κ_k := r_B,k − 1/T_w` (r_B,k the fiber B-rate) and needs further ideal hypotheses; the audit tests only its `kη/c` component, because `1/T_w` is subtracted exactly (AUD-KAPPA-TW).
   - It was checked on 374 resolved components (264 two-sided, 110 all-tied K3) from 40 fixed seeds × 5 T_w.
     These are not independent replications.
   - A ~2e-8 gap is unexplained. The step-size sweep has since been run (`ERRATA_2026-10-28.md` E22, 2026-11-08): exact
@@ -133,7 +133,7 @@ Retired (`S01–S18`, `Superseded`), `Rejected` and Quarantined (`AUD-SLOWPOLE`)
   (run, T) certificates (nested, dependent windows from 12 runs; checked up to step 80000). Corollary 4 was revised on 2026-10-29
   after an external review (Researcher 026); Auditor Seat 002 re-audited it on 2026-10-31 and found it correct
   (`research/freezing/audit/AUDIT_R002_d9c03ef.md`, CLEAN WITH NOTES). Ledger rows (split from the former RES-FREEZE-01):
-  `LEAN-FREEZE-CORE` (Supported, Lean core, branch only), `RES-FREEZE-GATED` (Exploratory, paper proofs), `RES-FREEZE-NUM`
+  `LEAN-FREEZE-CORE` (Supported, Lean core; on `main`, required `lean (AIEFFreezeCore)` CI row), `RES-FREEZE-GATED` (Exploratory, paper proofs), `RES-FREEZE-NUM`
   (Exploratory, finite numerics), `RES-FREEZE-NOVELTY` (Not established: known variant of Cho–Dong–Ha 2023, a consistency hit only; narrow residual plausibly new; search non-exhaustive); see `research/freezing/README.md`.
 - **Analysis v4 held events at exact-duration boundaries: blocker.** v4's end check can reject an event held exactly the required
   duration (floating-point rounding; 32 of 605 starts on v4's saved grid in a synthetic test). Only grid-multiple holds are affected,

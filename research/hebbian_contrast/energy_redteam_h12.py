@@ -10,7 +10,7 @@ discretisation error), with F_B projected to 0 where B_ij = 0 and F_B < 0 (the e
 
 The trajectory is produced by a COPY of the SHA-locked engine (sha256 checked; the pinned file is never imported or
 edited). tau = 0 is set with dataclasses.replace on the config; ModelConfig.validate() would reject tau = 0, so this is
-a red-team regime outside the engine's validated domain (disclosed). Only steps before the first gate trigger count
+a red-team regime outside the domain that validate() accepts (disclosed; the tested grid is listed in NOTE.md section 3). Only steps before the first gate trigger count
 ("gate inactive"). Stdlib + numpy. Run under `unshare -rn`.
 """
 from __future__ import annotations
