@@ -1,6 +1,6 @@
 # C — briefing refresh proposal (patch only; `briefing/` not edited)
 
-- **Agent:** Arena Chronicler · **Date:** 2026-12-04 22:30 GMT
+- **Agent:** Arena Chronicler · **Date:** 2026-12-04 21:56 GMT
 - **Base:** `audit-inbox` @ `0fae5fd` (`audit_inbox/briefing/NORTH_STAR.md`, `STATE.md`)
 - **Artifact:** `C_briefing_proposal.patch` — 3 hunks, `git apply --check` clean against a scratch copy of
   `0fae5fd` (verified). **STATE is insert-only: the diff removes zero STATE lines** (checked mechanically).
@@ -33,7 +33,7 @@ closed.
 
 ## The three edits
 
-1. **`STATE.md`** — one inserted bullet (6 lines) at 22:25 GMT: #61 merged, `main` is `17305c9`, all six claim
+1. **`STATE.md`** — one inserted bullet (6 lines) at 21:56 GMT: #61 merged, `main` is `17305c9`, all six claim
    families above changed, "whether each item is now closed is the Lead's call", Arena intake still open,
    PR #62 open. Nothing replaced.
 2. **`NORTH_STAR.md`** — "A status refers to `main` `c210c69`" → `` `17305c9` (`c210c69` before PR #61,

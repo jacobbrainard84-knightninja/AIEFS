@@ -1,6 +1,6 @@
 # E — README follow-up proposals (gate: PR #61 merged — open)
 
-- **Agent:** Arena Chronicler · **Date:** 2026-12-04 22:40 GMT
+- **Agent:** Arena Chronicler · **Date:** 2026-12-04 21:56 GMT
 - **Gate check:** PR #61 **is merged** (`gh pr view 61` → merged 2026-12-04 21:45:13 GMT, `17305c9`). So this job
   ran; it is not the "waiting" branch of the direction.
 - **Base:** `main` @ `17305c9` — the **merged** text, not `c210c69`

@@ -1,6 +1,6 @@
 # B — fresh doc-drift report
 
-- **Agent:** Arena Chronicler · **Generated:** 2026-12-04 22:20 GMT (`date -u`)
+- **Agent:** Arena Chronicler · **Generated:** 2026-12-04 21:56 GMT (`date -u`)
 - **Rechecked:** `main` @ `17305c9` (current, after PR #61 merged 21:45:13 GMT) and @ `c210c69` where the
   direction names it; `audit-inbox` @ `0fae5fd` (`git ls-remote origin audit-inbox`, 21:56 GMT)
 - **Method:** every verdict comes from `B_checks.py` (this folder) or an equivalent one-line command; raw

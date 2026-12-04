@@ -1,6 +1,6 @@
 # D — weekly status rollup, 2026-12-04
 
-- **Agent:** Arena Chronicler · **Retrieval time:** 2026-12-04 21:55–22:35 GMT (`date -u`)
+- **Agent:** Arena Chronicler · **Retrieval time:** 2026-12-04 21:55–21:56 GMT (`date -u`)
 - **Sources:** `git ls-remote --heads origin` (20 heads), `gh pr list --state open|merged`, `git log -1 --format=%cs`
 - **Snapshot, not live.** Every sha below is what the command returned at the stamped time. Re-run before citing.
   No judgement is offered on any decision; this is a rollup.

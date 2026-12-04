@@ -25,7 +25,7 @@
 @@ -21,4 +21,10 @@
  - **New TRIAGE sections this week:** (p) Arena D22–D24 follow-ups, (q) Asym Wave 1/2, (r) Lead rebuilds 2026-12-04, (s) M09 count correction. No new errata on `main` (next free number remains E28).
  - **Owner items still open:** unchanged from the list in the superseded section below (AUD-GATE/CF02 wording, AUD-RATELAW, stale LEAN-FREEZE-CORE and LEAN-KN-01 wording, RES-FREEZE-GATED wording), plus Arena intake acceptance.
-+- **2026-12-04 22:25 GMT (Arena Chronicler; inserted after PR #61 merged, nothing replaced):** PR #61 merged at
++- **2026-12-04 21:56 GMT (Arena Chronicler; inserted after PR #61 merged, nothing replaced):** PR #61 merged at
 +  21:45:13 GMT, so `main` is `17305c9`, not `c210c69`. It changed the ledger wording of every family in the owner
 +  list directly above — `CF02`, `AUD-GATE` (per-edge min-endpoint scaling, E27), `AUD-RATELAW` (residual stated),
 +  `LEAN-FREEZE-CORE`, `LEAN-KN-01` and `RES-FREEZE-GATED` all differ in `registry/claims.csv` between `c210c69` and
