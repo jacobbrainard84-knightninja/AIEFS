@@ -1538,7 +1538,8 @@ prefix), and an appended `/-! ### ...(SPEC §17)` section with value probes, `fa
 `CausalEMATracking.far_start`, and `#print axioms` lines for every new theorem and for five deposited theorems that
 had none (`QueueComposition.consistent_transfer`, `initialized_consistent`, `TransientBridge.mode_sum`,
 `energy_nonneg`, `TransientParameter.mode_sum`). MatrixPhaseBridge's SPDX comment was replaced by the block (its
-session-date note is kept in the doc). **Every deposited statement and proof is unchanged**:
+session date is kept in the doc; its caveat "lead-note date conflicts, see note" was at first dropped and is restored
+by the audit follow-up, §17.7 N4; the deposit file itself contains no such note, so the date is unverified). **Every deposited statement and proof is unchanged**:
 `test_lean_gate_arena_bundle.py` strips the added parts and pins the sha256 of the remaining non-blank lines, which
 equals that of the deposit.
 
@@ -1556,9 +1557,15 @@ What the modules say (exact reals; fixed weights; none of it supports an AIEF-1.
   Σ α^(n−1−k) |drift k|` with the delayed-increment drift, for `0 ≤ α`.
 - `TransientBridge` / `TransientParameter`: two-slot energy of one mean-zero mode (`N = 3`, `d = 1`); derivative link to
   `EngineStepRef.phaseStep`, root stability for `0 < c < 1`, one-step and (at `c = 1/4`) all-time energy bounds.
-- `WindowMax`: mean-zero window max-norm invariant for `N ≥ 2`, `0 ≤ c ≤ 2/N`; growth witness above the threshold.
+- `WindowMax`: mean-zero window max-norm invariant for `N ≥ 2`, `0 ≤ c ≤ 2/N`; growth witness above the threshold
+  (linearised at the in-phase frozen state, Ω = 0: `reference_link` is the derivative along `orbitPath … 0 1`).
 - `HeteroStepRef` / `HeteroGuard`: fixed `B`, all perturbations, window invariant under `dt ≥ 0`, `B ≥ 0`,
-  `dt·row_i(B) ≤ 1`; the exact-real gap guard implies the row condition; growth witness when a row fails.
+  `dt·row_i(B) ≤ 1`; the exact-real gap guard implies the row condition; growth witness when a row fails
+  (linearised at the in-phase frozen state, Ω = 0: `weighted_step_derivative` is taken along `orbitPath … 0 θ`).
+- Scope of both (audit note N3): "all perturbations" means all perturbations of that one linearised map, iterated. It
+  matches an engine linearisation along an orbit only when `cos(d·dt·Ω) = 1`; the engine's heterogeneous ω has no such
+  in-phase orbit. `HeteroGuard.engine_constants_safe` is exact-rational algebra on the default constants
+  (`dt·cap ≈ 0.0063 ≪ 1`), not a statement about runs.
 
 **Engine citations** (MatrixPhaseBridge lines 823, 830–839, 836–839, 841–844; HeteroStepRef lines 830–839) were
 checked against `aief_experiment_engine_v1.py` (sha `ca4593fd…`, unchanged) and are pinned in the test.
@@ -1598,6 +1605,42 @@ general-`c` bound are not proved; `DelayRoots` is imported by TransientParameter
 | M155 | `HeteroGuard.guarded_window_all_steps`: cap := True | `false_guarded_no_cap` |
 | M156 | `guarded_window_all_steps`: `0 < q` := True | `false_guarded_no_q` (q = 0) |
 
+**Audit follow-up M191–M201 (Researcher 001 note N5, §17.7).** Statement mutants for deposited theorems that had
+none. Rule as §5. **Predeclared in the commit that adds them, before any run: every one is expected REJECTED** (none
+is expected to survive; a survivor would be reported UNEXPLAINED, not moved to `KNOWN_SURVIVORS`).
+
+| Mutant | Change | Refuted by | Predeclared |
+|---|---|---|---|
+| M191 | `EmaNearUnit.trace_projection_bound`: startup factor `(1 − α^N)` dropped | `false_projection_no_startup` (N = 0, L = 1) | REJECTED |
+| M192 | `trace_norm_bound`: startup factor `(1 − α^N)` dropped | `false_norm_no_startup` (N = 0, L = 1) | REJECTED |
+| M193 | `near_unit_of_phase_spread`: budget without `α^N` | `false_spread_no_startup` (N = 0, β = 0, ε = 0) | REJECTED |
+| M194 | `EMAFiniteSum.delayed_tracking_sum`: `0 ≤ α` := True | `false_delayed_sum_no_nonneg` (α = −1, C0 = 10, n = 1) | REJECTED |
+| M195 | `ReachableQueue.step_reachable_consistent`: consistency := True | `false_step_reachable_no_consistent` (`bad`, t = 0) | REJECTED |
+| M196 | `QueueComposition.finite_abstract_step`: reads slot 0 for `history k` | `false_finite_step_head_slot` (`probeState`, dt = 0, k = 1: 1 ≠ 0) | REJECTED |
+| M197 | `MatrixPhaseBridge.matrix_head_direction`: factor `cos(d·dt·Ω)` dropped | `false_head_direction_no_cos` (Ω = π: derivative −1, not 1) | REJECTED |
+| M198 | `TransientBridge.after_first_bound`: factor 1/4 | `false_after_first_quarter` (p = (1, −1): 37/64 > 1/2) | REJECTED |
+| M199 | `TransientBridge.eigenmode_stable`: `v ≠ 0 ∨ w ≠ 0` := True | `false_eigenmode_no_nonzero` (v = w = z = 0) | REJECTED |
+| M200 | `TransientParameter.eigenmode_stable`: `v ≠ 0 ∨ w ≠ 0` := True | `false_param_eigenmode_no_nonzero` (c = 1/2, z = 1) | REJECTED |
+| M201 | `HeteroStepRef.window_all_steps`: row condition := True | `false_window_all_no_row` (t = 1, head −3) | REJECTED |
+
+**Still without a statement mutant** (plain list):
+- `QueueComposition.initialized_trajectory_bridge`: not mutable by the current harness. Its statement contains
+  `let s := …`, and `theorem_span` / `statement_prop` stop at the first top-level `:=`. A harness change is out of
+  scope here. Its two ingredients are mutated: `consistent_transfer` (M133) and `finite_abstract_step` (M196).
+- Unconditional identities and value facts, with no hypothesis to drop: `ReachableQueue.shift_consistent`,
+  `QueueComposition.initialized_consistent`, `CausalEMATracking.tracking_identity`,
+  `TransientBridge.mode_sum` / `TransientParameter.mode_sum`, `spatial_energy`, `energy_nonneg`, `first_step_value`,
+  `characteristic_roots`, `reference_mode_link` (both Transient files), `WindowMax.reference_link`,
+  `EmaWrapInvariant.arcBound_periodic`, `HeteroStepRef.agrees_main`, `weighted_head_derivative`,
+  `weighted_step_derivative`, `guard_row_bound`.
+- Counterexamples and closed probes that are themselves the negative facts: `ReachableQueue.bad_breaks_reference`,
+  `MatrixPhaseBridge.probeW_mean`, `probeW_nonuniform`, `nonuniform_counterexample`, `inconsistent_counterexample`,
+  `EmaWrapInvariant.cross_wrap_angle`, `cross_wrap_good`, `cross_wrap_rejected`,
+  `CausalEMATracking.drift_factor_one_probe`, `EMAFiniteSum.oldest_drift_probe`, `reversed_power_counterexample`,
+  `TransientParameter.quarter_probe`, `zero_boundary`, `WindowMax.exact_growth_witness`,
+  `HeteroStepRef.growth_witness`, `HeteroGuard.engine_constants_safe` (exact-rational algebra on the defaults).
+  These are not mutated.
+
 **FILE_OPENS.** The bundle reuses short names (`State`, `Consistent`, `step`, `iterate`, `mode`, `energy`,
 `window_step`, `window_all_steps`, ...) in distinct namespaces. Rather than renaming anything, each refutation file
 opens only the mutated file's namespace (`FILE_OPENS` in `lean_mutation_check.py`; `refute` gained a `preamble`
@@ -1633,8 +1676,16 @@ recommended archiving them; their bounds are correct exact-real facts but say no
 ### 17.5 Tests and pins
 `research/lean_gate/tests/test_lean_gate_arena_bundle.py`: imports and hash pins, CoherenceSpeedLimit absent,
 deposit bodies unchanged (pinned digests), no escape hatches, an axioms print for every theorem, the exact shape of
-M131–M190 and E21–E23, `FILE_OPENS` (one bundle namespace each, none in the global `OPENS`), the probe and witness
-values in exact arithmetic, the §17.4 inequality, and the engine citations. Pins move: P4b `len(MUTANTS)` 79 → 105;
+M131–M190 (and M191–M201, §17.7) and E21–E23, `FILE_OPENS` (one bundle namespace each except EMAFiniteSum, which
+opens CausalEMATracking and EMAFiniteSum; none in the global `OPENS`), and the engine citations.
+`test_probe_and_witness_values_exact` reads the Lean sources: it pins the Python models to the text of `next`,
+`linearStep`, `row`, `step`, `stepSize`, `energy` and `budget`, checks that each probe statement's right-hand side
+equals the model value, checks the mutant values named in the `probe_next_values` docstring, and checks each
+witness instance (`have h := H …`) and the violation it gives. `test_window_max_and_hetero_are_complementary` parses
+the §17.4 thresholds, the `N ≥ 2` range and the `N = 3`, `c = 3/5` example from this SPEC text and checks them
+against the hypotheses of `HeteroStepRef.window_step`, `WindowMax.coefficient_bound` / `window_step` and
+`growth_witness` as written in Lean. (Before the §17.7 follow-up these two tests recomputed constants in Python only
+and could not fail when the Lean or the SPEC changed; audit note N1.) Pins move: P4b `len(MUTANTS)` 79 → 105;
 P5 `N_STATEMENT_MUTANTS` 79 → 105, `N_DEF_MUTANTS` 51 → 85, total 130 → 190, equivalence controls 20 → 23; c016
 unique controls 24 → 27 and M131–M190 numbered; the stubbed full-run test's `refute` takes the new `preamble` argument.
 
@@ -1654,9 +1705,363 @@ unique controls 24 → 27 and M131–M190 numbered; the stubbed full-run test's 
   citation, dropped E23), each applied to a copy outside the repo; all 11 caught.
 - No mutants dropped; no declarations renamed; deposited proofs and statements unchanged.
 
-## 18. Discrete Halanay (branch `research/h13-discrete-halanay`, from `main` `daa977ac`; numbered after §17, mutants M800–M808)
+### 17.7 Audit follow-up (branch `fix/arena-bundle-audit-notes`, from `main` `daa977ac`)
+Researcher 001's independent audit of `research/arena-bundle` @ `82a5a1f` (non-author) returned **CLEAN WITH NOTES**
+(`audit_inbox/briefing/REVIEW_2026-11-25_r001_arena-bundle_82a5a1f.md` on `audit-inbox`). PR #52 merged before this
+follow-up. Its notes, and what this branch does about each:
+- **N1 (test honesty).** `test_probe_and_witness_values_exact` and `test_window_max_and_hetero_are_complementary`
+  read no Lean file and no SPEC text, so they could not fail when a probe value or the §17.4 thresholds changed.
+  Both now parse what they are named after (§17.5). **Correction to §17.6 (add-only):** the "all 11 caught" red-team
+  there partly relied on a stale `AIEF_LEAN_GATE_SOURCE_SHA256SUMS.txt` pin. The red-team script did not regenerate
+  the sums after each Lean edit, so at least the changed-probe-value, inserted-`sorry` and edited-deposit-proof
+  variants were also, or only, caught by the file-hash pin. The new red-team regenerates the sums after every edit.
+  Its baseline label, which printed `SURVIVED (BAD)` for a passing baseline, is corrected.
+- **N2 (wording).** The `lean_mutation_check.py` comments said a refutation never opens two bundle namespaces.
+  EMAFiniteSum opens two, CausalEMATracking and EMAFiniteSum, which share no names. The comments now say so.
+- **N3 (scope).** README row and §17.1 now say that WindowMax and HeteroStepRef are linearised at the in-phase frozen
+  state (Ω = 0), with what "all perturbations" does and does not cover.
+- **N4 (provenance).** The MatrixPhaseBridge module doc again carries the deposit's "lead-note date conflicts, see
+  note" caveat, and says that the deposit file contains no such note. This changes the repository header doc only; no
+  deposited statement or proof changes (the deposit digest test still passes).
+- **N5 (coverage).** Statement mutants M191–M201 are added, each predeclared REJECTED (§17.2). The theorems still
+  without a statement mutant are listed in §17.2.
+- **N6 (CI time).** See the results below.
+- **N7 (info).** Commit identity unchanged by convention; no action.
+
+**Results (2026-11-26 GMT, on commit `c666da6`, which first added M191–M201 with their predeclaration):**
+- `SKIP_CACHE=1 STRICT_ORPHANS=1 unshare -rn ./check_lean_gate.sh`: RESULT PASS. Build 2353 jobs, 0 warnings;
+  SHA256SUMS verified (42 files); escape-hatch scan 38 files, 0 hits; step 7 audited **1199 project declarations**
+  (1188 + the 11 new `false_*` witnesses), standard axioms only (propext, Classical.choice, Quot.sound).
+- Full unfiltered `unshare -rn python3 research/lean_gate/lean_mutation_check.py` (19 min 25 s locally): **116/116
+  statement** rejected, **85/85 definition** killed, **201/201 total**; 23/23 equivalence controls not killed; 4/4
+  typo controls flagged invalid; validator, classifier and statement controls as expected; RESULT PASS, rc 0. All 11
+  new mutants M191–M201 came out REJECTED, as predeclared. Three statement mutants carry the information-only note
+  "build output also has a name-reference/parse error line": M31 (pre-existing) and M199/M200. For M199/M200 this is
+  explained: the kept proof does `rcases hne with hv | hw`, which on `hne : True` binds no `hv`, so `Unknown
+  identifier hv` appears beside the real failures (`No goals to be solved`). Rejection does not rest on that line.
+- pytest: `research/lean_gate/tests` 193 passed; `tools/ci/tests` 246 passed (unittest OK); v4.1 held-event and
+  trust-anchor 45 passed; `tests_modular` 60 passed, 2 skipped, 2 xfailed. Every repository checker rc 0
+  (lint_claims, hygiene_scan with `--pii` against origin/main and without, check_manifest, check_sha256sums,
+  check_artifact_pins, check_modes --strict, check_current_inventory, check_study_paths, check_pinned_restatement,
+  verify_inventory_current).
+- N1 red-team: 12 wrong variants, each applied to a copy outside the repo with the gate sums regenerated after every
+  Lean edit, so the file-hash pin cannot be what catches them. Variants: four probe values changed (WindowMax,
+  HeteroStepRef, TransientBridge, CausalEMATracking), a witness instance that no longer violates, a witness factor,
+  a probe-docstring mutant value, three §17.4 SPEC edits (`1/(N−1)` → `1/N`, `2/N` → `3/N`, `c = 3/5` → `2/5`), and
+  a Lean row-bound change. **All 12 caught**, each by the intended test. Control: the pre-follow-up test file
+  (`daa977a`) passes the changed-probe, changed-factor and changed-SPEC variants, which confirms N1.
+- **N6 finding (record only; CI unchanged).** Per-step GitHub timings: the whole difference is in the "Lean-gate
+  mutation check" step. It took 25 min 20 s on the `82a5a1f` push run, against 17 min 30 s on the PR run for the
+  **same sha** about 2.5 hours later, 20 min 20 s on main `daa977a`, and 14 min 53 s on main `8b49f15` (Nov 20, 130
+  mutants). `lean-action` setup was 3 min 56 s against about 2.5 min. So 31 min 43 s is mutant growth (130 → 190,
+  +46%), plus about 8 minutes of runner variance on identical inputs. There is no sign of a cache miss beyond about
+  1.3 minutes of setup. This follow-up adds 11 statement mutants (201 total). The job timeout is 60 minutes, which
+  leaves headroom for now, but it should be watched before the next mutant batch.
+
+## 18. H17: `wrapPhase` bridge to Mathlib `toIcoMod` (branch `research/h17-wrapphase-toicomod`, from `main` `daa977a`; Researcher 001 numbering block M700 ff.)
+
+Plan item H17 of audit-inbox `PLAN_2026-11-25_scan_leads.md`, as changed by Auditor Seat 002's review
+`REVIEW_2026-11-26_auditor_scan_leads.md` (audit-inbox `b15c5e5`; the review wins where they differ). New module
+`AIEFGateCore/WrapBridge.lean` (no edit to `PhaseIncrement.lean`, no new dependency, pinned Mathlib `0df444a`).
+
+- `wrapPhase_eq_toIcoMod`: `Phase.wrapPhase t = toIcoMod Real.two_pi_pos 0 t`, i.e. our floor-based wrap is the
+  **[0, 2π)** convention. `wrapPhase_mem_Ico`: `0 ≤ wrapPhase t < 2π`. `wrapPhase_coe_angle`: as a `Real.Angle`,
+  `wrapPhase t = t` (corollary only: the coercion forgets the representative, so it cannot discriminate conventions,
+  which is why the bridge targets `toIcoMod`, per the review).
+- Value probes `probe_wrap_neg_half_pi` (`−π/2 ↦ 3π/2`) and `probe_wrap_zero`.
+- Scope: exact reals. The engine wraps with float64 `np.mod(θ, 2*np.pi)` (engine L836). It differs from the Lean
+  wrap in two ways (corrected after audit, see §18.2):
+  - (a) It reduces modulo fl(2π) = 2π − 2.449e−16, not 2π.
+  - (b) It can return its own modulus fl(2π) for x ∈ [−4.440892098500626e−16, 0) (e.g. `np.mod(-1e-20, 2*np.pi)`),
+    so float θ ∈ [0, fl(2π)], closed at the top. fl(2π) is inside the real [0, 2π).
+  - The phasor is unaffected only up to rounding: exp(i·fl(2π)) = 1 − 2.449e−16·i, and each wrap shifts the real
+    phase by about 2.45e−16.
+  - **How often production runs hit (b) is UNEXPLAINED (unmeasured).** The witnesses are pinned in
+    `tests/test_lean_gate_h17.py`.
+
+Mutant numbering (coordinated with Auditor Seat 002: its follow-up uses M191 ff., its H9(b)+H16 M300 ff.; Researcher
+001 uses M400 ff. for H8, M500 ff. for H10, M600 ff. for H12, M700 ff. for H17). H17 adds statement mutants only; no
+E or T controls (the existing harness controls apply unchanged). **Predeclared outcome, committed before the run:**
+
+| Mutant | Edit | Refuted by | Predeclared |
+|---|---|---|---|
+| M700 | `toIcoMod … 0 t` → `toIocMod … (−π) t` ((−π, π] convention) | `false_wrap_toIocMod_neg_pi` (t = −π/2) | KILLED |
+| M701 | range `< 2π` → `< π` | `false_wrap_lt_pi` (t = −π/2 ↦ 3π/2) | KILLED |
+| M702 | `0 ≤` → `0 <` | `false_wrap_pos` (t = 0) | KILLED |
+| M703 | `toIcoMod … 0 t` → `toIcoMod … (−π) t` ([−π, π) convention) | `false_wrap_toIcoMod_neg_pi` (t = −π/2) | KILLED |
+
+The control that shows these can fail: each refutation is a proved `¬` theorem (standard axioms), and the harness's
+step (c) re-runs the same term against the unmutated statement, which must fail. A survivor is reported, not deleted.
+Counts: statement mutants 105 → 109, total 190 → 194.
+
+### 18.1 Results (local, 2026-11-26 MST, on `main` `daa977a` + this branch)
+- Gate (`SKIP_CACHE=1 STRICT_ORPHANS=1`, run under `unshare -rn`): **PASS**. 1197 project declarations audited,
+  standard axioms only. The first run failed step 5 on one >100-char line in `WrapBridge.lean`; the line was split and
+  SHA256SUMS regenerated before the passing run.
+- Mutation harness: **194/194 rejected**. M700–M703 all KILLED as predeclared (refuted by proof, and each term fails on
+  the unmutated statement). Typo controls 4/4 flagged invalid; SE1 and ST1 not rejected (good).
+- Float witness `np.mod(-1e-20, 2*pi) == 2*pi` holds, i.e. the engine can return its own modulus fl(2π), with the
+  +1e-20 negative control. *(The original wording "the engine can produce 2π, outside [0, 2π)" was wrong; see §18.2.)*
+  How often this happens in real runs is **UNEXPLAINED** (unmeasured).
+- pytest `research/lean_gate/tests`: 197 passed. The 12 CI checkers: all rc = 0.
+
+### 18.2 Audit follow-up (Auditor Seat 002 CLEAN WITH NOTES on `d9a5cad`; Researcher 001, 2026-11-27 MST)
+- **N1.** The float result is fl(2π) = 2π − 2.4492935982947064e−16, which is inside the real [0, 2π), not 2π.
+  Researcher 001 checked this numerically with a 90-digit rational 2π. The real gaps are (a) the period fl(2π) ≠ 2π
+  and (b) `np.mod` returning its own modulus.
+  - (b) happens exactly for x ∈ [−4.440892098500626e−16, 0) = [−ulp(fl(2π))/2, 0). This was found by bisection over
+    float bit patterns. All 400,001 sampled floats in that range return the modulus. The next float below the range,
+    −4.440892098500627e−16, gives 6.283185307179585 < fl(2π).
+  - The WrapBridge docstring, the scope bullet above and the §18.1 bullet are reworded. The test pins (a), both ends
+    of (b) and the first float outside it.
+- **N2.** The phasor claim is now "up to rounding": exp(i·fl(2π)) = 1 − 2.449e−16·i (pinned). How often real runs hit
+  (b) stays UNEXPLAINED (unmeasured).
+- **N3.** The refuter-exists check is now a word-boundary regex. A copy with `false_wrap_pos` renamed to
+  `false_wrap_pos_renamed` fails it (checked, then reverted).
+- **N4.** The engine link pins `state.theta = np.mod(`, which occurs exactly once, instead of any `np.mod(`.
+- No Lean statement, proof or mutant changed; only the WrapBridge module docstring. SHA256SUMS regenerated.
+
+## 18. H9(b) + H16: n-step envelopes of the B recurrence, and the binding-gate contraction question (branch `research/h9b-h16-envelopes`, from `main` `daa977ac`; author Auditor Seat 002, auditor Researcher 001)
 
 ### 18.1 What it is
+Plan items H9 and H16 of the 2026-11-25 scan-leads plan, as changed by the Auditor review of that plan: H9 targets `AIEFGate.Freeze.upper_geom` (AIEFGateCore may not
+import AIEFFreezeCore), keeps part (b), and uses only `discrete_gronwall_prod_general`; H16's binding-gate case was
+flagged "may be false (UNVERIFIED)" and had to be probed numerically before any Lean. Two new modules, nothing on
+`main` edited except the root imports, the gate SHA256SUMS and the test pins below. Owner go-ahead for usage: t333u.
+
+- `GronwallEnvelope.lean` (H9). (b) `scalar_envelope_upper`: `B (n+1) = λ n · max 0 (ρ B n + d n)`, `0 ≤ ρ`,
+  `0 ≤ B 0`, `λ n ≤ 1` give `B n ≤ ρⁿ B 0 + Σ_{k<n} ρ^(n−1−k) max 0 (d k)` for a **time-varying** drive; `0 ≤ λ n` is
+  not needed (proved through `max (B n) 0`). `scalar_envelope_lower`: with a time-varying floor `0 ≤ κ n ≤ λ n` and
+  `0 ≤ ρ`, `B 0 ∏ κρ + Σ κ_k d_k ∏ κρ ≤ B n`, no sign condition on `B` or `d`. Per edge on the engine step
+  (`edge_recurrence` = `WeightUpdate.stepM_scalar_recurrence`): `stepM_edge_envelope_upper/lower` (`γ dt ≤ 1`,
+  symmetric `D n`, symmetric `B 0`). Engine witness `stepM_edge_envelope_pE`: at `pE` (`ρ = 1 − γ dt = 19997/20000`,
+  `pE_rho`) with `D ≤ 1/25`, `B n ≤ ρⁿ B 0 + (1 − ρⁿ)·8/3`. (a), a short corollary only: `upper_geom_via_gronwall`
+  has `Freeze.upper_geom`'s statement (`upper_geom_statement_eq` by `rfl`, plus `example`s in both directions; the
+  link to AIEFFreezeCore stays the p4b text check), and `upper_geom_of_ne_one` records the review finding that
+  `upper_geom` needs only `0 ≤ ρ`, `ρ ≠ 1` (`ρ < 1` is used by the `∃ N` theorems only).
+- `GateContraction.lean` (H16). See 18.2 for the probe. True versions kept: `stepM_entry_lipschitz_gate_off(_symm)`
+  (gate off at both states ⇒ each entry moves by ≤ `(1 − γ dt)` × the symmetrised input change; per pair, not a
+  global contraction: the gate-off set is not shown invariant and the gate jumps by `~ε` at its trigger,
+  `Capacity.false_gate_nonexpansive`), and the frozen-gate scalar Banach corollary `scalar_map_contracting` /
+  `scalar_map_fixedPoint_tendsto` (Mathlib `ContractingWith`; restates what `upper_geom` already gives, so it is
+  not advertised as new and NORTH_STAR row 7 is **not** advanced). The refutation: `B3` (all edges `1/3`), `B3'`
+  (edge `{0,1}` = `13/30`), `pE`, `D = 0`: every row of both proposals is above `cap` (`binding_witness_rows`), the
+  ℓ1 distance grows by a factor `> 6/5` (`binding_witness_l1`, exact ratio ≈ 1.239), and the unchanged edge
+  `{0,2}` moves (`binding_witness_entry`); `false_stepM_l1_nonexpansive_binding`.
+- Scope, stated in both module headers: exact reals; frozen drive / frozen `R` (**conditional, not O1**: in the engine
+  `R` depends on the phases, which depend on `B`); `γ dt ≤ 1` is a hypothesis of the signed-`ρ` theorems
+  (`γ dt = 1` covered). `γ dt > 1` is engine-legal (the engine validates only `γ ≥ 0`) and is **EXCLUDED** from
+  those theorems, **not refuted**: the `false_*` witnesses at `WeightUpdate.pH` (`ρ = −1`) are a sign artifact of the
+  signed `ρ`, and the `|1 − γ dt|` / `max(ρ, 0)` forms hold for every `γ dt` (§18.6, F1; corrected wording, the
+  version at `952f87d` was wrong); growth envelopes only (no convergence of the engine `B`, no O1, no explanation of
+  E22); nothing about float64.
+
+### 18.2 H16 probe (run before any H16 Lean was written)
+`research/lean_gate/h16_binding_probe.py` (stdlib + numpy, written fresh, mirrors engine L790–813, does not import or
+edit the engine), output `research/lean_gate/results/h16_binding_probe_v1.txt`. 200 seeded random `N = 12`
+gate-on states at the frozen parameters, frozen drive. Finite-difference Jacobian operator norms: ℓ1 (edge-sum)
+**1.228 … 2.296**, entry-max **1.705 … 4.436**, ℓ2 **0.892 … 1.517**, against `1 − γ dt = 0.99985`. Exact
+`Fraction` pairs (both states gate-on, one pair per metric): ℓ1 ratio **2.2957**, entry-max ratio **4.4360**,
+Frobenius ratio **1.5173**. **Verdict: the binding-gate contraction claim is FALSE** in all three metrics (not
+"not found": exact counterexamples). Mechanism, not new: `min(s_i, s_j)` with `s_i = cap/(row_i + ε)` depends on
+`B`, so raising one entry lowers every other entry of its two rows. In the random states some rows were below `cap`
+(the gate fires globally); the Lean witness has every row above `cap`. Not claimed: anything about convergence of
+the coupled engine (a non-contracting one-step map can still have convergent orbits); that stays open.
+**Scope (added after the audit, F2):** the probe draws row sums at `1 … 1.5 ×` cap and the Lean witness has rows
+`2/3`, `23/30` against `cap = 19/30`; the engine never feeds such states into the step (after every step each row is
+`≤ cap`), so neither input set is engine-reachable, and the ℓ2 low end `0.892 < ρ` comes from those unreachable rows.
+See §18.6 for Researcher 001's reachable-state confirmation (the claim fails there too, by a wider margin).
+
+### 18.3 Mutants M300–M316 (separate block; another branch may add mutants right after M190)
+Rules unchanged (statement mutants as §5, definition mutants as §11.3). **Predeclared outcome for every mutant:
+KILLED** (written into `lean_mutation_check.py` before the first run; a filtered debugging run of this block,
+`AIEF_MUT_ONLY`, preceded the first commit and agreed with every prediction; the full run is in 18.5). No equivalence or
+typo control and no `FILE_OPENS` entry is added (the mutated statements name their namespaces).
+
+| Mutant | Statement / definition | Edit | Refuted by / killed by |
+|---|---|---|---|
+| M300 | `scalar_envelope_upper` | `0 ≤ ρ` → `True` | `false_upper_no_rho_nonneg` |
+| M301 | `scalar_envelope_upper` | `0 ≤ B 0` → `True` | `false_upper_no_start_nonneg` |
+| M302 | `scalar_envelope_upper` | `λ n ≤ 1` → `True` | `false_upper_no_lam_le_one` |
+| M303 | `scalar_envelope_lower` | `0 ≤ κ n` → `True` | `false_lower_no_kappa_nonneg` |
+| M304 | `scalar_envelope_lower` | `0 ≤ ρ` → `True` | `false_lower_no_rho_nonneg` |
+| M305 | `stepM_edge_envelope_upper` | `γ dt ≤ 1` → `True` | `false_envelope_gamma_dt_gt_one` (engine-legal `γ dt = 2`, `pH`) |
+| M306 | `edge_recurrence` | wrong variant: gate applied before the drive, `max 0 (λ(1−γdt)B + dt D)` | `false_variant_gate_after_drive` (`pE`) |
+| M307 | `upper_geom_via_gronwall` | `0 ≤ ρ` → `True` | `false_upper_geom_rho_neg` (`ρ = −1`) |
+| M308 | `upper_geom_of_ne_one` | `ρ ≠ 1` → `True` | `false_upper_geom_rho_one` (`ρ = 1`, where `β/(1−ρ) = 0` in Lean) |
+| M309 | `stepM_entry_lipschitz_gate_off` | gate-off hypotheses → `True` | `false_entry_lipschitz_no_gate_off` (the `Fin 3` witness) |
+| M310 | `stepM_entry_lipschitz_gate_off` | `γ dt ≤ 1` → `True` | `false_entry_lipschitz_gamma_dt_gt_one` (`pH`) |
+| M311 | `stepM_entry_lipschitz_gate_off_symm` | symmetry → `True` | `false_lipschitz_symm_no_symm` |
+| M312 | `scalar_map_contracting` | `λ ≤ 1` → `True` | `false_contracting_lam_gt_one` (`λ = 2`) |
+| M313 | def `scalarMap` | gate before drive | `probe_scalarMap_value` |
+| M314 | def `scalarMap` | clamp dropped | `probe_scalarMap_clamp` |
+| M315 | def `l1` | `|·|` dropped | `probe_l1_B3` |
+| M316 | def `B3'` | edge raised on one side only | `probe_l1_B3` |
+
+Controls from the review, how they are met: the λ(1−h) = 1 mutant (it tests Mathlib's `K < 1`, not us) is not used;
+the wrong-variant control is M306; the `pE` witness is `stepM_edge_envelope_pE`; the `γ dt ≥ 1` adversarial witness is
+M305/M310. The review's "ρ > 1 mutant of `upper_geom` survives" finding is recorded as the proved theorem
+`upper_geom_of_ne_one` instead of a surviving mutant (`KNOWN_SURVIVORS` stays empty).
+
+### 18.4 Tests and pins
+`research/lean_gate/tests/test_lean_gate_h9h16.py`: imports and hash pins, no escape hatches, scope sentence, axioms
+prints, product-form Grönwall only (code, not prose), H9(a) target and `rfl` statement equality, the exact shape of
+M300–M316 (13 statement + 4 definition mutants, numbering, predeclared outcomes), value probes,
+the `Fin 3` witness and the other witnesses recomputed in exact arithmetic,
+the stored probe output, and the mirrored engine lines (engine sha256 checked, engine not edited). Pins move: P4b
+`len(MUTANTS)` 105 → 118; P5 `N_STATEMENT_MUTANTS` 105 → 118, `N_DEF_MUTANTS` 85 → 89, total 190 → 207; c016 total
+190 → 207 and M300–M316 numbered. **Merge note:** a concurrent branch may add mutants after
+M190 and move the same pins; whichever lands second must re-add the other's counts (the block numbers do not collide).
+
+### 18.5 Results (at `16e450f`, the commit that added and predeclared M300–M316)
+- Gate: `SKIP_CACHE=1 unshare -rn ./check_lean_gate.sh` **PASS** (2026-11-26 21:06–21:07 GMT): build 2358 jobs,
+  warnings 0; escape-hatch scan 40 files, 0 hits; 1260 project declarations audited, axioms only `propext`,
+  `Classical.choice`, `Quot.sound`.
+- Full unfiltered mutation run under `unshare -rn` (2026-11-27 19:46–20:13 GMT): **RESULT: PASS**; statement mutants
+  rejected 118/118, definition mutants killed 89/89 (207 total), equivalence controls not killed 23/23, typo controls
+  flagged invalid 4/4, statement controls SE1/ST1 not rejected, classifier negative control PASS. M300–M316: all 17
+  REJECTED/KILLED as predeclared; no survivor. The one name-reference info line is M31 (already on `main`, info only).
+  A first full run started 2026-11-26 21:07 GMT was interrupted around M151 when the session stopped (no failure in
+  its 102 completed entries) and was discarded, not merged into these counts.
+- pytest `tools/ci/tests research`: 481 passed; `tools/redteam`: 181 passed, 9 xfailed (the existing xfail markers).
+  Checkers `check_manifest`, `check_sha256sums`, `check_current_inventory`, `hygiene_scan`, `lint_claims`,
+  `check_modes`, `check_pinned_restatement`, `check_artifact_pins`, `check_study_paths`: rc 0.
+- UNEXPLAINED: none found. Open (not claimed): convergence of the coupled engine `B` with `R` not frozen.
+
+### 18.6 Audit follow-up (Researcher 001 on `952f87d`: CLEAN WITH NOTES, F1–F5 and a coverage note)
+Corrections, recorded plainly:
+- **F1 (wrong claim):** `952f87d` said the engine-legal case `γ dt > 1` "is refuted" (§18.1, the GronwallEnvelope
+  header). That was wrong. At `WeightUpdate.pH` `ρ = 1 − γ dt = −1`, so the signed-`ρ` right-hand sides are
+  negative and any nonzero change "refutes" them: a sign artifact. The case is **EXCLUDED** from the signed-`ρ`
+  theorems, **not refuted**. Added, proofs adopted with credit from Researcher 001's audit scratch (`G1`,
+  `G2_scalar`, `G2_pH_edge`): `GateContraction.stepM_entry_lipschitz_gate_off_abs` (gate off at both states, bound
+  `|1 − γ dt| · (|ΔB_ij| + |ΔB_ji|)/2`, every `γ dt`), `GronwallEnvelope.scalar_envelope_upper_pos` (any sign of
+  `ρ`, with `max ρ 0`; needs `0 ≤ λ n ≤ 1`, `0 ≤ B 0`) and `stepM_edge_envelope_upper_pos` (per edge, every `γ dt`,
+  given `EngineGate p`; generalised from Researcher 001's `pH` instance). `false_envelope_gamma_dt_gt_one` and
+  `false_entry_lipschitz_gamma_dt_gt_one` are kept and relabelled: they show only that the **signed** formulas need
+  `γ dt ≤ 1` (M305, M310).
+- **F2 (missing scope):** the Lean witness (`B3`, `B3'`) and the `N = 12` probe use rows above `cap`, which the
+  engine never feeds into the step; the refutation is valid as stated but its witness is not engine-reachable, and
+  the probe's ℓ2 low end `0.892` comes from those unreachable rows. Researcher 001 re-derived the result on
+  reachable states with the real engine `advance_state` (sha-checked temp copy, production defaults, seeds
+  7001–7006, 604 gate-on states, largest row minus cap `−1.0e−12`): ℓ1 `1.97 … 2.58`, entry-max `1.50 … 2.54`, ℓ2
+  `1.11 … 1.44`, every one above `ρ = 0.99985`; gate-off negative control (44 states) exactly `0.99985`. Those are
+  Researcher 001's numerical audit results (its audit note), not Lean results and not this branch's probe. A
+  reachable Lean witness was not added (Researcher 001's best exact `Fin 3` reachable pair, ratio `1.9654`, needs a
+  nonzero drive and a new chain of row lemmas; optional, left open).
+- **F3 (unpinned constants):** at `952f87d`, `binding_witness_l1` with `6/5 → 1`, `stepM_edge_envelope_pE` with
+  `8/3 → 3`, and the GateContraction header with "not" deleted from its NORTH_STAR row 7 sentence passed every
+  check (`lint_claims` included). Now: text pins in
+  `test_lean_gate_h9h16.py` (exact statement lines with `6 / 5`, `19997 / 20000`, `8 / 3`, `1 / 25`; every
+  "NORTH_STAR (row) 7 … advanced" phrase in both modules and this section must say "not"), and Lean pin probes
+  `probe_binding_ratio_six_fifths` (`6/5 <` the witness ratio, from `binding_witness_l1`) and
+  `probe_envelope_pE_orbit` (the `pE` envelope on a concrete orbit, closed by `exact`), counted by the harness as
+  M319 and M320.
+- **F4:** the `pE` envelope constant `8/3` is about `4.2×` (`80/19`) looser than the trivial bound `cap = 19/30`
+  that every edge obeys after one step (the gate keeps each row `≤ cap`). The instance only checks that the formula
+  fits the engine form; it is not a useful bound.
+- **F5:** `upper_geom_statement_eq` was the same written type on both sides (`A = A`) and linked nothing; the real
+  link was the two `example`s. It now states `type_of% @AIEFGate.Freeze.upper_geom = type_of%
+  @upper_geom_via_gronwall := rfl`, which does name both declarations.
+- **Coverage note:** dropping `γ dt ≤ 1` from `stepM_edge_envelope_lower` gives a false statement, and the branch had
+  no mutant for it. Added `false_lower_envelope_gamma_dt_gt_one` (negation adopted with credit from Researcher
+  001's `K5_neg`) and mutant M317. `false_binding_l1_five_fourths` (from Researcher 001's `K4_neg`) shows `6/5` is
+  sharp to within `(1.2391, 5/4)` (M318).
+
+Mutants added (predeclared in the commit that adds them, before any run of them; rules unchanged):
+
+| Mutant | Statement / definition | Edit | Predeclared | Refuted by / killed by |
+|---|---|---|---|---|
+| M317 | `stepM_edge_envelope_lower` | `γ dt ≤ 1` → `True` | KILLED | `false_lower_envelope_gamma_dt_gt_one` (`pH`) |
+| M318 | `binding_witness_l1` | `6/5` → `5/4` | KILLED | `false_binding_l1_five_fourths` |
+| M319 | `binding_witness_l1` (definition-style pin) | `6/5` → `1` | KILLED | `probe_binding_ratio_six_fifths` |
+| M320 | `stepM_edge_envelope_pE` (definition-style pin) | `8/3` → `3` | KILLED | `probe_envelope_pE_orbit` |
+| M321 | `binding_witness_l1` (`KNOWN_SURVIVORS`, not counted) | `6/5` → `123/100` | **SURVIVE** | none: a true strengthening (ratio ≈ 1.2391) that the kept proof closes; only the text pin catches it |
+
+M319/M320 use the definition-mutant rule with statement-pin probes (the probe consumes the theorem with the constant
+written out); they are not closed-number value equalities. Disclosure: Researcher 001's audit scratch already ran
+the analogues of M317 (K5), M318 (K4), M319 (K1) and M321 (K2), so these predictions are informed by those results.
+`GateContraction.lean` gets a `FILE_OPENS` entry (M318's statement uses the short names `l1`, `B3`, `B3'`). Pins move:
+statement mutants 118 → 120, definition mutants 89 → 91, total 207 → 211; `KNOWN_SURVIVORS` holds one entry (M321),
+the first since N2.
+
+Results: recorded in the next commit, after the runs.
+
+Results (at `3716697`, the commit that added and predeclared M317–M321; times GMT):
+- Gate: `SKIP_CACHE=1 unshare -rn ./check_lean_gate.sh` **PASS** (2026-11-27 21:03–21:04): build 2358 jobs, warnings
+  0; SHA256SUMS 44 files verified; escape-hatch scan 40 files, 0 hits; 1275 project declarations audited (1260
+  before), axioms only `propext`, `Classical.choice`, `Quot.sound`.
+- Full unfiltered mutation run under `unshare -rn` (2026-11-27 21:04–21:28): **RESULT: PASS**; statement mutants
+  rejected 120/120, definition mutants killed 91/91 (211 total), equivalence controls not killed 23/23, typo controls
+  flagged invalid 4/4, SE1/ST1 not rejected, classifier and validator negative controls PASS; the one name-reference
+  info line is M31 (on `main`). As predeclared: M317, M318 REJECTED; M319 KILLED (only
+  `probe_binding_ratio_six_fifths` fails); M320 KILLED (`stepM_edge_envelope_pE` and `probe_envelope_pE_orbit`
+  fail); M321 build PASSES, SURVIVES as documented (not counted). M300–M316 unchanged (all REJECTED/KILLED).
+- F3 red-team (each variant in a temp copy outside the repo, gate SHA256SUMS re-hashed in the copy so the hash pin is
+  not what catches it; unmodified control 208/208 pass): `6/5 → 1` caught by `test_f3_headline_constants_pinned`
+  (and by the harness edit checks), and the Lean build of the mutated file fails in
+  `probe_binding_ratio_six_fifths`; `8/3 → 3` caught by `test_f3_headline_constants_pinned`, and the Lean build fails
+  in `stepM_edge_envelope_pE` itself and in `probe_envelope_pE_orbit`; the GateContraction header with "not" removed from its NORTH_STAR sentence caught by
+  `test_f3_north_star_not_advanced_wording` (`lint_claims` still rc 0: it does not check this phrase); `6/5 →
+  123/100` (M321) caught by the text pin only, Lean build passes, as predeclared. Note: the `8/3 → 3` edit already
+  broke the kept proof of `stepM_edge_envelope_pE` at `952f87d` (`linarith`), so the gate build would have rejected
+  it there; only the pytest suite missed it.
+- pytest `tools/ci/tests research`: 486 passed; `tools/redteam`: 181 passed, 9 xfailed. Checkers `check_manifest`,
+  `check_sha256sums`, `check_current_inventory`, `hygiene_scan` (also `--base origin/main --pii`), `lint_claims`,
+  `check_modes`, `check_pinned_restatement`, `check_artifact_pins`, `check_study_paths`: rc 0.
+- UNEXPLAINED: none new. Open (not claimed): a reachable-state Lean witness for H16; convergence of the coupled
+  engine `B` with `R` not frozen.
+
+### 18.7 Refresh merge with `main` `10b8065` (PR #53, Arena bundle audit follow-up §17.7)
+Normal merge commit, no rebase. Conflicts in seven files, both sides kept: the GateCore README (main's §17.7 bundle
+row plus the H9/H16 row), `registry/artifacts_current.csv` (regenerated), this SPEC (§17.7 then §18),
+`lean_mutation_check.py` (main's M191–M201 then M300–M318; `FILE_OPENS` keeps main's bundle entries and the
+`GateContraction.lean` entry), and the c016, p4b and p5 count pins. Pins recomputed from the merged harness:
+statement mutants 116 (main) + 15 (M300–M312, M317, M318) = **131**, definition mutants 85 + 6 (M313–M316, M319,
+M320) = **91**, total **222**; `KNOWN_SURVIVORS` holds M321 only; equivalence/typo controls unchanged (23, 4). Gate
+SHA256SUMS regenerated. The §18.4–§18.6 counts (118/89/207, 120/91/211) are this branch's counts before the merge and
+are kept as written.
+
+### 18.8 Classification of M319 and M320 (Researcher 001 delta note 2 on `98dda3a`)
+M319 (`6/5 → 1` in `binding_witness_l1`) and M320 (`8/3 → 3` in `stepM_edge_envelope_pE`) edit a **theorem
+statement**, not a definition, so they are **statement pins**, not definition mutants; the "definition-style pin"
+label in the §18.6 table (kept as written) was imprecise. They stay counted in `DEF_MUTANTS` on purpose: each edit
+is a **true weakening**, so no proved negation exists and the statement-mutant rule (build rejected **and** refuted
+by a `false_*` theorem, §5) can never kill them. What catches them is a downstream declaration that needs the
+original constant (`probe_binding_ratio_six_fifths`, `probe_envelope_pE_orbit`), which is exactly the
+definition-mutant rule (build fails, no invalid line, a declared probe fails, §11.3). The harness now lists them in
+`STATEMENT_PIN_MUTANTS` and prints them separately ("of which statement pins … 2/2; definition mutants proper …
+89/89"). Pins: `DEF_MUTANTS` stays 91 (89 definition mutants proper + 2 statement pins); statement mutants 131;
+total 222; `test_lean_gate_h9h16.py` pins the list, that both edits lie inside the theorem statement, and the 89.
+(M320's kill is also redundant with the kept proof of `stepM_edge_envelope_pE` failing, as Researcher 001 noted.)
+
+### 18.9 Refresh merge with `main` `4325e45` (PR #54 H10, PR #56 H17), and the earlier csv-only merge `cfe3677`
+Two normal merge commits, no rebase.
+
+`cfe3677` merged `origin/main` `6eb2fb9` (PR #55, H12 Hebbian contrast) into this branch after `eef7748`. The only
+conflict was `registry/artifacts_current.csv`, which was regenerated after `git add`. H12 adds no Lean or mutation
+pins; SPEC was not conflicted, so that merge was not given its own subsection at the time.
+
+This commit merges `origin/main` `4325e45` (PR #54 H10 gate properties, PR #56 H17 WrapBridge). Conflicts in nine
+files, both sides kept: `AIEFGateCore.lean` (main's `WrapBridge` import plus `GronwallEnvelope` and
+`GateContraction`), the GateCore README (main's H17 row plus the H9/H16 row), `registry/artifacts_current.csv`
+(regenerated), this SPEC (H17's §18, already on main, then this branch's §18, then this note),
+`lean_mutation_check.py` (main's M700–M703 then M300–M318; `FILE_OPENS` keeps the `GateContraction.lean` entry),
+the c016, p4b, p5 and h9h16 count pins (h9h16's 'separate block' check now allows M700–M703), and the gate SHA256SUMS (regenerated). H10 adds `research/gate_properties/` and
+no Lean mutants.
+
+H17 on main and H9(b)/H16 on this branch each used §18 independently. Both texts are kept with their original
+subsection numbers; H17's §18 appears first (it is on main), then this branch's §18. References to "SPEC §18" in
+H17 files mean H17's section; references in H9/H16 files mean this one.
+
+Pins recomputed from the merged harness: statement mutants 120 (main, including M700–M703) + 15 (M300–M312, M317,
+M318) = **135**, definition mutants 85 + 6 (M313–M316, M319, M320) = **91** (89 definition mutants proper + 2
+statement pins), total **226**; `KNOWN_SURVIVORS` holds M321 only; equivalence/typo controls unchanged (23, 4).
+The earlier counts in §18.4–§18.8 (including 222 after the `10b8065` merge in §18.7) are kept as written.
+
+## 19. Discrete Halanay (branch `research/h13-discrete-halanay`, from `main` `daa977ac`; numbered after §17, mutants M800–M808)
+
+### 19.1 What it is
 An abstract discrete Halanay inequality for a real sequence `u : ℕ → ℝ` and a fixed delay `d`.
 If `0 ≤ a`, `0 ≤ b`, `a + b < 1`, the delayed inequality
 
@@ -1691,7 +2096,7 @@ essentially O1 and is unproven. Application to AIEFS dynamics is a later, separa
 The `d = 0` corollary `discrete_halanay_d0` is `AIEFGate.Freeze.upper_geom` with `β = 0` (and
 `ρ = a + b`). GateCore already imports `Freeze`, so the corollary is proved by applying
 `Freeze.upper_geom`. That form does *not* need `0 ≤ u 0`. When `0 ≤ u 0`, the `d = 0` case of the
-main theorem agrees with this corollary (`discrete_halanay_d0_of_initMax`). *(Corrected in §18.8: the
+main theorem agrees with this corollary (`discrete_halanay_d0_of_initMax`). *(Corrected in §19.8: the
 corollary no longer takes `a + b < 1` and no longer applies `upper_geom`.)*
 
 Killable decay: `discrete_halanay_decay` gives `∃ ρ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ n, u n ≤ M * ρ ^ (n / (d + 1))`
@@ -1700,9 +2105,9 @@ and `0 < q < 1` to write `u n ≤ M * (ρ ^ n / ρ ^ d)`. The constant sequence 
 decay claim (`false_decay_at_q_one`). A weakening of `a + b < 1` to `a + b ≤ 1` on the *written*
 bound of `discrete_halanay` is predicted to **SURVIVE** (at `a + b = 1` the bound is `M`, and
 `u n ≤ M` still holds). It is not registered as a mutant and is not placed in `KNOWN_SURVIVORS`.
-*(See §18.8 for `discrete_halanay_geom`, which is not a decay control.)*
+*(See §19.8 for `discrete_halanay_geom`, which is not a decay control.)*
 
-### 18.2 Statement mutants M800–M804 (rule as §5)
+### 19.2 Statement mutants M800–M804 (rule as §5)
 | Mutant | Change | Refuted by |
 |---|---|---|
 | M800 | `discrete_halanay`: `0 ≤ initMax u d` := True | `false_bound_neg_initMax` (`M = -1`, `u 3 = -25/36 > -5/6`) |
@@ -1714,7 +2119,7 @@ bound of `discrete_halanay` is predicted to **SURVIVE** (at `a + b = 1` the boun
 Refutations use the qualified name `DiscreteHalanay.false_* H`. `DiscreteHalanay.lean` is **not** added
 to `FILE_OPENS`, so the arena-bundle pin `range(131, 191)` is unchanged.
 
-### 18.3 Definition mutants M805–M808 (rule as §11.3)
+### 19.3 Definition mutants M805–M808 (rule as §11.3)
 | Mutant | Definition | Change | Killed by |
 |---|---|---|---|
 | M805 | `initMax` | window `0..(d - 1)` | `probe_initMax_spike` (spike at 50, `d = 50`) |
@@ -1722,16 +2127,16 @@ to `FILE_OPENS`, so the arena-bundle pin `range(131, 191)` is unchanged.
 | M807 | `blockPow` | exponent `n / d` | `probe_blockPow_values` (`50 / 50 = 1`, not `50 / 51 = 0`) |
 | M808 | `initMax` | only `u 0` | `probe_initMax_spike` |
 
-### 18.4 Tests and pins
+### 19.4 Tests and pins
 `research/lean_gate/tests/test_lean_gate_h13.py`: import and hash pin, no escape hatches, an axioms
 print for every theorem, the exact shape of M800–M808, the consumer caveat and the `0 ≤ M`
 correction, and the counterexample / exponent / decay controls in exact rationals. Pins move:
 P4b `len(MUTANTS)` 105 → 110 and `MUTANTS[38:]` gains `DiscreteHalanay.lean`; P5
 `N_STATEMENT_MUTANTS` 105 → 110, `N_DEF_MUTANTS` 85 → 89, total 190 → 199; c016 unique numbers
 190 → 199, `(105, 85) → (110, 89)`, plus `M800–M808`, with `KNOWN_SURVIVORS` still empty and the
-bundle range unchanged. *(Superseded by §18.10: 113 + 89 = 202 after M809–M811.)*
+bundle range unchanged. *(Superseded by §19.10: 113 + 89 = 202 after M809–M811.)*
 
-### 18.5 Results (2026-11-27 GMT)
+### 19.5 Results (2026-11-27 GMT)
 
 - `SKIP_CACHE=1 unshare -rn ./check_lean_gate.sh`: RESULT PASS. Build 2354 jobs, 0 warnings;
   SHA256SUMS verified (43 files); escape-hatch scan 39 files, 0 hits; step 7 audited
@@ -1740,14 +2145,14 @@ bundle range unchanged. *(Superseded by §18.10: 113 + 89 = 202 after M809–M81
   name-reference note is M31's, pre-existing), **89/89 definition** killed, **199/199 total**,
   23/23 equivalence controls not killed, 4/4 typo controls flagged invalid, RESULT PASS.
   M800–M808 all rejected/killed as predeclared; `a+b≤1` on the written bound was not registered.
-  *(Corrected in §18.7: "as predeclared" holds only for M801–M803; see there.)*
+  *(Corrected in §19.7: "as predeclared" holds only for M801–M803; see there.)*
 - pytest: `research/lean_gate/tests` 202 passed (8 subtests), `tools/ci/tests` 246 passed;
   v4.1 analysis tests 45 passed; modular platform 60 passed, 2 skipped, 2 xfailed.
-  All repository checkers rc 0 after the inventory rebuild. *(Corrected in §18.7: this did not reproduce on a
+  All repository checkers rc 0 after the inventory rebuild. *(Corrected in §19.7: this did not reproduce on a
   clean checkout of `badac0c`.)*
 - No engine claim; H13 is not progress on O1.
 
-### 18.6 Predeclaration of M809–M811 (2026-11-27 21:05 GMT; this commit, before any wiring or run)
+### 19.6 Predeclaration of M809–M811 (2026-11-27 21:05 GMT; this commit, before any wiring or run)
 This commit adds text only. It registers no mutant, adds no Lean, and records no outcome. The mutants
 are wired and run in a later commit; their outcomes go in a later subsection.
 
@@ -1770,7 +2175,7 @@ Survivors kept as documented, unregistered survivors (both proved true in Lean b
 X6): `a + b < 1` → `a + b ≤ 1` on the written bound of `discrete_halanay`, and `a + b < 1` dropped from
 `discrete_halanay_d0`.
 
-### 18.7 Correction: predeclaration timing (audit B2) and the inventory (audit B1), 2026-11-27 GMT
+### 19.7 Correction: predeclaration timing (audit B2) and the inventory (audit B1), 2026-11-27 GMT
 Recorded plainly as corrections, found by Researcher 001's audit of `badac0c`.
 
 - **B2.** `badac0c` is a single commit that holds the mutant predeclaration ("Predeclaration in this first
@@ -1780,13 +2185,13 @@ Recorded plainly as corrections, found by Researcher 001's audit of `badac0c`.
   2026-11-26 20:48 GMT, outside git) only for M801, M802, M803 and the `a + b ≤ 1` survivor. M800 was declared after its counterexample was found, so its
   "prediction" holds by construction. M804 and the definition mutants M805–M808 had no earlier written
   prediction. Their outcomes stand as results, not as confirmed predictions. No history was rewritten.
-  M809–M811 were predeclared in a separate, earlier, text-only commit (§18.6) and wired afterwards.
+  M809–M811 were predeclared in a separate, earlier, text-only commit (§19.6) and wired afterwards.
 - **B1.** The inventory in `badac0c` was built before `git add`, so `DiscreteHalanay.lean` and
   `test_lean_gate_h13.py` were `NOT_INVENTORIED`, and `check_current_inventory.py` /
-  `verify_inventory_current.py` failed (rc 1) on a clean checkout. The §18.5 claim "checkers rc 0" did not
-  reproduce. Fixed by rebuilding after `git add`; checked on a fresh clone of the pushed tip (§18.11).
+  `verify_inventory_current.py` failed (rc 1) on a clean checkout. The §19.5 claim "checkers rc 0" did not
+  reproduce. Fixed by rebuilding after `git add`; checked on a fresh clone of the pushed tip (§19.11).
 
-### 18.8 Corrections to `_geom` and `_d0` wording and hypotheses (audit F2, F3)
+### 19.8 Corrections to `_geom` and `_d0` wording and hypotheses (audit F2, F3)
 - **F2.** The `discrete_halanay_geom` docstring called it "the `Real.rpow` spelling of the decay control".
   That is wrong. With `a + b < 1` weakened to `a + b ≤ 1` it stays true: at `a + b = 1`, `u ≡ M`, `ρ = 1`,
   and the bound `M · 1^n / 1^d = M` holds with equality for every `n`. `discrete_halanay_geom` is not mutated:
@@ -1801,7 +2206,7 @@ Recorded plainly as corrections, found by Researcher 001's audit of `badac0c`.
 - Documented survivors (not registered, both proved true in Lean by Researcher 001): X1 (`a + b ≤ 1` on
   the written bound of `discrete_halanay`) and X6 (`a + b < 1` dropped from `_d0`, now the stated form).
 
-### 18.9 How loose the rate is (audit F4)
+### 19.9 How loose the rate is (audit F4)
 The floor-exponent rate `(a + b)^(1/(d+1))` per step is genuine exponential decay but can be far slower
 than the sharp Halanay rate, the root `λ ∈ (0, 1)` of `λ^(d+1) = a·λ^d + b`. At the target note's gated
 typical consumer values `a = 2981/3000`, `b = 19/33000` (`a + b = 3281/3300`), `d = 50`: the easy rate
@@ -1816,14 +2221,14 @@ re-verified independently (60-digit decimal recurrence and bisection; pinned in
 rate the comparison is different (124 steps). This changes no Lean statement. A sharp-rate theorem is a
 possible later item. No engine claim.
 
-### 18.10 Statement mutants M809–M811, tests and pins
+### 19.10 Statement mutants M809–M811, tests and pins
 | Mutant | Change | Refuted by |
 |---|---|---|
 | M809 | `discrete_halanay`: `0 ≤ a` := True | `false_bound_no_a_nonneg` (`a = -1`, `b = 0`, `d = 0`) |
 | M810 | `discrete_halanay`: `0 ≤ b` := True | `false_bound_no_b_nonneg` (`a = 0`, `b = -1/2`, `d = 0`) |
 | M811 | `discrete_halanay`: base `a + b` → `a` | `false_bound_base_a` (`a = 0`, `b = 1/2`, `d = 0`) |
 
-Refuters are Researcher 001's X3–X5 (credit), predeclared KILLED in §18.6. Pins: P4b `len(MUTANTS)`
+Refuters are Researcher 001's X3–X5 (credit), predeclared KILLED in §19.6. Pins: P4b `len(MUTANTS)`
 110 → 113; P5 `N_STATEMENT_MUTANTS` 110 → 113, total 199 → 202; c016 unique numbers 199 → 202,
 `(110, 89) → (113, 89)`, H13 numbers `800..811`. `test_lean_gate_h13.py` now parses `aE`, `bE`, the
 witness sequences `uNeg`, `uHold1`, `uSpike1`, the `*_initMax` / `uNeg_two` / `uNeg_three` values, the three
@@ -1833,16 +2238,16 @@ Python model of the definitions in exact rationals. It adds the sampled-bound ch
 constant-window equality tail (tight on `0..d+1`), with wrong-variant controls (`n / d`, base `a`, short
 window, `M < 0`) that must each fail on some samples, plus a sampled `ρ < 1` check at `a + b = 1`.
 
-### 18.11 Results after the audit fixes (2026-11-27 GMT; run at `92e4fe7`, recorded in the next commit)
+### 19.11 Results after the audit fixes (2026-11-27 GMT; run at `92e4fe7`, recorded in the next commit)
 - `SKIP_CACHE=1 STRICT_ORPHANS=1 unshare -rn ./check_lean_gate.sh` at `92e4fe7` (dirty 0): RESULT PASS.
   Build 2354 jobs, 0 warnings; SHA256SUMS verified (43 files); escape-hatch scan 39 files, 0 hits;
   step 7 audited **1274 project declarations** (1271 + the three new refuters), standard axioms only.
 - Full unfiltered `unshare -rn python3 research/lean_gate/lean_mutation_check.py`: **113/113 statement**
   rejected (the one name-reference note is M31's, pre-existing), **89/89 definition** killed, **202/202
   total**, 23/23 equivalence controls not killed, 4/4 typo controls flagged invalid, RESULT PASS.
-- **M809, M810, M811: KILLED, as predeclared in §18.6** (`908d7e0`, pushed before the wiring commit
+- **M809, M810, M811: KILLED, as predeclared in §19.6** (`908d7e0`, pushed before the wiring commit
   `92e4fe7`): each build REJECTED with a real proof failure, refuted by its `false_*` with standard axioms,
-  and the refuter term fails on the unmutated statement. (As §18.6 says, the refuters were already known to
+  and the refuter term fails on the unmutated statement. (As §19.6 says, the refuters were already known to
   compile, so this confirms the registered three-sense outcome, not a blind guess.) M800–M808 unchanged.
 - pytest: `research/lean_gate/tests` 210 passed (8 subtests); `tools/ci/tests` 246 passed. Every
   `tools/ci` checker and `audits/engineering/verify_inventory_current.py` rc 0, also on a fresh checkout
@@ -1851,6 +2256,6 @@ window, `M < 0`) that must each fail on some samples, plus a sampled `ρ < 1` ch
   each Lean edit): 24 hostile edits plus a baseline, all as expected. Now caught (they passed at `badac0c`):
   a changed Lean witness value (`uNeg 3`, `aE`, `uNeg 1`), changed probe values (`blockPow`, `initMax`
   spike index, `windowMax`), and changed docstring numbers (Lean, SPEC, harness, README, the new refuter
-  docstrings, the §18.9 rate numbers). Also caught: the `_geom` correction reverted, `a + b < 1` put back on
-  `_d0`, the §18.7 correction removed, a swapped M809 refuter, and a no-op M811 edit.
+  docstrings, the §19.9 rate numbers). Also caught: the `_geom` correction reverted, `a + b < 1` put back on
+  `_d0`, the §19.7 correction removed, a swapped M809 refuter, and a no-op M811 edit.
 - No engine claim; H13 is not progress on O1.

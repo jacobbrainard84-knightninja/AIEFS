@@ -122,9 +122,32 @@ Mutants (statement -> negation theorem used in step (b); "+ engine" = second ref
   view reversal, oldest/newest slot, wrap-free heads, refInput, arcBound, budget, two-slot steps, stepSize, energy,
   mode, WindowMax.next, HeteroStepRef.linearStep/row/phaseHeadW) killed by `probe_*` value probes; E21-E23 must not
   be killed. The bundle reuses short names (State, Consistent, step, iterate, window_step, ...) in distinct
-  namespaces, so each refutation opens only the mutated file's own namespace (FILE_OPENS), never two at once.
+  namespaces, so each refutation opens only the mutated file's own namespace (FILE_OPENS). One exception:
+  EMAFiniteSum opens two, CausalEMATracking (for `budget`) and EMAFiniteSum, which share no names (audit note N2).
 
-  H13 DiscreteHalanay.lean (SPEC §18; numbered M800 ff. so it does not collide with concurrent H9/H16 work):
+  H9(b) + H16 (GronwallEnvelope.lean, GateContraction.lean; SPEC §18; author Auditor Seat 002). Numbered in a
+  separate block from M300 on (another branch may add mutants right after M190); no rule change, no FILE_OPENS
+  entry (the statements name their own namespaces, e.g. `MatrixForm.GateOnM`, `GateContraction.scalarMap`):
+  statement mutants M300-M312 (a load-bearing hypothesis weakened to True: `0 ≤ ρ`, `0 ≤ B 0`, `lam ≤ 1`, `0 ≤ κ`,
+  `γ dt ≤ 1` (engine-legal `γ dt = 2` witness at `WeightUpdate.pH`), the gate-off hypotheses, symmetry, `ρ ≠ 1`;
+  and the wrong-variant control M306, gate applied before the drive), each refuted by a `false_*` theorem of its
+  file; definition mutants M313-M316 (`scalarMap` gate order / clamp, `l1` without `|.|`, the witness state
+  raised on one side only) killed by the `probe_*` value probes in `VP_H16`. All seventeen predeclared KILLED.
+  Follow-up to the Researcher 001 audit of 952f87d (F3 and the coverage note), predeclared in the commit that adds
+  them, before any run of them: statement mutants M317 (`stepM_edge_envelope_lower`, `γ dt ≤ 1` -> True; refuted by
+  `false_lower_envelope_gamma_dt_gt_one` at `WeightUpdate.pH`) and M318 (`binding_witness_l1`, `6/5` -> `5/4`;
+  refuted by `false_binding_l1_five_fourths`), predeclared KILLED; statement pins M319 (`6/5` -> `1` in
+  `binding_witness_l1`; pin probe `probe_binding_ratio_six_fifths`) and M320 (`8/3` -> `3` in
+  `stepM_edge_envelope_pE`; pin probe `probe_envelope_pE_orbit`), predeclared KILLED. These two "probes" are
+  statement pins (they consume the theorem with its headline constant written out), not closed-number value
+  equalities; KILLED there means "the pinned constant changed". M321 (`6/5` -> `123/100`, a TRUE strengthening,
+  since the exact ratio is about 1.2391) is predeclared SURVIVE and listed in `KNOWN_SURVIVORS`: no Lean check can
+  reject a statement that is still true and still proved; only the text pin in test_lean_gate_h9h16.py catches it.
+  Disclosure: Researcher 001's audit scratch already ran the analogues of M317 (K5), M318 (K4), M319 (K1) and
+  M321 (K2), so these predictions are informed by those results, not independent of them. `GateContraction.lean`
+  gets a `FILE_OPENS` entry because M318's statement uses the file's short names (`l1`, `B3`, `B3'`).
+
+  H13 DiscreteHalanay.lean (SPEC §19; numbered M800 ff. so it does not collide with concurrent H9/H16 work):
   M800 discrete_halanay, hM (0 ≤ initMax u d) := True          -> DiscreteHalanay.false_bound_neg_initMax
        (M < 0 counterexample: d=1, u0=u1=-1, u3=-25/36 > -5/6)
   M801 discrete_halanay, exponent n/(d+1) -> n/d               -> DiscreteHalanay.false_bound_wrong_exponent
@@ -137,13 +160,13 @@ Mutants (statement -> negation theorem used in step (b); "+ engine" = second ref
   holds); it is not registered as a mutant and is not in KNOWN_SURVIVORS. Refutations use the qualified name
   DiscreteHalanay.false_* H; DiscreteHalanay.lean is not in FILE_OPENS (the arena-bundle pin range(131, 191)
   must stay unchanged).
-  PREDECLARATION (2026-11-27 21:05 GMT, a text-only commit before these are wired or run; SPEC §18.6):
+  PREDECLARATION (2026-11-27 21:05 GMT, a text-only commit before these are wired or run; SPEC §19.6):
   M809 discrete_halanay, ha (0 ≤ a) := True                    predicted KILLED -> DiscreteHalanay.false_bound_no_a_nonneg
   M810 discrete_halanay, hb (0 ≤ b) := True                    predicted KILLED -> DiscreteHalanay.false_bound_no_b_nonneg
   M811 discrete_halanay, conclusion base a + b -> a            predicted KILLED -> DiscreteHalanay.false_bound_base_a
   These are Researcher 001's X3/X4/X5; R001 had already compiled the refuters in scratch, so step (b) is not a
   blind prediction. The registered three-sense harness outcome is the prediction.
-  CORRECTION (2026-11-27, audit B2, SPEC §18.7): M800-M808 were declared in the same commit as their results
+  CORRECTION (2026-11-27, audit B2, SPEC §19.7): M800-M808 were declared in the same commit as their results
   (badac0c). Prior written predictions exist only for M801-M803 and the a+b ≤ 1 survivor (target note,
   2026-11-26, outside git). M800 was declared after its counterexample was found; M804-M808 had none.
 
@@ -237,6 +260,8 @@ def via(inst, binders, pos):
 
 
 MAIN_BINDERS = "drive B h t ctrl hclip hon hker hc0 hc1"   # binder order of stepB_add_smul_of_branch
+ENV_UP = "B lam d ρ hρ0 hB0 hlam1 hrec n"          # binder order of GronwallEnvelope.scalar_envelope_upper
+ENV_LO = "B lam κ d ρ hρ0 hκ0 hκ hrec n"         # binder order of GronwallEnvelope.scalar_envelope_lower
 
 MUTANTS = [
     # name, file, theorem, [(old, new, count)], closure vars, refutation term, engine refutation term (or None)
@@ -612,11 +637,111 @@ MUTANTS = [
      [("(hcap : dt * ((a - delta + tol) / q) ≤ 1)", "(hcap : True)", 1)], "", "HeteroStepRef.false_guarded_no_cap H", None),
     ("M156_heteroguard_q_pos_dropped", "HeteroGuard.lean", "guarded_window_all_steps",
      [("(hq : 0 < q)", "(hq : True)", 1)], "", "HeteroStepRef.false_guarded_no_q H", None),
-    # ---- DiscreteHalanay.lean (H13, SPEC §18): statement mutants M800-M804.
+    # ---- Arena bundle audit follow-up (Researcher 001 note N5, SPEC §17.7): statement mutants M191-M201 for the
+    # deposited theorems that had none (QueueComposition.initialized_trajectory_bridge cannot be mutated: its
+    # statement has a `let`, and theorem_span/statement_prop stop at the first top-level `:=`). PREDECLARED in the commit that adds them, before any run: every one of
+    # M191-M201 is expected REJECTED (kept proof fails for a real reason, refuted by its `false_*` with standard
+    # axioms, control on the unmutated statement fails). None is expected to survive; a survivor would be reported
+    # as UNEXPLAINED, not moved to KNOWN_SURVIVORS.
+    ("M191_emanear_projection_startup_dropped", "EmaNearUnit.lean", "trace_projection_bound",
+     [("(1 - alpha ^ N) * L ≤", "L ≤", 1)], "", "EmaNearUnit.false_projection_no_startup H", None),
+    ("M192_emanear_norm_startup_dropped", "EmaNearUnit.lean", "trace_norm_bound",
+     [("(1 - alpha ^ N) * L ≤", "L ≤", 1)], "", "EmaNearUnit.false_norm_no_startup H", None),
+    ("M193_emanear_spread_budget_startup_dropped", "EmaNearUnit.lean", "near_unit_of_phase_spread",
+     [("(budget : alpha ^ N + (1 - Real.cos beta) ≤ epsilon)", "(budget : (1 - Real.cos beta) ≤ epsilon)", 1)], "",
+     "EmaNearUnit.false_spread_no_startup H", None),
+    ("M194_emasum_delayed_alpha_nonneg_dropped", "EMAFiniteSum.lean", "delayed_tracking_sum",
+     [("(ha : 0 ≤ alpha)", "(ha : True)", 1)], "", "EMAFiniteSum.false_delayed_sum_no_nonneg H", None),
+    ("M195_queue_step_reachable_consistency_dropped", "ReachableQueue.lean", "step_reachable_consistent",
+     [("(h : Consistent n d s)", "(h : True)", 1)], "", "ReachableQueue.false_step_reachable_no_consistent H", None),
+    ("M196_queuecomp_finite_step_reads_head_slot", "QueueComposition.lean", "finite_abstract_step",
+     [("history k i", "history 0 i", 1)], "", "QueueComposition.false_finite_step_head_slot H", None),
+    ("M197_matrixbridge_direction_cos_dropped", "MatrixPhaseBridge.lean", "matrix_head_direction",
+     [("W i j * (Real.cos ((d : ℝ) * dt * Omega) * (v d j - v 0 i))", "W i j * (v d j - v 0 i)", 1)], "",
+     "MatrixPhaseBridge.false_head_direction_no_cos H", None),
+    ("M198_transbridge_after_first_quarter", "TransientBridge.lean", "after_first_bound",
+     [("(81 / 128 : ℝ)", "(1 / 4 : ℝ)", 1)], "", "TransientBridge.false_after_first_quarter H", None),
+    ("M199_transbridge_eigenmode_nonzero_dropped", "TransientBridge.lean", "eigenmode_stable",
+     [("(hne : v ≠ 0 ∨ w ≠ 0)", "(hne : True)", 1)], "", "TransientBridge.false_eigenmode_no_nonzero H", None),
+    ("M200_transparam_eigenmode_nonzero_dropped", "TransientParameter.lean", "eigenmode_stable",
+     [("(hne : v ≠ 0 ∨ w ≠ 0)", "(hne : True)", 1)], "", "TransientParameter.false_param_eigenmode_no_nonzero H",
+     None),
+    ("M201_hetero_all_steps_row_dropped", "HeteroStepRef.lean", "window_all_steps",
+     [("(hrow : ∀ i, dt * row n B i ≤ 1)", "(hrow : True)", 1)], "", "HeteroStepRef.false_window_all_no_row H", None),
+    # ---- H17 (WrapBridge.lean; numbering block M700 ff. reserved for Researcher 001's H17, see SPEC §18).
+    # Predeclared outcome for every entry below: KILLED (build rejected for a real reason AND refuted by the proved
+    # `false_*` theorem AND the same term fails on the unmutated statement). A survivor is a finding, never deleted.
+    ("M700_wrap_is_ioc_neg_pi", "WrapBridge.lean", "wrapPhase_eq_toIcoMod",
+     [("toIcoMod Real.two_pi_pos 0 t", "toIocMod Real.two_pi_pos (-Real.pi) t", 1)], "",
+     "WrapBridge.false_wrap_toIocMod_neg_pi H", None),
+    ("M701_wrap_range_lt_pi", "WrapBridge.lean", "wrapPhase_mem_Ico",
+     [("Phase.wrapPhase t < 2 * Real.pi", "Phase.wrapPhase t < Real.pi", 1)], "", "WrapBridge.false_wrap_lt_pi H", None),
+    ("M702_wrap_range_strict_lower", "WrapBridge.lean", "wrapPhase_mem_Ico",
+     [("0 ≤ Phase.wrapPhase t", "0 < Phase.wrapPhase t", 1)], "", "WrapBridge.false_wrap_pos H", None),
+    ("M703_wrap_is_ico_neg_pi", "WrapBridge.lean", "wrapPhase_eq_toIcoMod",
+     [("toIcoMod Real.two_pi_pos 0 t", "toIcoMod Real.two_pi_pos (-Real.pi) t", 1)], "",
+     "WrapBridge.false_wrap_toIcoMod_neg_pi H", None),
+    # ---- H9(b) + H16 (GronwallEnvelope.lean, GateContraction.lean; SPEC §18). Distinct block from M300 on, so it
+    # cannot collide with mutants added after M190 elsewhere. Every outcome predeclared KILLED in the first commit
+    # that adds it (build rejected for a real proof failure, refuted by the named false_* theorem, term-specific).
+    ("M300_envelope_upper_rho_nonneg_dropped", "GronwallEnvelope.lean", "scalar_envelope_upper",
+     [("(hρ0 : 0 ≤ ρ)", "(hρ0 : True)", 1)], "",
+     f"GronwallEnvelope.false_upper_no_rho_nonneg {via('H', ENV_UP, 4)}", None),
+    ("M301_envelope_upper_start_nonneg_dropped", "GronwallEnvelope.lean", "scalar_envelope_upper",
+     [("(hB0 : 0 ≤ B 0)", "(hB0 : True)", 1)], "",
+     f"GronwallEnvelope.false_upper_no_start_nonneg {via('H', ENV_UP, 5)}", None),
+    ("M302_envelope_upper_lam_le_one_dropped", "GronwallEnvelope.lean", "scalar_envelope_upper",
+     [("(hlam1 : ∀ n, lam n ≤ 1)", "(hlam1 : True)", 1)], "",
+     f"GronwallEnvelope.false_upper_no_lam_le_one {via('H', ENV_UP, 6)}", None),
+    ("M303_envelope_lower_kappa_nonneg_dropped", "GronwallEnvelope.lean", "scalar_envelope_lower",
+     [("(hκ0 : ∀ n, 0 ≤ κ n)", "(hκ0 : True)", 1)], "",
+     f"GronwallEnvelope.false_lower_no_kappa_nonneg {via('H', ENV_LO, 6)}", None),
+    ("M304_envelope_lower_rho_nonneg_dropped", "GronwallEnvelope.lean", "scalar_envelope_lower",
+     [("(hρ0 : 0 ≤ ρ)", "(hρ0 : True)", 1)], "",
+     f"GronwallEnvelope.false_lower_no_rho_nonneg {via('H', ENV_LO, 5)}", None),
+    ("M305_edge_envelope_gamma_dt_le_one_dropped", "GronwallEnvelope.lean", "stepM_edge_envelope_upper",
+     [("(hh1 : p.γ * p.dt ≤ 1)", "(hh1 : True)", 1)], WU_VARS,
+     "GronwallEnvelope.false_envelope_gamma_dt_gt_one (fun B D hrec hDs hB0s {i j} hij hB0 n => "
+     "@H (Fin 2) _ _ WeightUpdate.pH B D trivial hrec hDs hB0s i j hij hB0 n)", None),
+    ("M306_edge_recurrence_gate_before_drive", "GronwallEnvelope.lean", "edge_recurrence",
+     [("appliedFactor p (symM p D Bm) i j * max 0 ((1 - p.γ * p.dt) * Bm i j + p.dt * D i j)",
+       "max 0 (appliedFactor p (symM p D Bm) i j * ((1 - p.γ * p.dt) * Bm i j) + p.dt * D i j)", 1)], CAP_VARS,
+     "GronwallEnvelope.false_variant_gate_after_drive (fun D Bm hD hB {i j} hij => "
+     "@H (Fin 2) _ _ pE D Bm hD hB i j hij)", None),
+    ("M307_upper_geom_gronwall_rho_nonneg_dropped", "GronwallEnvelope.lean", "upper_geom_via_gronwall",
+     [("(hρ0 : 0 ≤ ρ)", "(hρ0 : True)", 1)], "",
+     f"GronwallEnvelope.false_upper_geom_rho_neg {via('H', 'x ρ β hρ0 hρ1 hstep', 3)}", None),
+    ("M308_upper_geom_ne_one_dropped", "GronwallEnvelope.lean", "upper_geom_of_ne_one",
+     [("(hρ1 : ρ ≠ 1)", "(hρ1 : True)", 1)], "",
+     f"GronwallEnvelope.false_upper_geom_rho_one {via('H', 'x ρ β hρ0 hρ1 hstep', 4)}", None),
+    ("M309_lipschitz_gate_off_hypotheses_dropped", "GateContraction.lean", "stepM_entry_lipschitz_gate_off",
+     [("(hoff : ¬ MatrixForm.GateOnM p D B) (hoff' : ¬ MatrixForm.GateOnM p D B')", "(hoff : True) (hoff' : True)", 1)],
+     CAP_VARS, "GateContraction.false_entry_lipschitz_no_gate_off (fun D B B' i j => "
+     "@H (Fin 3) _ _ pE (by norm_num [pE]) D B B' trivial trivial i j)", None),
+    ("M310_lipschitz_gamma_dt_le_one_dropped", "GateContraction.lean", "stepM_entry_lipschitz_gate_off",
+     [("(hh1 : p.γ * p.dt ≤ 1)", "(hh1 : True)", 1)], CAP_VARS,
+     "GateContraction.false_entry_lipschitz_gamma_dt_gt_one (fun D B B' hoff hoff' i j => "
+     "@H (Fin 2) _ _ WeightUpdate.pH trivial D B B' hoff hoff' i j)", None),
+    ("M311_lipschitz_symm_symmetry_dropped", "GateContraction.lean", "stepM_entry_lipschitz_gate_off_symm",
+     [("(hB : ∀ i j, B i j = B j i) (hB' : ∀ i j, B' i j = B' j i)", "(hB : True) (hB' : True)", 1)], CAP_VARS,
+     "GateContraction.false_lipschitz_symm_no_symm (fun D B B' hoff hoff' i j => "
+     "@H (Fin 2) _ _ pE (by norm_num [pE]) D B B' trivial trivial hoff hoff' i j)", None),
+    ("M312_contracting_lam_le_one_dropped", "GateContraction.lean", "scalar_map_contracting",
+     [("(hl1 : lam ≤ 1)", "(hl1 : True)", 1)], "",
+     f"GateContraction.false_contracting_lam_gt_one {via('H', 'lam ρ d hl0 hl1 hρ0 hρ1', 4)}", None),
+    # Audit follow-up (Researcher 001 on 952f87d: coverage note and F3). Predeclared KILLED before any run of them.
+    ("M317_edge_envelope_lower_gamma_dt_le_one_dropped", "GronwallEnvelope.lean", "stepM_edge_envelope_lower",
+     [("(hh1 : p.γ * p.dt ≤ 1)", "(hh1 : True)", 1)], WU_VARS,
+     "GronwallEnvelope.false_lower_envelope_gamma_dt_gt_one (fun B D κ hrec hDs hB0s {i j} hij hκ0 hκ n => "
+     "@H (Fin 2) _ _ WeightUpdate.pH B D trivial κ hrec hDs hB0s i j hij hκ0 hκ n)", None),
+    ("M318_binding_witness_l1_six_fifths_to_five_fourths", "GateContraction.lean", "binding_witness_l1",
+     [("6 / 5 * l1 B3 B3'", "5 / 4 * l1 B3 B3'", 1)], "",
+     "GateContraction.false_binding_l1_five_fourths H", None),
+    # ---- DiscreteHalanay.lean (H13, SPEC §19): statement mutants M800-M804.
     # Predeclaration in this first commit that adds them: M800-M804 are predicted KILL
     # (each has a proved false_*). Weakening a+b < 1 to a+b ≤ 1 on the written bound of
     # discrete_halanay is predicted SURVIVE and is deliberately not registered.
-    # CORRECTION (2026-11-27, SPEC §18.7; audit B2): the line above is not accurate. M800-M808
+    # CORRECTION (2026-11-27, SPEC §19.7; audit B2): the line above is not accurate. M800-M808
     # were declared in the same commit (badac0c) as their results, so git cannot show that the
     # prediction came first. Prior written predictions (outside git, 2026-11-26 20:48 GMT target
     # note) exist only for M801, M802, M803 and the a+b ≤ 1 survivor. M800 was declared after its
@@ -639,7 +764,7 @@ MUTANTS = [
      [("(hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d)",
        "(hstep : ∀ n, d + 1 ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d)", 1)], "",
      "DiscreteHalanay.false_step_starts_late H", None),
-    # M809-M811: predeclared KILLED in a separate earlier text-only commit (SPEC §18.6), then wired here.
+    # M809-M811: predeclared KILLED in a separate earlier text-only commit (SPEC §19.6), then wired here.
     # Researcher 001's X3/X4/X5 (refuters reused with credit).
     ("M809_halanay_a_nonneg_dropped", "DiscreteHalanay.lean", "discrete_halanay",
      [("(ha : 0 ≤ a)", "(ha : True)", 1)], "",
@@ -704,11 +829,16 @@ VP_ARENA = {"ReachableQueue.lean": ["probe_shift_values", "probe_view_values", "
             "TransientParameter.lean": ["probe_step_values", "probe_energy_value", "probe_mode_values"],
             "WindowMax.lean": ["probe_next_values"],
             "HeteroStepRef.lean": ["probe_linearStep_values", "probe_phaseHeadW_value"]}
+# H16 (GateContraction.lean, SPEC §18): closed-number probes, each proved from the definitions in the probe itself
+VP_H16 = ["probe_scalarMap_value", "probe_scalarMap_clamp", "probe_l1_B3", "probe_binding_ratio_six_fifths"]
+# H9 (GronwallEnvelope.lean, audit follow-up F3): statement-pin probe of the `pE` envelope constants
+VP_H9 = ["probe_envelope_pE_orbit"]
 VP_H13 = ["probe_initMax_spike", "probe_windowMax_values", "probe_blockPow_values"]
 VALUE_PROBES = {"PhaseIncrement.lean": VP_INC, "PhaseCoherence.lean": VP_COH, "TrajectoryInvariants.lean": VP_TS,
                 "CoherenceMotion.lean": VP_MOT,
                 "FrequencyLock.lean": VP_FL,
                 "CommonRootSimple.lean": VP_CR, "EngineStepRef.lean": VP_SR,
+                "GateContraction.lean": VP_H16, "GronwallEnvelope.lean": VP_H9,
                 **VP_ARENA,
                 "DiscreteHalanay.lean": VP_H13}
 CP_OLD = "  X ^ (d + 1) - C (((1 - h : ℝ) : ℂ)) * X ^ d - C (h : ℂ)\n"
@@ -948,7 +1078,26 @@ DEF_MUTANTS = [
      [("  ∑ j : Fin n, B i j\n", "  ∑ j ∈ Finset.univ.erase i, B i j\n", 1)], ["probe_linearStep_values"]),
     ("M190_hetero_head_current_slot", "HeteroStepRef.lean",
      [("    B i j * Real.sin (x d j - x 0 i))\n", "    B i j * Real.sin (x 0 j - x 0 i))\n", 1)], ["probe_phaseHeadW_value"]),
-    # ---- DiscreteHalanay.lean (H13, SPEC §18): definition mutants M805-M808, predicted KILL ----
+    # ---- H16 (GateContraction.lean; SPEC §18): definition mutants, predeclared KILLED by the named value probes
+    ("M313_scalarMap_gate_before_drive", "GateContraction.lean",
+     [("def scalarMap (lam ρ d : ℝ) (x : ℝ) : ℝ := lam * max 0 (ρ * x + d)\n", "def scalarMap (lam ρ d : ℝ) (x : ℝ) : ℝ := max 0 (lam * (ρ * x) + d)\n", 1)],
+     ["probe_scalarMap_value"]),
+    ("M314_scalarMap_clamp_dropped", "GateContraction.lean",
+     [("def scalarMap (lam ρ d : ℝ) (x : ℝ) : ℝ := lam * max 0 (ρ * x + d)\n", "def scalarMap (lam ρ d : ℝ) (x : ℝ) : ℝ := lam * (ρ * x + d)\n", 1)], ["probe_scalarMap_clamp"]),
+    ("M315_l1_abs_dropped", "GateContraction.lean",
+     [("def l1 (X Y : Fin 3 → Fin 3 → ℝ) : ℝ := ∑ i, ∑ j, |X i j - Y i j|\n",
+       "def l1 (X Y : Fin 3 → Fin 3 → ℝ) : ℝ := ∑ i, ∑ j, (X i j - Y i j)\n", 1)], ["probe_l1_B3"]),
+    ("M316_B3prime_raised_one_side_only", "GateContraction.lean",
+     [("![13 / 30, 0, 1 / 3]", "![1 / 3, 0, 1 / 3]", 1)], ["probe_l1_B3"]),
+    # Audit follow-up (F3): the headline constants, pinned by statement-pin probes. Predeclared KILLED. These two are
+    # STATEMENT PINS, not definition mutants: they edit a theorem statement (listed in STATEMENT_PIN_MUTANTS below).
+    ("M319_binding_witness_l1_six_fifths_to_one", "GateContraction.lean",
+     [("    6 / 5 * l1 B3 B3' < l1 (stepM", "    1 * l1 B3 B3' < l1 (stepM", 1)], ["probe_binding_ratio_six_fifths"]),
+    ("M320_envelope_pE_eight_thirds_to_three", "GronwallEnvelope.lean",
+     [("    B n i j ≤ (19997 / 20000 : ℝ) ^ n * B 0 i j + (1 - (19997 / 20000 : ℝ) ^ n) * (8 / 3) := by\n",
+       "    B n i j ≤ (19997 / 20000 : ℝ) ^ n * B 0 i j + (1 - (19997 / 20000 : ℝ) ^ n) * 3 := by\n", 1)],
+     ["probe_envelope_pE_orbit"]),
+    # ---- DiscreteHalanay.lean (H13, SPEC §19): definition mutants M805-M808, predicted KILL ----
     ("M805_halanay_initMax_short_window", "DiscreteHalanay.lean",
      [("def initMax (u : ℕ → ℝ) (d : ℕ) : ℝ :=\n  intervalMax u 0 d (Nat.zero_le d)\n",
        "def initMax (u : ℕ → ℝ) (d : ℕ) : ℝ :=\n  intervalMax u 0 (d - 1) (Nat.zero_le (d - 1))\n", 1)],
@@ -967,6 +1116,13 @@ DEF_MUTANTS = [
      ["probe_initMax_spike"]),
 
 ]
+
+# Statement pins (SPEC §18.8): entries of DEF_MUTANTS that edit a THEOREM STATEMENT, not a definition. They sit in
+# DEF_MUTANTS on purpose: each edit is a TRUE weakening (6/5 -> 1, 8/3 -> 3), so no proved negation exists and the
+# statement-mutant rule (build rejected AND refuted by a `false_*` theorem) can never kill them; what catches them is
+# a downstream declaration that needs the original constant, which is exactly the definition-mutant rule (build fails,
+# no invalid line, a declared probe fails). They are counted in DEF_MUTANTS and reported separately in the run output.
+STATEMENT_PIN_MUTANTS = ["M319_binding_witness_l1_six_fifths_to_one", "M320_envelope_pE_eight_thirds_to_three"]
 
 # Equivalence negative controls: semantically EQUAL definitions. Each must NOT be killed (no declared value probe of
 # the file fails); a control scored killed FAILS the run (the rule would then measure proof brittleness).
@@ -1048,7 +1204,14 @@ STATEMENT_CONTROLS = [
 # PhaseIncrement.lean alone survived (that file had no value probe involving ω or τ; S1, killed only one level up by
 # M43). `probe_input_asym_omega_value` (PhaseIncrement.lean) now kills it (M55, a counted definition mutant). The
 # mechanism is kept: a mutant listed here is run, reported, and fails the run if it is detected (stale entry).
-KNOWN_SURVIVORS = []
+# H16 audit follow-up (predeclared SURVIVE in the commit that adds it): M321 strengthens the constant of
+# `binding_witness_l1` from 6/5 to 123/100. The statement is still TRUE (exact ratio about 1.2391) and the kept proof
+# closes it, and `probe_binding_ratio_six_fifths` still follows from it, so the Lean build passes: no Lean check can
+# kill a true strengthening. Only the text pin in test_lean_gate_h9h16.py catches it.
+KNOWN_SURVIVORS = [
+    ("M321_binding_witness_l1_six_fifths_to_123_100", "GateContraction.lean",
+     [("    6 / 5 * l1 B3 B3' < l1 (stepM", "    123 / 100 * l1 B3 B3' < l1 (stepM", 1)]),
+]
 
 # Classifier negative control (P3 rule change, see (a) above): the P2 deletion form of M1 fails to build with
 # name-reference errors only; it must be classified as such and must NOT count as a build rejection.
@@ -1068,7 +1231,8 @@ OPENS = ("open Finset\nopen AIEFGate.MatrixForm (CE KG toEdge stepM symM rowM)\n
          "open AIEFGate.DiscreteHalanay (intervalMax windowMax initMax blockPow)\n")
 # Per-file opens for the refutation files of the Arena bundle (SPEC §17). The bundle reuses short names
 # (State, Consistent, step, iterate, mode, energy, window_step, window_all_steps, ...) in distinct namespaces,
-# so a refutation opens only the namespace(s) of the mutated file, never two bundle namespaces at once.
+# so a refutation opens only the namespace of the mutated file. The one exception is EMAFiniteSum, which opens two
+# (CausalEMATracking for `budget`, and EMAFiniteSum); those two share no names, and the arena test pins this.
 FILE_OPENS = {"ReachableQueue.lean": "open AIEFGate.ReachableQueue\n",
               "QueueComposition.lean": "open AIEFGate.QueueComposition\n",
               "MatrixPhaseBridge.lean": "open AIEFGate.MatrixPhaseBridge\n",
@@ -1080,7 +1244,9 @@ FILE_OPENS = {"ReachableQueue.lean": "open AIEFGate.ReachableQueue\n",
               "TransientParameter.lean": "open AIEFGate.TransientParameter\n",
               "WindowMax.lean": "open AIEFGate.WindowMax\n",
               "HeteroStepRef.lean": "open AIEFGate.HeteroStepRef\n",
-              "HeteroGuard.lean": "open AIEFGate.HeteroStepRef\n"}
+              "HeteroGuard.lean": "open AIEFGate.HeteroStepRef\n",
+              # H16 audit follow-up: M318's statement uses this file's short names (`l1`, `B3`, `B3'`)
+              "GateContraction.lean": "open AIEFGate.GateContraction\n"}
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -1341,6 +1507,7 @@ def main():
         ok &= good
     # P5: definition mutants (rule: build fails, no name-reference/parse error line, a declared value probe fails)
     n_def = 0
+    n_pin = 0
     for name, f, edits, pins in DEF_MUTANTS:
         if only and not re.search(only, name):
             continue
@@ -1353,6 +1520,7 @@ def main():
         status = def_mutant_status(rc, errs, failing, pins)
         killed = status == "KILLED"
         n_def += killed
+        n_pin += killed and name in STATEMENT_PIN_MUTANTS
         hit = [p for p in pins if p in failing]
         print(f"{name}: {status}; failing declarations: {', '.join(failing) or '-'}; "
               f"value probes failing: {', '.join(hit) or 'NONE'} -> "
@@ -1361,6 +1529,9 @@ def main():
             print("    invalid-mutant line: " + l.split("Mutant.lean:")[-1][:150])
         ok &= killed
     print(f"definition mutants killed: {n_def}/{len(DEF_MUTANTS)}")
+    print(f"  of which statement pins (theorem-statement edits under the definition rule, STATEMENT_PIN_MUTANTS): "
+          f"{n_pin}/{len(STATEMENT_PIN_MUTANTS)}; definition mutants proper: {n_def - n_pin}/"
+          f"{len(DEF_MUTANTS) - len(STATEMENT_PIN_MUTANTS)}")
     print(f"mutants rejected in total: {n_rej + n_def}/{len(MUTANTS) + len(DEF_MUTANTS)}")
     # equivalence controls: must NOT be killed
     n_eq = 0

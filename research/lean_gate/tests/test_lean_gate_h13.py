@@ -14,11 +14,11 @@ Definition mutants M805-M808 are killed by probe_initMax_spike / probe_windowMax
 probe_blockPow_values. Weakening a+b < 1 to a+b ≤ 1 on the written bound of discrete_halanay
 is predicted to SURVIVE and is not registered (documented, not a decorative KNOWN_SURVIVORS entry).
 
-Correction (2026-11-27, audit B2, SPEC §18.7): M800-M808 were declared in the same commit as their
+Correction (2026-11-27, audit B2, SPEC §19.7): M800-M808 were declared in the same commit as their
 results, so git does not show the prediction first. Prior written predictions (2026-11-26 target note,
 outside git) exist only for M801, M802, M803 and the a+b ≤ 1 survivor. M800 was declared after its
 counterexample was found; M804-M808 had no earlier written prediction. M809-M811 (Researcher 001's
-X3-X5) were predeclared KILLED in a separate text-only commit before they were wired (SPEC §18.6).
+X3-X5) were predeclared KILLED in a separate text-only commit before they were wired (SPEC §19.6).
 
 Audit F1: the witness values, probe values and docstring numbers are now PARSED from
 DiscreteHalanay.lean (and the SPEC / harness / README text) and recomputed from a Python model of
@@ -245,7 +245,7 @@ def test_neg_initMax_counterexample_parsed_and_docstring_numbers():
     assert M < 0 and u[3] > bound and u[3] - bound == Q(5, 36)
     # the refuter evaluates H at n = 3 with d = 1
     assert "have h := H uNeg aE bE 1 aE_nonneg bE_nonneg qE_lt_one trivial hstep 3" in SRC
-    spec18 = SPEC[SPEC.index("## 18. Discrete Halanay"):]
+    spec18 = SPEC[SPEC.index("## 19. Discrete Halanay"):]
     for name, text, want in (("lean", SRC, 2), ("spec18", spec18, 2), ("harness", HARNESS, 1), ("readme", README, 1)):
         found = re.findall(r"(-?\d+/\d+) > (-?\d+/\d+)", text)
         assert len(found) >= want, (name, found)
@@ -432,11 +432,11 @@ def test_d0_has_no_unused_rate_hypothesis():
 def test_b2_predeclaration_correction_recorded():
     for text in (SPEC, HARNESS, __doc__):
         assert "M804" in text
-    assert "### 18.7 Correction: predeclaration timing" in SPEC
+    assert "### 19.7 Correction: predeclaration timing" in SPEC
     assert "only for M801, M802, M803 and the `a + b ≤ 1` survivor" in SPEC
     assert "M800 was declared after its counterexample was found" in SPEC
-    assert "CORRECTION (2026-11-27, SPEC §18.7; audit B2)" in HARNESS
-    assert "### 18.6 Predeclaration of M809–M811" in SPEC
+    assert "CORRECTION (2026-11-27, SPEC §19.7; audit B2)" in HARNESS
+    assert "### 19.6 Predeclaration of M809–M811" in SPEC
 
 
 def _sci(x):

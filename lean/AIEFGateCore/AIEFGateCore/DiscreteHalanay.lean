@@ -763,7 +763,7 @@ theorem false_decay_at_q_one :
   exact (not_le_of_gt hρ1) this
 
 /-! ### M809–M811 refuters (Researcher 001's X3, X4, X5 from its audit of `badac0c`; reused with
-credit; predeclared KILLED in SPEC §18.6 before wiring) -/
+credit; predeclared KILLED in SPEC §19.6 before wiring) -/
 
 /-- Dropping `0 ≤ a` is false: `a = -1`, `b = 0`, `d = 0`, `u = 1, -5, 5, -5, …`.
 At `n = 2`: `u 2 = 5 > 1 = M * (-1) ^ 2`. -/
