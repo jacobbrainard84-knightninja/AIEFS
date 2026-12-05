@@ -1,0 +1,28 @@
+# Part A ledger search — all 13 fields of registry/claims.csv @ main f1ea145 (80 data rows)
+# command: git show f1ea145:registry/claims.csv (scratch copy outside the repo); substring match per name
+# fields searched: claim_id, study_id, statement, artifact_status, evidence_scope, supporting_artifacts, scope_boundary_and_caveat, prior_status, audited_status, audited_qualifier, audit_source, reconciliation_note, legacy_list_refs
+
+## lean/AIEFGateCore/AIEFGateCore/EngineStepRef.lean: 20 top-level declarations, 0 private
+  orbit_invariant                  NONE
+  neighbor_derivative              NONE
+  head_derivative_raw              NONE
+  head_derivative_block            NONE
+  phase_step_head                  NONE
+  history_derivative               NONE
+  two_node_probe                   NONE
+  self_coupling_probe              NONE
+  adjacent_history_probe           NONE
+  clipping_probe                   NONE
+  probe_clippedWeight_values       NONE
+  probe_phaseHead_value            NONE
+  probe_phaseHead_negative_weight  NONE
+  probe_phaseStep_values           NONE
+  probe_orbitPath_value            NONE
+  false_orbit_backward             NONE
+  false_orbit_no_frequency         NONE
+  false_block_no_pos               NONE
+  false_history_no_shift           NONE
+  false_neighbor_current_slot      NONE
+  [file/name search: 'EngineStepRef.lean'] -> no row mentions it
+  [file/name search: 'EngineStepRef'] -> no row mentions it
+  [file/name search: 'orbitPath'] -> no row mentions it
