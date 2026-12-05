@@ -1,0 +1,45 @@
+# errata evidence — counts and path presence, run Sat Dec  5 01:37:17 UTC 2026
+# commands: git ls-tree -r --name-only <ref> | grep -c '\.lean$'
+#           git ls-tree -r --name-only <ref> | grep '\.lean$' | sed 's|/[^/]*$||' | sort | uniq -c
+
+## tracked .lean files per ref
+  f1ea145: 61
+  17305c9: 60
+
+## breakdown at f1ea145 (directory : count)
+     37 lean/AIEFGateCore/AIEFGateCore
+      6 lean/AIEFProofs/AIEFProofs
+      4 lean/AIEFProofsKn/AIEFProofsKn
+      4 lean/AIEFGateCore/AIEFGateCore/Pinned
+      2 AI Agent Audits/lean_recovery/originals
+      2 AI Agent Audits/lean_recovery/fixed
+      1 lean/AIEFProofsKn
+      1 lean/AIEFProofs
+      1 lean/AIEFGateCore
+      1 lean/AIEFFreezeCore/AIEFFreezeCore
+      1 lean/AIEFFreezeCore
+      1 AI Agent Audits/evidence/logs/lean_r4
+
+## breakdown at 17305c9 (directory : count)
+     36 lean/AIEFGateCore/AIEFGateCore
+      6 lean/AIEFProofs/AIEFProofs
+      4 lean/AIEFProofsKn/AIEFProofsKn
+      4 lean/AIEFGateCore/AIEFGateCore/Pinned
+      2 AI Agent Audits/lean_recovery/originals
+      2 AI Agent Audits/lean_recovery/fixed
+      1 lean/AIEFProofsKn
+      1 lean/AIEFProofs
+      1 lean/AIEFGateCore
+      1 lean/AIEFFreezeCore/AIEFFreezeCore
+      1 lean/AIEFFreezeCore
+      1 AI Agent Audits/evidence/logs/lean_r4
+
+## audit_inbox/briefing/STATE.md presence (grep -c on the same tree listing)
+  f1ea145: 0
+  17305c9: 0
+  37e6869: 15
+  7982210: 15
+  origin/audit-inbox: 15
+
+## note: 37e6869 and 7982210 are audit-inbox commits and carry the whole archive tree
+##       (816 .lean files); only the two main refs are comparable to the 41/40 figure.
