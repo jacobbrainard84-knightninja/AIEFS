@@ -44,8 +44,8 @@ independent audits.
 - **Rate law.** On complete, saturated, phase-locked components with equal controlling scales, the
   one-step multiplier on the unsigned-incidence controller kernel (row-sum-preserving edge kernel) `K = ker A_J` is `λ = (1−γdt)s_J`. Under the
   further ideal hypotheses (R = 1, row sum c) it is `λ_k = (1−γdt)c/(c+dt(kη−γc)+ε)`, and per
-  component `κ_k := r_B,k − 1/T_w` (k = 2…5; `r_B,k` the fiber B-rate). This is a *conditional* closed form fixed by parameters,
-  not an emergent constant. Over 292 slow components (k = 2: 1, 3: 88, 4: 24, 5: 179) in 200 replays the measured `κ_k`
+  component `κ_k := r_B,k − 1/T_w` (k = 2…5; `r_B,k` the fiber B-rate). This is a *conditional* closed form written in the
+  parameters. It is not an emergent constant, and it is not a derivation of the rate law: the residual below is unexplained. Over 292 slow components (k = 2: 1, 3: 88, 4: 24, 5: 179) in 200 replays the measured `κ_k`
   matches the discrete closed form within 5.3e-6 and the continuous form `kη/c − 1/T_w` within 4.5e-4. Because `1/T_w` is
   subtracted exactly, this tests only the `kη/c` component. `2η/c − 1/T_w = 0.069182` (T_w = 17.503) is the continuous k = 2
   value and applies only to the single exceptional K3. Round-4 bounds: 264 two-sided fibers to κ 2.1e-6,
@@ -63,7 +63,9 @@ independent audits.
   round-4 package (Lean `v4.33.1`, 6 modules, 115 declarations, standard axioms only) passed the audit's
   `check_lean.sh` run (`LEAN-R4`). Three later Lean projects are on `main` and are required CI rows in
   `.github/workflows/lean.yml`: `lean/AIEFProofsKn` (`LEAN-KN-01`), `lean/AIEFFreezeCore` (`LEAN-FREEZE-CORE`) and
-  `lean/AIEFGateCore` (one-step gate algebra; see its README). Their scope is stated in their ledger rows and READMEs.
+  `lean/AIEFGateCore` (gate identities, capacity, freeze and weight-update bridges, history buffer, phase-increment and
+  phase-coherence steps, trajectory invariants, frequency lock (assuming a locked pair), delay roots and DiscreteHalanay, plus its own mutation check; see its README
+  and `research/lean_gate/SPEC_P1_gate_identities.md`). Their scope is stated in their ledger rows and READMEs.
 
 ## Scope limits and retired claims
 
@@ -92,7 +94,7 @@ independent audits.
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 # audit evidence integrity (hash manifest):
 .venv/bin/python "AI Agent Audits/evidence/verify_manifest.py"
-# modular platform tests (expected: 44 passed, 1 skipped, 2 xfailed; ~15 s; without AIEF_RUN_SLOW_TESTS=1: 43 passed, 2 skipped, 2 xfailed;
+# modular platform tests (expected: 44 passed, 1 skipped, 2 xfailed; ~15 s; without AIEF_RUN_SLOW_TESTS=1: 60 passed, 2 skipped, 2 xfailed;
 # the 2 xfails are the R026-S7 driver CLI defect, see ERRATA_2026-10-28.md):
 PYTHONDONTWRITEBYTECODE=1 AIEF_RUN_SLOW_TESTS=1 PYTHONPATH="$PWD:$PWD/AIEF_Experiments/aief_modular_platform_v1_analysis_v4" \
   .venv/bin/pytest -q AIEF_Experiments/aief_modular_platform_v1_analysis_v4/tests_modular

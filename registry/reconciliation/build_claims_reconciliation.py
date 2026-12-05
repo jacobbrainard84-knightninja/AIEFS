@@ -428,7 +428,7 @@ NEW = [
   "sorry, admit or native_decide, using only the axioms propext, Classical.choice, Quot.sound.",
   "Supported", "Formalized theorem",
   "lean/AIEFProofsKn/AIEFProofsKn/CompleteGraphKn.lean;lean/AIEFProofsKn/AIEFProofsKn/IncMatrixRank.lean;"
-  "lean/AIEFProofsKn/AIEFProofsKn/CompleteGraphRightInverse.lean;lean/AIEFProofsKn/check_lean_kn.sh;"
+  "lean/AIEFProofsKn/AIEFProofsKn/CompleteGraphRightInverse.lean;lean/AIEFProofsKn/AIEFProofsKn/KernelDimFormula.lean;lean/AIEFProofsKn/check_lean_kn.sh;"
   "lean/AIEFProofsKn/AIEF_LEAN_KN_SOURCE_SHA256SUMS.txt;lean/AIEFProofsKn/README.md",
   "Linear algebra of fixed matrices only: says nothing about which edges the dynamics keep or that the gate selects these "
   "kernels. The general lemma assumes a connected, non-bipartite graph over a field of characteristic != 2; this is sufficient, "
@@ -467,7 +467,7 @@ NEW = [
   "2026-10-29: steps 1-3 and 5-7 PASS (build 0 warnings, 5 declarations on standard axioms), step 4 (cache) skipped."),
  ("RES-FREEZE-GATED", A,
   "Conditional finite-time support freezing for the discrete AIEF weight map (default engine path, real arithmetic): if from "
-  "some step T on (T >= 1, or row sums <= c at start; the engine init satisfies this only at the production config, B_init_scale = 5e-4, and does not enforce it: REPORT.md (H0)) every edge's coherence R_e stays in a band satisfying one of three strict certificate inequalities (OFF, "
+  "some step T on (T >= 1, or row sums <= c at start; row sums <= c at start is guaranteed for every seed only if B_init_scale <= c/(N-1) (about 0.0576 at N = 12); the production config, B_init_scale = 5e-4, satisfies this, but initialize_state does not enforce it: REPORT.md (H0)) every edge's coherence R_e stays in a band satisfying one of three strict certificate inequalities (OFF, "
   "ON, gated-OFF; REPORT.md Thms 2-3), every edge's status B_e > B_c is constant for all n >= T + N, N explicit (paper-level). "
   "The min-endpoint capacity gate is handled uniformly (Lemma 1). Corollary 4 (limit form, revised 2026-10-29) gives eventual "
   "constancy when the limsup/liminf data satisfy the inequalities strictly; its proof uses the state-free lower bound "
