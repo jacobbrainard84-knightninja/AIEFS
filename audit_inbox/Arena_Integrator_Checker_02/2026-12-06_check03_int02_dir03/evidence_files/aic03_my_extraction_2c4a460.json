@@ -1,0 +1,467 @@
+{
+ "HeteroStepRef": {
+  "lines": 269,
+  "blob": "0408e08e65a2c3ce3223bd99cb695de8265a4a9b",
+  "decls": [
+   {
+    "name": "phaseHeadW",
+    "kind": "def",
+    "line": 30,
+    "private": false
+   },
+   {
+    "name": "phaseStepW",
+    "kind": "def",
+    "line": 35,
+    "private": false
+   },
+   {
+    "name": "agrees_main",
+    "kind": "theorem",
+    "line": 40,
+    "private": false
+   },
+   {
+    "name": "row",
+    "kind": "def",
+    "line": 54,
+    "private": false
+   },
+   {
+    "name": "linearStep",
+    "kind": "def",
+    "line": 57,
+    "private": false
+   },
+   {
+    "name": "iterate",
+    "kind": "def",
+    "line": 62,
+    "private": false
+   },
+   {
+    "name": "weighted_head_derivative",
+    "kind": "theorem",
+    "line": 68,
+    "private": false
+   },
+   {
+    "name": "weighted_step_derivative",
+    "kind": "theorem",
+    "line": 101,
+    "private": false
+   },
+   {
+    "name": "window_step",
+    "kind": "theorem",
+    "line": 113,
+    "private": false
+   },
+   {
+    "name": "window_all_steps",
+    "kind": "theorem",
+    "line": 143,
+    "private": false
+   },
+   {
+    "name": "guard_row_bound",
+    "kind": "theorem",
+    "line": 154,
+    "private": false
+   },
+   {
+    "name": "growth_witness",
+    "kind": "theorem",
+    "line": 160,
+    "private": false
+   },
+   {
+    "name": "probe_linearStep_values",
+    "kind": "theorem",
+    "line": 195,
+    "private": false
+   },
+   {
+    "name": "probe_phaseHeadW_value",
+    "kind": "theorem",
+    "line": 202,
+    "private": false
+   },
+   {
+    "name": "false_window_step_no_row",
+    "kind": "theorem",
+    "line": 210,
+    "private": false
+   },
+   {
+    "name": "false_window_step_no_nonneg",
+    "kind": "theorem",
+    "line": 222,
+    "private": false
+   },
+   {
+    "name": "false_window_step_no_dt",
+    "kind": "theorem",
+    "line": 236,
+    "private": false
+   },
+   {
+    "name": "false_window_all_no_row",
+    "kind": "theorem",
+    "line": 249,
+    "private": false
+   }
+  ],
+  "print_axioms_cmd_lines": [
+   179,
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   260,
+   261,
+   262,
+   263,
+   264,
+   265
+  ],
+  "print_axioms_raw_lines": [
+   179,
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   260,
+   261,
+   262,
+   263,
+   264,
+   265
+  ],
+  "counts": {
+   "theorem": 13,
+   "lemma": 0,
+   "def": 5,
+   "abbrev": 0,
+   "private": 0
+  }
+ },
+ "HeteroGuard": {
+  "lines": 83,
+  "blob": "094af09336ec4c237cd553c4b5cea8cbe033ae61",
+  "decls": [
+   {
+    "name": "guarded_window_all_steps",
+    "kind": "theorem",
+    "line": 25,
+    "private": false
+   },
+   {
+    "name": "engine_constants_safe",
+    "kind": "theorem",
+    "line": 40,
+    "private": false
+   },
+   {
+    "name": "false_guarded_no_cap",
+    "kind": "theorem",
+    "line": 51,
+    "private": false
+   },
+   {
+    "name": "false_guarded_no_q",
+    "kind": "theorem",
+    "line": 65,
+    "private": false
+   }
+  ],
+  "print_axioms_cmd_lines": [
+   44,
+   45,
+   78,
+   79
+  ],
+  "print_axioms_raw_lines": [
+   44,
+   45,
+   78,
+   79
+  ],
+  "counts": {
+   "theorem": 4,
+   "lemma": 0,
+   "def": 0,
+   "abbrev": 0,
+   "private": 0
+  }
+ },
+ "ReachableQueue": {
+  "lines": 170,
+  "blob": "ff56780bd374fd039f2163593c9cb583e29d07a8",
+  "decls": [
+   {
+    "name": "newestIndex",
+    "kind": "def",
+    "line": 31,
+    "private": false
+   },
+   {
+    "name": "reverseIndex",
+    "kind": "def",
+    "line": 32,
+    "private": false
+   },
+   {
+    "name": "view",
+    "kind": "def",
+    "line": 35,
+    "private": false
+   },
+   {
+    "name": "Consistent",
+    "kind": "def",
+    "line": 38,
+    "private": false
+   },
+   {
+    "name": "shift",
+    "kind": "def",
+    "line": 43,
+    "private": false
+   },
+   {
+    "name": "shift_consistent",
+    "kind": "theorem",
+    "line": 48,
+    "private": false
+   },
+   {
+    "name": "iterate",
+    "kind": "def",
+    "line": 54,
+    "private": false
+   },
+   {
+    "name": "reachable_consistent",
+    "kind": "theorem",
+    "line": 58,
+    "private": false
+   },
+   {
+    "name": "view_shift",
+    "kind": "theorem",
+    "line": 66,
+    "private": false
+   },
+   {
+    "name": "head",
+    "kind": "def",
+    "line": 78,
+    "private": false
+   },
+   {
+    "name": "step",
+    "kind": "def",
+    "line": 83,
+    "private": false
+   },
+   {
+    "name": "step_reachable_consistent",
+    "kind": "theorem",
+    "line": 87,
+    "private": false
+   },
+   {
+    "name": "bad",
+    "kind": "def",
+    "line": 93,
+    "private": false
+   },
+   {
+    "name": "bad_breaks_reference",
+    "kind": "theorem",
+    "line": 97,
+    "private": false
+   },
+   {
+    "name": "probeState",
+    "kind": "def",
+    "line": 114,
+    "private": false
+   },
+   {
+    "name": "probeQ",
+    "kind": "def",
+    "line": 117,
+    "private": false
+   },
+   {
+    "name": "probe_shift_values",
+    "kind": "theorem",
+    "line": 122,
+    "private": false
+   },
+   {
+    "name": "probe_view_values",
+    "kind": "theorem",
+    "line": 128,
+    "private": false
+   },
+   {
+    "name": "probe_head_value",
+    "kind": "theorem",
+    "line": 132,
+    "private": false
+   },
+   {
+    "name": "false_reachable_no_consistent",
+    "kind": "theorem",
+    "line": 136,
+    "private": false
+   },
+   {
+    "name": "false_view_shift_no_pos",
+    "kind": "theorem",
+    "line": 145,
+    "private": false
+   },
+   {
+    "name": "false_step_reachable_no_consistent",
+    "kind": "theorem",
+    "line": 154,
+    "private": false
+   }
+  ],
+  "print_axioms_cmd_lines": [
+   103,
+   104,
+   105,
+   106,
+   107,
+   162,
+   163,
+   164,
+   165,
+   166,
+   167
+  ],
+  "print_axioms_raw_lines": [
+   103,
+   104,
+   105,
+   106,
+   107,
+   162,
+   163,
+   164,
+   165,
+   166,
+   167
+  ],
+  "counts": {
+   "theorem": 11,
+   "lemma": 0,
+   "def": 11,
+   "abbrev": 0,
+   "private": 0
+  }
+ },
+ "QueueComposition": {
+  "lines": 141,
+  "blob": "e273dcbc3df46e59314bc6ba76f9c0b474f4a878",
+  "decls": [
+   {
+    "name": "abstractState",
+    "kind": "def",
+    "line": 28,
+    "private": false
+   },
+   {
+    "name": "consistent_transfer",
+    "kind": "theorem",
+    "line": 32,
+    "private": false
+   },
+   {
+    "name": "initState",
+    "kind": "def",
+    "line": 39,
+    "private": false
+   },
+   {
+    "name": "initialized_consistent",
+    "kind": "theorem",
+    "line": 42,
+    "private": false
+   },
+   {
+    "name": "finite_abstract_step",
+    "kind": "theorem",
+    "line": 48,
+    "private": false
+   },
+   {
+    "name": "initialized_trajectory_bridge",
+    "kind": "theorem",
+    "line": 69,
+    "private": false
+   },
+   {
+    "name": "probe_abstractState_values",
+    "kind": "theorem",
+    "line": 97,
+    "private": false
+   },
+   {
+    "name": "probe_initState_values",
+    "kind": "theorem",
+    "line": 104,
+    "private": false
+   },
+   {
+    "name": "false_transfer_no_consistent",
+    "kind": "theorem",
+    "line": 109,
+    "private": false
+   },
+   {
+    "name": "false_finite_step_head_slot",
+    "kind": "theorem",
+    "line": 121,
+    "private": false
+   }
+  ],
+  "print_axioms_cmd_lines": [
+   90,
+   91,
+   132,
+   133,
+   134,
+   135,
+   137,
+   138
+  ],
+  "print_axioms_raw_lines": [
+   90,
+   91,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138
+  ],
+  "counts": {
+   "theorem": 8,
+   "lemma": 0,
+   "def": 2,
+   "abbrev": 0,
+   "private": 0
+  }
+ }
+}
