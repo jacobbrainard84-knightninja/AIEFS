@@ -24,8 +24,8 @@ AIEFS/
 ├── registry/                          # Machine-verified CSV ledgers (Stage 1/2 - LIVE)
 │   ├── README.md
 │   ├── artifacts.csv                  # 2,898 SHA-256 entries (2,760 worktree + 138 zip members)
-│   ├── studies.csv                    # 14 research studies mapped end-to-end
-│   ├── claims.csv                     # 43 claims across empirical, formal, conditional & retired scopes
+│   ├── studies.csv                    # 15 research studies mapped end-to-end
+│   ├── claims.csv                     # 80 claims across empirical, formal, conditional & retired scopes
 │   ├── supersessions.csv              # 20 directed replacement edges
 │   └── relocation_map.csv             # 221 exact Stage 4 path mappings + lock flags
 ├── audits/                            # Full forensic, scientific & engineering audits (Stages 2–3 - LIVE)

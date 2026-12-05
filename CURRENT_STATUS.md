@@ -1,6 +1,6 @@
 # Current Scientific & Engineering Status (`CURRENT_STATUS.md`)
 
-**Last Verified:** 2026-10-23 (`Milestone 1` complete; `verify_inventory.py` passing on all `2,898` inventoried objects)
+**Last Verified:** 2026-10-23 (`Milestone 1` complete; `verify_inventory.py` passing on all `2,898` inventoried objects). **Text last refreshed:** 2026-12-05 against `main` f1ea145, for the items in `WORDING_CHANGES_2026-12-05.md` only. This is not a full re-verification of every row below, and rows dated 2026-10-28 or earlier may still be stale.
 
 > **Reconciliation note (2026-10-28, local merge-prep into `main`, Researcher 001; pending auditor review).**
 > - This page was written on 2026-10-23, before audit rounds 2–4 (`AI Agent Audits/`). The authoritative per-claim
@@ -78,10 +78,9 @@ Retired (`S01–S18`, `Superseded`), `Rejected` and Quarantined (`AUD-SLOWPOLE`)
 - The SSRH origin numbers appear only in AI-chat text in `Project Origins/`. No script or data in the repo computes
   them (see the reconciliation note on the `SSRH-ORIG-*` rows). They are valued as where the project came from and are not retired.
 
-**Where we are (2026-10-28).**
-- The local branch `merge-prep/arena-reconciled` reconciles the arena Milestone 1 work with `main` and the audits.
-- It is **not pushed**. It waits for review by the owner, Auditor Seat 002 and outside reviewers.
-- The claim ledger has 75 rows (7 post-push review rows added on local branch `work/post-push-1`, not pushed). Corrections to pinned files are in `ERRATA_2026-10-28.md`.
+**Where we are (2026-10-28; updated 2026-12-05).**
+- The 2026-10-28 bullets here described a local, unpushed merge-prep branch awaiting review. That is superseded: the work is on `main` through reviewed pull requests, and `main` is the reference (f1ea145 when this was edited).
+- The claim ledger (`registry/claims.csv`) has 80 rows. Corrections to pinned files are in `ERRATA_2026-10-28.md`.
 - Details, checks and open items are in `MERGE_PREP_REPORT.md`. Working rules are in `OPERATING_MANUAL.md`.
 
 **Where we are: tested model results.** Each item cites its ledger row in `registry/claims.csv`. Cite only at that row's scope.
@@ -91,6 +90,7 @@ Retired (`S01–S18`, `Superseded`), `Rejected` and Quarantined (`AUD-SLOWPOLE`)
     `c = (A−δ)/Q = 0.6333` (A = 1, Q = 1.5, δ = 0.05). Sources: `AI Agent Audits/AIEFS_audit_response_2.md`
     line 29 and `AI Agent Audits/AIEFS_salvage.md` line 38.
   - It is per-edge min-endpoint capacity scaling, `min(s_i, s_j)` (`ERRATA_2026-10-28.md` E27), not a projection (AUD-GATE). It equals per-node multiplicative normalisation only where the endpoint scales on a row are equal.
+  - **Caveat, raw coherence (line-level evidence only, no claim promoted):** the complex accumulator `coherence_acc` is not Hermitian after its first update (`aief_experiment_engine_v1.py` L740–751: `dphi[i,j] = θ_i − θ_j,delayed − ((ω_i+ω_j)/2)τ` gives `dphi[i,j] + dphi[j,i] = −(ω_i+ω_j)τ ≠ 0` from a zero accumulator at the default `ω > 0`, `τ = 0.5`, and even `Im C[0,0] ≠ 0`). Only the reported `R = 0.5(|C| + |C|ᵀ)` is symmetric, and it is not written back. This was derived from the source and checked in the audit-inbox review; no Lean statement, repo test or ledger row covers it, and a full-trajectory check is not done. Do not assume `C` is Hermitian.
 - **Rate law: exact only under conditions (AUD-RATELAW, AUD-KAPPA-TW).**
   - The one-step multiplier `λ = (1 − γ·dt)·s_J` on the unsigned-incidence controller kernel (row-sum-preserving edge kernel) is exact only under conditions
     (a)–(e), including (e) equal controlling scales.
@@ -140,7 +140,7 @@ Retired (`S01–S18`, `Superseded`), `Rejected` and Quarantined (`AUD-SLOWPOLE`)
   i.e. the fixed_physical_17p5 held rows; the T_window-nominal holds are not. Separately, v4's "recovery" events include retention.
   Cite the fixed_physical_17p5 held numbers only with this caveat (AUD-V4-HELDEVENT, AUD-V4-RECOVERY-WORDING). A v4.1 candidate exists and is unaudited.
 - **Modular platform: not oracle-certified by the repo tests.** The oracle-equivalence test is skipped by default, and the slow
-  engine test runs only with `AIEF_RUN_SLOW_TESTS=1` and the repo root on `PYTHONPATH` (default: 43 passed, 2 skipped, 2 xfailed since the R026-S7 driver CLI test; AUD-MODULAR-ORACLE).
+  engine test runs only with `AIEF_RUN_SLOW_TESTS=1` and the repo root on `PYTHONPATH` (default: 60 passed, 2 skipped, 2 xfailed, re-run 2026-12-05 on main f1ea145; the 2 xfails are the R026-S7 driver CLI test; AUD-MODULAR-ORACLE).
 - **Matched-phase ablation: exploratory.**
   - Weighted_similarity_late is +0.064 [0.041, 0.089] (31/40).
   - P_mean_late is negative, and the Retention CI spans 0.
