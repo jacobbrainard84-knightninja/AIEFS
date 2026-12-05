@@ -2117,7 +2117,7 @@ bound of `discrete_halanay` is predicted to **SURVIVE** (at `a + b = 1` the boun
 | M804 | delayed inequality starts at `d + 1 ≤ n` | `false_step_starts_late` (unconstrained jump at `n = d + 1`) |
 
 Refutations use the qualified name `DiscreteHalanay.false_* H`. `DiscreteHalanay.lean` is **not** added
-to `FILE_OPENS`, so the arena-bundle pin (M131–M156 and M191–M201, `range(131, 202)` in `test_lean_gate_c016.py`) is unchanged.
+to `FILE_OPENS`, so the arena-bundle pin (M131–M201 in all: statement M131–M156 and M191–M201, definition M157–M190; range(131, 202) in test_lean_gate_c016.py) is unchanged.
 
 ### 19.3 Definition mutants M805–M808 (rule as §11.3)
 | Mutant | Definition | Change | Killed by |

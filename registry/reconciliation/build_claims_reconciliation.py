@@ -467,7 +467,7 @@ NEW = [
   "2026-10-29: steps 1-3 and 5-7 PASS (build 0 warnings, 5 declarations on standard axioms), step 4 (cache) skipped."),
  ("RES-FREEZE-GATED", A,
   "Conditional finite-time support freezing for the discrete AIEF weight map (default engine path, real arithmetic): if from "
-  "some step T on (T >= 1, or row sums <= c at start; row sums <= c at start is guaranteed only if B_init_scale <= c/(N-1) (about 0.0576 at N = 12); the production config, B_init_scale = 5e-4, satisfies this, but initialize_state does not enforce it: REPORT.md (H0)) every edge's coherence R_e stays in a band satisfying one of three strict certificate inequalities (OFF, "
+  "some step T on (T >= 1, or row sums <= c at start; row sums <= c at start is guaranteed for every seed only if B_init_scale <= c/(N-1) (about 0.0576 at N = 12); the production config, B_init_scale = 5e-4, satisfies this, but initialize_state does not enforce it: REPORT.md (H0)) every edge's coherence R_e stays in a band satisfying one of three strict certificate inequalities (OFF, "
   "ON, gated-OFF; REPORT.md Thms 2-3), every edge's status B_e > B_c is constant for all n >= T + N, N explicit (paper-level). "
   "The min-endpoint capacity gate is handled uniformly (Lemma 1). Corollary 4 (limit form, revised 2026-10-29) gives eventual "
   "constancy when the limsup/liminf data satisfy the inequalities strictly; its proof uses the state-free lower bound "

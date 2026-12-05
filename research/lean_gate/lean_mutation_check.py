@@ -158,7 +158,7 @@ Mutants (statement -> negation theorem used in step (b); "+ engine" = second ref
   probe_initMax_spike, probe_windowMax_values, probe_blockPow_values. A weakening of a+b < 1 to a+b ≤ 1 on
   the *written* bound of discrete_halanay is predicted to SURVIVE (at a+b=1 the bound is M, and u n ≤ M still
   holds); it is not registered as a mutant and is not in KNOWN_SURVIVORS. Refutations use the qualified name
-  DiscreteHalanay.false_* H; DiscreteHalanay.lean is not in FILE_OPENS (the arena-bundle pin, M131-M156 + M191-M201, i.e. range(131, 202) in test_lean_gate_c016.py;
+  DiscreteHalanay.false_* H; DiscreteHalanay.lean is not in FILE_OPENS (the arena-bundle pin (M131–M201 in all: statement M131–M156 and M191–M201, definition M157–M190; range(131, 202) in test_lean_gate_c016.py)
   must stay unchanged).
   PREDECLARATION (2026-11-27 21:05 GMT, a text-only commit before these are wired or run; SPEC §19.6):
   M809 discrete_halanay, ha (0 ≤ a) := True                    predicted KILLED -> DiscreteHalanay.false_bound_no_a_nonneg

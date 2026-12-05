@@ -64,7 +64,7 @@ independent audits.
   `check_lean.sh` run (`LEAN-R4`). Three later Lean projects are on `main` and are required CI rows in
   `.github/workflows/lean.yml`: `lean/AIEFProofsKn` (`LEAN-KN-01`), `lean/AIEFFreezeCore` (`LEAN-FREEZE-CORE`) and
   `lean/AIEFGateCore` (gate identities, capacity, freeze and weight-update bridges, history buffer, phase-increment and
-  phase-coherence steps, trajectory invariants, frequency lock (assuming a locked pair) and delay roots, plus its own mutation check; see its README
+  phase-coherence steps, trajectory invariants, frequency lock (assuming a locked pair), delay roots and DiscreteHalanay, plus its own mutation check; see its README
   and `research/lean_gate/SPEC_P1_gate_identities.md`). Their scope is stated in their ledger rows and READMEs.
 
 ## Scope limits and retired claims
