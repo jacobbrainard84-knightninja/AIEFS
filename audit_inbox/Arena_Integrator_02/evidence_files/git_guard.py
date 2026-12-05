@@ -151,7 +151,9 @@ def repair(args) -> int:
         git("reset", "--mixed", target, check=True)
     # Fail closed on any tracked-file modification.
     por = git("status", "--porcelain").stdout.splitlines()
-    dirty = [ln for ln in por if not ln.startswith("?? ")]
+    state_rel = os.path.relpath(os.path.abspath(args.state))
+    dirty = [ln for ln in por if not ln.startswith("?? ")
+             and os.path.relpath(ln[3:]) != state_rel]  # state file is a living document (updated by `record`)
     untracked = [ln[3:] for ln in por if ln.startswith("?? ")]
     if dirty:
         print("ABORT-WARNING: tracked files differ from the tip (byte-identity FAILED):")
