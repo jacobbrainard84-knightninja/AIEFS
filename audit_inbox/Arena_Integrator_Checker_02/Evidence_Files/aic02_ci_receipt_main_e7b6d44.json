@@ -1,0 +1,200 @@
+{
+  "sha": "e7b6d449a019faeb1ce06428a2f4534fd72c2bad",
+  "repo": "jacobbrainard84-knightninja/AIEFS",
+  "runs": [
+    {
+      "run_id": 47525672859,
+      "event": "push",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created": "2026-12-05T13:33:46Z",
+      "jobs": {
+        "AIEFGateCore": {
+          "conclusion": "success",
+          "build_step": "success",
+          "check_step": "success",
+          "mutation_step": "success",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "success"
+            ],
+            [
+              "Is AIEFGateCore on this branch?",
+              "success"
+            ],
+            [
+              "Run leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6",
+              "success"
+            ],
+            [
+              "check_lean_gate.sh (toolchain pin, source hashes, imports/no orphans, markers, axioms)",
+              "success"
+            ],
+            [
+              "Lean-gate mutation check (AIEFGateCore only)",
+              "success"
+            ],
+            [
+              "Upload check logs",
+              "success"
+            ],
+            [
+              "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        "AIEFProofs": {
+          "conclusion": "success",
+          "build_step": "success",
+          "check_step": "success",
+          "mutation_step": "success",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "success"
+            ],
+            [
+              "Is AIEFProofs on this branch?",
+              "success"
+            ],
+            [
+              "Run leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6",
+              "success"
+            ],
+            [
+              "check_lean.sh (toolchain pin, source hashes, imports/no orphans, markers, axioms)",
+              "success"
+            ],
+            [
+              "Lean-gate mutation check (AIEFGateCore only)",
+              "success"
+            ],
+            [
+              "Upload check logs",
+              "success"
+            ],
+            [
+              "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        "AIEFFreezeCore": {
+          "conclusion": "success",
+          "build_step": "success",
+          "check_step": "success",
+          "mutation_step": "success",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "success"
+            ],
+            [
+              "Is AIEFFreezeCore on this branch?",
+              "success"
+            ],
+            [
+              "Run leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6",
+              "success"
+            ],
+            [
+              "check_lean_freeze.sh (toolchain pin, source hashes, imports/no orphans, markers, axioms)",
+              "success"
+            ],
+            [
+              "Lean-gate mutation check (AIEFGateCore only)",
+              "success"
+            ],
+            [
+              "Upload check logs",
+              "success"
+            ],
+            [
+              "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        "AIEFProofsKn": {
+          "conclusion": "success",
+          "build_step": "success",
+          "check_step": "success",
+          "mutation_step": "success",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "success"
+            ],
+            [
+              "Is AIEFProofsKn on this branch?",
+              "success"
+            ],
+            [
+              "Run leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6",
+              "success"
+            ],
+            [
+              "check_lean_kn.sh (toolchain pin, source hashes, imports/no orphans, markers, axioms)",
+              "success"
+            ],
+            [
+              "Lean-gate mutation check (AIEFGateCore only)",
+              "success"
+            ],
+            [
+              "Upload check logs",
+              "success"
+            ],
+            [
+              "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "verdict": "GREEN",
+  "packages_seen": [
+    "AIEFFreezeCore",
+    "AIEFGateCore",
+    "AIEFProofs",
+    "AIEFProofsKn"
+  ],
+  "packages_missing": [],
+  "note": "Job/step-level receipt only. Log text not downloaded (blob host blocked in AIC02's sandbox). GREEN = GitHub's own Lean build + check_*.sh + axiom audit passed at this exact sha."
+}
