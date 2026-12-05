@@ -1,0 +1,7 @@
+{
+ "base": "a0d87e9b263342684c1db85f1200fc0c52292f69",
+ "branch": "arena/3f1eb36a-aiefs",
+ "history_note": "Session 2026-12-05. THREE re-seeds observed (reflog clone events 16:47:38, 22:24:57, 23:54:59 GMT) after platform re-clones; all three repaired via reset --mixed to the remote tip + re-commit, never force-push. Original orphaned shas: 48c052a (-> e546509); 3c8bd2e/1035587/5afcd58 (-> 36d13fb/7464d46/2e852b0). Third incident (23:54:59) caught and repaired live by git_guard.py. Recovery path rehearsed end-to-end in a scratch clone (wrong-base 527d650 -> adopted 5853f3a, push OK, status CLEAN).",
+ "last_pushed_at": "2026-12-05T22:45:11Z",
+ "last_pushed_tip": "2e852b05f4c485196cba84bb50cc9f24634cd88c"
+}
