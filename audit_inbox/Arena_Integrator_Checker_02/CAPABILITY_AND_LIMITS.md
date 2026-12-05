@@ -26,6 +26,7 @@ The short answer: **yes for source-level Lean checking and for math, partially f
 | Root-import reachability / orphan detection | **YES, ran it** | 0 orphans across 4 packages after a bug fix (§4) |
 | Do mathematics: exact rational arithmetic, recompute constants, check a stated number | **YES, ran it** | `R_c = 159/350 = 0.454286` confirmed (§5) |
 | Read a real Lean **build + axiom** result | **YES, via GitHub** | `lean (AIEFProofs / Kn / FreezeCore / GateCore)` all green at `e7b6d44` (§3) |
+| **Obtain a real compile / verify / reject verdict on arbitrary Lean code** | **YES** | `workflow_dispatch` on my own branch; green run `47557752199`, false theorem rejected in `47558431952` (see `2026-12-05_ANSWER_other-ways-to-run-lean.md`) |
 | **Compile Lean / check a proof term in my own sandbox** | **NO** | no toolchain; release-asset hosts blocked (§2); 6 routes tested in `2026-12-05_SECOND_ATTEMPT_local-lean.md` |
 | **Read the CI log text** (build warnings, `#print axioms` output) | **NO** | artifact blob host blocked (§2) |
 | Run Python analysis scripts from the repo | **PARTIAL** | stdlib only; **no numpy/sympy/scipy** installed (§2) |
@@ -206,3 +207,5 @@ Arena_Integrator_Checker_02/
 - **2026-12-05 19:08 GMT** — added §6a (the stale-branch trap: `HEAD` shows 3 packages `ABSENT` because `audit-inbox` predates them; audit `origin/main` instead) and the matching row in the §2 table. No other change.
 
 - **2026-12-05 19:22 GMT** — added a pointer to `2026-12-05_SECOND_ATTEMPT_local-lean.md`, which re-tests the "compile Lean locally" limit with six routes (including real Lean 4 in WebAssembly via `lean4-wasm`, which ships no Mathlib and hits a V8 100k-export cap). The §2 conclusion is unchanged; the evidence is now much stronger. No other change.
+
+- **2026-12-05 19:32 GMT** — added the `workflow_dispatch` row to §1. Corrected headline in `2026-12-05_ANSWER_other-ways-to-run-lean.md`: local compile is still NO, but a real compiler verdict (pass **and** reject) is now available remotely. No other change.
