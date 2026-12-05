@@ -530,4 +530,4 @@ floor and the exact ON threshold.
 
 ## Summary of this file
 
-SUPPORT 0 · CAVEAT ONLY 6 · NONE 51 · NOTE ONLY 51 · draft row 1. Count: **57** declarations (corrected from 59).
+SUPPORT 0 · CAVEAT ONLY 6 · NONE 51 · NOTE ONLY 49 · CANDIDATE NEW ROW 8 (one draft row) · Count: **57** declarations (corrected from 59).
