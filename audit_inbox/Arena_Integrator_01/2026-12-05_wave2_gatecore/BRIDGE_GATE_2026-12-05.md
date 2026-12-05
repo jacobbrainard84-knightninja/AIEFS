@@ -45,3 +45,5 @@ if pre_violation:
 ```
 
 This does **NOT** say that Lean's edge proposal equals the engine's symmetrised matrix proposal on arbitrary inputs, that floating-point comparisons always match real comparisons, or that full trajectories or the science are verified. The correspondence of representations and actual inputs is assumed, not proven. Engine execution, Lean build, axiom checks, and CI log retrieval: NOT RUN.
+
+**Scaling comparison — MIRRORS conditionally** (`f1ea145`): Lean `gated` multiplies each edge by the minimum of its endpoint scales (GateMap.lean:125–131), matching the elementwise `np.minimum.outer(scale, scale)` multiplication (engine:810–813) under the same edge/matrix and scale correspondence; exact real versus floating-point differences and the engine’s diagonal clearing remain qualifications.
