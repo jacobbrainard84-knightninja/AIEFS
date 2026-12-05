@@ -435,7 +435,7 @@ NEW = [
   "not necessary (rank = #V - #bipartite components in characteristic != 2), and the result fails in characteristic 2. "
   "Mathlib's Sym2-indexed incMatrix has zero columns for diagonal and non-edge pairs, so the matching Mathlib statement uses "
   "the edge-restricted matrix edgeIncMatrix.",
-  "(new)", "Supported (machine-checked; check_lean_kn.sh 7/7 PASS locally 2026-10-29; not audited)",
+  "(new)", "Supported (machine-checked; check_lean_kn.sh 7/7 PASS locally 2026-10-29; audited at module level only: KernelDimFormula was audited SOUND by Researcher 001 at 0c8cad0, checked at head 893e0b6, in PR #1 comment 6536420905 posted 2026-10-31 00:22 GMT under the owner's account with the seat named only in the comment body; that comment is an audit comment, not an approval; no audit verdict covers the other three modules or the whole project)",
   "not from audit rounds 1-4; research branch research/lean-kn 2026-10-29; CURRENT_STATUS.md proposed formal-math step (a)",
   "Generalizes the n = 3..6 cases of CompleteGraphIncidence.lean (LEAN-R4). Supersedes 'only n = 3..6 are proved' in "
   "lean/AIEFProofs/README.md:105, which is hash-pinned (registry/artifacts.csv ART-0748) and is not edited; see ERRATA "

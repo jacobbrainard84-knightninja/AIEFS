@@ -2,7 +2,7 @@
 
 A small Lean 4 project that generalizes `lean/AIEFProofs/AIEFProofs/CompleteGraphIncidence.lean`
 (which proves the cases `n = 3, …, 6` one by one) to every `n ≥ 3`. Research branch
-`research/lean-kn`, 2026-10-29. Not audited. Ledger row `LEAN-KN-01`; errata `ERRATA_2026-10-28.md` E11.
+`research/lean-kn`, 2026-10-29. **Audited in one module only:** `KernelDimFormula` (verdict SOUND; PR #1 comment 6536420905, posted 2026-10-31 00:22 GMT under the owner's account, with the seat "Researcher 001" named only in the comment body; an audit comment, not an approval). There is no whole-project audit, and the other three modules are not audited. The axiom audit reported by `check_lean_kn.sh` below is an automated check, not a reviewer. See the `KernelDimFormula` row below. Ledger row `LEAN-KN-01`; errata `ERRATA_2026-10-28.md` E11.
 
 This is linear algebra of fixed matrices. It says nothing about which edges the AIEF dynamics keep,
 that the capacity gate selects these kernels, or anything else about the dynamics.

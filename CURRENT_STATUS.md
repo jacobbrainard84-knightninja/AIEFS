@@ -1,6 +1,6 @@
 # Current Scientific & Engineering Status (`CURRENT_STATUS.md`)
 
-**Last Verified:** 2026-10-23 (`Milestone 1` complete; `verify_inventory.py` passing on all `2,898` inventoried objects). **Text last refreshed:** 2026-12-05 against `main` f1ea145, for the items in `WORDING_CHANGES_2026-12-05.md` only. This is not a full re-verification of every row below, and rows dated 2026-10-28 or earlier may still be stale.
+**Last Verified:** 2026-10-23 (`Milestone 1` complete; `verify_inventory.py` passing on all `2,898` inventoried objects). **Text last refreshed:** 2026-12-05 against `main` f1ea145, for the items in `WORDING_CHANGES_2026-12-05.md` (against `main` f1ea145) and `WORDING_CHANGES_2026-12-05_wave3.md` (against `main` 2c4a460) only. This is not a full re-verification of every row below, and rows dated 2026-10-28 or earlier may still be stale.
 
 > **Reconciliation note (2026-10-28, local merge-prep into `main`, Researcher 001; pending auditor review).**
 > - This page was written on 2026-10-23, before audit rounds 2–4 (`AI Agent Audits/`). The authoritative per-claim
@@ -157,8 +157,8 @@ Retired (`S01–S18`, `Superseded`), `Rejected` and Quarantined (`AUD-SLOWPOLE`)
   - The proofs are linear-algebra and incidence facts, not dynamics (LEAN-CF-01).
 
 **Where we're going.**
-1. Review of the set-up branch by the owner, GPT and Arena AI. After that, the owner decides whether to push and merge.
-2. Automated PR checks from Auditor Seat 002 are now in this branch (`OPERATING_MANUAL.md` §7). They have not run on GitHub yet, because nothing is pushed.
+1. Review of the set-up branch by the owner, GPT and Arena AI. After that, the owner decides whether to push and merge. **Superseded (note added 2026-12-05):** the set-up content is on `main` via PR #1 (`integration/round5`, merged 2026-10-31 01:38 GMT as `ddc9f46`); the branch `merge-prep/arena-reconciled` is not on GitHub (HTTP 404 on 2026-12-05).
+2. Automated PR checks from Auditor Seat 002 are now in this branch (`OPERATING_MANUAL.md` §7). They have not run on GitHub yet, because nothing is pushed. **Superseded (note added 2026-12-05):** the checks have run on GitHub. Repo checks first ran on a pull request at 2026-10-31 00:20 GMT (run `41149650762`, head `integration/round5`; that first run failed), and pushes to `main` had run Lean proof check since 2026-10-25 02:04 GMT (run `40153062133`). As of 2026-12-05 10:52 GMT there had been 372 runs (234 Lean proof check, 138 Repo checks); the latest then was the PR #68 merge push, 2026-12-05 01:48 GMT, Repo checks run `47463672618`, success.
 3. Owner-only items:
    - the history rewrite for PII;
    - `verify_inventory.py` fixes;
