@@ -1,0 +1,57 @@
+# Part A ledger search — all 13 fields of registry/claims.csv @ main f1ea145 (80 data rows)
+# command: git show f1ea145:registry/claims.csv (scratch copy outside the repo); substring match per name
+# fields searched: claim_id, study_id, statement, artifact_status, evidence_scope, supporting_artifacts, scope_boundary_and_caveat, prior_status, audited_status, audited_qualifier, audit_source, reconciliation_note, legacy_list_refs
+
+## lean/AIEFGateCore/AIEFGateCore/DiscreteHalanay.lean: 47 top-level declarations, 0 private
+  intervalMax_le                         NONE
+  le_intervalMax                         NONE
+  initMax_le                             NONE
+  le_initMax                             NONE
+  windowMax_le                           NONE
+  le_windowMax                           NONE
+  u_le_windowMax                         NONE
+  initMax_eq_windowMax                   NONE
+  step_le_window                         NONE
+  stay_nonpos                            NONE
+  future_le_of_window_nonneg             NONE
+  block_end_succ                         NONE
+  discrete_halanay                       NONE
+  discrete_halanay_of_nonneg             NONE
+  discrete_halanay_d0                    NONE
+  windowMax_delay_zero                   NONE
+  initMax_delay_zero                     NONE
+  discrete_halanay_d0_of_initMax         NONE
+  discrete_halanay_decay                 NONE
+  discrete_halanay_geom                  NONE
+  probe_initMax_spike                    NONE
+  probe_windowMax_values                 NONE
+  probe_blockPow_values                  NONE
+  aE_nonneg                              NONE
+  bE_nonneg                              NONE
+  qE_lt_one                              NONE
+  qE_val                                 NONE
+  windowMax_d1                           NONE
+  uHold1_step                            NONE
+  uSpike1_step                           NONE
+  uNeg_step                              NONE
+  uNeg_two                               NONE
+  uNeg_three                             NONE
+  uNeg_initMax                           NONE
+  uHold1_initMax                         NONE
+  uSpike1_initMax                        NONE
+  uSpike1_initMax_short                  NONE
+  uLate_initMax                          NONE
+  uLate_nonneg                           NONE
+  false_bound_neg_initMax                NONE
+  false_bound_wrong_exponent             NONE
+  false_bound_short_window               NONE
+  false_step_starts_late                 NONE
+  false_decay_at_q_one                   NONE
+  false_bound_no_a_nonneg                NONE
+  false_bound_no_b_nonneg                NONE
+  false_bound_base_a                     NONE
+  [file/name search: 'DiscreteHalanay'] -> no row mentions it
+  [file/name search: 'halanay'] -> no row mentions it
+  [file/name search: 'Halanay'] -> no row mentions it
+  [file/name search: 'initMax'] -> no row mentions it
+  [file/name search: 'windowMax'] -> no row mentions it

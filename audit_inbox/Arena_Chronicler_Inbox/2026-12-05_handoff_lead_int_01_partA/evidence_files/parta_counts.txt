@@ -1,0 +1,14 @@
+# Part A declaration counts — verified run (main f1ea145)
+# method: line-start (theorem|lemma), optional leading @[...] attribute;
+#         each match must start with a real identifier (excludes prose lines that begin with the word 'theorem')
+
+file               line-start  attribute-prefixed  docstring phantoms  real
+GronwallEnvelope           29                   0                   -    29
+DiscreteHalanay            47                   0                   -    47
+WeightUpdate               59                   0          [652, 669]    57
+Freeze                      7                   0                   -     7
+EngineWitness              14                   0                   -    14
+EngineStepRef              20                   0                   -    20
+MatrixPhaseBridge          14                   0                   -    14
+Bridge                     20                   1                   -    21
+TOTAL                                                                   209

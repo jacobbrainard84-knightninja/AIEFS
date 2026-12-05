@@ -1,0 +1,22 @@
+# Part A ledger search — all 13 fields of registry/claims.csv @ main f1ea145 (80 data rows)
+# command: git show f1ea145:registry/claims.csv  (written to a scratch file outside the repo); substring match per declaration name
+# fields searched: claim_id, study_id, statement, artifact_status, evidence_scope, supporting_artifacts, scope_boundary_and_caveat, prior_status, audited_status, audited_qualifier, audit_source, reconciliation_note, legacy_list_refs
+
+## lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean: 14 top-level declarations, 0 private
+  matrix_to_scalar               NONE
+  matrix_circle_bridge           NONE
+  matrix_head_direction          NONE
+  probeW_mean                    NONE
+  probeW_nonuniform              NONE
+  nonuniform_counterexample      NONE
+  inconsistent_counterexample    NONE
+  probe_matrixHead_value         NONE
+  probe_engineStep_shift         NONE
+  probe_engineStep_head          NONE
+  probe_refInput_values          NONE
+  false_bridge_no_consistent     NONE
+  false_scalar_no_uniform        NONE
+  false_head_direction_no_cos    NONE
+  [file/name search: 'MatrixPhaseBridge.lean'] -> no row mentions it
+  [file/name search: 'MatrixPhaseBridge'] -> no row mentions it
+

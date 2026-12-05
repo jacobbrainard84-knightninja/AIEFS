@@ -1,0 +1,15 @@
+# Part A ledger search — all 13 fields of registry/claims.csv @ main f1ea145 (80 data rows)
+# command: git show f1ea145:registry/claims.csv  (written to a scratch file outside the repo); substring match per declaration name
+# fields searched: claim_id, study_id, statement, artifact_status, evidence_scope, supporting_artifacts, scope_boundary_and_caveat, prior_status, audited_status, audited_qualifier, audit_source, reconciliation_note, legacy_list_refs
+
+## lean/AIEFGateCore/AIEFGateCore/Freeze.lean: 7 top-level declarations, 0 private
+  upper_geom                     LEAN-FREEZE-CORE.statement
+  eventually_off                 LEAN-FREEZE-CORE.statement
+  eventually_on                  LEAN-FREEZE-CORE.statement
+  edge_eventually_off            LEAN-FREEZE-CORE.statement
+  edge_eventually_on             LEAN-FREEZE-CORE.statement
+  edge_off                       NONE
+  edge_on                        NONE
+  [file/name search: 'Freeze.lean'] -> RES-FREEZE-GATED
+  [file/name search: 'Freeze'] -> LEAN-FREEZE-CORE, RES-FREEZE-GATED
+

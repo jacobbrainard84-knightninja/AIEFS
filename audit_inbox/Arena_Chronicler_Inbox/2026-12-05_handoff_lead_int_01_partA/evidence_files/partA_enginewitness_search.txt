@@ -1,0 +1,22 @@
+# Part A ledger search — all 13 fields of registry/claims.csv @ main f1ea145 (80 data rows)
+# command: git show f1ea145:registry/claims.csv  (written to a scratch file outside the repo); substring match per declaration name
+# fields searched: claim_id, study_id, statement, artifact_status, evidence_scope, supporting_artifacts, scope_boundary_and_caveat, prior_status, audited_status, audited_qualifier, audit_source, reconciliation_note, legacy_list_refs
+
+## lean/AIEFGateCore/AIEFGateCore/EngineWitness.lean: 14 top-level declarations, 0 private
+  engineGate_pE                  NONE
+  prop_BE                        NONE
+  sE_lt_one                      NONE
+  sc_BE                          NONE
+  gateOn_BE                      NONE
+  clip_BE                        NONE
+  hc1_BE                         NONE
+  engine_nonvacuous              NONE
+  engine_false_no_gamma          NONE
+  ctrlX_mem                      NONE
+  prop_BW                        NONE
+  prop_BW_plus                   NONE
+  sc_two_le                      NONE
+  engine_rel_strictly_weaker     NONE
+  [file/name search: 'EngineWitness.lean'] -> no row mentions it
+  [file/name search: 'EngineWitness'] -> no row mentions it
+

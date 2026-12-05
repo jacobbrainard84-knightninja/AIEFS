@@ -1,0 +1,39 @@
+# Part A ledger search — all 13 fields of registry/claims.csv @ main f1ea145 (80 data rows)
+# command: git show f1ea145:registry/claims.csv (scratch copy outside the repo); substring match per name
+# fields searched: claim_id, study_id, statement, artifact_status, evidence_scope, supporting_artifacts, scope_boundary_and_caveat, prior_status, audited_status, audited_qualifier, audit_source, reconciliation_note, legacy_list_refs
+
+## lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean: 29 top-level declarations, 0 private
+  gronwall_const                       NONE
+  scalar_envelope_upper                NONE
+  scalar_envelope_lower                NONE
+  scalar_envelope_upper_pos            NONE
+  edge_recurrence                      NONE
+  stepM_edge_envelope_upper            NONE
+  stepM_edge_envelope_lower            NONE
+  stepM_edge_envelope_upper_pos        NONE
+  pE_rho                               NONE
+  geom_chrono                          NONE
+  stepM_edge_envelope_pE               NONE
+  probe_envelope_pE_orbit              NONE
+  upper_geom_via_gronwall              NONE
+  upper_geom_statement_eq              NONE
+  upper_geom_of_ne_one                 NONE
+  false_upper_no_rho_nonneg            NONE
+  false_upper_no_start_nonneg          NONE
+  false_upper_no_lam_le_one            NONE
+  false_lower_no_kappa_nonneg          NONE
+  false_lower_no_rho_nonneg            NONE
+  false_upper_geom_rho_one             NONE
+  false_upper_geom_rho_neg             NONE
+  false_envelope_gamma_dt_gt_one       NONE
+  symM_pH_zero_drive                   NONE
+  orbitPH_one                          NONE
+  orbitPH_two                          NONE
+  appliedFactor_pH_zero                NONE
+  false_lower_envelope_gamma_dt_gt_one NONE
+  false_variant_gate_after_drive       NONE
+  [file/name search: 'GronwallEnvelope.lean'] -> no row mentions it
+  [file/name search: 'GronwallEnvelope'] -> no row mentions it
+  [file/name search: 'Gronwall'] -> no row mentions it
+  [file/name search: 'gronwall'] -> no row mentions it
+  [file/name search: 'envelope'] -> AUD-KAPPA-TW
