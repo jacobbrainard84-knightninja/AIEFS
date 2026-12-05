@@ -1,0 +1,70 @@
+# Part A ledger search — all 13 fields of registry/claims.csv @ main f1ea145 (80 data rows)
+# command: git show f1ea145:registry/claims.csv (scratch copy outside the repo); substring match per name
+# note: a line-start theorem/lemma scan also matches two docstring lines at 652 and 669; excluded here
+# fields searched: claim_id, study_id, statement, artifact_status, evidence_scope, supporting_artifacts, scope_boundary_and_caveat, prior_status, audited_status, audited_qualifier, audit_source, reconciliation_note, legacy_list_refs
+
+## lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean: 57 top-level declarations, 0 private
+  pdrive_nonneg                          NONE
+  pdriveRow_nonneg                       NONE
+  preM_eq_affine                         NONE
+  symM_eq_clip                           NONE
+  symM_eq_source_proposal                NONE
+  symM_entry_upper                       NONE
+  rowM_le_upper                          NONE
+  rowM_le_envelope                       NONE
+  gateM_eq_mul_appliedFactor             NONE
+  stepM_eq_mul_appliedFactor             NONE
+  stepM_scalar_recurrence                NONE
+  appliedFactor_le_one                   NONE
+  appliedFactor_nonneg                   NONE
+  appliedFactor_lower                    NONE
+  envelope_nonneg                        NONE
+  edgeFloor_pos                          NONE
+  edgeFloor_le_one                       NONE
+  stepM_factor_lower                     NONE
+  good_step                              NONE
+  trajectory_symmetric                   NONE
+  trajectory_zero_diag                   NONE
+  trajectory_nonneg                      NONE
+  trajectory_feasible_from_first         NONE
+  trajectory_good_of_start               NONE
+  edge_eventually_off_from               NONE
+  edge_eventually_on_from                NONE
+  edge_eventually_off                    LEAN-FREEZE-CORE.statement
+  edge_eventually_on                     LEAN-FREEZE-CORE.statement
+  onGap_of_ge                            NONE
+  onGap_of_lt                            NONE
+  onGap_iff                              NONE
+  onGap_N12_fails                        NONE
+  onGap_N12_value                        NONE
+  onGap_five_neighbours                  NONE
+  onGap_six_neighbours_fail              NONE
+  false_gap_at_threshold                 NONE
+  pdriveRow_Xo                           NONE
+  false_rowM_upper_no_hh1                NONE
+  symM_pE_Xn                             NONE
+  not_gateOn_symM_Xn                     NONE
+  false_recurrence_no_symm               NONE
+  Xr_nonneg                              NONE
+  gateOn_Xr                              NONE
+  false_factor_lower_no_rowbound         NONE
+  false_factor_lower_no_drivebounds      NONE
+  false_trajectory_symmetric_no_start    NONE
+  false_trajectory_diag_no_start         NONE
+  false_trajectory_nonneg_no_start       NONE
+  false_good_no_start                    NONE
+  good_zero                              NONE
+  witness_on_instance                    NONE
+  witness_off_instance                   NONE
+  false_on_no_gap                        NONE
+  false_on_no_gap_from                   NONE
+  false_off_no_gap                       NONE
+  false_off_no_gap_from                  NONE
+  witness_trajectory_not_good_at_zero    NONE
+  [file/name search: 'WeightUpdate'] -> RES-FREEZE-GATED
+  [file/name search: 'stepM'] -> no row mentions it
+  [file/name search: 'symM'] -> no row mentions it
+  [file/name search: 'appliedFactor'] -> no row mentions it
+  [file/name search: 'edgeFloor'] -> no row mentions it
+  [file/name search: 'Sstar'] -> no row mentions it
+  [file/name search: 'onGap'] -> no row mentions it
