@@ -1,0 +1,13 @@
+# Wave 4 segmented delivery status
+
+Written 2026-12-05T12:17:18Z GMT (`date -u`); subject `2c4a4605c675ee6b99e4b2f5ac4820080a98ae5b`. This is an add-only current status; earlier files remain historical and their UNREVIEWED/UNCHECKED placeholders are superseded only where the files below say so. Predictions are **NOT BLIND**.
+
+- Prediction: `PREDICTION_2026-12-05.md` (`ce14cd4`), containing the DIRECTION-04 M5–M9 falsifiers verbatim before this wave's source reads.
+- Part A: the six PhaseIncrement interpretations are in `PhaseIncrement_2026-12-05.md`; the 50 PhaseCoherence interpretations are in `PHASE_COHERENCE_CORE_SEGMENT_2026-12-05.md` and `PHASE_COHERENCE_PROBES_SEGMENT_2026-12-05.md`; the 43 CoherenceMotion interpretations are in `COHERENCE_MOTION_SEGMENT_2026-12-05.md`; the 21 FrequencyLock descriptions and source-level wiring checks are in `FREQUENCY_LOCK_WIRING_SEGMENT_2026-12-05.md`. Counts at `2c4a460` are **120 theorems**, including **12 private**, and **31 definitions**. Each segment quotes signatures/lines from the JSON; definitions are indexed in `DEFINITIONS_2026-12-05.md`.
+- Ledger: `LEDGER_PROSE_SEGMENT_2026-12-05.md` supplies all three separately labelled rules and states the prose triage's limits. Artifact listings remain separate from coverage.
+- Part B: `MIRRORS_2026-12-05.md` gives M5–M8 conditional MIRRORS and M9 NOT CONNECTED within the stated four-file scope. This is a source comparison, not a full closed-loop equivalence. The `FrequencyLock` pair lock is an assumption, not derived from the engine.
+- Numbers, remaining-module counts, read-only test descriptions and source `#print axioms` observations are in `STATUS_2026-12-05.md`. The source observation is **20** FrequencyLock `#print axioms` commands at lines 335–354 of `2c4a460`, not the five described in DIRECTION-04; this is not an axiom-check result.
+
+The requested source audit is ready for the Lead's review, not a Lean or engine validation. No Wave 5 work, registry edit or PR. **NOT RUN:** engine execution, Lean builds, axiom checks, CI jobs/logs, deposited scripts, research tests and mutation harness. The red-team assessments are reasoning, not executed mutation results. FrequencyLock lock and the `AUD-RATELAW` residual remain **UNEXPLAINED** at the engine level; no claim of proof is made.
+
+For the PhaseIncrement `probe_input_delay_values` at `2c4a460:128`, the selected indices are `i = j = 0`, so swapping only those node indices leaves this particular probe unchanged; it cannot on its own distinguish the row/column wiring. This adds the explicit per-item red-team observation to the earlier inventory without modifying it. The conclusion is source reasoning, not a mutation run.
