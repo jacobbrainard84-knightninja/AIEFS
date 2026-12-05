@@ -1,0 +1,20 @@
+# (a) list sizes in research/lean_gate/lean_mutation_check.py, counted by READING the source text
+# method: for each `NAME = [` block, count lines that begin with exactly four spaces then (' or ";
+#         single-line lists are counted on their own line. The script is NOT run and NOT imported.
+# command: git show <ref>:research/lean_gate/lean_mutation_check.py
+
+## c210c69
+  MUTANTS                135
+  DEF_MUTANTS            91
+  STATEMENT_PIN_MUTANTS  2
+  EQUIV_CONTROLS         23
+  TYPO_CONTROLS          4
+  KNOWN_SURVIVORS        1
+
+## 2c4a460
+  MUTANTS                143
+  DEF_MUTANTS            95
+  STATEMENT_PIN_MUTANTS  2
+  EQUIV_CONTROLS         23
+  TYPO_CONTROLS          4
+  KNOWN_SURVIVORS        1

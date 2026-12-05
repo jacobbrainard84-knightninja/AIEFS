@@ -1,0 +1,27 @@
+# (b) CURRENT_STATUS.md 'nothing is pushed' — dates, branch, and CI runs, collected Sat Dec  5 02:24:24 UTC 2026
+# commands: git log -S / git show; gh pr view; gh api repos/:owner/:repo/actions/...
+
+## the sentence
+  file: CURRENT_STATUS.md @ 2c4a460, lines 160-161
+  L160: 1. Review of the set-up branch by the owner, GPT and Arena AI. After that, the owner decides whether to push and merge.
+  L161: 2. Automated PR checks from Auditor Seat 002 are now in this branch (`OPERATING_MANUAL.md` §7). They have not run on GitHub yet, because nothing is pushed.
+
+## when it arrived
+  git log origin/main --first-parent -S"nothing is pushed" -- CURRENT_STATUS.md:
+    ddc9f46 2026-10-30T21:38:00-04:00 Merge pull request #1 from jacobbrainard84-knightninja/integration/round5
+
+## the branch it names
+  merge-prep branch content is an ancestor of PR #1's merge: YES
+  gh api repos/:owner/:repo/branches/merge-prep/arena-reconciled  -> Branch not found (HTTP 404)
+  PR #1: merged 2026-10-31T01:38:00Z, head integration/round5, merge ddc9f46
+
+## CI: workflows and counts
+  Lean proof check (.github/workflows/lean.yml): runs=234 earliest=2026-10-25T02:04:34Z latest=2026-12-05T01:48:19Z
+  Repo checks      (.github/workflows/repo-checks.yml): runs=138 earliest=2026-10-31T00:20:39Z latest=2026-12-05T01:48:19Z
+  total runs (all workflows): 372
+
+## first two 'Repo checks' runs
+  2026-10-31T00:20:39Z [pull_request] integration/round5 failure id=41149650762
+  2026-10-31T01:38:03Z [push] main failure id=41156280395
+## latest run on the PR #68 merge push
+  47463672618 Repo checks [push] main success 2026-12-05T01:48:19Z; jobs: CI tool self-tests, Claims registry lint, File modes (warn-only), Manifest hash verification, SHA256SUMS files, Hygiene scan, Current-tree inventory, Artifact registry pins, Study registry paths (baseline), Analysis tests

@@ -1,0 +1,31 @@
+# (d) PR #68 row check against main 2c4a460 -- FINAL run
+# method: git show 2c4a460:<path> + literal substring count. Two rows are kept as NOT FOUND on purpose:
+#         they are my own too-literal quotes, and the corrected fragment follows each.
+
+1 (amended by 11)                            registry/claims.csv                            YES  1
+1+11 (final text)                            registry/claims.csv                            YES  1
+2a                                           README.md                                      YES  1
+2b+12 (Lean scope list, README L66-67)       README.md                                      YES  1
+2c (my first fragment: NOT FOUND)            lean/AIEFGateCore/README.md                    NO   0
+2c (corrected fragment)                      lean/AIEFGateCore/README.md                    YES  1
+3a (my first fragment: NOT FOUND)            CURRENT_STATUS.md                              NO   0
+3a (corrected fragment)                      CURRENT_STATUS.md                              YES  1
+3b                                           CURRENT_STATUS.md                              YES  1
+3b 'not edited': old sentence still present  CURRENT_STATUS.md                              YES  1
+4                                            docs/architecture/EPISTEMIC_GOVERNANCE_AND_LAYOUT.md YES  1
+4                                            docs/architecture/EPISTEMIC_GOVERNANCE_AND_LAYOUT.md YES  1
+5                                            registry/claims.csv                            YES  1
+6                                            lean/AIEFGateCore/README.md                    YES  1
+7a (superseded by 10: old wording GONE)      research/lean_gate/lean_mutation_check.py      NO   0
+7a+10                                        research/lean_gate/lean_mutation_check.py      YES  1
+7a+10 (SPEC)                                 research/lean_gate/SPEC_P1_gate_identities.md  YES  1
+7b repo-checks.yml (first fragment: NOT FOUND) .github/workflows/repo-checks.yml              NO   0
+7b repo-checks.yml (corrected)               .github/workflows/repo-checks.yml              YES  1
+7b CURRENT_STATUS L143                       CURRENT_STATUS.md                              YES  1
+7b README L97 (addendum: L97, not L95)       README.md                                      YES  1
+8                                            CURRENT_STATUS.md                              YES  1
+10 (script)                                  research/lean_gate/lean_mutation_check.py      YES  1
+12                                           README.md                                      YES  1
+
+## supporting counts at 2c4a460: claims data rows 80, studies rows 15 (csv.DictReader)
+## f1ea145: lean/AIEFGateCore/** = 42 .lean files (41 modules + root file), Pinned/ = 4

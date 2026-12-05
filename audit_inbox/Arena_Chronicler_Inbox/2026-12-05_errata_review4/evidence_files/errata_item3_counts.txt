@@ -1,0 +1,20 @@
+# errata item 3 — directory-scoped counts, re-measured Sat Dec  5 02:07:23 UTC 2026
+# command: git ls-tree -r --name-only <ref> | grep -c '<prefix>.*\.lean$'
+
+## 17305c9
+  lean/AIEFGateCore/AIEFGateCore/**  (incl Pinned/) : 40
+  ... /AIEFGateCore/AIEFGateCore/   (no Pinned/)    : 36
+  ... /AIEFGateCore/AIEFGateCore/Pinned/            : 4
+  lean/AIEFGateCore/*.lean (root file)              : 1
+  lean/AIEFGateCore/**  (root + package)            : 41
+  whole tree                                        : 60
+
+## f1ea145
+  lean/AIEFGateCore/AIEFGateCore/**  (incl Pinned/) : 41
+  ... /AIEFGateCore/AIEFGateCore/   (no Pinned/)    : 37
+  ... /AIEFGateCore/AIEFGateCore/Pinned/            : 4
+  lean/AIEFGateCore/*.lean (root file)              : 1
+  lean/AIEFGateCore/**  (root + package)            : 42
+  whole tree                                        : 61
+
+## delta between the two refs, package directory: 40 -> 41 (+1), the same single file the tree gained
