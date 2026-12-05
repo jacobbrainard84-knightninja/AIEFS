@@ -1,0 +1,31 @@
+# Part A ledger search — all 13 fields of registry/claims.csv @ main f1ea145 (80 data rows)
+# command: git show f1ea145:registry/claims.csv (written to a scratch file outside the repo); substring match per name
+# fields searched: claim_id, study_id, statement, artifact_status, evidence_scope, supporting_artifacts, scope_boundary_and_caveat, prior_status, audited_status, audited_qualifier, audit_source, reconciliation_note, legacy_list_refs
+
+## lean/AIEFGateCore/AIEFGateCore/Bridge.lean: 21 top-level declarations, 0 private
+  toR_apply                          NONE
+  incCoeff_eq_inc                    NONE
+  incAct_toR_eq_mulVec               NONE
+  incAct_toR_eq_zero_iff             NONE
+  G3_eq_pinned                       NONE
+  G3_loopless                        NONE
+  vRay_eq_pinned                     NONE
+  vRay_two_eq_vCtrl                  NONE
+  incAct_G3_ctrlRow                  NONE
+  CtrlJ01.forced                     NONE
+  ctrlJ01_001                        NONE
+  ctrlJ01_101                        NONE
+  ctrlJ01_ctrlPlus_two               NONE
+  inCtrlKer_iff_rows                 NONE
+  inCtrlKer_iff_CCtrl                NONE
+  inCtrlKer_iff_exists_smul_vCtrl    NONE
+  inCtrlKer_iff_smul_vCtrl           NONE
+  sc_ctrl_eq_of_PPerp_eq             NONE
+  stepB_add_smul_vCtrl               NONE
+  false_bridge_wrong_vector          NONE
+  false_bridge_any_ctrl              NONE
+  [file/name search: 'Bridge.lean'] -> no row mentions it
+  [file/name search: 'vCtrl'] -> no row mentions it
+  [file/name search: 'CCtrl'] -> no row mentions it
+  [file/name search: 'PPerp'] -> no row mentions it
+  [file/name search: 'ControllerFiber'] -> LEAN-CF-01, LEAN-R4
