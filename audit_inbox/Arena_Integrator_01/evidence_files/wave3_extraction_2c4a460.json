@@ -1,0 +1,639 @@
+{
+  "subject_sha": "2c4a4605c675ee6b99e4b2f5ac4820080a98ae5b",
+  "ledger_rows": 80,
+  "limitations": "Text extraction only; private declarations counted by modifier, section variable binders not elaborated; exact search terms and text hits are not semantic coverage.",
+  "files": [
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/GateMap.lean",
+      "kinds": {
+        "structure": 3,
+        "def": 15,
+        "theorem": 27
+      },
+      "private": [],
+      "declarations": [
+        {
+          "name": "pre_add_smul",
+          "kind": "theorem",
+          "line": 94,
+          "signature_verbatim": "theorem pre_add_smul (drive B h : E → ℝ) (t : ℝ) (e : E) :\n    pre p drive (B + t • h) e = pre p drive B e + t * (1 - p.γ * p.dt) * h e",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "prop_add_smul_of_clip",
+          "kind": "theorem",
+          "line": 101,
+          "signature_verbatim": "theorem prop_add_smul_of_clip (drive B h : E → ℝ) (t : ℝ)\n    (hclip : ∀ e, h e ≠ 0 → 0 ≤ pre p drive B e ∧ 0 ≤ pre p drive (B + t • h) e) :\n    prop p drive (B + t • h) = prop p drive B + (t * (1 - p.γ * p.dt)) • h",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "isCtrlOn_of_isCtrl",
+          "kind": "theorem",
+          "line": 168,
+          "signature_verbatim": "theorem isCtrlOn_of_isCtrl {x : E → ℝ} {ctrl : E → V} (hc : IsCtrl p G x ctrl) (S : E → Prop) :\n    IsCtrlOn p G S x ctrl",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inCtrlKerOn_of_inCtrlKer",
+          "kind": "theorem",
+          "line": 172,
+          "signature_verbatim": "theorem inCtrlKerOn_of_inCtrlKer {ctrl : E → V} {h : E → ℝ} (hk : InCtrlKer G ctrl h)\n    (S : E → Prop) : InCtrlKerOn G S ctrl h",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "incAct_add_smul",
+          "kind": "theorem",
+          "line": 177,
+          "signature_verbatim": "theorem incAct_add_smul (x h : E → ℝ) (u : ℝ) (i : V) :\n    incAct G (x + u • h) i = incAct G x i + u * incAct G h i",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "sc_add_smul_of_incAct_zero",
+          "kind": "theorem",
+          "line": 185,
+          "signature_verbatim": "theorem sc_add_smul_of_incAct_zero (x h : E → ℝ) (u : ℝ) (i : V) (hi : incAct G h i = 0) :\n    sc p G (x + u • h) i = sc p G x i",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "sc_ctrl_add_smul",
+          "kind": "theorem",
+          "line": 190,
+          "signature_verbatim": "theorem sc_ctrl_add_smul (x h : E → ℝ) (u : ℝ) (ctrl : E → V) (hker : InCtrlKer G ctrl h) (e : E) :\n    sc p G (x + u • h) (ctrl e) = sc p G x (ctrl e)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "min_eq_ctrl_edge",
+          "kind": "theorem",
+          "line": 196,
+          "signature_verbatim": "theorem min_eq_ctrl_edge (x : E → ℝ) (ctrl : E → V) (e : E)\n    (hc : (ctrl e = G.src e ∨ ctrl e = G.dst e) ∧\n      sc p G x (ctrl e) ≤ sc p G x (G.src e) ∧ sc p G x (ctrl e) ≤ sc p G x (G.dst e)) :\n    min (sc p G x (G.src e)) (sc p G x (G.dst e)) = sc p G x (ctrl e)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "min_eq_ctrl",
+          "kind": "theorem",
+          "line": 205,
+          "signature_verbatim": "theorem min_eq_ctrl (x : E → ℝ) (ctrl : E → V) (hc : IsCtrl p G x ctrl) (e : E) :\n    min (sc p G x (G.src e)) (sc p G x (G.dst e)) = sc p G x (ctrl e)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "gated_add_smul_of_branch_on",
+          "kind": "theorem",
+          "line": 212,
+          "signature_verbatim": "theorem gated_add_smul_of_branch_on (x h : E → ℝ) (u : ℝ) (ctrl : E → V)\n    (hker : InCtrlKerOn G (Rel x h) ctrl h) (hc0 : IsCtrlOn p G (Rel x h) x ctrl)\n    (hc1 : IsCtrlOn p G (Rel x h) (x + u • h) ctrl) :\n    gated p G (x + u • h) = fun e => gated p G x e + u * sc p G x (ctrl e) * h e",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "gated_add_smul_of_branch",
+          "kind": "theorem",
+          "line": 228,
+          "signature_verbatim": "theorem gated_add_smul_of_branch (x h : E → ℝ) (u : ℝ) (ctrl : E → V)\n    (hker : InCtrlKer G ctrl h) (hc0 : IsCtrl p G x ctrl) (hc1 : IsCtrl p G (x + u • h) ctrl) :\n    gated p G (x + u • h) = fun e => gated p G x e + u * sc p G x (ctrl e) * h e",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "stepB_add_smul_of_branch_on",
+          "kind": "theorem",
+          "line": 244,
+          "signature_verbatim": "theorem stepB_add_smul_of_branch_on (drive B h : E → ℝ) (t : ℝ) (ctrl : E → V)\n    (hclip : ∀ e, h e ≠ 0 → 0 ≤ pre p drive B e ∧ 0 ≤ pre p drive (B + t • h) e)\n    (hon : GateOn p G (prop p drive B) ↔ GateOn p G (prop p drive (B + t • h)))\n    (hker : InCtrlKerOn G (Rel (prop p drive B) h) ctrl h)\n    (hc0 : IsCtrlOn p G (Rel (prop p drive B) h) (prop p drive B) ctrl)\n    (hc1 : IsCtrlOn p G (Rel (prop p drive B) h) (prop p drive (B + t • h)) ctrl) :\n    stepB p G drive (B + t • h) =\n      fun e => stepB p G drive B e +\n        t * (1 - p.γ * p.dt) * branchScale p G drive B ctrl e * h e",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "stepB_add_smul_of_branch",
+          "kind": "theorem",
+          "line": 270,
+          "signature_verbatim": "theorem stepB_add_smul_of_branch (drive B h : E → ℝ) (t : ℝ) (ctrl : E → V)\n    (hclip : ∀ e, h e ≠ 0 → 0 ≤ pre p drive B e ∧ 0 ≤ pre p drive (B + t • h) e)\n    (hon : GateOn p G (prop p drive B) ↔ GateOn p G (prop p drive (B + t • h)))\n    (hker : InCtrlKer G ctrl h)\n    (hc0 : IsCtrl p G (prop p drive B) ctrl)\n    (hc1 : IsCtrl p G (prop p drive (B + t • h)) ctrl) :\n    stepB p G drive (B + t • h) =\n      fun e => stepB p G drive B e +\n        t * (1 - p.γ * p.dt) * branchScale p G drive B ctrl e * h e",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "multiplier_eq_branch_formula_on",
+          "kind": "theorem",
+          "line": 285,
+          "signature_verbatim": "theorem multiplier_eq_branch_formula_on (drive B h : E → ℝ) (t : ℝ) (ctrl : E → V) (ht : t ≠ 0)\n    (hclip : ∀ e, h e ≠ 0 → 0 ≤ pre p drive B e ∧ 0 ≤ pre p drive (B + t • h) e)\n    (hon : GateOn p G (prop p drive B) ↔ GateOn p G (prop p drive (B + t • h)))\n    (hker : InCtrlKerOn G (Rel (prop p drive B) h) ctrl h)\n    (hc0 : IsCtrlOn p G (Rel (prop p drive B) h) (prop p drive B) ctrl)\n    (hc1 : IsCtrlOn p G (Rel (prop p drive B) h) (prop p drive (B + t • h)) ctrl) :\n    (∑ e, (stepB p G drive (B + t • h) e - stepB p G drive B e) / t * h e) / ∑ e, h e ^ 2 =\n      (1 - p.γ * p.dt) * (∑ e, branchScale p G drive B ctrl e * h e ^ 2) / ∑ e, h e ^ 2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "multiplier_eq_branch_formula",
+          "kind": "theorem",
+          "line": 303,
+          "signature_verbatim": "theorem multiplier_eq_branch_formula (drive B h : E → ℝ) (t : ℝ) (ctrl : E → V) (ht : t ≠ 0)\n    (hclip : ∀ e, h e ≠ 0 → 0 ≤ pre p drive B e ∧ 0 ≤ pre p drive (B + t • h) e)\n    (hon : GateOn p G (prop p drive B) ↔ GateOn p G (prop p drive (B + t • h)))\n    (hker : InCtrlKer G ctrl h)\n    (hc0 : IsCtrl p G (prop p drive B) ctrl)\n    (hc1 : IsCtrl p G (prop p drive (B + t • h)) ctrl) :\n    (∑ e, (stepB p G drive (B + t • h) e - stepB p G drive B e) / t * h e) / ∑ e, h e ^ 2 =\n      (1 - p.γ * p.dt) * (∑ e, branchScale p G drive B ctrl e * h e ^ 2) / ∑ e, h e ^ 2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "stepB_sub_eq_smul_of_uniform_on",
+          "kind": "theorem",
+          "line": 317,
+          "signature_verbatim": "theorem stepB_sub_eq_smul_of_uniform_on (drive B h : E → ℝ) (t s : ℝ) (ctrl : E → V)\n    (hclip : ∀ e, h e ≠ 0 → 0 ≤ pre p drive B e ∧ 0 ≤ pre p drive (B + t • h) e)\n    (hon : GateOn p G (prop p drive B) ↔ GateOn p G (prop p drive (B + t • h)))\n    (hker : InCtrlKerOn G (Rel (prop p drive B) h) ctrl h)\n    (hc0 : IsCtrlOn p G (Rel (prop p drive B) h) (prop p drive B) ctrl)\n    (hc1 : IsCtrlOn p G (Rel (prop p drive B) h) (prop p drive (B + t • h)) ctrl)\n    (hs : ∀ e, h e ≠ 0 → branchScale p G drive B ctrl e = s) :\n    stepB p G drive (B + t • h) - stepB p G drive B = (t * (1 - p.γ * p.dt) * s) • h",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "stepB_sub_eq_smul_of_uniform",
+          "kind": "theorem",
+          "line": 335,
+          "signature_verbatim": "theorem stepB_sub_eq_smul_of_uniform (drive B h : E → ℝ) (t s : ℝ) (ctrl : E → V)\n    (hclip : ∀ e, h e ≠ 0 → 0 ≤ pre p drive B e ∧ 0 ≤ pre p drive (B + t • h) e)\n    (hon : GateOn p G (prop p drive B) ↔ GateOn p G (prop p drive (B + t • h)))\n    (hker : InCtrlKer G ctrl h)\n    (hc0 : IsCtrl p G (prop p drive B) ctrl)\n    (hc1 : IsCtrl p G (prop p drive (B + t • h)) ctrl)\n    (hs : ∀ e, h e ≠ 0 → branchScale p G drive B ctrl e = s) :\n    stepB p G drive (B + t • h) - stepB p G drive B = (t * (1 - p.γ * p.dt) * s) • h",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "eventually_clip_gate",
+          "kind": "theorem",
+          "line": 354,
+          "signature_verbatim": "theorem eventually_clip_gate (drive B h : E → ℝ) (hpre : ∀ e, 0 < pre p drive B e)\n    (hon : GateOn p G (prop p drive B)) :\n    ∀ᶠ t in 𝓝 (0 : ℝ),\n      (∀ e, 0 ≤ pre p drive (B + t • h) e) ∧ GateOn p G (prop p drive (B + t • h))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "engineGate_ideal",
+          "kind": "theorem",
+          "line": 400,
+          "signature_verbatim": "theorem engineGate_ideal :\n    EngineGate ⟨1 / 100, 3 / 200, 19 / 30, 1 / 10 ^ 12, 1, 3 / 2, 1 / 20⟩",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "gateOn_iff_exists_gt",
+          "kind": "theorem",
+          "line": 404,
+          "signature_verbatim": "theorem gateOn_iff_exists_gt (hp : EngineGate p) (x : E → ℝ) :\n    GateOn p G x ↔ ∃ i, p.cap < incAct G x i",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "incAct_nonneg",
+          "kind": "theorem",
+          "line": 412,
+          "signature_verbatim": "theorem incAct_nonneg (x : E → ℝ) (hx : ∀ e, 0 ≤ x e) (i : V) : 0 ≤ incAct G x i",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "gateOn_of_branch_aux_on",
+          "kind": "theorem",
+          "line": 419,
+          "signature_verbatim": "theorem gateOn_of_branch_aux_on (hp : EngineGate p) (x h : E → ℝ) (u : ℝ) (ctrl : E → V)\n    (hx : ∀ e, 0 ≤ x e) (hker : InCtrlKerOn G (fun e => h e ≠ 0) ctrl h)\n    (hc0 : IsCtrlOn p G (fun e => h e ≠ 0) x ctrl)\n    (hon : GateOn p G x) : GateOn p G (x + u • h)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "gateOn_of_branch_aux",
+          "kind": "theorem",
+          "line": 462,
+          "signature_verbatim": "theorem gateOn_of_branch_aux (hp : EngineGate p) (x h : E → ℝ) (u : ℝ) (ctrl : E → V)\n    (hx : ∀ e, 0 ≤ x e) (hker : InCtrlKer G ctrl h) (hc0 : IsCtrl p G x ctrl)\n    (hon : GateOn p G x) : GateOn p G (x + u • h)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "gateOn_iff_of_branch_on",
+          "kind": "theorem",
+          "line": 469,
+          "signature_verbatim": "theorem gateOn_iff_of_branch_on (hp : EngineGate p) (x h : E → ℝ) (u : ℝ) (ctrl : E → V)\n    (hx : ∀ e, 0 ≤ x e) (hx' : ∀ e, 0 ≤ (x + u • h) e)\n    (hker : InCtrlKerOn G (fun e => h e ≠ 0) ctrl h)\n    (hc0 : IsCtrlOn p G (fun e => h e ≠ 0) x ctrl)\n    (hc1 : IsCtrlOn p G (fun e => h e ≠ 0) (x + u • h) ctrl) :\n    GateOn p G x ↔ GateOn p G (x + u • h)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "gateOn_iff_of_branch",
+          "kind": "theorem",
+          "line": 484,
+          "signature_verbatim": "theorem gateOn_iff_of_branch (hp : EngineGate p) (x h : E → ℝ) (u : ℝ) (ctrl : E → V)\n    (hx : ∀ e, 0 ≤ x e) (hx' : ∀ e, 0 ≤ (x + u • h) e) (hker : InCtrlKer G ctrl h)\n    (hc0 : IsCtrl p G x ctrl) (hc1 : IsCtrl p G (x + u • h) ctrl) :\n    GateOn p G x ↔ GateOn p G (x + u • h)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "stepB_add_smul_of_branch_engine_on",
+          "kind": "theorem",
+          "line": 493,
+          "signature_verbatim": "theorem stepB_add_smul_of_branch_engine_on (hp : EngineGate p) (drive B h : E → ℝ) (t : ℝ)\n    (ctrl : E → V)\n    (hclip : ∀ e, h e ≠ 0 → 0 ≤ pre p drive B e ∧ 0 ≤ pre p drive (B + t • h) e)\n    (hker : InCtrlKerOn G (Rel (prop p drive B) h) ctrl h)\n    (hc0 : IsCtrlOn p G (Rel (prop p drive B) h) (prop p drive B) ctrl)\n    (hc1 : IsCtrlOn p G (Rel (prop p drive B) h) (prop p drive (B + t • h)) ctrl) :\n    stepB p G drive (B + t • h) =\n      fun e => stepB p G drive B e +\n        t * (1 - p.γ * p.dt) * branchScale p G drive B ctrl e * h e",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "stepB_add_smul_of_branch_engine",
+          "kind": "theorem",
+          "line": 514,
+          "signature_verbatim": "theorem stepB_add_smul_of_branch_engine (hp : EngineGate p) (drive B h : E → ℝ) (t : ℝ)\n    (ctrl : E → V)\n    (hclip : ∀ e, h e ≠ 0 → 0 ≤ pre p drive B e ∧ 0 ≤ pre p drive (B + t • h) e)\n    (hker : InCtrlKer G ctrl h)\n    (hc0 : IsCtrl p G (prop p drive B) ctrl)\n    (hc1 : IsCtrl p G (prop p drive (B + t • h)) ctrl) :\n    stepB p G drive (B + t • h) =\n      fun e => stepB p G drive B e +\n        t * (1 - p.γ * p.dt) * branchScale p G drive B ctrl e * h e",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/HistoryBuffer.lean",
+      "kinds": {
+        "abbrev": 1,
+        "def": 2,
+        "theorem": 3
+      },
+      "private": [],
+      "declarations": [
+        {
+          "name": "historyTrace_index",
+          "kind": "theorem",
+          "line": 46,
+          "signature_verbatim": "theorem historyTrace_index {A : Type u} (d : Nat) (x : Nat → A) :\n    ∀ n (i : Fin (d + 1)), historyTrace d x n i = x (n + i.val - d)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "historyTrace_oldest",
+          "kind": "theorem",
+          "line": 69,
+          "signature_verbatim": "theorem historyTrace_oldest {A : Type u} (d : Nat) (x : Nat → A) (n : Nat) :\n    historyTrace d x n ⟨0, Nat.zero_lt_succ d⟩ = x (n - d)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "historyTrace_newest",
+          "kind": "theorem",
+          "line": 74,
+          "signature_verbatim": "theorem historyTrace_newest {A : Type u} (d : Nat) (x : Nat → A) (n : Nat) :\n    historyTrace d x n ⟨d, Nat.lt_succ_self d⟩ = x n",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/WindowMax.lean",
+      "kinds": {
+        "def": 2,
+        "theorem": 9
+      },
+      "private": [],
+      "declarations": [
+        {
+          "name": "reference_link",
+          "kind": "theorem",
+          "line": 36,
+          "signature_verbatim": "theorem reference_link (n d : ℕ) (dt b : ℝ) (hn : 1 ≤ n) (hb : 0 < b)\n    (mode : Fin n → ℝ) (hm : ∑ j : Fin n, mode j = 0)\n    (v : ℕ → ℝ) (i : Fin n) (k : ℕ) :\n    HasDerivAt (fun t => phaseStep n d dt 0 b\n      (orbitPath n dt 0 1 (fun a j => v a * mode j) t) k i)\n      (next n d (dt * b) v k * mode i) 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "coefficient_bound",
+          "kind": "theorem",
+          "line": 55,
+          "signature_verbatim": "theorem coefficient_bound (n : ℕ) (c : ℝ) (hn : 2 ≤ n)\n    (hc : 0 ≤ c) (ht : (n : ℝ) * c ≤ 2) :\n    |1 - ((n : ℝ) - 1) * c| + c ≤ 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "window_step",
+          "kind": "theorem",
+          "line": 65,
+          "signature_verbatim": "theorem window_step (n d : ℕ) (c M : ℝ) (v : ℕ → ℝ)\n    (hn : 2 ≤ n) (hc : 0 ≤ c) (ht : (n : ℝ) * c ≤ 2)\n    (hM : 0 ≤ M) (hv : ∀ k, k ≤ d → |v k| ≤ M) :\n    ∀ k, k ≤ d → |next n d c v k| ≤ M",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "window_all_steps",
+          "kind": "theorem",
+          "line": 88,
+          "signature_verbatim": "theorem window_all_steps (n d : ℕ) (c M : ℝ) (v : ℕ → ℝ)\n    (hn : 2 ≤ n) (hc : 0 ≤ c) (ht : (n : ℝ) * c ≤ 2)\n    (hM : 0 ≤ M) (hv : ∀ k, k ≤ d → |v k| ≤ M) :\n    ∀ t k, k ≤ d → |iter n d c v t k| ≤ M",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "exact_growth_witness",
+          "kind": "theorem",
+          "line": 98,
+          "signature_verbatim": "theorem exact_growth_witness (c : ℝ) (hc : (2 / 3 : ℝ) < c) (hc1 : c < 1) :\n    let v : ℕ → ℝ := fun _ => 1\n    |next 3 1 c v 0| = 3 * c - 1 ∧\n    |next 3 1 c v 0| > 1 ∧\n    ∀ k, k ≤ 1 → |v k| ≤ 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_next_values",
+          "kind": "theorem",
+          "line": 130,
+          "signature_verbatim": "theorem probe_next_values :\n    next 3 1 (1/4) (fun k => if k = 0 then 1 else 4) 0 = -1/2 ∧\n      next 3 1 (1/4) (fun k => if k = 0 then 1 else 4) 1 = 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_window_step_no_threshold",
+          "kind": "theorem",
+          "line": 136,
+          "signature_verbatim": "theorem false_window_step_no_threshold :\n    ¬ (∀ (n d : ℕ) (c M : ℝ) (v : ℕ → ℝ) (_hn : 2 ≤ n) (_hc : 0 ≤ c) (_ht : True)\n      (_hM : 0 ≤ M) (_hv : ∀ k, k ≤ d → |v k| ≤ M), ∀ k, k ≤ d → |next n d c v k| ≤ M)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_window_all_no_threshold",
+          "kind": "theorem",
+          "line": 145,
+          "signature_verbatim": "theorem false_window_all_no_threshold :\n    ¬ (∀ (n d : ℕ) (c M : ℝ) (v : ℕ → ℝ) (_hn : 2 ≤ n) (_hc : 0 ≤ c) (_ht : True)\n      (_hM : 0 ≤ M) (_hv : ∀ k, k ≤ d → |v k| ≤ M), ∀ t k, k ≤ d → |iter n d c v t k| ≤ M)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_coefficient_no_size",
+          "kind": "theorem",
+          "line": 154,
+          "signature_verbatim": "theorem false_coefficient_no_size :\n    ¬ (∀ (n : ℕ) (c : ℝ) (_hn : True) (_hc : 0 ≤ c) (_ht : (n : ℝ) * c ≤ 2),\n      |1 - ((n : ℝ) - 1) * c| + c ≤ 1)",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/EmaWrapInvariant.lean",
+      "kinds": {
+        "def": 1,
+        "theorem": 7
+      },
+      "private": [],
+      "declarations": [
+        {
+          "name": "arcBound_periodic",
+          "kind": "theorem",
+          "line": 30,
+          "signature_verbatim": "theorem arcBound_periodic (phi beta : ℝ) (m : ℤ) :\n    arcBound (phi + (m : ℝ) * (2 * Real.pi)) beta ↔ arcBound phi beta",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "near_unit_circular_spread",
+          "kind": "theorem",
+          "line": 36,
+          "signature_verbatim": "theorem near_unit_circular_spread {V : Type*} (alpha beta epsilon : ℝ)\n    (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (i j : V) (N : ℕ) (ha : 0 ≤ alpha) (ha1 : alpha ≤ 1)\n    (hspread : ∀ k < N, arcBound (Phase.phaseTrace x0 u k i -\n      Phase.phaseTrace x0 u (k - d) j - ((omega i + omega j) / 2) * tau) beta)\n    (budget : alpha ^ N + (1 - Real.cos beta) ≤ epsilon) :\n    1 - epsilon ≤ ‖coherenceTrace alpha (fun _ _ => 0) d x0 u omega tau N i j‖",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "cross_wrap_angle",
+          "kind": "theorem",
+          "line": 53,
+          "signature_verbatim": "theorem cross_wrap_angle :\n    ((2 * Real.pi - Real.pi / 60 : ℝ) : Real.Angle) =\n      ((-(Real.pi / 60) : ℝ) : Real.Angle)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "cross_wrap_good",
+          "kind": "theorem",
+          "line": 58,
+          "signature_verbatim": "theorem cross_wrap_good : arcBound (2 * Real.pi - Real.pi / 60) (Real.pi / 60)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "cross_wrap_rejected",
+          "kind": "theorem",
+          "line": 61,
+          "signature_verbatim": "theorem cross_wrap_rejected : ¬|2 * Real.pi - Real.pi / 60| ≤ Real.pi / 60",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_arcBound_values",
+          "kind": "theorem",
+          "line": 77,
+          "signature_verbatim": "theorem probe_arcBound_values : arcBound 0 (Real.pi / 2) ∧ ¬ arcBound Real.pi 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_circular_no_startup",
+          "kind": "theorem",
+          "line": 84,
+          "signature_verbatim": "theorem false_circular_no_startup :\n    ¬ (∀ {V : Type*} (alpha beta epsilon : ℝ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ)\n      (omega : V → ℝ) (tau : ℝ) (i j : V) (N : ℕ) (_ha : 0 ≤ alpha) (_ha1 : alpha ≤ 1)\n      (_hspread : ∀ k < N, arcBound (Phase.phaseTrace x0 u k i -\n        Phase.phaseTrace x0 u (k - d) j - ((omega i + omega j) / 2) * tau) beta)\n      (_budget : (1 - Real.cos beta) ≤ epsilon),\n      1 - epsilon ≤ ‖coherenceTrace alpha (fun _ _ => 0) d x0 u omega tau N i j‖)",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/WrapBridge.lean",
+      "kinds": {
+        "theorem": 9
+      },
+      "private": [],
+      "declarations": [
+        {
+          "name": "wrapPhase_eq_toIcoMod",
+          "kind": "theorem",
+          "line": 38,
+          "signature_verbatim": "theorem wrapPhase_eq_toIcoMod (t : ℝ) : Phase.wrapPhase t = toIcoMod Real.two_pi_pos 0 t",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "wrapPhase_mem_Ico",
+          "kind": "theorem",
+          "line": 42,
+          "signature_verbatim": "theorem wrapPhase_mem_Ico (t : ℝ) : 0 ≤ Phase.wrapPhase t ∧ Phase.wrapPhase t < 2 * Real.pi",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "wrapPhase_coe_angle",
+          "kind": "theorem",
+          "line": 47,
+          "signature_verbatim": "theorem wrapPhase_coe_angle (t : ℝ) :\n    ((Phase.wrapPhase t : ℝ) : Real.Angle) = (t : Real.Angle)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_wrap_neg_half_pi",
+          "kind": "theorem",
+          "line": 53,
+          "signature_verbatim": "theorem probe_wrap_neg_half_pi : Phase.wrapPhase (-(Real.pi / 2)) = 3 * Real.pi / 2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_wrap_zero",
+          "kind": "theorem",
+          "line": 60,
+          "signature_verbatim": "theorem probe_wrap_zero : Phase.wrapPhase 0 = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_wrap_toIocMod_neg_pi",
+          "kind": "theorem",
+          "line": 64,
+          "signature_verbatim": "theorem false_wrap_toIocMod_neg_pi :\n    ¬ ∀ t : ℝ, Phase.wrapPhase t = toIocMod Real.two_pi_pos (-Real.pi) t",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_wrap_toIcoMod_neg_pi",
+          "kind": "theorem",
+          "line": 73,
+          "signature_verbatim": "theorem false_wrap_toIcoMod_neg_pi :\n    ¬ ∀ t : ℝ, Phase.wrapPhase t = toIcoMod Real.two_pi_pos (-Real.pi) t",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_wrap_lt_pi",
+          "kind": "theorem",
+          "line": 82,
+          "signature_verbatim": "theorem false_wrap_lt_pi : ¬ ∀ t : ℝ, 0 ≤ Phase.wrapPhase t ∧ Phase.wrapPhase t < Real.pi",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_wrap_pos",
+          "kind": "theorem",
+          "line": 89,
+          "signature_verbatim": "theorem false_wrap_pos : ¬ ∀ t : ℝ, 0 < Phase.wrapPhase t ∧ Phase.wrapPhase t < 2 * Real.pi",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/CausalEMATracking.lean",
+      "kinds": {
+        "def": 2,
+        "theorem": 8
+      },
+      "private": [],
+      "declarations": [
+        {
+          "name": "tracking_identity",
+          "kind": "theorem",
+          "line": 38,
+          "signature_verbatim": "theorem tracking_identity {V : Type*} (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (n : ℕ) (i j : V) :\n    error alpha C0 d x0 u omega tau (n + 1) i j =\n      (alpha : ℂ) * error alpha C0 d x0 u omega tau n i j -\n        (coherenceInput d x0 u omega tau (n + 1) i j -\n          coherenceInput d x0 u omega tau n i j)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "tracking_step_bound",
+          "kind": "theorem",
+          "line": 49,
+          "signature_verbatim": "theorem tracking_step_bound {V : Type*} (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (ha : 0 ≤ alpha) (n : ℕ) (i j : V) :\n    ‖error alpha C0 d x0 u omega tau (n + 1) i j‖ ≤\n      alpha * ‖error alpha C0 d x0 u omega tau n i j‖ +\n        ‖coherenceInput d x0 u omega tau (n + 1) i j -\n          coherenceInput d x0 u omega tau n i j‖",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "delayed_tracking_bound",
+          "kind": "theorem",
+          "line": 64,
+          "signature_verbatim": "theorem delayed_tracking_bound {V : Type*} (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (ha : 0 ≤ alpha) (n : ℕ) (i j : V) :\n    ‖error alpha C0 d x0 u omega tau n i j‖ ≤\n      budget alpha ‖error alpha C0 d x0 u omega tau 0 i j‖\n        (fun k => |u k i - Phase.delayedIncrement d u k j|) n",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "drift_factor_one_probe",
+          "kind": "theorem",
+          "line": 82,
+          "signature_verbatim": "theorem drift_factor_one_probe :\n    ‖((1 : ℂ) * 1 + ((1 - 1 : ℝ) : ℂ) * 1) - (-1 : ℂ)‖ = 2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_budget_values",
+          "kind": "theorem",
+          "line": 95,
+          "signature_verbatim": "theorem probe_budget_values :\n    budget 2 0 (fun _ => 1) 1 = 1 ∧ budget 2 1 (fun _ => 0) 2 = 4",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "far_start",
+          "kind": "theorem",
+          "line": 100,
+          "signature_verbatim": "theorem far_start {V : Type*} (alpha : ℝ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ)\n    (omega : V → ℝ) (tau : ℝ) (i j : V) :\n    9 ≤ ‖error alpha (fun _ _ => 10) d x0 u omega tau 0 i j‖",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_step_bound_no_nonneg",
+          "kind": "theorem",
+          "line": 110,
+          "signature_verbatim": "theorem false_step_bound_no_nonneg :\n    ¬ (∀ {V : Type*} (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ)\n      (omega : V → ℝ) (tau : ℝ) (_ha : True) (n : ℕ) (i j : V),\n      ‖error alpha C0 d x0 u omega tau (n + 1) i j‖ ≤\n        alpha * ‖error alpha C0 d x0 u omega tau n i j‖ +\n          ‖coherenceInput d x0 u omega tau (n + 1) i j -\n            coherenceInput d x0 u omega tau n i j‖)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_delayed_bound_no_nonneg",
+          "kind": "theorem",
+          "line": 132,
+          "signature_verbatim": "theorem false_delayed_bound_no_nonneg :\n    ¬ (∀ {V : Type*} (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ)\n      (omega : V → ℝ) (tau : ℝ) (_ha : True) (n : ℕ) (i j : V),\n      ‖error alpha C0 d x0 u omega tau n i j‖ ≤\n        budget alpha ‖error alpha C0 d x0 u omega tau 0 i j‖\n          (fun k => |u k i - Phase.delayedIncrement d u k j|) n)",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/EMAFiniteSum.lean",
+      "kinds": {
+        "theorem": 7
+      },
+      "private": [],
+      "declarations": [
+        {
+          "name": "budget_eq_finite_sum",
+          "kind": "theorem",
+          "line": 26,
+          "signature_verbatim": "theorem budget_eq_finite_sum (alpha E : ℝ) (drift : ℕ → ℝ) (n : ℕ) :\n    budget alpha E drift n = alpha ^ n * E +\n      ∑ k ∈ Finset.range n, alpha ^ (n - 1 - k) * drift k",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "delayed_tracking_sum",
+          "kind": "theorem",
+          "line": 47,
+          "signature_verbatim": "theorem delayed_tracking_sum {V : Type*} (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (ha : 0 ≤ alpha) (n : ℕ) (i j : V) :\n    ‖error alpha C0 d x0 u omega tau n i j‖ ≤\n      alpha ^ n * ‖error alpha C0 d x0 u omega tau 0 i j‖ +\n        ∑ k ∈ Finset.range n, alpha ^ (n - 1 - k) *\n          |u k i - Phase.delayedIncrement d u k j|",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "oldest_drift_probe",
+          "kind": "theorem",
+          "line": 58,
+          "signature_verbatim": "theorem oldest_drift_probe :\n    budget 2 0 (fun k => if k = 0 then 1 else 0) 3 = 4",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "reversed_power_counterexample",
+          "kind": "theorem",
+          "line": 63,
+          "signature_verbatim": "theorem reversed_power_counterexample :\n    (∑ k ∈ Finset.range 3, (2 : ℝ) ^ (3 - 1 - k) * (if k = 0 then 1 else 0)) ≠\n      ∑ k ∈ Finset.range 3, (2 : ℝ) ^ k * (if k = 0 then 1 else 0)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_finite_sum_reversed",
+          "kind": "theorem",
+          "line": 77,
+          "signature_verbatim": "theorem false_finite_sum_reversed :\n    ¬ (∀ (alpha E : ℝ) (drift : ℕ → ℝ) (n : ℕ),\n      budget alpha E drift n = alpha ^ n * E + ∑ k ∈ Finset.range n, alpha ^ k * drift k)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_finite_sum_no_start_decay",
+          "kind": "theorem",
+          "line": 87,
+          "signature_verbatim": "theorem false_finite_sum_no_start_decay :\n    ¬ (∀ (alpha E : ℝ) (drift : ℕ → ℝ) (n : ℕ),\n      budget alpha E drift n = E + ∑ k ∈ Finset.range n, alpha ^ (n - 1 - k) * drift k)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_delayed_sum_no_nonneg",
+          "kind": "theorem",
+          "line": 96,
+          "signature_verbatim": "theorem false_delayed_sum_no_nonneg :\n    ¬ (∀ {V : Type*} (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ)\n      (omega : V → ℝ) (tau : ℝ) (_ha : True) (n : ℕ) (i j : V),\n      ‖error alpha C0 d x0 u omega tau n i j‖ ≤\n        alpha ^ n * ‖error alpha C0 d x0 u omega tau 0 i j‖ +\n          ∑ k ∈ Finset.range n, alpha ^ (n - 1 - k) *\n            |u k i - Phase.delayedIncrement d u k j|)",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/EmaNearUnit.lean",
+      "kinds": {
+        "theorem": 9
+      },
+      "private": [],
+      "declarations": [
+        {
+          "name": "trace_projection_bound",
+          "kind": "theorem",
+          "line": 27,
+          "signature_verbatim": "theorem trace_projection_bound {V : Type*} (alpha L : ℝ)\n    (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (i j : V) (N : ℕ) (ha : 0 ≤ alpha) (ha1 : alpha ≤ 1)\n    (hin : ∀ k < N, L ≤ (coherenceInput d x0 u omega tau k i j).re) :\n    (1 - alpha ^ N) * L ≤\n      (coherenceTrace alpha (fun _ _ => 0) d x0 u omega tau N i j).re",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "trace_norm_bound",
+          "kind": "theorem",
+          "line": 46,
+          "signature_verbatim": "theorem trace_norm_bound {V : Type*} (alpha L : ℝ)\n    (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (i j : V) (N : ℕ) (ha : 0 ≤ alpha) (ha1 : alpha ≤ 1)\n    (hin : ∀ k < N, L ≤ (coherenceInput d x0 u omega tau k i j).re) :\n    (1 - alpha ^ N) * L ≤\n      ‖coherenceTrace alpha (fun _ _ => 0) d x0 u omega tau N i j‖",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "near_unit",
+          "kind": "theorem",
+          "line": 56,
+          "signature_verbatim": "theorem near_unit {V : Type*} (alpha delta epsilon : ℝ)\n    (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (i j : V) (N : ℕ) (ha : 0 ≤ alpha) (ha1 : alpha ≤ 1) (hd : 0 ≤ delta)\n    (hin : ∀ k < N, 1 - delta ≤ (coherenceInput d x0 u omega tau k i j).re)\n    (budget : alpha ^ N + delta ≤ epsilon) :\n    1 - epsilon ≤ ‖coherenceTrace alpha (fun _ _ => 0) d x0 u omega tau N i j‖",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "near_unit_of_phase_spread",
+          "kind": "theorem",
+          "line": 68,
+          "signature_verbatim": "theorem near_unit_of_phase_spread {V : Type*} (alpha beta epsilon : ℝ)\n    (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (i j : V) (N : ℕ) (ha : 0 ≤ alpha) (ha1 : alpha ≤ 1) (hb : beta ≤ Real.pi)\n    (hspread : ∀ k < N, |Phase.phaseTrace x0 u k i - Phase.phaseTrace x0 u (k - d) j -\n      ((omega i + omega j) / 2) * tau| ≤ beta)\n    (budget : alpha ^ N + (1 - Real.cos beta) ≤ epsilon) :\n    1 - epsilon ≤ ‖coherenceTrace alpha (fun _ _ => 0) d x0 u omega tau N i j‖",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_near_unit_no_startup",
+          "kind": "theorem",
+          "line": 94,
+          "signature_verbatim": "theorem false_near_unit_no_startup :\n    ¬ (∀ {V : Type*} (alpha delta epsilon : ℝ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ)\n      (omega : V → ℝ) (tau : ℝ) (i j : V) (N : ℕ) (_ha : 0 ≤ alpha) (_ha1 : alpha ≤ 1)\n      (_hd : 0 ≤ delta) (_hin : ∀ k < N, 1 - delta ≤ (coherenceInput d x0 u omega tau k i j).re)\n      (_budget : delta ≤ epsilon),\n      1 - epsilon ≤ ‖coherenceTrace alpha (fun _ _ => 0) d x0 u omega tau N i j‖)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_near_unit_no_delta_nonneg",
+          "kind": "theorem",
+          "line": 106,
+          "signature_verbatim": "theorem false_near_unit_no_delta_nonneg :\n    ¬ (∀ {V : Type*} (alpha delta epsilon : ℝ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ)\n      (omega : V → ℝ) (tau : ℝ) (i j : V) (N : ℕ) (_ha : 0 ≤ alpha) (_ha1 : alpha ≤ 1)\n      (_hd : True) (_hin : ∀ k < N, 1 - delta ≤ (coherenceInput d x0 u omega tau k i j).re)\n      (_budget : alpha ^ N + delta ≤ epsilon),\n      1 - epsilon ≤ ‖coherenceTrace alpha (fun _ _ => 0) d x0 u omega tau N i j‖)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_projection_no_startup",
+          "kind": "theorem",
+          "line": 119,
+          "signature_verbatim": "theorem false_projection_no_startup :\n    ¬ (∀ {V : Type*} (alpha L : ℝ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ)\n      (tau : ℝ) (i j : V) (N : ℕ) (_ha : 0 ≤ alpha) (_ha1 : alpha ≤ 1)\n      (_hin : ∀ k < N, L ≤ (coherenceInput d x0 u omega tau k i j).re),\n      L ≤ (coherenceTrace alpha (fun _ _ => 0) d x0 u omega tau N i j).re)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_norm_no_startup",
+          "kind": "theorem",
+          "line": 131,
+          "signature_verbatim": "theorem false_norm_no_startup :\n    ¬ (∀ {V : Type*} (alpha L : ℝ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ)\n      (tau : ℝ) (i j : V) (N : ℕ) (_ha : 0 ≤ alpha) (_ha1 : alpha ≤ 1)\n      (_hin : ∀ k < N, L ≤ (coherenceInput d x0 u omega tau k i j).re),\n      L ≤ ‖coherenceTrace alpha (fun _ _ => 0) d x0 u omega tau N i j‖)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_spread_no_startup",
+          "kind": "theorem",
+          "line": 143,
+          "signature_verbatim": "theorem false_spread_no_startup :\n    ¬ (∀ {V : Type*} (alpha beta epsilon : ℝ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ)\n      (omega : V → ℝ) (tau : ℝ) (i j : V) (N : ℕ) (_ha : 0 ≤ alpha) (_ha1 : alpha ≤ 1)\n      (_hb : beta ≤ Real.pi)\n      (_hspread : ∀ k < N, |Phase.phaseTrace x0 u k i - Phase.phaseTrace x0 u (k - d) j -\n        ((omega i + omega j) / 2) * tau| ≤ beta)\n      (_budget : (1 - Real.cos beta) ≤ epsilon),\n      1 - epsilon ≤ ‖coherenceTrace alpha (fun _ _ => 0) d x0 u omega tau N i j‖)",
+          "ledger_text_hits": []
+        }
+      ]
+    }
+  ]
+}
