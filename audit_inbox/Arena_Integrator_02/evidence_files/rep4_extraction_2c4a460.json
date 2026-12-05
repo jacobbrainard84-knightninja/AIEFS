@@ -1,0 +1,3235 @@
+{
+ "counting_rule": "see docstring of rep4_extract.py (comment-blanked matching, line-start declarations, signature to first top-level := or where)",
+ "engine_sha256_verified": "ca4593fda86a1b0a3d450d68b5ce4bddd08583fdb93deaf17db20dd6b1acdede",
+ "ledger": {
+  "artifacts_current_rows_for_modules": [
+   "worktree,lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean,f577e4d408990ebc86805d1e7269740d74d2152510a9fc89d8033c6a46134b0d,27407,,not_in_snapshot",
+   "worktree,lean/AIEFGateCore/AIEFGateCore/FrequencyLock.lean,e40ef8f7db4c85344fe99a387ed22b06b75e701ea5edb8e7d0e8934ee5df9c68,18998,,not_in_snapshot",
+   "worktree,lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean,e78c3580f3271468997c5e4e5ad84ede80c9580236172540ba43e02c7f588d3f,26662,,not_in_snapshot",
+   "worktree,lean/AIEFGateCore/AIEFGateCore/PhaseIncrement.lean,ece99276501624c13bc9eb1a4e66c806357a039b5ccd248a7ba4224c4ea7f10b,8370,,not_in_snapshot"
+  ],
+  "claims_fields": [
+   "claim_id",
+   "study_id",
+   "statement",
+   "artifact_status",
+   "evidence_scope",
+   "supporting_artifacts",
+   "scope_boundary_and_caveat",
+   "prior_status",
+   "audited_status",
+   "audited_qualifier",
+   "audit_source",
+   "reconciliation_note",
+   "legacy_list_refs"
+  ],
+  "claims_rows": 80,
+  "file_level_hits": [],
+  "literal_name_hits": [],
+  "prose_candidates_flagged": [
+   {
+    "claim_id": "EMP-AIEF13-02",
+    "keywords": [
+     "delay"
+    ],
+    "row_index": 1,
+    "statement_head": "Removing adaptive memory feedback (no_mu) reduces persistent topology (D_B = +0.271061, dz = 4.900), whereas removing co"
+   },
+   {
+    "claim_id": "EMP-AIEF14-01",
+    "keywords": [
+     "delay",
+     "ema",
+     "history",
+     "phase"
+    ],
+    "row_index": 2,
+    "statement_head": "Adaptive edge matrix B is not a unique memory bottleneck: resetting B at the split time (reset_B) reconstructs mature ne"
+   },
+   {
+    "claim_id": "EMP-AIEF14-02",
+    "keywords": [
+     "delay",
+     "ema",
+     "history",
+     "phase"
+    ],
+    "row_index": 3,
+    "statement_head": "Under matched split-time phase configurations across 40 seeds (controlled exploratory analysis with fixed recorded desig"
+   },
+   {
+    "claim_id": "EMP-AIEF14-03",
+    "keywords": [
+     "ema"
+    ],
+    "row_index": 4,
+    "statement_head": "Across rho in {0.50, 0.75, 1.00, 1.50, 2.00} (200 conditions), separating fixed physical evaluation horizons from normal"
+   },
+   {
+    "claim_id": "IMPL-MODULAR-01",
+    "keywords": [
+     "ema",
+     "lock"
+    ],
+    "row_index": 5,
+    "statement_head": "On an identical host/libm environment, aief_modular reproduces monolithic AIEF_1_4_Twindow_sensitivity.py across all 344"
+   },
+   {
+    "claim_id": "LEAN-CF-01",
+    "keywords": [
+     "lock"
+    ],
+    "row_index": 6,
+    "statement_head": "For the 2x3 controller incidence matrix C_{2,7} with rows [1, 1, 0] and [1, 0, 1] over R, ker(C_{2,7}) = span{(1, -1, -1"
+   },
+   {
+    "claim_id": "CF07",
+    "keywords": [
+     "lock"
+    ],
+    "row_index": 14,
+    "statement_head": "The fixed right carrier v is invariant if and only if s2=s7."
+   },
+   {
+    "claim_id": "CF09",
+    "keywords": [
+     "ema"
+    ],
+    "row_index": 16,
+    "statement_head": "One-sided proposal equalization makes the selected K3 branch matrices converge to the fixed analytic family."
+   },
+   {
+    "claim_id": "CF10",
+    "keywords": [
+     "lock"
+    ],
+    "row_index": 17,
+    "statement_head": "The selected frozen-driver K3 block becomes very close to the fixed analytic family by the saved final time."
+   },
+   {
+    "claim_id": "CF11",
+    "keywords": [
+     "ema",
+     "phase"
+    ],
+    "row_index": 18,
+    "statement_head": "Coupled phase/EMA feedback forces both K3 proposal differences to zero asymptotically."
+   },
+   {
+    "claim_id": "S02",
+    "keywords": [
+     "increment"
+    ],
+    "row_index": 21,
+    "statement_head": "[RETIRED] Admissibility is a rare repair or soft regularizer. -> Replacement: The hard map is active on essentially ever"
+   },
+   {
+    "claim_id": "S03",
+    "keywords": [
+     "delay",
+     "ema",
+     "history",
+     "phase"
+    ],
+    "row_index": 22,
+    "statement_head": "[RETIRED] The mature full delayed system is at equilibrium. -> Replacement: The adaptive weight component is constraint-"
+   },
+   {
+    "claim_id": "S04",
+    "keywords": [
+     "ema"
+    ],
+    "row_index": 23,
+    "statement_head": "[RETIRED] The exceptional trajectory undergoes an implemented active-face switch at t=124.05. -> Replacement: The event "
+   },
+   {
+    "claim_id": "S06",
+    "keywords": [
+     "alpha"
+    ],
+    "row_index": 25,
+    "statement_head": "[RETIRED] The controller equilibrium diag(c)alpha=Kalpha is an all-node relation. -> Replacement: The equation belongs o"
+   },
+   {
+    "claim_id": "S11",
+    "keywords": [
+     "ema"
+    ],
+    "row_index": 30,
+    "statement_head": "[RETIRED] The full directed complex EMA difference decays homogeneously at the EMA rate. -> Replacement: Complex differe"
+   },
+   {
+    "claim_id": "S12",
+    "keywords": [
+     "ema"
+    ],
+    "row_index": 31,
+    "statement_head": "[RETIRED] Forward/reverse symmetrization creates the EMA-rate resonance mode. -> Replacement: Both directed magnitude ch"
+   },
+   {
+    "claim_id": "S13",
+    "keywords": [
+     "lock",
+     "phase"
+    ],
+    "row_index": 32,
+    "statement_head": "[RETIRED] The alignment law is cancellation free. -> Replacement: Tracking and tangential alignment terms are comparable"
+   },
+   {
+    "claim_id": "S14",
+    "keywords": [
+     "alpha",
+     "ema",
+     "lock"
+    ],
+    "row_index": 33,
+    "statement_head": "[RETIRED] lambda_B/alpha_EMA is an established loop gain. -> Replacement: It is a relative-retention factor; a loop gain"
+   },
+   {
+    "claim_id": "S17",
+    "keywords": [
+     "ema"
+    ],
+    "row_index": 36,
+    "statement_head": "[RETIRED] Source forcing is negligible because |Delta_t DeltaZ|/|E| is ~1e-5. -> Replacement: Relative to homogeneous EM"
+   },
+   {
+    "claim_id": "S18",
+    "keywords": [
+     "history",
+     "increment",
+     "phase"
+    ],
+    "row_index": 37,
+    "statement_head": "[RETIRED] Phase-source stabilization occurs because intrinsic/coupling/history terms vanish separately. -> Replacement: "
+   },
+   {
+    "claim_id": "REJ-LOCK-03",
+    "keywords": [
+     "frequen",
+     "lock",
+     "omega"
+    ],
+    "row_index": 40,
+    "statement_head": "[REJECTED] Mature oscillator frequencies satisfy bare zero-sum locking omega_i + G_i = 0."
+   },
+   {
+    "claim_id": "AUD-CORR-0995",
+    "keywords": [
+     "delay",
+     "frequen",
+     "history",
+     "increment",
+     "omega"
+    ],
+    "row_index": 43,
+    "statement_head": "Corr_physical \u2248 0.995 (AIEF-1.3 baseline) is specific to the repository's hand-picked natural frequencies; with random f"
+   },
+   {
+    "claim_id": "AUD-TOPO-OMEGA",
+    "keywords": [
+     "delay",
+     "frequen",
+     "omega"
+    ],
+    "row_index": 44,
+    "statement_head": "The persistent topology is largely set by the chosen frequencies: the closed-form rule R_pred(dw) > mu/(eta+mu) is an in"
+   },
+   {
+    "claim_id": "AUD-SLOWPOLE",
+    "keywords": [
+     "alpha",
+     "ema",
+     "lock",
+     "phase"
+    ],
+    "row_index": 47,
+    "statement_head": "[QUARANTINED] 'The EMA pole alpha is the unique slow pole' (18-coordinate augmented spectrum). The derivation is invalid"
+   },
+   {
+    "claim_id": "AUD-RATELAW",
+    "keywords": [
+     "ema",
+     "history",
+     "lock",
+     "phase"
+    ],
+    "row_index": 48,
+    "statement_head": "On complete, saturated, phase-locked components, for h in the unsigned-incidence controller kernel (row-sum-preserving e"
+   },
+   {
+    "claim_id": "AUD-KAPPA-TW",
+    "keywords": [
+     "ema"
+    ],
+    "row_index": 49,
+    "statement_head": "Per component, kappa_k := r_B,k - 1/T_w (k = number of controlling row edges, 2..5; r_B,k the frozen-fiber B-rate, 1/T_w"
+   },
+   {
+    "claim_id": "AUD-DELAY",
+    "keywords": [
+     "delay",
+     "omega"
+    ],
+    "row_index": 51,
+    "statement_head": "Delay is not necessary but not inert: in sampled ensembles the delayed condition gave more distinct four-seed final topo"
+   },
+   {
+    "claim_id": "AUD-NOVELTY",
+    "keywords": [
+     "delay",
+     "ema"
+    ],
+    "row_index": 56,
+    "statement_head": "Novelty of the AIEF results is not established either way; the ingredients (delayed Kuramoto, Hebbian plasticity, normal"
+   },
+   {
+    "claim_id": "AUD-HELDOUT-LABEL",
+    "keywords": [
+     "delay"
+    ],
+    "row_index": 58,
+    "statement_head": "The audit's held-out prediction target was B_final > B_C, not P_future > 0.5. The two labels are identical in all 440 ru"
+   },
+   {
+    "claim_id": "AUD-CYCLE-KERNEL",
+    "keywords": [
+     "lock",
+     "phase"
+    ],
+    "row_index": 59,
+    "statement_head": "At ties the capacity gate is piecewise linear and not differentiable, so the round-2 central-difference matrix was not a"
+   },
+   {
+    "claim_id": "AUD-V4-HELDEVENT",
+    "keywords": [
+     "lock"
+    ],
+    "row_index": 61,
+    "statement_head": "Blocker for citing Analysis v4 held-event rows at exact-duration boundaries (the fixed_physical_17p5 held events): _held"
+   },
+   {
+    "claim_id": "AUD-MODULAR-ORACLE",
+    "keywords": [
+     "lock"
+    ],
+    "row_index": 63,
+    "statement_head": "The modular platform is not oracle-certified by the tests in this repository: tests_modular/test_twindow_oracle_equivale"
+   },
+   {
+    "claim_id": "AUD-B-SCAFFOLD",
+    "keywords": [
+     "ema",
+     "history",
+     "phase"
+    ],
+    "row_index": 65,
+    "statement_head": "OPEN ITEM: 'B is a conditional (continuous-weight) scaffold' is audit wording (resp1 #6, line 19; resp2 #4). The conditi"
+   },
+   {
+    "claim_id": "AUD-CORR-0995-SCOPE",
+    "keywords": [
+     "delay",
+     "frequen",
+     "omega"
+    ],
+    "row_index": 66,
+    "statement_head": "Corr_physical ~0.995 is scoped to the repository's fixed natural-frequency vector. First pass with random omega: mean ~0"
+   },
+   {
+    "claim_id": "AUD-RESP1-UNIFORM",
+    "keywords": [
+     "delay",
+     "\u03c9"
+    ],
+    "row_index": 67,
+    "statement_head": "Erratum: AIEFS_audit_response.md \u00a73 item 3 (line 42) says past R 'adds over \u0394\u03c9-only for uniform and repo \u03c9'. For uniform"
+   },
+   {
+    "claim_id": "LEAN-FREEZE-CORE",
+    "keywords": [
+     "delay",
+     "ema",
+     "phase"
+    ],
+    "row_index": 69,
+    "statement_head": "Lean 4 formalization of the per-edge freezing core only (lean/AIEFFreezeCore/AIEFFreezeCore/FreezeCore.lean): upper_geom"
+   },
+   {
+    "claim_id": "RES-FREEZE-GATED",
+    "keywords": [
+     "coher",
+     "lock",
+     "phase"
+    ],
+    "row_index": 70,
+    "statement_head": "Conditional finite-time support freezing for the discrete AIEF weight map (default engine path, real arithmetic): if fro"
+   },
+   {
+    "claim_id": "RES-FREEZE-NUM",
+    "keywords": [
+     "delay",
+     "omega"
+    ],
+    "row_index": 71,
+    "statement_head": "Finite numerical check of the freezing certificates: no finite-window violation was observed among 1,412 issued (run, T)"
+   },
+   {
+    "claim_id": "RES-FREEZE-NOVELTY",
+    "keywords": [
+     "alpha",
+     "coher",
+     "delay",
+     "ema",
+     "lock",
+     "phase"
+    ],
+    "row_index": 72,
+    "statement_head": "Novelty assessment for the RES-FREEZE rows. Overlap (known variant): the mechanism 'phase-locking => relax-to-target Heb"
+   },
+   {
+    "claim_id": "SSRH-ORIG-01",
+    "keywords": [
+     "delay",
+     "ema",
+     "history"
+    ],
+    "row_index": 73,
+    "statement_head": "[ORIGIN CLAIM] Delay-coupled cross-feedback gives parametric amplification up to 10^8."
+   },
+   {
+    "claim_id": "SSRH-ORIG-02",
+    "keywords": [
+     "ema",
+     "history",
+     "phase"
+    ],
+    "row_index": 74,
+    "statement_head": "[ORIGIN CLAIM] QBO imprints in sunspot records correlate with Rieger periods at r = 0.92 [0.84, 0.97], dAIC = 12.4."
+   },
+   {
+    "claim_id": "SSRH-ORIG-03",
+    "keywords": [
+     "ema",
+     "history"
+    ],
+    "row_index": 75,
+    "statement_head": "[ORIGIN CLAIM] 60Fe deposits show r = 0.85 Fourier correlation with tidal beats."
+   },
+   {
+    "claim_id": "SSRH-ORIG-04",
+    "keywords": [
+     "ema",
+     "phase"
+    ],
+    "row_index": 76,
+    "statement_head": "[ORIGIN CLAIM] Superionic ice phases correlate with piezoelectricity at r = 0.92."
+   },
+   {
+    "claim_id": "SSRH-ORIG-05",
+    "keywords": [
+     "ema"
+    ],
+    "row_index": 77,
+    "statement_head": "[ORIGIN CLAIM] QBO-sunspot r = 0.75 [0.62, 0.85]; dAIC = 8.2 favouring a tidal model."
+   },
+   {
+    "claim_id": "SSRH-ORIG-06",
+    "keywords": [
+     "ema",
+     "history"
+    ],
+    "row_index": 78,
+    "statement_head": "[ORIGIN CLAIM] Faraday rotation measures (RM ~10-100 rad m^-2; 'RM variances ~20%') probe resonantly amplified fields."
+   },
+   {
+    "claim_id": "SSRH-ORIG-07",
+    "keywords": [
+     "ema",
+     "history"
+    ],
+    "row_index": 79,
+    "statement_head": "[ORIGIN CLAIM] SINDy hypergraph inference reaches F1 ~ 0.88."
+   }
+  ]
+ },
+ "limitations": "text extraction only; variable binders and implicit arguments not elaborated; binders/conclusion split is a bracket heuristic; keyword and name hits are not semantic coverage",
+ "modules": {
+  "CoherenceMotion": {
+   "counts": {
+    "def": 9,
+    "theorem": 43
+   },
+   "declarations": [
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C z : \u2102)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(hz : \u2016z\u2016 = 1)"
+     ],
+     "conclusion_heuristic": "alpha * \u2016C\u2016 - (1-alpha) \u2264 \u2016(alpha : \u2102)*C + ((1-alpha : \u211d) : \u2102)*z\u2016 \u2227\n      \u2016(alpha : \u2102)*C + ((1-alpha : \u211d) : \u2102)*z\u2016 \u2264 alpha * \u2016C\u2016 + (1-alpha)",
+     "docstring": "/-- Pure norm inequality, not a replacement coherence/model definition. -/",
+     "kind": "theorem",
+     "line": 93,
+     "modifiers": [],
+     "name": "complex_step_bounds",
+     "private": false,
+     "signature_verbatim": "theorem complex_step_bounds (alpha : \u211d) (C z : \u2102) (ha0 : 0 \u2264 alpha)\n    (ha1 : alpha \u2264 1) (hz : \u2016z\u2016 = 1) :\n    alpha * \u2016C\u2016 - (1-alpha) \u2264 \u2016(alpha : \u2102)*C + ((1-alpha : \u211d) : \u2102)*z\u2016 \u2227\n      \u2016(alpha : \u2102)*C + ((1-alpha : \u211d) : \u2102)*z\u2016 \u2264 alpha * \u2016C\u2016 + (1-alpha)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "0 \u2264 PhaseCoherence.reported C i j",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 109,
+     "modifiers": [],
+     "name": "reported_nonneg",
+     "private": false,
+     "signature_verbatim": "theorem reported_nonneg (C : V \u2192 V \u2192 \u2102) (i j : V) :\n    0 \u2264 PhaseCoherence.reported C i j",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "alpha * PhaseCoherence.reported C i j - (1-alpha) \u2264\n      PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j \u2227\n    PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j \u2264\n      alpha * PhaseCoherence.reported C i j + (1-alpha)",
+     "docstring": "/-- Derived one-step envelope for the actual P5coherenceStep, not an assumed Rband.\nNo initial-unit-disk premise is needed for this state-dependent statement. -/",
+     "kind": "theorem",
+     "line": 117,
+     "modifiers": [],
+     "name": "reported_step_bounds",
+     "private": false,
+     "signature_verbatim": "theorem reported_step_bounds (alpha : \u211d) (C : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d)\n    (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1) (n : \u2115) (i j : V) :\n    alpha * PhaseCoherence.reported C i j - (1-alpha) \u2264\n      PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j \u2227\n    PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j \u2264\n      alpha * PhaseCoherence.reported C i j + (1-alpha)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "-(1-alpha)*(1 + PhaseCoherence.reported C i j) \u2264\n      PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j -\n        PhaseCoherence.reported C i j \u2227\n    PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j -\n        PhaseCoherence.reported C i j \u2264 (1-alpha)*(1 - PhaseCoherence.reported C i j)",
+     "docstring": "/-- Increase and decrease are not governed by the same smaller coefficient. -/",
+     "kind": "theorem",
+     "line": 147,
+     "modifiers": [],
+     "name": "reported_step_signed",
+     "private": false,
+     "signature_verbatim": "theorem reported_step_signed (alpha : \u211d) (C : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d)\n    (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1) (n : \u2115) (i j : V) :\n    -(1-alpha)*(1 + PhaseCoherence.reported C i j) \u2264\n      PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j -\n        PhaseCoherence.reported C i j \u2227\n    PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j -\n        PhaseCoherence.reported C i j \u2264 (1-alpha)*(1 - PhaseCoherence.reported C i j)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "|PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j -\n        PhaseCoherence.reported C i j| \u2264 (1-alpha)*(1 + PhaseCoherence.reported C i j)",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 158,
+     "modifiers": [],
+     "name": "reported_step_abs_state_bound",
+     "private": false,
+     "signature_verbatim": "theorem reported_step_abs_state_bound (alpha : \u211d) (C : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d)\n    (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1) (n : \u2115) (i j : V) :\n    |PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j -\n        PhaseCoherence.reported C i j| \u2264 (1-alpha)*(1 + PhaseCoherence.reported C i j)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Observable wrapper only; no new state or new coherence recurrence. -/",
+     "kind": "def",
+     "line": 170,
+     "modifiers": [],
+     "name": "rTrace",
+     "private": false,
+     "signature_verbatim": "def rTrace (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115) (x0 : V \u2192 \u211d)\n    (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d) (n : \u2115) (i j : V) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "alpha * rTrace alpha C0 d x0 u omega tau n i j - (1-alpha) \u2264\n      rTrace alpha C0 d x0 u omega tau (n+1) i j \u2227\n    rTrace alpha C0 d x0 u omega tau (n+1) i j \u2264\n      alpha * rTrace alpha C0 d x0 u omega tau n i j + (1-alpha)",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 174,
+     "modifiers": [],
+     "name": "trace_step_bounds",
+     "private": false,
+     "signature_verbatim": "theorem trace_step_bounds (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d)\n    (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1) (n : \u2115) (i j : V) :\n    alpha * rTrace alpha C0 d x0 u omega tau n i j - (1-alpha) \u2264\n      rTrace alpha C0 d x0 u omega tau (n+1) i j \u2227\n    rTrace alpha C0 d x0 u omega tau (n+1) i j \u2264\n      alpha * rTrace alpha C0 d x0 u omega tau n i j + (1-alpha)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "|rTrace alpha C0 d x0 u omega tau (n+1) i j - rTrace alpha C0 d x0 u omega tau n i j| \u2264\n      (1-alpha)*(1 + rTrace alpha C0 d x0 u omega tau n i j)",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 184,
+     "modifiers": [],
+     "name": "trace_step_abs_state_bound",
+     "private": false,
+     "signature_verbatim": "theorem trace_step_abs_state_bound (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d)\n    (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1) (n : \u2115) (i j : V) :\n    |rTrace alpha C0 d x0 u omega tau (n+1) i j - rTrace alpha C0 d x0 u omega tau n i j| \u2264\n      (1-alpha)*(1 + rTrace alpha C0 d x0 u omega tau n i j)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(hC0 : \u2200 i j, \u2016C0 i j\u2016 \u2264 1)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "|rTrace alpha C0 d x0 u omega tau (n+1) i j - rTrace alpha C0 d x0 u omega tau n i j| \u2264\n      2*(1-alpha)",
+     "docstring": "/-- Current unit-disk range is inherited from C0, not postulated as a future band. -/",
+     "kind": "theorem",
+     "line": 194,
+     "modifiers": [],
+     "name": "trace_step_abs_le",
+     "private": false,
+     "signature_verbatim": "theorem trace_step_abs_le (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d)\n    (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1) (hC0 : \u2200 i j, \u2016C0 i j\u2016 \u2264 1)\n    (n : \u2115) (i j : V) :\n    |rTrace alpha C0 d x0 u omega tau (n+1) i j - rTrace alpha C0 d x0 u omega tau n i j| \u2264\n      2*(1-alpha)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(hC0 : \u2200 i j, \u2016C0 i j\u2016 \u2264 1)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "|rTrace alpha C0 d x0 u omega tau (n+1) i j - rTrace alpha C0 d x0 u omega tau n i j| \u2264\n      min 1 (2*(1-alpha))",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 207,
+     "modifiers": [],
+     "name": "trace_step_abs_le_min",
+     "private": false,
+     "signature_verbatim": "theorem trace_step_abs_le_min (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d)\n    (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1) (hC0 : \u2200 i j, \u2016C0 i j\u2016 \u2264 1)\n    (n : \u2115) (i j : V) :\n    |rTrace alpha C0 d x0 u omega tau (n+1) i j - rTrace alpha C0 d x0 u omega tau n i j| \u2264\n      min 1 (2*(1-alpha))",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "rTrace alpha C0 d x0 u omega tau n i i = 0",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 225,
+     "modifiers": [],
+     "name": "trace_diagonal",
+     "private": false,
+     "signature_verbatim": "theorem trace_diagonal (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d) (n : \u2115) (i : V) :\n    rTrace alpha C0 d x0 u omega tau n i i = 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "alpha ^ n * (1 - rTrace alpha C0 d x0 u omega tau 0 i j) \u2264\n      1 - rTrace alpha C0 d x0 u omega tau n i j",
+     "docstring": "/-- The upper envelope of `trace_step_bounds` iterated gives\n`1 - R_n \u2265 \u03b1^n (1 - R_0)`. In particular for `0 < \u03b1` and `R_0 < 1`, `R` is below `1` at every\nfinite step. -/",
+     "kind": "theorem",
+     "line": 232,
+     "modifiers": [],
+     "name": "trace_rise_bound",
+     "private": false,
+     "signature_verbatim": "theorem trace_rise_bound (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d)\n    (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1) (n : \u2115) (i j : V) :\n    alpha ^ n * (1 - rTrace alpha C0 d x0 u omega tau 0 i j) \u2264\n      1 - rTrace alpha C0 d x0 u omega tau n i j",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "alpha ^ n * (1 + rTrace alpha C0 d x0 u omega tau 0 i j) \u2264\n      1 + rTrace alpha C0 d x0 u omega tau n i j",
+     "docstring": "/-- The mirror of `trace_rise_bound`: the lower envelope of `trace_step_bounds` iterated gives\n`1 + R_n \u2265 \u03b1^n (1 + R_0)`. -/",
+     "kind": "theorem",
+     "line": 247,
+     "modifiers": [],
+     "name": "trace_fall_bound",
+     "private": false,
+     "signature_verbatim": "theorem trace_fall_bound (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d)\n    (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1) (n : \u2115) (i j : V) :\n    alpha ^ n * (1 + rTrace alpha C0 d x0 u omega tau 0 i j) \u2264\n      1 + rTrace alpha C0 d x0 u omega tau n i j",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(_ : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "kind": "def",
+     "line": 262,
+     "modifiers": [],
+     "name": "valueX",
+     "private": false,
+     "signature_verbatim": "def valueX (_ : Fin 2) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(_ : \u2115)",
+      "(_ : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "kind": "def",
+     "line": 263,
+     "modifiers": [],
+     "name": "valueU",
+     "private": false,
+     "signature_verbatim": "def valueU (_ : \u2115) (_ : Fin 2) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(_ : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "kind": "def",
+     "line": 264,
+     "modifiers": [],
+     "name": "valueOmega",
+     "private": false,
+     "signature_verbatim": "def valueOmega (_ : Fin 2) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(c : \u2102)",
+      "(_ _ : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u2102",
+     "docstring": "",
+     "kind": "def",
+     "line": 265,
+     "modifiers": [],
+     "name": "valueC",
+     "private": false,
+     "signature_verbatim": "def valueC (c : \u2102) (_ _ : Fin 2) : \u2102",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(n : \u2115)",
+      "(i : Fin 2)"
+     ],
+     "conclusion_heuristic": "Phase.phaseTrace valueX valueU n i = 0",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 267,
+     "modifiers": [
+      "private"
+     ],
+     "name": "value_phase_zero",
+     "private": true,
+     "signature_verbatim": "private theorem value_phase_zero (n : \u2115) (i : Fin 2) :\n    Phase.phaseTrace valueX valueU n i = 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(n : \u2115)",
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "PhaseCoherence.coherenceInput 1 valueX valueU valueOmega Real.pi n i j = -1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 276,
+     "modifiers": [
+      "private"
+     ],
+     "name": "value_input",
+     "private": true,
+     "signature_verbatim": "private theorem value_input (n : \u2115) (i j : Fin 2) :\n    PhaseCoherence.coherenceInput 1 valueX valueU valueOmega Real.pi n i j = -1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C : Fin 2 \u2192 Fin 2 \u2192 \u2102)",
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "PhaseCoherence.coherenceTrace alpha C 1 valueX valueU valueOmega Real.pi 1 i j =\n      (alpha : \u2102)*C i j - ((1-alpha : \u211d) : \u2102)",
+     "docstring": "/-- One EMA step from any state `C` with the probe input `-1`: `C\u2081 = \u03b1 C - (1 - \u03b1)`. -/",
+     "kind": "theorem",
+     "line": 288,
+     "modifiers": [
+      "private"
+     ],
+     "name": "value_first_gen",
+     "private": true,
+     "signature_verbatim": "private theorem value_first_gen (alpha : \u211d) (C : Fin 2 \u2192 Fin 2 \u2192 \u2102) (i j : Fin 2) :\n    PhaseCoherence.coherenceTrace alpha C 1 valueX valueU valueOmega Real.pi 1 i j =\n      (alpha : \u2102)*C i j - ((1-alpha : \u211d) : \u2102)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(c : \u2102)",
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "PhaseCoherence.coherenceTrace alpha (valueC c) 1 valueX valueU valueOmega Real.pi 1 i j =\n      (alpha : \u2102)*c - ((1-alpha : \u211d) : \u2102)",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 296,
+     "modifiers": [
+      "private"
+     ],
+     "name": "value_first",
+     "private": true,
+     "signature_verbatim": "private theorem value_first (alpha : \u211d) (c : \u2102) (i j : Fin 2) :\n    PhaseCoherence.coherenceTrace alpha (valueC c) 1 valueX valueU valueOmega Real.pi 1 i j =\n      (alpha : \u2102)*c - ((1-alpha : \u211d) : \u2102)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C : Fin 2 \u2192 Fin 2 \u2192 \u2102)"
+     ],
+     "conclusion_heuristic": "PhaseCoherence.coherenceTrace alpha C 1 valueX valueU valueOmega Real.pi 0 = C",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 301,
+     "modifiers": [
+      "private"
+     ],
+     "name": "value_zero",
+     "private": true,
+     "signature_verbatim": "private theorem value_zero (alpha : \u211d) (C : Fin 2 \u2192 Fin 2 \u2192 \u2102) :\n    PhaseCoherence.coherenceTrace alpha C 1 valueX valueU valueOmega Real.pi 0 = C",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(c : \u2102)",
+      "(n : \u2115)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Probe shorthand only, not a new coherence/state model. -/",
+     "kind": "def",
+     "line": 305,
+     "modifiers": [],
+     "name": "Rval",
+     "private": false,
+     "signature_verbatim": "def Rval (alpha : \u211d) (c : \u2102) (n : \u2115) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Rval (1/2) 1 0 = 1 \u2227 Rval (1/2) 1 1 = 0",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 308,
+     "modifiers": [],
+     "name": "probe_half_drop",
+     "private": false,
+     "signature_verbatim": "theorem probe_half_drop : Rval (1/2) 1 0 = 1 \u2227 Rval (1/2) 1 1 = 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Rval (1/2) 0 0 = 0 \u2227 Rval (1/2) 0 1 = 1/2",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 312,
+     "modifiers": [],
+     "name": "probe_half_increase",
+     "private": false,
+     "signature_verbatim": "theorem probe_half_increase : Rval (1/2) 0 0 = 0 \u2227 Rval (1/2) 0 1 = 1/2",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(hh : 1 / 2 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)"
+     ],
+     "conclusion_heuristic": "|Rval alpha 1 1 - Rval alpha 1 0| = 2*(1-alpha)",
+     "docstring": "/-- The factor2 is attained for alpha>=1/2; not a claim of global optimality for\nall alpha or production zero-initialised trajectories. -/",
+     "kind": "theorem",
+     "line": 318,
+     "modifiers": [],
+     "name": "factor_two_attained",
+     "private": false,
+     "signature_verbatim": "theorem factor_two_attained (alpha : \u211d) (hh : 1 / 2 \u2264 alpha) (ha1 : alpha \u2264 1) :\n    |Rval alpha 1 1 - Rval alpha 1 0| = 2*(1-alpha)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(ha1 : alpha \u2264 1)"
+     ],
+     "conclusion_heuristic": "Rval alpha 0 1 - Rval alpha 0 0 = 1-alpha",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 329,
+     "modifiers": [],
+     "name": "increase_factor_attained",
+     "private": false,
+     "signature_verbatim": "theorem increase_factor_attained (alpha : \u211d) (ha1 : alpha \u2264 1) :\n    Rval alpha 0 1 - Rval alpha 0 0 = 1-alpha",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "PhaseCoherence.coherenceTrace (3/4) (valueC 1) 1 valueX valueU valueOmega Real.pi 2 i j =\n      1/8",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 339,
+     "modifiers": [
+      "private"
+     ],
+     "name": "value_second",
+     "private": true,
+     "signature_verbatim": "private theorem value_second (i j : Fin 2) :\n    PhaseCoherence.coherenceTrace (3/4) (valueC 1) 1 valueX valueU valueOmega Real.pi 2 i j =\n      1/8",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Rval (3/4) 1 0 = 1 \u2227 Rval (3/4) 1 2 = 1/8",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 348,
+     "modifiers": [],
+     "name": "probe_two_step",
+     "private": false,
+     "signature_verbatim": "theorem probe_two_step : Rval (3/4) 1 0 = 1 \u2227 Rval (3/4) 1 2 = 1/8",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac |Rval (1/2) 1 1 - Rval (1/2) 1 0| \u2264 1-(1/2 : \u211d)",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 352,
+     "modifiers": [],
+     "name": "factor_one_refuted",
+     "private": false,
+     "signature_verbatim": "theorem factor_one_refuted : \u00ac |Rval (1/2) 1 1 - Rval (1/2) 1 0| \u2264 1-(1/2 : \u211d)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac |Rval (1/2) 1 1 - Rval (1/2) 1 0| \u2264 (1-(1/2 : \u211d))*(1-Rval (1/2) 1 0)",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 356,
+     "modifiers": [],
+     "name": "increase_only_abs_refuted",
+     "private": false,
+     "signature_verbatim": "theorem increase_only_abs_refuted :\n    \u00ac |Rval (1/2) 1 1 - Rval (1/2) 1 0| \u2264 (1-(1/2 : \u211d))*(1-Rval (1/2) 1 0)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac Rval (-1) 1 1 \u2264 (-1 : \u211d)*Rval (-1) 1 0 + (1-(-1 : \u211d))",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 361,
+     "modifiers": [],
+     "name": "negative_alpha_upper_refuted",
+     "private": false,
+     "signature_verbatim": "theorem negative_alpha_upper_refuted :\n    \u00ac Rval (-1) 1 1 \u2264 (-1 : \u211d)*Rval (-1) 1 0 + (1-(-1 : \u211d))",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac Rval 2 0 1 \u2264 (2 : \u211d)*Rval 2 0 0 + (1-(2 : \u211d))",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 367,
+     "modifiers": [],
+     "name": "alpha_gt_one_upper_refuted",
+     "private": false,
+     "signature_verbatim": "theorem alpha_gt_one_upper_refuted :\n    \u00ac Rval 2 0 1 \u2264 (2 : \u211d)*Rval 2 0 0 + (1-(2 : \u211d))",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac |Rval (1/2) 3 1 - Rval (1/2) 3 0| \u2264 2*(1-(1/2 : \u211d))",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 373,
+     "modifiers": [],
+     "name": "nonunit_initial_refuted",
+     "private": false,
+     "signature_verbatim": "theorem nonunit_initial_refuted :\n    \u00ac |Rval (1/2) 3 1 - Rval (1/2) 3 0| \u2264 2*(1-(1/2 : \u211d))",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac |Rval (3/4) 1 2 - Rval (3/4) 1 0| \u2264 2*(1-(3/4 : \u211d))",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 379,
+     "modifiers": [],
+     "name": "two_step_one_allowance_refuted",
+     "private": false,
+     "signature_verbatim": "theorem two_step_one_allowance_refuted :\n    \u00ac |Rval (3/4) 1 2 - Rval (3/4) 1 0| \u2264 2*(1-(3/4 : \u211d))",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "rTrace (1/2) (valueC 1) 1 valueX valueU valueOmega Real.pi 0 0 0 = 0 \u2227\n    rTrace (1/2) (valueC 1) 1 valueX valueU valueOmega Real.pi 1 1 1 = 0",
+     "docstring": "/-- Diagonal probe: the diagonal of `R` is `0` at every read, also when `C0` has diagonal `1`. -/",
+     "kind": "theorem",
+     "line": 385,
+     "modifiers": [],
+     "name": "probe_diagonal_zero",
+     "private": false,
+     "signature_verbatim": "theorem probe_diagonal_zero :\n    rTrace (1/2) (valueC 1) 1 valueX valueU valueOmega Real.pi 0 0 0 = 0 \u2227\n    rTrace (1/2) (valueC 1) 1 valueX valueU valueOmega Real.pi 1 1 1 = 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac rTrace (1/2) (valueC 1) 1 valueX valueU valueOmega Real.pi 1 1 1 = 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 391,
+     "modifiers": [],
+     "name": "diagonal_one_refuted",
+     "private": false,
+     "signature_verbatim": "theorem diagonal_one_refuted :\n    \u00ac rTrace (1/2) (valueC 1) 1 valueX valueU valueOmega Real.pi 1 1 1 = 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac Rval (1/2) 0 1 \u2264 (1/2 : \u211d)*Rval (1/2) 0 0 + (1-(1/2 : \u211d))/2",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 396,
+     "modifiers": [],
+     "name": "half_increase_upper_refuted",
+     "private": false,
+     "signature_verbatim": "theorem half_increase_upper_refuted :\n    \u00ac Rval (1/2) 0 1 \u2264 (1/2 : \u211d)*Rval (1/2) 0 0 + (1-(1/2 : \u211d))/2",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u2102",
+     "docstring": "/-! (N2) Asymmetric-state probe. `C0 0 1 = 1` and every other entry `0`, so `\u2016C0 0 1\u2016 = 1` and\n`\u2016C0 1 0\u2016 = 0`. With `\u03b1 = 1/2` and input `-1`: `R_0 = (1 + 0)/2 = 1/2`, and\n`C_1 0 1 = 1/2 - 1/2 = 0`, `C_1 1 0 = -1/2`, so `R_1 = (0 + 1/2)/2 = 1/4`. A one-sided `R`\n(`\u2016C 0 1\u2016` only) would read `1` and `0`. -/",
+     "kind": "def",
+     "line": 406,
+     "modifiers": [],
+     "name": "valueCA",
+     "private": false,
+     "signature_verbatim": "def valueCA (i j : Fin 2) : \u2102",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(n : \u2115)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Probe shorthand only, not a new coherence/state model. -/",
+     "kind": "def",
+     "line": 409,
+     "modifiers": [],
+     "name": "RvalA",
+     "private": false,
+     "signature_verbatim": "def RvalA (alpha : \u211d) (n : \u2115) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "RvalA (1/2) 0 = 1/2 \u2227 RvalA (1/2) 1 = 1/4",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 412,
+     "modifiers": [],
+     "name": "probe_asym_state",
+     "private": false,
+     "signature_verbatim": "theorem probe_asym_state : RvalA (1/2) 0 = 1/2 \u2227 RvalA (1/2) 1 = 1/4",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-! The engine `\u03b1` as an exact real: `\u03b1 = exp (-dt / T_window)` with `dt = 1/100`,\n`T_window = 25 / mean \u03c9` and `mean \u03c9 = 857/600` (`FROZEN_DT`, `FROZEN_T_WINDOW`,\n`FROZEN_MEAN_OMEGA` of `aief_experiment_engine_v1.py`; `FROZEN_ALPHA = 0.9994288298464774` in\nfloat64). `2 (1 - \u03b1) = 0.00114234\u2026`. Exact reals; the engine's float64 `\u03b1` is not this real. -/",
+     "kind": "def",
+     "line": 421,
+     "modifiers": [],
+     "name": "alphaE",
+     "private": false,
+     "signature_verbatim": "def alphaE : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "alphaE = Real.exp (-(857/1500000))",
+     "docstring": "/-- Exact pin of the engine `\u03b1`: any other mean `\u03c9` numerator (`856`, `858`, \u2026) breaks it. -/",
+     "kind": "theorem",
+     "line": 424,
+     "modifiers": [],
+     "name": "alphaE_exact",
+     "private": false,
+     "signature_verbatim": "theorem alphaE_exact : alphaE = Real.exp (-(857/1500000))",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "1/2 \u2264 alphaE \u2227 alphaE < 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 428,
+     "modifiers": [
+      "private"
+     ],
+     "name": "alphaE_range",
+     "private": true,
+     "signature_verbatim": "private theorem alphaE_range : 1/2 \u2264 alphaE \u2227 alphaE < 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "(114 : \u211d)/100000 < 2*(1-alphaE) \u2227 2*(1-alphaE) < 115/100000",
+     "docstring": "/-- Closed-number probe at the engine `\u03b1`: `0.00114 < 2 (1 - \u03b1) < 0.00115`. -/",
+     "kind": "theorem",
+     "line": 439,
+     "modifiers": [],
+     "name": "engine_speed_limit_value",
+     "private": false,
+     "signature_verbatim": "theorem engine_speed_limit_value :\n    (114 : \u211d)/100000 < 2*(1-alphaE) \u2227 2*(1-alphaE) < 115/100000",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "|Rval alphaE 1 1 - Rval alphaE 1 0| = 2*(1-alphaE)",
+     "docstring": "/-- At the engine `\u03b1` the factor 2 is attained: one step moves `R` by exactly `2 (1 - \u03b1)`. -/",
+     "kind": "theorem",
+     "line": 455,
+     "modifiers": [],
+     "name": "engine_factor_two_attained",
+     "private": false,
+     "signature_verbatim": "theorem engine_factor_two_attained :\n    |Rval alphaE 1 1 - Rval alphaE 1 0| = 2*(1-alphaE)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "(114 : \u211d)/100000 < |Rval alphaE 1 1 - Rval alphaE 1 0| \u2227\n      |Rval alphaE 1 1 - Rval alphaE 1 0| < 115/100000",
+     "docstring": "/-- The per-step movement of `R` at the engine `\u03b1` is `0.00114\u2026`, not `0.5`. -/",
+     "kind": "theorem",
+     "line": 468,
+     "modifiers": [],
+     "name": "engine_step_value",
+     "private": false,
+     "signature_verbatim": "theorem engine_step_value :\n    (114 : \u211d)/100000 < |Rval alphaE 1 1 - Rval alphaE 1 0| \u2227\n      |Rval alphaE 1 1 - Rval alphaE 1 0| < 115/100000",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac |Rval alphaE 1 1 - Rval alphaE 1 0| \u2264 1-alphaE",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 474,
+     "modifiers": [],
+     "name": "engine_factor_one_refuted",
+     "private": false,
+     "signature_verbatim": "theorem engine_factor_one_refuted :\n    \u00ac |Rval alphaE 1 1 - Rval alphaE 1 0| \u2264 1-alphaE",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "(1:\u211d)/2 < alphaE ^ 1213",
+     "docstring": "/-- Closed number at the engine `\u03b1`: `\u03b1^1213 > 1/2`. With the next theorem it pins the mean `\u03c9`\nnumerator `857` between `856` and `858`. Like `engine_speed_limit_value` it unfolds `alphaE`\nitself (it does not go through `alphaE_exact`, so a mutated `alphaE` fails here directly). -/",
+     "kind": "theorem",
+     "line": 483,
+     "modifiers": [],
+     "name": "engine_pow_1213_gt_half",
+     "private": false,
+     "signature_verbatim": "theorem engine_pow_1213_gt_half : (1:\u211d)/2 < alphaE ^ 1213",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "alphaE ^ 1214 < (1:\u211d)/2",
+     "docstring": "/-- Closed number at the engine `\u03b1`: `\u03b1^1214 < 1/2`. -/",
+     "kind": "theorem",
+     "line": 497,
+     "modifiers": [],
+     "name": "engine_pow_1214_lt_half",
+     "private": false,
+     "signature_verbatim": "theorem engine_pow_1214_lt_half : alphaE ^ 1214 < (1:\u211d)/2",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(i j : V)",
+      "(hR0 : rTrace alphaE C0 d x0 u omega tau 0 i j = 0)",
+      "(n : \u2115)",
+      "(hn : n \u2264 1213)"
+     ],
+     "conclusion_heuristic": "rTrace alphaE C0 d x0 u omega tau n i j < 1/2",
+     "docstring": "/-- From `R_0 = 0`, at the engine `\u03b1`, `R` is still below `1/2` after `1213` steps or fewer:\na rise needs at least `1214` steps to reach `1/2`. (More than the `876` steps that the per-step\nbound alone gives for a change of size `1`.) -/",
+     "kind": "theorem",
+     "line": 513,
+     "modifiers": [],
+     "name": "engine_rise_half_not_before_1214",
+     "private": false,
+     "signature_verbatim": "theorem engine_rise_half_not_before_1214 (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d) (i j : V)\n    (hR0 : rTrace alphaE C0 d x0 u omega tau 0 i j = 0) (n : \u2115) (hn : n \u2264 1213) :\n    rTrace alphaE C0 d x0 u omega tau n i j < 1/2",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(i j : V)",
+      "(hR0 : rTrace alphaE C0 d x0 u omega tau 0 i j = 1)",
+      "(n : \u2115)",
+      "(hn : n \u2264 1213)"
+     ],
+     "conclusion_heuristic": "0 < rTrace alphaE C0 d x0 u omega tau n i j",
+     "docstring": "/-- From `R_0 = 1`, at the engine `\u03b1`, `R` is still above `0` after `1213` steps or fewer. -/",
+     "kind": "theorem",
+     "line": 526,
+     "modifiers": [],
+     "name": "engine_fall_zero_not_before_1214",
+     "private": false,
+     "signature_verbatim": "theorem engine_fall_zero_not_before_1214 (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d) (i j : V)\n    (hR0 : rTrace alphaE C0 d x0 u omega tau 0 i j = 1) (n : \u2115) (hn : n \u2264 1213) :\n    0 < rTrace alphaE C0 d x0 u omega tau n i j",
+     "verified": true
+    }
+   ],
+   "git_blob": "420f2c70dfbac2e332a7bd27e6050ad34c08f841",
+   "imports": [
+    "import Mathlib.Analysis.Complex.ExponentialBounds",
+    "import AIEFGateCore.PhaseCoherence"
+   ],
+   "module": "CoherenceMotion",
+   "namespace_section_lines": [
+    {
+     "line": 84,
+     "text": "namespace AIEFGate.CoherenceMotion"
+    },
+    {
+     "line": 260,
+     "text": "section ValueProbes"
+    },
+    {
+     "line": 538,
+     "text": "end ValueProbes"
+    },
+    {
+     "line": 540,
+     "text": "end"
+    },
+    {
+     "line": 541,
+     "text": "end AIEFGate.CoherenceMotion"
+    }
+   ],
+   "path": "lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean",
+   "print_eval_lines": [],
+   "private_decl_count": 7,
+   "private_decls": [
+    {
+     "kind": "theorem",
+     "line": 267,
+     "name": "value_phase_zero"
+    },
+    {
+     "kind": "theorem",
+     "line": 276,
+     "name": "value_input"
+    },
+    {
+     "kind": "theorem",
+     "line": 288,
+     "name": "value_first_gen"
+    },
+    {
+     "kind": "theorem",
+     "line": 296,
+     "name": "value_first"
+    },
+    {
+     "kind": "theorem",
+     "line": 301,
+     "name": "value_zero"
+    },
+    {
+     "kind": "theorem",
+     "line": 339,
+     "name": "value_second"
+    },
+    {
+     "kind": "theorem",
+     "line": 428,
+     "name": "alphaE_range"
+    }
+   ],
+   "sha256": "f577e4d408990ebc86805d1e7269740d74d2152510a9fc89d8033c6a46134b0d",
+   "total_lines": 541,
+   "variable_lines": [
+    {
+     "line": 88,
+     "text": "variable {V : Type*}"
+    }
+   ]
+  },
+  "FrequencyLock": {
+   "counts": {
+    "def": 3,
+    "theorem": 21
+   },
+   "declarations": [
+    {
+     "binders_heuristic": [
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(c : \u2115 \u2192 \u211d)",
+      "(n : \u2115)",
+      "(i j : V)",
+      "(hn : u n i = c n)",
+      "(hd : d \u2264 n)"
+     ],
+     "conclusion_heuristic": "coherenceInput d x0 u omega tau (n + 1) i j =\n      coherenceInput d x0 u omega tau n i j * phasor (c n - c (n - d))",
+     "docstring": "/-- With a common increment at step `n` (node `i`) and at the delayed step (node `j`), the input\nrotates by the difference of the two common increments. -/",
+     "kind": "theorem",
+     "line": 70,
+     "modifiers": [],
+     "name": "input_step_of_common_increment",
+     "private": false,
+     "signature_verbatim": "theorem input_step_of_common_increment\n    (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d) (c : \u2115 \u2192 \u211d)\n    (n : \u2115) (i j : V) (hn : u n i = c n) (hd : d \u2264 n) (hnd : u (n - d) j = c (n - d)) :\n    coherenceInput d x0 u omega tau (n + 1) i j =\n      coherenceInput d x0 u omega tau n i j * phasor (c n - c (n - d))",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(c : \u2115 \u2192 \u211d)",
+      "(N : \u2115)",
+      "(i j : V)",
+      "(hlock : \u2200 n, N \u2264 n \u2192 u n i = c n \u2227 u n j = c n)",
+      "(n : \u2115)",
+      "(hn : N + d \u2264 n)"
+     ],
+     "conclusion_heuristic": "coherenceInput d x0 u omega tau n i j = coherenceInput d x0 u omega tau (N + d) i j",
+     "docstring": "/-- A pair locked to a common rate that repeats with period `d` has a constant input from `N + d`\non. -/",
+     "kind": "theorem",
+     "line": 81,
+     "modifiers": [],
+     "name": "coherenceInput_constant_of_periodicPairRate",
+     "private": false,
+     "signature_verbatim": "theorem coherenceInput_constant_of_periodicPairRate\n    (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d) (c : \u2115 \u2192 \u211d)\n    (N : \u2115) (i j : V) (hlock : \u2200 n, N \u2264 n \u2192 u n i = c n \u2227 u n j = c n)\n    (hper : \u2200 n, N + d \u2264 n \u2192 c n = c (n - d))\n    (n : \u2115) (hn : N + d \u2264 n) :\n    coherenceInput d x0 u omega tau n i j = coherenceInput d x0 u omega tau (N + d) i j",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(c : \u211d)",
+      "(N : \u2115)",
+      "(i j : V)",
+      "(hlock : \u2200 n, N \u2264 n \u2192 u n i = c \u2227 u n j = c)",
+      "(n : \u2115)",
+      "(hn : N + d \u2264 n)"
+     ],
+     "conclusion_heuristic": "coherenceInput d x0 u omega tau n i j = coherenceInput d x0 u omega tau (N + d) i j",
+     "docstring": "/-- Constant pair lock (the simplest periodic rate): the input does not change from `N + d` on. -/",
+     "kind": "theorem",
+     "line": 95,
+     "modifiers": [],
+     "name": "coherenceInput_constant_of_pairLock",
+     "private": false,
+     "signature_verbatim": "theorem coherenceInput_constant_of_pairLock\n    (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d) (c : \u211d)\n    (N : \u2115) (i j : V) (hlock : \u2200 n, N \u2264 n \u2192 u n i = c \u2227 u n j = c)\n    (n : \u2115) (hn : N + d \u2264 n) :\n    coherenceInput d x0 u omega tau n i j = coherenceInput d x0 u omega tau (N + d) i j",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(c : \u211d)",
+      "(N : \u2115)",
+      "(i j : V)",
+      "(hlock : \u2200 n, N \u2264 n \u2192 u n i = c \u2227 u n j = c)",
+      "(k : \u2115)"
+     ],
+     "conclusion_heuristic": "coherenceTrace alpha C0 d x0 u omega tau (N + d + k) i j -\n        coherenceInput d x0 u omega tau (N + d) i j =\n      (alpha : \u2102) ^ k * (coherenceTrace alpha C0 d x0 u omega tau (N + d) i j -\n        coherenceInput d x0 u omega tau (N + d) i j)",
+     "docstring": "/-- Exact geometric EMA error under a pair lock. -/",
+     "kind": "theorem",
+     "line": 104,
+     "modifiers": [],
+     "name": "coherenceTrace_error_of_pairLock",
+     "private": false,
+     "signature_verbatim": "theorem coherenceTrace_error_of_pairLock\n    (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d)\n    (tau : \u211d) (c : \u211d) (N : \u2115) (i j : V) (hlock : \u2200 n, N \u2264 n \u2192 u n i = c \u2227 u n j = c) (k : \u2115) :\n    coherenceTrace alpha C0 d x0 u omega tau (N + d + k) i j -\n        coherenceInput d x0 u omega tau (N + d) i j =\n      (alpha : \u2102) ^ k * (coherenceTrace alpha C0 d x0 u omega tau (N + d) i j -\n        coherenceInput d x0 u omega tau (N + d) i j)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(c : \u211d)",
+      "(N : \u2115)",
+      "(i j : V)",
+      "(hlock : \u2200 n, N \u2264 n \u2192 u n i = c \u2227 u n j = c)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(hC : \u2200 i j, \u2016C0 i j\u2016 \u2264 1)",
+      "(k : \u2115)"
+     ],
+     "conclusion_heuristic": "1 - 2 * alpha ^ k \u2264 \u2016coherenceTrace alpha C0 d x0 u omega tau (N + d + k) i j\u2016",
+     "docstring": "/-- Under a pair lock, `\u2016C (N+d+k) i j\u2016 \u2265 1 \u2212 2 \u03b1^k`. -/",
+     "kind": "theorem",
+     "line": 130,
+     "modifiers": [],
+     "name": "coherenceTrace_norm_of_pairLock",
+     "private": false,
+     "signature_verbatim": "theorem coherenceTrace_norm_of_pairLock\n    (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d)\n    (tau : \u211d) (c : \u211d) (N : \u2115) (i j : V) (hlock : \u2200 n, N \u2264 n \u2192 u n i = c \u2227 u n j = c)\n    (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1) (hC : \u2200 i j, \u2016C0 i j\u2016 \u2264 1) (k : \u2115) :\n    1 - 2 * alpha ^ k \u2264 \u2016coherenceTrace alpha C0 d x0 u omega tau (N + d + k) i j\u2016",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(c : \u211d)",
+      "(N : \u2115)",
+      "{i j : V}",
+      "(hij : i \u2260 j)",
+      "(hlock : \u2200 n, N \u2264 n \u2192 u n i = c \u2227 u n j = c)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(hC : \u2200 i j, \u2016C0 i j\u2016 \u2264 1)",
+      "(k : \u2115)"
+     ],
+     "conclusion_heuristic": "1 - 2 * alpha ^ k \u2264 reported (coherenceTrace alpha C0 d x0 u omega tau (N + d + k)) i j",
+     "docstring": "/-- Under a pair lock, the reported (symmetrised) coherence of that pair is at least `1 \u2212 2 \u03b1^k`, so\nfor `\u03b1 < 1` it tends to `1`. -/",
+     "kind": "theorem",
+     "line": 155,
+     "modifiers": [],
+     "name": "reported_of_pairLock",
+     "private": false,
+     "signature_verbatim": "theorem reported_of_pairLock\n    (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d)\n    (tau : \u211d) (c : \u211d) (N : \u2115) {i j : V} (hij : i \u2260 j)\n    (hlock : \u2200 n, N \u2264 n \u2192 u n i = c \u2227 u n j = c)\n    (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1) (hC : \u2200 i j, \u2016C0 i j\u2016 \u2264 1) (k : \u2115) :\n    1 - 2 * alpha ^ k \u2264 reported (coherenceTrace alpha C0 d x0 u omega tau (N + d + k)) i j",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(_ : \u2115)",
+      "(_ : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- The constant rate `1` (the probe rate; not `0`, the frozen case). -/",
+     "kind": "def",
+     "line": 170,
+     "modifiers": [],
+     "name": "unitRate",
+     "private": false,
+     "signature_verbatim": "def unitRate (_ : \u2115) (_ : Fin 2) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "unitRate 0 0 \u2260 0",
+     "docstring": "/-- Value probe: the witness rate is not the frozen rate `0`. -/",
+     "kind": "theorem",
+     "line": 173,
+     "modifiers": [],
+     "name": "probe_unitRate_nonzero",
+     "private": false,
+     "signature_verbatim": "theorem probe_unitRate_nonzero : unitRate 0 0 \u2260 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(x0 : Fin 2 \u2192 \u211d)",
+      "(omega : Fin 2 \u2192 \u211d)",
+      "(tau : \u211d)"
+     ],
+     "conclusion_heuristic": "Fin 2,\n      coherenceInput 3 x0 unitRate omega tau n i j =\n        coherenceInput 3 x0 unitRate omega tau 3 i j",
+     "docstring": "/-- The hypothesis is not only the frozen case: at the rate `unitRate = 1 \u2260 0` (delay `3`) it holds\nand the input is constant from step `3` on. -/",
+     "kind": "theorem",
+     "line": 177,
+     "modifiers": [],
+     "name": "pairLock_nonzero_rate",
+     "private": false,
+     "signature_verbatim": "theorem pairLock_nonzero_rate (x0 : Fin 2 \u2192 \u211d) (omega : Fin 2 \u2192 \u211d) (tau : \u211d) :\n    unitRate 0 0 \u2260 0 \u2227 \u2200 n, 3 \u2264 n \u2192 \u2200 i j : Fin 2,\n      coherenceInput 3 x0 unitRate omega tau n i j =\n        coherenceInput 3 x0 unitRate omega tau 3 i j",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(n : \u2115)",
+      "(_ : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Both nodes identical, rate alternating `\u03c0, 0, \u03c0, \u2026`. -/",
+     "kind": "def",
+     "line": 186,
+     "modifiers": [],
+     "name": "altU",
+     "private": false,
+     "signature_verbatim": "def altU (n : \u2115) (_ : Fin 2) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(n : \u2115)",
+      "(hn : 1 \u2264 n)"
+     ],
+     "conclusion_heuristic": "coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 (n + 1) 0 1 =\n      - coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 n 0 1",
+     "docstring": "/-- With delay `1`, a common but time-varying rate flips the input every step: \"the pair moves\ntogether\" is not enough; a shared rate that does not repeat with period `d` (modulo `2\u03c0`) can\nflip it. -/",
+     "kind": "theorem",
+     "line": 191,
+     "modifiers": [],
+     "name": "common_rate_input_not_constant",
+     "private": false,
+     "signature_verbatim": "theorem common_rate_input_not_constant (n : \u2115) (hn : 1 \u2264 n) :\n    coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 (n + 1) 0 1 =\n      - coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 n 0 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(n : \u2115)"
+     ],
+     "conclusion_heuristic": "coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 n (0 : Fin 2) 1 \u2260 0",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 205,
+     "modifiers": [],
+     "name": "common_rate_input_ne_zero",
+     "private": false,
+     "signature_verbatim": "theorem common_rate_input_ne_zero (n : \u2115) :\n    coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 n (0 : Fin 2) 1 \u2260 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(n : \u2115)",
+      "(hn : 2 \u2264 n)"
+     ],
+     "conclusion_heuristic": "coherenceInput 2 (fun _ => 0) altU (fun _ => 0) 0 n 0 1 =\n      coherenceInput 2 (fun _ => 0) altU (fun _ => 0) 0 2 0 1",
+     "docstring": "/-- The same non-constant rate `\u03c0, 0, \u03c0, \u2026` with delay `2` (period `2`) keeps the input constant\nfrom step `2` on: a constant rate is not required. -/",
+     "kind": "theorem",
+     "line": 214,
+     "modifiers": [],
+     "name": "periodic_rate_input_constant",
+     "private": false,
+     "signature_verbatim": "theorem periodic_rate_input_constant (n : \u2115) (hn : 2 \u2264 n) :\n    coherenceInput 2 (fun _ => 0) altU (fun _ => 0) 0 n 0 1 =\n      coherenceInput 2 (fun _ => 0) altU (fun _ => 0) 0 2 0 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "altU 0 0 \u2260 altU 1 0",
+     "docstring": "/-- `altU` is not a constant rate. -/",
+     "kind": "theorem",
+     "line": 224,
+     "modifiers": [],
+     "name": "probe_altU_not_constant",
+     "private": false,
+     "signature_verbatim": "theorem probe_altU_not_constant : altU 0 0 \u2260 altU 1 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "altU 2 1 = altU 0 0 \u2227 altU 3 1 = altU 1 0",
+     "docstring": "/-- `altU` has period `2` and is the same at both nodes (value probe for\n`periodic_rate_input_constant` and `common_rate_input_not_constant`). -/",
+     "kind": "theorem",
+     "line": 229,
+     "modifiers": [],
+     "name": "probe_altU_period_two",
+     "private": false,
+     "signature_verbatim": "theorem probe_altU_period_two : altU 2 1 = altU 0 0 \u2227 altU 3 1 = altU 1 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "unitRate 7 1 = unitRate 0 0",
+     "docstring": "/-- `unitRate` is the same at every step and node (value probe for `pairLock_nonzero_rate`). -/",
+     "kind": "theorem",
+     "line": 233,
+     "modifiers": [],
+     "name": "probe_unitRate_constant",
+     "private": false,
+     "signature_verbatim": "theorem probe_unitRate_constant : unitRate 7 1 = unitRate 0 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "altU 0 0 = Real.pi \u2227 altU 1 0 = 0",
+     "docstring": "/-- The values of `altU` at steps `0` and `1` (value probe, Researcher 001's #41 note 1:\nwithout it an `altU` with `Real.pi / 2` in place of `Real.pi` passed every probe). -/",
+     "kind": "theorem",
+     "line": 238,
+     "modifiers": [],
+     "name": "probe_altU_values",
+     "private": false,
+     "signature_verbatim": "theorem probe_altU_values : altU 0 0 = Real.pi \u2227 altU 1 0 = 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 2 0 1 \u2260\n      coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 (0 + 1) 0 1",
+     "docstring": "/-- Dropping the period condition is false: delay `1`, rate `\u03c0, 0, \u03c0, \u2026`, the input at `2` is minus\nthe input at `1`, so it is not constant from `N + d = 1`. -/",
+     "kind": "theorem",
+     "line": 243,
+     "modifiers": [],
+     "name": "nonperiodic_rate_refuted",
+     "private": false,
+     "signature_verbatim": "theorem nonperiodic_rate_refuted :\n    coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 2 0 1 \u2260\n      coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 (0 + 1) 0 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "coherenceTrace (1/2) probeC0 0 probeX probeU probeOmega Real.pi (0 + 0 + 1) 0 1 = 0 \u2227\n    reported (coherenceTrace (1/2) probeC0 0 probeX probeU probeOmega Real.pi (0 + 0 + 1)) 0 1\n      = 0",
+     "docstring": "/-- Lock probe: rate `\u03c0/2` on both nodes (`probeU`), delay `0`, `C0 = 1`, `\u03b1 = 1/2`, so the locked\ninput is `z = \u22121` and `C 1 = 1/2 \u2212 1/2 = 0`; the bound `1 \u2212 2 (1/2)^1 = 0` is attained. -/",
+     "kind": "theorem",
+     "line": 254,
+     "modifiers": [],
+     "name": "probe_pairLock_one_step",
+     "private": false,
+     "signature_verbatim": "theorem probe_pairLock_one_step :\n    coherenceTrace (1/2) probeC0 0 probeX probeU probeOmega Real.pi (0 + 0 + 1) 0 1 = 0 \u2227\n    reported (coherenceTrace (1/2) probeC0 0 probeX probeU probeOmega Real.pi (0 + 0 + 1)) 0 1\n      = 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (1 - (1/2 : \u211d) ^ 1 \u2264\n      reported (coherenceTrace (1/2) probeC0 0 probeX probeU probeOmega Real.pi (0 + 0 + 1))\n        0 1)",
+     "docstring": "/-- `1 \u2212 \u03b1^k` (factor `2` dropped) is false: at the lock probe it would claim `1/2 \u2264 0`. -/",
+     "kind": "theorem",
+     "line": 273,
+     "modifiers": [],
+     "name": "pairLock_factor_two_refuted",
+     "private": false,
+     "signature_verbatim": "theorem pairLock_factor_two_refuted :\n    \u00ac (1 - (1/2 : \u211d) ^ 1 \u2264\n      reported (coherenceTrace (1/2) probeC0 0 probeX probeU probeOmega Real.pi (0 + 0 + 1))\n        0 1)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (1 - (1/2 : \u211d) ^ 1 \u2264\n      \u2016coherenceTrace (1/2) probeC0 0 probeX probeU probeOmega Real.pi (0 + 0 + 1) 0 1\u2016)",
+     "docstring": "/-- Same, for the norm form. -/",
+     "kind": "theorem",
+     "line": 281,
+     "modifiers": [],
+     "name": "pairLock_norm_factor_two_refuted",
+     "private": false,
+     "signature_verbatim": "theorem pairLock_norm_factor_two_refuted :\n    \u00ac (1 - (1/2 : \u211d) ^ 1 \u2264\n      \u2016coherenceTrace (1/2) probeC0 0 probeX probeU probeOmega Real.pi (0 + 0 + 1) 0 1\u2016)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(_ : \u2115)",
+      "(i : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Node `0` at rate `\u03c0`, node `1` at rate `0`. -/",
+     "kind": "def",
+     "line": 288,
+     "modifiers": [],
+     "name": "splitU",
+     "private": false,
+     "signature_verbatim": "def splitU (_ : \u2115) (i : Fin 2) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "coherenceInput 0 (fun _ => 0) splitU (fun _ => 0) 0 1 0 1 \u2260\n      coherenceInput 0 (fun _ => 0) splitU (fun _ => 0) 0 (0 + 0) 0 1",
+     "docstring": "/-- Locking node `i` alone is not enough: with `j` at another rate the input moves (delay `0`). -/",
+     "kind": "theorem",
+     "line": 291,
+     "modifiers": [],
+     "name": "half_lock_refuted",
+     "private": false,
+     "signature_verbatim": "theorem half_lock_refuted :\n    coherenceInput 0 (fun _ => 0) splitU (fun _ => 0) 0 1 0 1 \u2260\n      coherenceInput 0 (fun _ => 0) splitU (fun _ => 0) 0 (0 + 0) 0 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "coherenceInput 2 probeX probeU probeOmega Real.pi 0 0 1 \u2260\n      coherenceInput 2 probeX probeU probeOmega Real.pi (0 + 2) 0 1",
+     "docstring": "/-- Claiming the constant input already from `N` (not `N + d`) is false: delay `2`, rate `\u03c0/2`, the\ninput at `0` is `\u22121` but at `2` it is `1`. -/",
+     "kind": "theorem",
+     "line": 311,
+     "modifiers": [],
+     "name": "delay_start_refuted",
+     "private": false,
+     "signature_verbatim": "theorem delay_start_refuted :\n    coherenceInput 2 probeX probeU probeOmega Real.pi 0 0 1 \u2260\n      coherenceInput 2 probeX probeU probeOmega Real.pi (0 + 2) 0 1",
+     "verified": true
+    }
+   ],
+   "git_blob": "a930fa9ea9bafa7e973c4a025a21b14e6564a379",
+   "imports": [
+    "import AIEFGateCore.PhaseCoherence"
+   ],
+   "module": "FrequencyLock",
+   "namespace_section_lines": [
+    {
+     "line": 59,
+     "text": "namespace AIEFGate"
+    },
+    {
+     "line": 60,
+     "text": "namespace FrequencyLock"
+    },
+    {
+     "line": 330,
+     "text": "end"
+    },
+    {
+     "line": 332,
+     "text": "end FrequencyLock"
+    },
+    {
+     "line": 333,
+     "text": "end AIEFGate"
+    }
+   ],
+   "path": "lean/AIEFGateCore/AIEFGateCore/FrequencyLock.lean",
+   "print_eval_lines": [
+    {
+     "line": 335,
+     "text": "#print axioms AIEFGate.FrequencyLock.input_step_of_common_increment"
+    },
+    {
+     "line": 336,
+     "text": "#print axioms AIEFGate.FrequencyLock.coherenceInput_constant_of_periodicPairRate"
+    },
+    {
+     "line": 337,
+     "text": "#print axioms AIEFGate.FrequencyLock.coherenceInput_constant_of_pairLock"
+    },
+    {
+     "line": 338,
+     "text": "#print axioms AIEFGate.FrequencyLock.coherenceTrace_error_of_pairLock"
+    },
+    {
+     "line": 339,
+     "text": "#print axioms AIEFGate.FrequencyLock.coherenceTrace_norm_of_pairLock"
+    },
+    {
+     "line": 340,
+     "text": "#print axioms AIEFGate.FrequencyLock.reported_of_pairLock"
+    },
+    {
+     "line": 341,
+     "text": "#print axioms AIEFGate.FrequencyLock.pairLock_nonzero_rate"
+    },
+    {
+     "line": 342,
+     "text": "#print axioms AIEFGate.FrequencyLock.probe_unitRate_nonzero"
+    },
+    {
+     "line": 343,
+     "text": "#print axioms AIEFGate.FrequencyLock.common_rate_input_not_constant"
+    },
+    {
+     "line": 344,
+     "text": "#print axioms AIEFGate.FrequencyLock.periodic_rate_input_constant"
+    },
+    {
+     "line": 345,
+     "text": "#print axioms AIEFGate.FrequencyLock.probe_altU_not_constant"
+    },
+    {
+     "line": 346,
+     "text": "#print axioms AIEFGate.FrequencyLock.probe_altU_period_two"
+    },
+    {
+     "line": 347,
+     "text": "#print axioms AIEFGate.FrequencyLock.probe_unitRate_constant"
+    },
+    {
+     "line": 348,
+     "text": "#print axioms AIEFGate.FrequencyLock.probe_altU_values"
+    },
+    {
+     "line": 349,
+     "text": "#print axioms AIEFGate.FrequencyLock.probe_pairLock_one_step"
+    },
+    {
+     "line": 350,
+     "text": "#print axioms AIEFGate.FrequencyLock.pairLock_factor_two_refuted"
+    },
+    {
+     "line": 351,
+     "text": "#print axioms AIEFGate.FrequencyLock.pairLock_norm_factor_two_refuted"
+    },
+    {
+     "line": 352,
+     "text": "#print axioms AIEFGate.FrequencyLock.half_lock_refuted"
+    },
+    {
+     "line": 353,
+     "text": "#print axioms AIEFGate.FrequencyLock.delay_start_refuted"
+    },
+    {
+     "line": 354,
+     "text": "#print axioms AIEFGate.FrequencyLock.nonperiodic_rate_refuted"
+    }
+   ],
+   "private_decl_count": 0,
+   "private_decls": [],
+   "sha256": "e40ef8f7db4c85344fe99a387ed22b06b75e701ea5edb8e7d0e8934ee5df9c68",
+   "total_lines": 354,
+   "variable_lines": [
+    {
+     "line": 64,
+     "text": "variable {V : Type*}"
+    }
+   ]
+  },
+  "PhaseCoherence": {
+   "counts": {
+    "def": 14,
+    "theorem": 50
+   },
+   "declarations": [
+    {
+     "binders_heuristic": [
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u2102",
+     "docstring": "/-- IMPLEMENTATION: the only input accepted by this coherence component. -/",
+     "kind": "def",
+     "line": 58,
+     "modifiers": [],
+     "name": "coherenceInput",
+     "private": false,
+     "signature_verbatim": "def coherenceInput (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d)\n    (tau : \u211d) (n : \u2115) (i j : V) : \u2102",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(d : \u2115)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(n : \u2115)",
+      "(j : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Source clock: old read changes first on transition n=D to n=D+1. -/",
+     "kind": "def",
+     "line": 63,
+     "modifiers": [],
+     "name": "lateSource",
+     "private": false,
+     "signature_verbatim": "def lateSource (d : \u2115) (u : \u2115 \u2192 V \u2192 \u211d) (n : \u2115) (j : V) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u2102",
+     "docstring": "/-- Complex EMA updated BEFORE reported R, B and the phase step. -/",
+     "kind": "def",
+     "line": 67,
+     "modifiers": [],
+     "name": "coherenceStep",
+     "private": false,
+     "signature_verbatim": "def coherenceStep (alpha : \u211d) (C : V \u2192 V \u2192 \u2102) (d : \u2115) (x0 : V \u2192 \u211d)\n    (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d) (n : \u2115) (i j : V) : \u2102",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "kind": "def",
+     "line": 71,
+     "modifiers": [],
+     "name": "coherenceTrace",
+     "private": false,
+     "signature_verbatim": "def coherenceTrace (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115) (x0 : V \u2192 \u211d)\n    (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d) : \u2115 \u2192 V \u2192 V \u2192 \u2102\n  | 0 => C0\n  | n + 1 => coherenceStep alpha (coherenceTrace alpha C0 d x0 u omega tau n) d x0 u omega tau n\n\nopen Classical in\ndef reported (C : V \u2192 V \u2192 \u2102) (i j : V) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "kind": "def",
+     "line": 77,
+     "modifiers": [],
+     "name": "reported",
+     "private": false,
+     "signature_verbatim": "def reported (C : V \u2192 V \u2192 \u2102) (i j : V) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(eta mu : \u211d)",
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- IMPLEMENTATION: unnormalised drive accepted by main's preM/stepM. -/",
+     "kind": "def",
+     "line": 81,
+     "modifiers": [],
+     "name": "sourceDrive",
+     "private": false,
+     "signature_verbatim": "def sourceDrive (eta mu : \u211d) (C : V \u2192 V \u2192 \u2102) (i j : V) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "coherenceInput d x0 u omega tau n i j =\n      Complex.exp (Complex.I * ((phaseTrace x0 u n i - phaseTrace x0 u (n - d) j -\n        ((omega i + omega j) / 2) * tau : \u211d) : \u2102))",
+     "docstring": "/-- Exact source expression exp(i*dphi), with independent read-time n-D RHS.\nMain has no phase state yet; this is an explicit source-convention extension,\nnot an assertion that an existing main phase model or Python FFI was proved. -/",
+     "kind": "theorem",
+     "line": 87,
+     "modifiers": [],
+     "name": "input_engine_convention",
+     "private": false,
+     "signature_verbatim": "theorem input_engine_convention (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d)\n    (omega : V \u2192 \u211d) (tau : \u211d) (n : \u2115) (i j : V) :\n    coherenceInput d x0 u omega tau n i j =\n      Complex.exp (Complex.I * ((phaseTrace x0 u n i - phaseTrace x0 u (n - d) j -\n        ((omega i + omega j) / 2) * tau : \u211d) : \u2102))",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u2016coherenceInput d x0 u omega tau n i j\u2016 = 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 95,
+     "modifiers": [],
+     "name": "input_norm",
+     "private": false,
+     "signature_verbatim": "theorem input_norm (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d)\n    (tau : \u211d) (n : \u2115) (i j : V) : \u2016coherenceInput d x0 u omega tau n i j\u2016 = 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "coherenceStep alpha C d x0 u omega tau n i j - (alpha : \u2102) * C i j =\n      ((1 - alpha : \u211d) : \u2102) * Complex.exp (Complex.I *\n        ((phaseTrace x0 u n i - phaseTrace x0 u (n - d) j -\n          ((omega i + omega j) / 2) * tau : \u211d) : \u2102))",
+     "docstring": "/-- Absolute complex innovation, not just a magnitude or arbitrary-phase bound. -/",
+     "kind": "theorem",
+     "line": 101,
+     "modifiers": [],
+     "name": "innovation_engine_convention",
+     "private": false,
+     "signature_verbatim": "theorem innovation_engine_convention (alpha : \u211d) (C : V \u2192 V \u2192 \u2102)\n    (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d)\n    (tau : \u211d) (n : \u2115) (i j : V) :\n    coherenceStep alpha C d x0 u omega tau n i j - (alpha : \u2102) * C i j =\n      ((1 - alpha : \u211d) : \u2102) * Complex.exp (Complex.I *\n        ((phaseTrace x0 u n i - phaseTrace x0 u (n - d) j -\n          ((omega i + omega j) / 2) * tau : \u211d) : \u2102))",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(d : \u2115)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(n : \u2115)",
+      "(j : V)",
+      "(h : n < d)"
+     ],
+     "conclusion_heuristic": "lateSource d u n j = 0",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 111,
+     "modifiers": [],
+     "name": "lateSource_startup",
+     "private": false,
+     "signature_verbatim": "theorem lateSource_startup (d : \u2115) (u : \u2115 \u2192 V \u2192 \u211d) (n : \u2115) (j : V)\n    (h : n < d) : lateSource d u n j = 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "coherenceTrace alpha C0 d x0 u omega tau (n + 2) i j -\n        (alpha : \u2102) * coherenceTrace alpha C0 d x0 u omega tau (n + 1) i j =\n      (coherenceTrace alpha C0 d x0 u omega tau (n + 1) i j -\n        (alpha : \u2102) * coherenceTrace alpha C0 d x0 u omega tau n i j) *\n          phasor (u n i - lateSource d u n j)",
+     "docstring": "/-- Temporal transport of actual source-specific EMA innovations. -/",
+     "kind": "theorem",
+     "line": 115,
+     "modifiers": [],
+     "name": "innovation_transport",
+     "private": false,
+     "signature_verbatim": "theorem innovation_transport (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d) (n : \u2115) (i j : V) :\n    coherenceTrace alpha C0 d x0 u omega tau (n + 2) i j -\n        (alpha : \u2102) * coherenceTrace alpha C0 d x0 u omega tau (n + 1) i j =\n      (coherenceTrace alpha C0 d x0 u omega tau (n + 1) i j -\n        (alpha : \u2102) * coherenceTrace alpha C0 d x0 u omega tau n i j) *\n          phasor (u n i - lateSource d u n j)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(hC : \u2200 i j, \u2016C0 i j\u2016 \u2264 1)"
+     ],
+     "conclusion_heuristic": "\u2200 n i j, \u2016coherenceTrace alpha C0 d x0 u omega tau n i j\u2016 \u2264 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 140,
+     "modifiers": [],
+     "name": "coherenceTrace_unitDisk",
+     "private": false,
+     "signature_verbatim": "theorem coherenceTrace_unitDisk (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d)\n    (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1) (hC : \u2200 i j, \u2016C0 i j\u2016 \u2264 1) :\n    \u2200 n i j, \u2016coherenceTrace alpha C0 d x0 u omega tau n i j\u2016 \u2264 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(hC : \u2200 i j, \u2016C i j\u2016 \u2264 1)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "0 \u2264 reported C i j \u2227 reported C i j \u2264 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 161,
+     "modifiers": [],
+     "name": "reported_bounds",
+     "private": false,
+     "signature_verbatim": "theorem reported_bounds (C : V \u2192 V \u2192 \u2102) (hC : \u2200 i j, \u2016C i j\u2016 \u2264 1) (i j : V) :\n    0 \u2264 reported C i j \u2227 reported C i j \u2264 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(eta mu alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(heta : 0 \u2264 eta)",
+      "(hmu : 0 \u2264 mu)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(hC : \u2200 i j, \u2016C0 i j\u2016 \u2264 1)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "-mu \u2264 sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j \u2227\n      sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j \u2264 eta",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 173,
+     "modifiers": [],
+     "name": "phase_drive_bounds",
+     "private": false,
+     "signature_verbatim": "theorem phase_drive_bounds (eta mu alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d)\n    (heta : 0 \u2264 eta) (hmu : 0 \u2264 mu) (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1)\n    (hC : \u2200 i j, \u2016C0 i j\u2016 \u2264 1) (n : \u2115) (i j : V) :\n    -mu \u2264 sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j \u2227\n      sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j \u2264 eta",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(p : AIEFGate.Params)",
+      "(eta mu alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(heta : 0 \u2264 eta)",
+      "(hmu : 0 \u2264 mu)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(hC : \u2200 i j, \u2016C0 i j\u2016 \u2264 1)",
+      "(hg : 0 < p.\u03b3)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "-mu / p.\u03b3 \u2264\n        sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j / p.\u03b3 \u2227\n      sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j / p.\u03b3 \u2264\n        eta / p.\u03b3",
+     "docstring": "/-- Normalised004drive range on the actual phase-specific trajectory. -/",
+     "kind": "theorem",
+     "line": 186,
+     "modifiers": [],
+     "name": "phase_normalized_drive_bounds",
+     "private": false,
+     "signature_verbatim": "theorem phase_normalized_drive_bounds (p : AIEFGate.Params) (eta mu alpha : \u211d)\n    (C0 : V \u2192 V \u2192 \u2102) (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d)\n    (omega : V \u2192 \u211d) (tau : \u211d) (heta : 0 \u2264 eta) (hmu : 0 \u2264 mu)\n    (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1) (hC : \u2200 i j, \u2016C0 i j\u2016 \u2264 1)\n    (hg : 0 < p.\u03b3) (n : \u2115) (i j : V) :\n    -mu / p.\u03b3 \u2264\n        sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j / p.\u03b3 \u2227\n      sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j / p.\u03b3 \u2264\n        eta / p.\u03b3",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(p : AIEFGate.Params)",
+      "(eta mu alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(heta : 0 \u2264 eta)",
+      "(hmu : 0 \u2264 mu)",
+      "(ha0 : 0 \u2264 alpha)",
+      "(ha1 : alpha \u2264 1)",
+      "(hC : \u2200 i j, \u2016C0 i j\u2016 \u2264 1)",
+      "(hg : 0 < p.\u03b3)",
+      "(n : \u2115)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "(\u2211 j \u2208 (Finset.univ : Finset V).erase i,\n      max 0 (sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j / p.\u03b3)) \u2264\n      ((Fintype.card V - 1 : \u2115) : \u211d) * (eta / p.\u03b3)",
+     "docstring": "/-- The old coarse degree envelope, now on the specified phase input.\nThis does NOT sharpen the N=12 future-band hypothesis. -/",
+     "kind": "theorem",
+     "line": 200,
+     "modifiers": [],
+     "name": "phase_positiveRow_bound",
+     "private": false,
+     "signature_verbatim": "theorem phase_positiveRow_bound [Fintype V] [DecidableEq V]\n    (p : AIEFGate.Params) (eta mu alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)\n    (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d) (tau : \u211d)\n    (heta : 0 \u2264 eta) (hmu : 0 \u2264 mu) (ha0 : 0 \u2264 alpha) (ha1 : alpha \u2264 1)\n    (hC : \u2200 i j, \u2016C0 i j\u2016 \u2264 1) (hg : 0 < p.\u03b3) (n : \u2115) (i : V) :\n    (\u2211 j \u2208 (Finset.univ : Finset V).erase i,\n      max 0 (sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j / p.\u03b3)) \u2264\n      ((Fintype.card V - 1 : \u2115) : \u211d) * (eta / p.\u03b3)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(eta mu delta : \u211d)",
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "sourceDrive (eta + delta) mu C i j - sourceDrive eta mu C i j = delta * reported C i j",
+     "docstring": "/-- Missing eta cannot survive this exact response, even if loose bounds survive. -/",
+     "kind": "theorem",
+     "line": 218,
+     "modifiers": [],
+     "name": "drive_eta_response",
+     "private": false,
+     "signature_verbatim": "theorem drive_eta_response (eta mu delta : \u211d) (C : V \u2192 V \u2192 \u2102) (i j : V) :\n    sourceDrive (eta + delta) mu C i j - sourceDrive eta mu C i j = delta * reported C i j",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "reported C i i = 0",
+     "docstring": "/-- (N2) The reported coherence has a zero diagonal (engine `fill_diagonal(R, 0)`). -/",
+     "kind": "theorem",
+     "line": 224,
+     "modifiers": [],
+     "name": "reported_diag",
+     "private": false,
+     "signature_verbatim": "theorem reported_diag (C : V \u2192 V \u2192 \u2102) (i : V) : reported C i i = 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(C : V \u2192 V \u2192 \u2102)",
+      "{i j : V}",
+      "(h : i \u2260 j)"
+     ],
+     "conclusion_heuristic": "reported C i j = (\u2016C i j\u2016 + \u2016C j i\u2016) / 2",
+     "docstring": "/-- (N1) Off the diagonal the reported value is the average of the two directed magnitudes. -/",
+     "kind": "theorem",
+     "line": 228,
+     "modifiers": [],
+     "name": "reported_offdiag",
+     "private": false,
+     "signature_verbatim": "theorem reported_offdiag (C : V \u2192 V \u2192 \u2102) {i j : V} (h : i \u2260 j) :\n    reported C i j = (\u2016C i j\u2016 + \u2016C j i\u2016) / 2",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "reported C i j = reported C j i",
+     "docstring": "/-- (N1) The reported coherence is symmetric (engine `0.5 * (R + R.T)`), although `C` need not\nbe. -/",
+     "kind": "theorem",
+     "line": 234,
+     "modifiers": [],
+     "name": "reported_symm",
+     "private": false,
+     "signature_verbatim": "theorem reported_symm (C : V \u2192 V \u2192 \u2102) (i j : V) : reported C i j = reported C j i",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(eta mu : \u211d)",
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "sourceDrive eta mu C i i = -mu",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 239,
+     "modifiers": [],
+     "name": "sourceDrive_diag",
+     "private": false,
+     "signature_verbatim": "theorem sourceDrive_diag (eta mu : \u211d) (C : V \u2192 V \u2192 \u2102) (i : V) : sourceDrive eta mu C i i = -mu",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(eta mu : \u211d)",
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "sourceDrive eta mu C i j = sourceDrive eta mu C j i",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 242,
+     "modifiers": [],
+     "name": "sourceDrive_symm",
+     "private": false,
+     "signature_verbatim": "theorem sourceDrive_symm (eta mu : \u211d) (C : V \u2192 V \u2192 \u2102) (i j : V) :\n    sourceDrive eta mu C i j = sourceDrive eta mu C j i",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(p : AIEFGate.Params)",
+      "(eta mu : \u211d)",
+      "(C : V \u2192 V \u2192 \u2102)",
+      "(B : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "AIEFGate.MatrixForm.preM p (sourceDrive eta mu C) B i j =\n      B i j + p.dt * ((eta + mu) * reported C i j - mu - p.\u03b3 * B i j)",
+     "docstring": "/-- Actual current-main preM, not an old/private gate implementation. -/",
+     "kind": "theorem",
+     "line": 249,
+     "modifiers": [],
+     "name": "main_preM_source_formula",
+     "private": false,
+     "signature_verbatim": "theorem main_preM_source_formula (p : AIEFGate.Params) (eta mu : \u211d)\n    (C : V \u2192 V \u2192 \u2102) (B : V \u2192 V \u2192 \u211d) (i j : V) :\n    AIEFGate.MatrixForm.preM p (sourceDrive eta mu C) B i j =\n      B i j + p.dt * ((eta + mu) * reported C i j - mu - p.\u03b3 * B i j)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(p : AIEFGate.Params)",
+      "(eta mu alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(B : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "AIEFGate.MatrixForm.preM p\n      (sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1))) B i j =\n      B i j + p.dt * ((eta + mu) *\n        reported (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j - mu - p.\u03b3 * B i j)",
+     "docstring": "/-- After-coherence main interface, with no arbitrary phase/input parameter. -/",
+     "kind": "theorem",
+     "line": 255,
+     "modifiers": [],
+     "name": "main_phase_preM",
+     "private": false,
+     "signature_verbatim": "theorem main_phase_preM (p : AIEFGate.Params) (eta mu alpha : \u211d)\n    (C0 : V \u2192 V \u2192 \u2102) (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d)\n    (omega : V \u2192 \u211d) (tau : \u211d) (n : \u2115) (B : V \u2192 V \u2192 \u211d) (i j : V) :\n    AIEFGate.MatrixForm.preM p\n      (sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1))) B i j =\n      B i j + p.dt * ((eta + mu) *\n        reported (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j - mu - p.\u03b3 * B i j)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(p : AIEFGate.Params)",
+      "(eta mu alpha : \u211d)",
+      "(C0 : V \u2192 V \u2192 \u2102)",
+      "(d : \u2115)",
+      "(x0 : V \u2192 \u211d)",
+      "(u : \u2115 \u2192 V \u2192 \u211d)",
+      "(omega : V \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(B : V \u2192 V \u2192 \u211d)",
+      "(hB : \u2200 i j, B i j = B j i)",
+      "(e : AIEFGate.MatrixForm.CE V)"
+     ],
+     "conclusion_heuristic": "AIEFGate.MatrixForm.stepM p\n        (sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1))) B e.1.1 e.1.2 =\n      AIEFGate.stepB p (AIEFGate.MatrixForm.KG V)\n        (AIEFGate.MatrixForm.toEdge\n          (sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1))))\n        (AIEFGate.MatrixForm.toEdge B) e",
+     "docstring": "/-- The phase drive satisfies the symmetry hypothesis of `main`'s `stepM_eq_stepB`: the matrix\nstep with the phase-specific drive equals the edge-vector step. -/",
+     "kind": "theorem",
+     "line": 266,
+     "modifiers": [],
+     "name": "main_phase_stepM_eq_stepB",
+     "private": false,
+     "signature_verbatim": "theorem main_phase_stepM_eq_stepB [Fintype V] [LinearOrder V] (p : AIEFGate.Params)\n    (eta mu alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d)\n    (omega : V \u2192 \u211d) (tau : \u211d) (n : \u2115) (B : V \u2192 V \u2192 \u211d) (hB : \u2200 i j, B i j = B j i)\n    (e : AIEFGate.MatrixForm.CE V) :\n    AIEFGate.MatrixForm.stepM p\n        (sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1))) B e.1.1 e.1.2 =\n      AIEFGate.stepB p (AIEFGate.MatrixForm.KG V)\n        (AIEFGate.MatrixForm.toEdge\n          (sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1))))\n        (AIEFGate.MatrixForm.toEdge B) e",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(_ : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-! Nonzero held probes (node-uniform, `C0 = 1`), with the source phase convention in their\nconclusions. -/",
+     "kind": "def",
+     "line": 282,
+     "modifiers": [],
+     "name": "probeX",
+     "private": false,
+     "signature_verbatim": "def probeX (_ : Fin 2) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(_ : \u2115)",
+      "(_ : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "kind": "def",
+     "line": 283,
+     "modifiers": [],
+     "name": "probeU",
+     "private": false,
+     "signature_verbatim": "def probeU (_ : \u2115) (_ : Fin 2) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(_ : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "kind": "def",
+     "line": 284,
+     "modifiers": [],
+     "name": "probeOmega",
+     "private": false,
+     "signature_verbatim": "def probeOmega (_ : Fin 2) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(_ _ : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u2102",
+     "docstring": "",
+     "kind": "def",
+     "line": 285,
+     "modifiers": [],
+     "name": "probeC0",
+     "private": false,
+     "signature_verbatim": "def probeC0 (_ _ : Fin 2) : \u2102",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(d : \u2115)",
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "inputPhasor d probeX probeU probeOmega Real.pi 0 i j = -1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 287,
+     "modifiers": [
+      "private"
+     ],
+     "name": "reference_zero",
+     "private": true,
+     "signature_verbatim": "private theorem reference_zero (d : \u2115) (i j : Fin 2) :\n    inputPhasor d probeX probeU probeOmega Real.pi 0 i j = -1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(d n : \u2115)",
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "inputPhasor d probeX probeU probeOmega Real.pi (n + 1) i j =\n      inputPhasor d probeX probeU probeOmega Real.pi n i j *\n        (if n < d then Complex.I else 1)",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 291,
+     "modifiers": [
+      "private"
+     ],
+     "name": "reference_step",
+     "private": true,
+     "signature_verbatim": "private theorem reference_step (d n : \u2115) (i j : Fin 2) :\n    inputPhasor d probeX probeU probeOmega Real.pi (n + 1) i j =\n      inputPhasor d probeX probeU probeOmega Real.pi n i j *\n        (if n < d then Complex.I else 1)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "inputPhasor 2 probeX probeU probeOmega Real.pi 0 i j = -1 \u2227\n    inputPhasor 2 probeX probeU probeOmega Real.pi 1 i j = -Complex.I \u2227\n    inputPhasor 2 probeX probeU probeOmega Real.pi 2 i j = 1 \u2227\n    inputPhasor 2 probeX probeU probeOmega Real.pi 3 i j = 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 302,
+     "modifiers": [
+      "private"
+     ],
+     "name": "reference_values",
+     "private": true,
+     "signature_verbatim": "private theorem reference_values (i j : Fin 2) :\n    inputPhasor 2 probeX probeU probeOmega Real.pi 0 i j = -1 \u2227\n    inputPhasor 2 probeX probeU probeOmega Real.pi 1 i j = -Complex.I \u2227\n    inputPhasor 2 probeX probeU probeOmega Real.pi 2 i j = 1 \u2227\n    inputPhasor 2 probeX probeU probeOmega Real.pi 3 i j = 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 1 i j = 0 \u2227\n    coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2 i j = -Complex.I/2 \u2227\n    coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 3 i j = 1/2-Complex.I/4 \u2227\n    coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 4 i j = 3/4-Complex.I/8",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 326,
+     "modifiers": [],
+     "name": "probe_coherence_values",
+     "private": false,
+     "signature_verbatim": "theorem probe_coherence_values (i j : Fin 2) :\n    coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 1 i j = 0 \u2227\n    coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2 i j = -Complex.I/2 \u2227\n    coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 3 i j = 1/2-Complex.I/4 \u2227\n    coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 4 i j = 3/4-Complex.I/8",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "coherenceInput 2 probeX probeU probeOmega Real.pi 0 0 1 = -1",
+     "docstring": "/-- Value of the input at read time `0` with `\u03c9 = 1`, `\u03c4 = \u03c0` (nonzero offset\n`(\u03c9_i+\u03c9_j)/2 \u00b7 \u03c4 = \u03c0`): `exp(i (0 \u2212 0 \u2212 \u03c0)) = \u22121`; with the offset dropped it would be `1`. -/",
+     "kind": "theorem",
+     "line": 337,
+     "modifiers": [],
+     "name": "probe_input_offset_value",
+     "private": false,
+     "signature_verbatim": "theorem probe_input_offset_value :\n    coherenceInput 2 probeX probeU probeOmega Real.pi 0 0 1 = -1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "coherenceInput 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ _ => (0 : \u211d))\n      (fun i : Fin 2 => if i = 0 then (1 : \u211d) else 0) Real.pi 0 0 1 = -Complex.I \u2227\n    coherenceInput 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ _ => (0 : \u211d))\n      (fun i : Fin 2 => if i = 0 then (1 : \u211d) else 0) Real.pi 0 1 0 = -Complex.I",
+     "docstring": "/-- (N2) Asymmetric-`\u03c9` value of the coherence input: `\u03c9 = (1, 0)`, `\u03c4 = \u03c0`, no increments, read\ntime `0`; the offset is the mean `1/2 \u00b7 \u03c0`, so `exp(\u2212i \u03c0/2) = \u2212i` for both `(0,1)` and `(1,0)`.\n`\u03c9_i` alone (`\u22121` at `(0,1)`), `\u03c9_j` alone (`1`) or a node-uniform `\u03c9` all differ. -/",
+     "kind": "theorem",
+     "line": 344,
+     "modifiers": [],
+     "name": "probe_coherence_input_asym_omega",
+     "private": false,
+     "signature_verbatim": "theorem probe_coherence_input_asym_omega :\n    coherenceInput 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ _ => (0 : \u211d))\n      (fun i : Fin 2 => if i = 0 then (1 : \u211d) else 0) Real.pi 0 0 1 = -Complex.I \u2227\n    coherenceInput 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ _ => (0 : \u211d))\n      (fun i : Fin 2 => if i = 0 then (1 : \u211d) else 0) Real.pi 0 1 0 = -Complex.I",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "lateSource 2 probeU 1 (0 : Fin 2) = 0",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 352,
+     "modifiers": [],
+     "name": "probe_late_start",
+     "private": false,
+     "signature_verbatim": "theorem probe_late_start : lateSource 2 probeU 1 (0 : Fin 2) = 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "reported (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2) (0 : Fin 2) 1 =\n      1/2",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 355,
+     "modifiers": [],
+     "name": "probe_reported_second",
+     "private": false,
+     "signature_verbatim": "theorem probe_reported_second :\n    reported (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2) (0 : Fin 2) 1 =\n      1/2",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "sourceDrive 2 1 (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2) (0 : Fin 2)\n      1 = 1/2",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 361,
+     "modifiers": [],
+     "name": "probe_drive_second",
+     "private": false,
+     "signature_verbatim": "theorem probe_drive_second :\n    sourceDrive 2 1 (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2) (0 : Fin 2)\n      1 = 1/2",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "inputPhasor 3 probeX probeU probeOmega Real.pi 3 (0 : Fin 2) 1 = Complex.I",
+     "docstring": "/-! Facts about `Phase.inputPhasor` at other `d`/`\u03c4` (and two arithmetic comparisons), compared\nwith the `d = 2` input of the held probe. They are facts about the function from cycle 011, NOT\nevidence that a mutated implementation of this file is caught (see the mutation check, M37 ff.). -/",
+     "kind": "theorem",
+     "line": 370,
+     "modifiers": [],
+     "name": "inputPhasor_delay_three_value",
+     "private": false,
+     "signature_verbatim": "theorem inputPhasor_delay_three_value :\n    inputPhasor 3 probeX probeU probeOmega Real.pi 3 (0 : Fin 2) 1 = Complex.I",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "inputPhasor 1 probeX probeU probeOmega Real.pi 2 (0 : Fin 2) 1 = -Complex.I",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 383,
+     "modifiers": [],
+     "name": "inputPhasor_delay_one_value",
+     "private": false,
+     "signature_verbatim": "theorem inputPhasor_delay_one_value :\n    inputPhasor 1 probeX probeU probeOmega Real.pi 2 (0 : Fin 2) 1 = -Complex.I",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "inputPhasor 0 probeX probeU probeOmega Real.pi 1 (0 : Fin 2) 1 = -1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 393,
+     "modifiers": [],
+     "name": "inputPhasor_delay_zero_value",
+     "private": false,
+     "signature_verbatim": "theorem inputPhasor_delay_zero_value :\n    inputPhasor 0 probeX probeU probeOmega Real.pi 1 (0 : Fin 2) 1 = -1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "inputPhasor 2 probeX probeU probeOmega 0 0 (0 : Fin 2) 1 = 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 398,
+     "modifiers": [],
+     "name": "inputPhasor_no_offset_value",
+     "private": false,
+     "signature_verbatim": "theorem inputPhasor_no_offset_value :\n    inputPhasor 2 probeX probeU probeOmega 0 0 (0 : Fin 2) 1 = 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "probeU 0 (0 : Fin 2) \u2260 0",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 402,
+     "modifiers": [],
+     "name": "early_start_nonzero",
+     "private": false,
+     "signature_verbatim": "theorem early_start_nonzero : probeU 0 (0 : Fin 2) \u2260 0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "AIEFGate.Params",
+     "docstring": "/-- Current-main parameter record for a nonzero pre-clip witness. -/",
+     "kind": "def",
+     "line": 407,
+     "modifiers": [],
+     "name": "probeParams",
+     "private": false,
+     "signature_verbatim": "def probeParams : AIEFGate.Params",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "AIEFGate.MatrixForm.preM probeParams\n      (sourceDrive 2 1 (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2))\n      (fun _ _ => 0) (0 : Fin 2) 1 = Real.pi / 4",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 416,
+     "modifiers": [],
+     "name": "probe_main_preM",
+     "private": false,
+     "signature_verbatim": "theorem probe_main_preM :\n    AIEFGate.MatrixForm.preM probeParams\n      (sourceDrive 2 1 (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2))\n      (fun _ _ => 0) (0 : Fin 2) 1 = Real.pi / 4",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "inputPhasor 3 probeX probeU probeOmega Real.pi 3 (0 : Fin 2) 1 \u2260\n      coherenceInput 2 probeX probeU probeOmega Real.pi 3 0 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 423,
+     "modifiers": [],
+     "name": "inputPhasor_delay_three_differs",
+     "private": false,
+     "signature_verbatim": "theorem inputPhasor_delay_three_differs :\n    inputPhasor 3 probeX probeU probeOmega Real.pi 3 (0 : Fin 2) 1 \u2260\n      coherenceInput 2 probeX probeU probeOmega Real.pi 3 0 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "inputPhasor 1 probeX probeU probeOmega Real.pi 2 (0 : Fin 2) 1 \u2260\n      coherenceInput 2 probeX probeU probeOmega Real.pi 2 0 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 431,
+     "modifiers": [],
+     "name": "inputPhasor_delay_one_differs",
+     "private": false,
+     "signature_verbatim": "theorem inputPhasor_delay_one_differs :\n    inputPhasor 1 probeX probeU probeOmega Real.pi 2 (0 : Fin 2) 1 \u2260\n      coherenceInput 2 probeX probeU probeOmega Real.pi 2 0 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "inputPhasor 0 probeX probeU probeOmega Real.pi 1 (0 : Fin 2) 1 \u2260\n      coherenceInput 2 probeX probeU probeOmega Real.pi 1 0 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 439,
+     "modifiers": [],
+     "name": "inputPhasor_delay_zero_differs",
+     "private": false,
+     "signature_verbatim": "theorem inputPhasor_delay_zero_differs :\n    inputPhasor 0 probeX probeU probeOmega Real.pi 1 (0 : Fin 2) 1 \u2260\n      coherenceInput 2 probeX probeU probeOmega Real.pi 1 0 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "inputPhasor 2 probeX probeU probeOmega 0 0 (0 : Fin 2) 1 \u2260\n      coherenceInput 2 probeX probeU probeOmega Real.pi 0 0 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 447,
+     "modifiers": [],
+     "name": "inputPhasor_no_offset_differs",
+     "private": false,
+     "signature_verbatim": "theorem inputPhasor_no_offset_differs :\n    inputPhasor 2 probeX probeU probeOmega 0 0 (0 : Fin 2) 1 \u2260\n      coherenceInput 2 probeX probeU probeOmega Real.pi 0 0 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "(1 / 2 : \u2102) * probeC0 0 1 + ((1 - 1/2 : \u211d) : \u2102) * Complex.exp 0 \u2260\n      coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 1 0 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 453,
+     "modifiers": [],
+     "name": "constant_input_differs",
+     "private": false,
+     "signature_verbatim": "theorem constant_input_differs :\n    (1 / 2 : \u2102) * probeC0 0 1 + ((1 - 1/2 : \u211d) : \u2102) * Complex.exp 0 \u2260\n      coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 1 0 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "(1 : \u211d) * reported (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2)\n        (0 : Fin 2) 1 - 1 \u2260\n      sourceDrive 2 1 (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2) 0 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 459,
+     "modifiers": [],
+     "name": "drive_without_eta_differs",
+     "private": false,
+     "signature_verbatim": "theorem drive_without_eta_differs :\n    (1 : \u211d) * reported (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2)\n        (0 : Fin 2) 1 - 1 \u2260\n      sourceDrive 2 1 (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2) 0 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(_ : \u2115)",
+      "(i : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-! (N1, N5) Asymmetric, node-dependent probe with the engine's zero initial coherence.\n`D = 1`, `x0 = 0`, `\u03c9 = 0`, `\u03c4 = 0`; node 0 advances by `\u03c0/2` per step, node 1 not at all, `C0 = 0`,\n`\u03b1 = 1/2`. Then `C\u2081 = 1/2` everywhere and `C\u2082 0 j = 1/4 + i/2`, `C\u2082 1 j = 3/4`, so the directed\nmagnitudes differ and the reported value must be their average. -/",
+     "kind": "def",
+     "line": 471,
+     "modifiers": [],
+     "name": "probeU2",
+     "private": false,
+     "signature_verbatim": "def probeU2 (_ : \u2115) (i : Fin 2) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(_ : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "kind": "def",
+     "line": 472,
+     "modifiers": [],
+     "name": "probeOmega0",
+     "private": false,
+     "signature_verbatim": "def probeOmega0 (_ : Fin 2) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(_ _ : Fin 2)"
+     ],
+     "conclusion_heuristic": "\u2102",
+     "docstring": "",
+     "kind": "def",
+     "line": 473,
+     "modifiers": [],
+     "name": "probeC00",
+     "private": false,
+     "signature_verbatim": "def probeC00 (_ _ : Fin 2) : \u2102",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "inputPhasor 1 probeX probeU2 probeOmega0 0 0 i j = 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 475,
+     "modifiers": [
+      "private"
+     ],
+     "name": "asym_input_zero",
+     "private": true,
+     "signature_verbatim": "private theorem asym_input_zero (i j : Fin 2) :\n    inputPhasor 1 probeX probeU2 probeOmega0 0 0 i j = 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "inputPhasor 1 probeX probeU2 probeOmega0 0 1 i j = if i = 0 then Complex.I else 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 479,
+     "modifiers": [
+      "private"
+     ],
+     "name": "asym_input_one",
+     "private": true,
+     "signature_verbatim": "private theorem asym_input_one (i j : Fin 2) :\n    inputPhasor 1 probeX probeU2 probeOmega0 0 1 i j = if i = 0 then Complex.I else 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(j : Fin 2)"
+     ],
+     "conclusion_heuristic": "(\u2200 i, coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 1 i j = 1/2) \u2227\n    coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 0 j = 1/4 + Complex.I/2 \u2227\n    coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 1 j = 3/4",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 484,
+     "modifiers": [],
+     "name": "probe_asym_coherence_values",
+     "private": false,
+     "signature_verbatim": "theorem probe_asym_coherence_values (j : Fin 2) :\n    (\u2200 i, coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 1 i j = 1/2) \u2227\n    coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 0 j = 1/4 + Complex.I/2 \u2227\n    coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 1 j = 3/4",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u2016coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 0 1\u2016 = Real.sqrt 5 / 4 \u2227\n    \u2016coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 1 0\u2016 = 3 / 4",
+     "docstring": "/-- The two directed magnitudes differ on the asymmetric probe: `\u221a5/4` against `3/4`. -/",
+     "kind": "theorem",
+     "line": 494,
+     "modifiers": [],
+     "name": "probe_asym_directed_magnitudes",
+     "private": false,
+     "signature_verbatim": "theorem probe_asym_directed_magnitudes :\n    \u2016coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 0 1\u2016 = Real.sqrt 5 / 4 \u2227\n    \u2016coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 1 0\u2016 = 3 / 4",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u2016coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 0 1\u2016 \u2260\n      \u2016coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 1 0\u2016",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 510,
+     "modifiers": [],
+     "name": "probe_asym_directed_ne",
+     "private": false,
+     "signature_verbatim": "theorem probe_asym_directed_ne :\n    \u2016coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 0 1\u2016 \u2260\n      \u2016coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 1 0\u2016",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "reported (coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2) (0 : Fin 2) 1 =\n      (3 + Real.sqrt 5) / 8",
+     "docstring": "/-- (N1) The reported value is the symmetrised average `(3 + \u221a5)/8`, strictly between the two\ndirected magnitudes; the one-sided `\u2016C i j\u2016` (`\u221a5/4`) or `\u2016C j i\u2016` (`3/4`) is not it. Proved\ndirectly from the definition of `reported` (not through `reported_offdiag`), so that a mutated\n`reported` fails here as well. -/",
+     "kind": "theorem",
+     "line": 525,
+     "modifiers": [],
+     "name": "probe_asym_reported",
+     "private": false,
+     "signature_verbatim": "theorem probe_asym_reported :\n    reported (coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2) (0 : Fin 2) 1 =\n      (3 + Real.sqrt 5) / 8",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "reported (coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2) (1 : Fin 2) 0 =\n      (3 + Real.sqrt 5) / 8",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 532,
+     "modifiers": [],
+     "name": "probe_asym_reported_swapped",
+     "private": false,
+     "signature_verbatim": "theorem probe_asym_reported_swapped :\n    reported (coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2) (1 : Fin 2) 0 =\n      (3 + Real.sqrt 5) / 8",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "sourceDrive 2 1 (coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2) (0 : Fin 2)\n      1 = 3 * ((3 + Real.sqrt 5) / 8) - 1",
+     "docstring": "",
+     "kind": "theorem",
+     "line": 539,
+     "modifiers": [],
+     "name": "probe_asym_drive",
+     "private": false,
+     "signature_verbatim": "theorem probe_asym_drive :\n    sourceDrive 2 1 (coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2) (0 : Fin 2)\n      1 = 3 * ((3 + Real.sqrt 5) / 8) - 1",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "reported (coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2) (0 : Fin 2) 0 =\n      0",
+     "docstring": "/-- The diagonal of the same trajectory is reported as `0`, although `C\u2082 0 0 = 1/4 + i/2`. -/",
+     "kind": "theorem",
+     "line": 546,
+     "modifiers": [],
+     "name": "probe_asym_reported_diag",
+     "private": false,
+     "signature_verbatim": "theorem probe_asym_reported_diag :\n    reported (coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2) (0 : Fin 2) 0 =\n      0",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "coherenceTrace (1/4) probeC00 1 probeX probeU2 probeOmega0 0 1 i j = 3/4",
+     "docstring": "/-- `\u03b1 = 1/2` is self-dual (`\u03b1 = 1 - \u03b1`), so the probes above cannot see an `\u03b1 \u2194 1 - \u03b1` swap;\nwith `\u03b1 = 1/4` and `C0 = 0`, `C\u2081 = (1 - \u03b1) z\u2080 = 3/4` (a swap would give `1/4`). -/",
+     "kind": "theorem",
+     "line": 554,
+     "modifiers": [],
+     "name": "probe_alpha_quarter",
+     "private": false,
+     "signature_verbatim": "theorem probe_alpha_quarter (i j : Fin 2) :\n    coherenceTrace (1/4) probeC00 1 probeX probeU2 probeOmega0 0 1 i j = 3/4",
+     "verified": true
+    }
+   ],
+   "git_blob": "20b46f1adf83eebe5e1cd4f770271a3079b842f7",
+   "imports": [
+    "import AIEFGateCore.MatrixForm",
+    "import AIEFGateCore.PhaseIncrement"
+   ],
+   "module": "PhaseCoherence",
+   "namespace_section_lines": [
+    {
+     "line": 46,
+     "text": "namespace AIEFGate"
+    },
+    {
+     "line": 47,
+     "text": "namespace PhaseCoherence"
+    },
+    {
+     "line": 246,
+     "text": "section MainInterface"
+    },
+    {
+     "line": 278,
+     "text": "end MainInterface"
+    },
+    {
+     "line": 559,
+     "text": "end"
+    },
+    {
+     "line": 560,
+     "text": "end PhaseCoherence"
+    },
+    {
+     "line": 561,
+     "text": "end AIEFGate"
+    }
+   ],
+   "path": "lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean",
+   "print_eval_lines": [],
+   "private_decl_count": 5,
+   "private_decls": [
+    {
+     "kind": "theorem",
+     "line": 287,
+     "name": "reference_zero"
+    },
+    {
+     "kind": "theorem",
+     "line": 291,
+     "name": "reference_step"
+    },
+    {
+     "kind": "theorem",
+     "line": 302,
+     "name": "reference_values"
+    },
+    {
+     "kind": "theorem",
+     "line": 475,
+     "name": "asym_input_zero"
+    },
+    {
+     "kind": "theorem",
+     "line": 479,
+     "name": "asym_input_one"
+    }
+   ],
+   "sha256": "e78c3580f3271468997c5e4e5ad84ede80c9580236172540ba43e02c7f588d3f",
+   "total_lines": 561,
+   "variable_lines": [
+    {
+     "line": 53,
+     "text": "variable {V : Type*}"
+    }
+   ]
+  },
+  "PhaseIncrement": {
+   "counts": {
+    "def": 5,
+    "theorem": 6
+   },
+   "declarations": [
+    {
+     "binders_heuristic": [
+      "(t : \u211d)"
+     ],
+     "conclusion_heuristic": "\u2102",
+     "docstring": "",
+     "kind": "def",
+     "line": 45,
+     "modifiers": [
+      "noncomputable"
+     ],
+     "name": "phasor",
+     "private": false,
+     "signature_verbatim": "noncomputable def phasor (t : \u211d) : \u2102",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(t : \u211d)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "kind": "def",
+     "line": 47,
+     "modifiers": [
+      "noncomputable"
+     ],
+     "name": "wrapPhase",
+     "private": false,
+     "signature_verbatim": "noncomputable def wrapPhase (t : \u211d) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(x0 : \u03b9 \u2192 \u211d)",
+      "(u : \u2115 \u2192 \u03b9 \u2192 \u211d)",
+      "(d : \u2115)",
+      "(x0 : \u03b9 \u2192 \u211d)",
+      "(u : \u2115 \u2192 \u03b9 \u2192 \u211d)",
+      "(omega : \u03b9 \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(i j : \u03b9)"
+     ],
+     "conclusion_heuristic": "\u2102",
+     "docstring": "",
+     "kind": "def",
+     "line": 50,
+     "modifiers": [
+      "noncomputable"
+     ],
+     "name": "phaseTrace",
+     "private": false,
+     "signature_verbatim": "noncomputable def phaseTrace (x0 : \u03b9 \u2192 \u211d) (u : \u2115 \u2192 \u03b9 \u2192 \u211d) : \u2115 \u2192 \u03b9 \u2192 \u211d\n  | 0 => x0\n  | n + 1 => fun i => wrapPhase (phaseTrace x0 u n i + u n i)\n\nnoncomputable def inputPhasor (d : \u2115) (x0 : \u03b9 \u2192 \u211d) (u : \u2115 \u2192 \u03b9 \u2192 \u211d)\n    (omega : \u03b9 \u2192 \u211d) (tau : \u211d) (n : \u2115) (i j : \u03b9) : \u2102",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(d : \u2115)",
+      "(x0 : \u03b9 \u2192 \u211d)",
+      "(u : \u2115 \u2192 \u03b9 \u2192 \u211d)",
+      "(omega : \u03b9 \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(i j : \u03b9)"
+     ],
+     "conclusion_heuristic": "\u2102",
+     "docstring": "",
+     "kind": "def",
+     "line": 54,
+     "modifiers": [
+      "noncomputable"
+     ],
+     "name": "inputPhasor",
+     "private": false,
+     "signature_verbatim": "noncomputable def inputPhasor (d : \u2115) (x0 : \u03b9 \u2192 \u211d) (u : \u2115 \u2192 \u03b9 \u2192 \u211d)\n    (omega : \u03b9 \u2192 \u211d) (tau : \u211d) (n : \u2115) (i j : \u03b9) : \u2102",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(d : \u2115)",
+      "(u : \u2115 \u2192 \u03b9 \u2192 \u211d)",
+      "(n : \u2115)",
+      "(j : \u03b9)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "kind": "def",
+     "line": 60,
+     "modifiers": [
+      "noncomputable"
+     ],
+     "name": "delayedIncrement",
+     "private": false,
+     "signature_verbatim": "noncomputable def delayedIncrement (d : \u2115) (u : \u2115 \u2192 \u03b9 \u2192 \u211d) (n : \u2115) (j : \u03b9) : \u211d",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(t : \u211d)"
+     ],
+     "conclusion_heuristic": "phasor (wrapPhase t) = phasor t",
+     "docstring": "/-- Floor-based wrapping changes an angle only by an integer period. -/",
+     "kind": "theorem",
+     "line": 64,
+     "modifiers": [],
+     "name": "phasor_wrap",
+     "private": false,
+     "signature_verbatim": "theorem phasor_wrap (t : \u211d) : phasor (wrapPhase t) = phasor t",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(d : \u2115)",
+      "(x0 : \u03b9 \u2192 \u211d)",
+      "(u : \u2115 \u2192 \u03b9 \u2192 \u211d)",
+      "(omega : \u03b9 \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(i j : \u03b9)"
+     ],
+     "conclusion_heuristic": "inputPhasor d x0 u omega tau (n + 1) i j =\n      inputPhasor d x0 u omega tau n i j *\n        phasor (u n i - delayedIncrement d u n j)",
+     "docstring": "/-- Startup has zero delayed increment; the first live delayed increment is n=D. -/",
+     "kind": "theorem",
+     "line": 71,
+     "modifiers": [],
+     "name": "delayed_input_step",
+     "private": false,
+     "signature_verbatim": "theorem delayed_input_step (d : \u2115) (x0 : \u03b9 \u2192 \u211d) (u : \u2115 \u2192 \u03b9 \u2192 \u211d)\n    (omega : \u03b9 \u2192 \u211d) (tau : \u211d) (n : \u2115) (i j : \u03b9) :\n    inputPhasor d x0 u omega tau (n + 1) i j =\n      inputPhasor d x0 u omega tau n i j *\n        phasor (u n i - delayedIncrement d u n j)",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [
+      "(d : \u2115)",
+      "(x0 : \u03b9 \u2192 \u211d)",
+      "(u : \u2115 \u2192 \u03b9 \u2192 \u211d)",
+      "(omega : \u03b9 \u2192 \u211d)",
+      "(tau : \u211d)",
+      "(n : \u2115)",
+      "(i j : \u03b9)"
+     ],
+     "conclusion_heuristic": "\u2016inputPhasor d x0 u omega tau (n + 1) i j - inputPhasor d x0 u omega tau n i j\u2016 \u2264\n      |u n i - delayedIncrement d u n j|",
+     "docstring": "/-- Circular chord bound, NOT a Euclidean difference of stored representatives. -/",
+     "kind": "theorem",
+     "line": 97,
+     "modifiers": [],
+     "name": "delayed_input_chord_bound",
+     "private": false,
+     "signature_verbatim": "theorem delayed_input_chord_bound (d : \u2115) (x0 : \u03b9 \u2192 \u211d) (u : \u2115 \u2192 \u03b9 \u2192 \u211d)\n    (omega : \u03b9 \u2192 \u211d) (tau : \u211d) (n : \u2115) (i j : \u03b9) :\n    \u2016inputPhasor d x0 u omega tau (n + 1) i j - inputPhasor d x0 u omega tau n i j\u2016 \u2264\n      |u n i - delayedIncrement d u n j|",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "delayedIncrement 2 (fun (n : \u2115) (_ : Unit) => (n : \u211d) + 1) 0 () = 0 \u2227\n    delayedIncrement 2 (fun (n : \u2115) (_ : Unit) => (n : \u211d) + 1) 1 () = 0 \u2227\n    delayedIncrement 2 (fun (n : \u2115) (_ : Unit) => (n : \u211d) + 1) 2 () = 1 \u2227\n    delayedIncrement 2 (fun (n : \u2115) (_ : Unit) => (n : \u211d) + 1) 3 () = 2",
+     "docstring": "/-- `delayedIncrement 2` of the increment sequence `u n = n + 1`: `0, 0, u 0, u 1`. -/",
+     "kind": "theorem",
+     "line": 119,
+     "modifiers": [],
+     "name": "probe_delayed_increment_values",
+     "private": false,
+     "signature_verbatim": "theorem probe_delayed_increment_values :\n    delayedIncrement 2 (fun (n : \u2115) (_ : Unit) => (n : \u211d) + 1) 0 () = 0 \u2227\n    delayedIncrement 2 (fun (n : \u2115) (_ : Unit) => (n : \u211d) + 1) 1 () = 0 \u2227\n    delayedIncrement 2 (fun (n : \u2115) (_ : Unit) => (n : \u211d) + 1) 2 () = 1 \u2227\n    delayedIncrement 2 (fun (n : \u2115) (_ : Unit) => (n : \u211d) + 1) 3 () = 2",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "inputPhasor 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ i => if i = 0 then Real.pi / 2 else 0)\n      (fun _ => (0 : \u211d)) 0 1 0 0 = Complex.I",
+     "docstring": "/-- One-step value of the input phasor with delay `D = 1`: node 0 advances by `\u03c0/2`, so\n`z\u2081 0 0 = exp(i (\u03b8\u2081 0 \u2212 \u03b8\u2080 0)) = i`; reading the newest slot would give `1`. -/",
+     "kind": "theorem",
+     "line": 128,
+     "modifiers": [],
+     "name": "probe_input_delay_values",
+     "private": false,
+     "signature_verbatim": "theorem probe_input_delay_values :\n    inputPhasor 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ i => if i = 0 then Real.pi / 2 else 0)\n      (fun _ => (0 : \u211d)) 0 1 0 0 = Complex.I",
+     "verified": true
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "inputPhasor 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ _ => (0 : \u211d))\n      (fun i : Fin 2 => if i = 0 then (1 : \u211d) else 0) Real.pi 0 0 0 = -1 \u2227\n    inputPhasor 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ _ => (0 : \u211d))\n      (fun i : Fin 2 => if i = 0 then (1 : \u211d) else 0) Real.pi 0 0 1 = -Complex.I \u2227\n    inputPhasor 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ _ => (0 : \u211d))\n      (fun i : Fin 2 => if i = 0 then (1 : \u211d) else 0) Real.pi 0 1 0 = -Complex.I \u2227\n    inputPhasor 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ _ => (0 : \u211d))\n      (fun i : Fin 2 => if i = 0 then (1 : \u211d) else 0) Real.pi 0 1 1 = 1",
+     "docstring": "/-- (N2) Asymmetric-`\u03c9` value probe of the static offset `(\u03c9_i + \u03c9_j)/2 \u00b7 \u03c4`: `D = 1`, `x0 = 0`, no\nincrements, `\u03c4 = \u03c0`, `\u03c9 = (1, 0)` (the two nodes differ). The offset is the MEAN of the two natural\nfrequencies, so the input is `exp(\u2212i \u03c0) = \u22121` for `(0,0)`, `exp(\u2212i \u03c0/2) = \u2212i` for both `(0,1)`\nand `(1,0)`, and `1` for `(1,1)`. Using `\u03c9_i` only, `\u03c9_j` only, a node-uniform `\u03c9`, or no offset\nchanges at least one of the four values. -/",
+     "kind": "theorem",
+     "line": 150,
+     "modifiers": [],
+     "name": "probe_input_asym_omega_value",
+     "private": false,
+     "signature_verbatim": "theorem probe_input_asym_omega_value :\n    inputPhasor 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ _ => (0 : \u211d))\n      (fun i : Fin 2 => if i = 0 then (1 : \u211d) else 0) Real.pi 0 0 0 = -1 \u2227\n    inputPhasor 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ _ => (0 : \u211d))\n      (fun i : Fin 2 => if i = 0 then (1 : \u211d) else 0) Real.pi 0 0 1 = -Complex.I \u2227\n    inputPhasor 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ _ => (0 : \u211d))\n      (fun i : Fin 2 => if i = 0 then (1 : \u211d) else 0) Real.pi 0 1 0 = -Complex.I \u2227\n    inputPhasor 1 (fun _ : Fin 2 => (0 : \u211d)) (fun _ _ => (0 : \u211d))\n      (fun i : Fin 2 => if i = 0 then (1 : \u211d) else 0) Real.pi 0 1 1 = 1",
+     "verified": true
+    }
+   ],
+   "git_blob": "35e442fe9d3469ee3ad374934c10e91b357330ad",
+   "imports": [
+    "import AIEFGateCore.HistoryBuffer",
+    "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+    "import Mathlib.Algebra.Order.Archimedean.Real.Basic",
+    "import Mathlib.Tactic.Ring",
+    "import Mathlib.Tactic.FieldSimp",
+    "import Mathlib.Tactic.NormNum",
+    "import Mathlib.Tactic.Linarith"
+   ],
+   "module": "PhaseIncrement",
+   "namespace_section_lines": [
+    {
+     "line": 39,
+     "text": "namespace AIEFGate"
+    },
+    {
+     "line": 40,
+     "text": "namespace Phase"
+    },
+    {
+     "line": 166,
+     "text": "end Phase"
+    },
+    {
+     "line": 167,
+     "text": "end AIEFGate"
+    }
+   ],
+   "path": "lean/AIEFGateCore/AIEFGateCore/PhaseIncrement.lean",
+   "print_eval_lines": [],
+   "private_decl_count": 0,
+   "private_decls": [],
+   "sha256": "ece99276501624c13bc9eb1a4e66c806357a039b5ccd248a7ba4224c4ea7f10b",
+   "total_lines": 167,
+   "variable_lines": [
+    {
+     "line": 43,
+     "text": "variable {\u03b9 : Type*}"
+    }
+   ]
+  }
+ },
+ "subject_sha": "2c4a4605c675ee6b99e4b2f5ac4820080a98ae5b"
+}
