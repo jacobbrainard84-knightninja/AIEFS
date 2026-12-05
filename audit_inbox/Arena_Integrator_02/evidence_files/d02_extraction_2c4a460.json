@@ -1,0 +1,4893 @@
+{
+ "context": {
+  "EngineWitness": {
+   "counts": {
+    "def": 6,
+    "theorem": 14
+   },
+   "declarations": [
+    {
+     "kind": "def",
+     "line": 40,
+     "name": "pE",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 43,
+     "name": "driveE",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 46,
+     "name": "BE",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 49,
+     "name": "sE",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 51,
+     "name": "engineGate_pE",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 54,
+     "name": "prop_BE",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 59,
+     "name": "sE_lt_one",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 62,
+     "name": "sc_BE",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 68,
+     "name": "gateOn_BE",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 71,
+     "name": "clip_BE",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 81,
+     "name": "hc1_BE",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 108,
+     "name": "engine_nonvacuous",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 136,
+     "name": "engine_false_no_gamma",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 157,
+     "name": "driveW",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 162,
+     "name": "BW",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 164,
+     "name": "ctrlX_mem",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 167,
+     "name": "prop_BW",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 170,
+     "name": "prop_BW_plus",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 176,
+     "name": "sc_two_le",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 191,
+     "name": "engine_rel_strictly_weaker",
+     "private": false
+    }
+   ],
+   "git_blob": "6abfdc73f1567d99fe91f41c9c1c109c81fe5e12",
+   "imports": [
+    "import AIEFGateCore.RedTeam"
+   ],
+   "module": "EngineWitness",
+   "path": "lean/AIEFGateCore/AIEFGateCore/EngineWitness.lean",
+   "print_eval_lines": [],
+   "private_decl_count": 0,
+   "private_decls": [],
+   "sha256": "96d76c07107180c32b2dc3a39cd9a0870dd6adf57f689f6987bcf380694f29c5",
+   "total_lines": 244
+  },
+  "GateMap": {
+   "counts": {
+    "def": 15,
+    "structure": 3,
+    "theorem": 27
+   },
+   "declarations": [
+    {
+     "kind": "structure",
+     "line": 62,
+     "name": "Params",
+     "private": false
+    },
+    {
+     "kind": "structure",
+     "line": 72,
+     "name": "Graph",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 83,
+     "name": "pre",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 87,
+     "name": "prop",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 91,
+     "name": "scale",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 94,
+     "name": "pre_add_smul",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 101,
+     "name": "prop_add_smul_of_clip",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 118,
+     "name": "incCoeff",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 122,
+     "name": "incAct",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 126,
+     "name": "sc",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 130,
+     "name": "gated",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 134,
+     "name": "GateOn",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 139,
+     "name": "stepB",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 144,
+     "name": "IsCtrl",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 149,
+     "name": "InCtrlKer",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 155,
+     "name": "Rel",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 159,
+     "name": "IsCtrlOn",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 164,
+     "name": "InCtrlKerOn",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 168,
+     "name": "isCtrlOn_of_isCtrl",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 172,
+     "name": "inCtrlKerOn_of_inCtrlKer",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 177,
+     "name": "incAct_add_smul",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 185,
+     "name": "sc_add_smul_of_incAct_zero",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 190,
+     "name": "sc_ctrl_add_smul",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 196,
+     "name": "min_eq_ctrl_edge",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 205,
+     "name": "min_eq_ctrl",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 212,
+     "name": "gated_add_smul_of_branch_on",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 228,
+     "name": "gated_add_smul_of_branch",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 237,
+     "name": "branchScale",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 244,
+     "name": "stepB_add_smul_of_branch_on",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 270,
+     "name": "stepB_add_smul_of_branch",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 285,
+     "name": "multiplier_eq_branch_formula_on",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 303,
+     "name": "multiplier_eq_branch_formula",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 317,
+     "name": "stepB_sub_eq_smul_of_uniform_on",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 335,
+     "name": "stepB_sub_eq_smul_of_uniform",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 354,
+     "name": "eventually_clip_gate",
+     "private": false
+    },
+    {
+     "kind": "structure",
+     "line": 393,
+     "name": "EngineGate",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 400,
+     "name": "engineGate_ideal",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 404,
+     "name": "gateOn_iff_exists_gt",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 412,
+     "name": "incAct_nonneg",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 419,
+     "name": "gateOn_of_branch_aux_on",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 462,
+     "name": "gateOn_of_branch_aux",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 469,
+     "name": "gateOn_iff_of_branch_on",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 484,
+     "name": "gateOn_iff_of_branch",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 493,
+     "name": "stepB_add_smul_of_branch_engine_on",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 514,
+     "name": "stepB_add_smul_of_branch_engine",
+     "private": false
+    }
+   ],
+   "git_blob": "befc13a0b961cc81391e246ab726d5f0ceaf88ba",
+   "imports": [
+    "import Mathlib.Analysis.Calculus.Deriv.Add",
+    "import Mathlib.Analysis.Calculus.Deriv.Mul",
+    "import Mathlib.Analysis.Calculus.Deriv.Inv",
+    "import Mathlib.Analysis.Calculus.Deriv.Comp",
+    "import Mathlib.Analysis.Calculus.Deriv.Shift",
+    "import Mathlib.Topology.Algebra.Order.Field",
+    "import Mathlib.Topology.Instances.Real.Lemmas",
+    "import Mathlib.Data.Fintype.BigOperators",
+    "import Mathlib.Data.Fin.VecNotation",
+    "import Mathlib.Tactic.FieldSimp",
+    "import Mathlib.Tactic.Linarith",
+    "import Mathlib.Tactic.NormNum",
+    "import Mathlib.Tactic.Ring",
+    "import Mathlib.Tactic.FinCases",
+    "import Mathlib.Tactic.FunProp",
+    "import Mathlib.Tactic.Positivity",
+    "import Mathlib.Tactic.Push",
+    "import Mathlib.Tactic.Linter"
+   ],
+   "module": "GateMap",
+   "path": "lean/AIEFGateCore/AIEFGateCore/GateMap.lean",
+   "print_eval_lines": [],
+   "private_decl_count": 0,
+   "private_decls": [],
+   "sha256": "46bc1e07ffb4b33463ee1e30554a74e39524e01169ea3d2ffff613b5349a81b9",
+   "total_lines": 529
+  },
+  "HistoryBuffer": {
+   "counts": {
+    "abbrev": 1,
+    "def": 2,
+    "theorem": 3
+   },
+   "declarations": [
+    {
+     "kind": "abbrev",
+     "line": 36,
+     "name": "Hist",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 38,
+     "name": "shiftAppend",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 41,
+     "name": "historyTrace",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 46,
+     "name": "historyTrace_index",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 69,
+     "name": "historyTrace_oldest",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 74,
+     "name": "historyTrace_newest",
+     "private": false
+    }
+   ],
+   "git_blob": "09ce8458b7a70f14097da05513e271e28e412b86",
+   "imports": [],
+   "module": "HistoryBuffer",
+   "path": "lean/AIEFGateCore/AIEFGateCore/HistoryBuffer.lean",
+   "print_eval_lines": [],
+   "private_decl_count": 0,
+   "private_decls": [],
+   "sha256": "ee137ab62ed00c7724267c8b6733602e45e8509ddfb5e58c94978007eb7b65d5",
+   "total_lines": 79
+  }
+ },
+ "counting_rule": "see docstring (comment-blanked matching, line-start declarations, signature to first top-level := / where / next-decl)",
+ "engine_anchors": {
+  "B_init": {
+   "kind": "span",
+   "lines": [
+    703,
+    704,
+    705
+   ],
+   "spans": [
+    [
+     703,
+     705
+    ]
+   ],
+   "text": [
+    "    B = config.B_init_scale * rng.random((N, N))",
+    "    B = 0.5 * (B + B.T)",
+    "    np.fill_diagonal(B, 0.0)"
+   ]
+  },
+  "B_previous": {
+   "kind": "line",
+   "lines": [
+    776
+   ],
+   "text": [
+    "    B_previous = state.B.copy()"
+   ]
+  },
+  "B_proposal": {
+   "kind": "span",
+   "lines": [
+    790,
+    791,
+    792,
+    793,
+    794
+   ],
+   "spans": [
+    [
+     790,
+     794
+    ]
+   ],
+   "text": [
+    "    B_unprojected = state.B + config.dt * (",
+    "        (config.eta + config.mu) * R_driver",
+    "        - config.mu",
+    "        - config.gamma * state.B",
+    "    )"
+   ]
+  },
+  "DynamicState_validate": {
+   "kind": "span",
+   "lines": [
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624
+   ],
+   "spans": [
+    [
+     613,
+     624
+    ]
+   ],
+   "text": [
+    "    def validate(self, config: ModelConfig, step: int | None = None) -> None:",
+    "        \"\"\"Validate state consistency.",
+    "        ",
+    "        Checks:",
+    "        - State dimension matches config.N",
+    "        - History length is exactly delay_steps + 1",
+    "        - All arrays have correct shapes",
+    "        - B matrix is symmetric, zero-diagonal, non-negative"
+   ]
+  },
+  "FROZEN_A": {
+   "kind": "line",
+   "lines": [
+    70
+   ],
+   "text": [
+    "FROZEN_A = 1.0"
+   ]
+  },
+  "FROZEN_ALPHA": {
+   "kind": "line",
+   "lines": [
+    86
+   ],
+   "text": [
+    "FROZEN_ALPHA = float(np.exp(-FROZEN_DT / FROZEN_T_WINDOW))"
+   ]
+  },
+  "FROZEN_CAPACITY": {
+   "kind": "line",
+   "lines": [
+    87
+   ],
+   "text": [
+    "FROZEN_CAPACITY = (FROZEN_A - FROZEN_DELTA) / FROZEN_Q"
+   ]
+  },
+  "FROZEN_DELTA": {
+   "kind": "line",
+   "lines": [
+    72
+   ],
+   "text": [
+    "FROZEN_DELTA = 0.05"
+   ]
+  },
+  "FROZEN_DT": {
+   "kind": "line",
+   "lines": [
+    64
+   ],
+   "text": [
+    "FROZEN_DT = 0.01"
+   ]
+  },
+  "FROZEN_ETA": {
+   "kind": "line",
+   "lines": [
+    73
+   ],
+   "text": [
+    "FROZEN_ETA = 0.04"
+   ]
+  },
+  "FROZEN_GAMMA": {
+   "kind": "line",
+   "lines": [
+    74
+   ],
+   "text": [
+    "FROZEN_GAMMA = 0.015"
+   ]
+  },
+  "FROZEN_GAP_TOL": {
+   "kind": "line",
+   "lines": [
+    80
+   ],
+   "text": [
+    "FROZEN_GAP_TOL = 1e-9"
+   ]
+  },
+  "FROZEN_MU": {
+   "kind": "line",
+   "lines": [
+    75
+   ],
+   "text": [
+    "FROZEN_MU = 0.03"
+   ]
+  },
+  "FROZEN_Q": {
+   "kind": "line",
+   "lines": [
+    71
+   ],
+   "text": [
+    "FROZEN_Q = 1.5"
+   ]
+  },
+  "FROZEN_ZERO_TOL": {
+   "kind": "line",
+   "lines": [
+    78
+   ],
+   "text": [
+    "FROZEN_ZERO_TOL = 1e-12"
+   ]
+  },
+  "abs_R": {
+   "kind": "line",
+   "lines": [
+    748
+   ],
+   "text": [
+    "    result = np.abs(state.coherence_acc)"
+   ]
+  },
+  "acc_init": {
+   "kind": "line",
+   "lines": [
+    708
+   ],
+   "text": [
+    "    coherence_acc = np.zeros((N, N), dtype=complex)"
+   ]
+  },
+  "advance_state_def": {
+   "kind": "line",
+   "lines": [
+    755
+   ],
+   "text": [
+    "def advance_state("
+   ]
+  },
+  "capacity_property": {
+   "kind": "around",
+   "lines": [
+    166,
+    167,
+    168,
+    169
+   ],
+   "text": [
+    "    @property",
+    "    def capacity(self) -> float:",
+    "        \"\"\"Projection capacity: (a - delta) / q\"\"\"",
+    "        return (self.a - self.delta) / self.q"
+   ]
+  },
+  "clip_B": {
+   "kind": "line",
+   "lines": [
+    795
+   ],
+   "text": [
+    "    B_unprojected = np.maximum(B_unprojected, 0.0)"
+   ]
+  },
+  "compute_R_call": {
+   "kind": "span",
+   "lines": [
+    778,
+    779,
+    780
+   ],
+   "spans": [
+    [
+     778,
+     780
+    ]
+   ],
+   "text": [
+    "    # Compute R matrices",
+    "    R_physical = compute_R(state, config)",
+    "    R_driver = R_physical"
+   ]
+  },
+  "compute_R_def": {
+   "kind": "line",
+   "lines": [
+    721
+   ],
+   "text": [
+    "def compute_R("
+   ]
+  },
+  "coupling": {
+   "kind": "span",
+   "lines": [
+    833,
+    834,
+    835
+   ],
+   "spans": [
+    [
+     833,
+     835
+    ]
+   ],
+   "text": [
+    "    coupling = np.sum(",
+    "        state.B * np.sin(delayed[None, :] - state.theta[:, None]), axis=1",
+    "    )"
+   ]
+  },
+  "delayed_read_theta": {
+   "kind": "line",
+   "lines": [
+    730,
+    831
+   ],
+   "text": [
+    "    delayed = state.history[0]",
+    "    delayed = state.history[0]"
+   ]
+  },
+  "diag_R": {
+   "kind": "line",
+   "lines": [
+    750
+   ],
+   "text": [
+    "    np.fill_diagonal(result, 0.0)"
+   ]
+  },
+  "dphi": {
+   "kind": "span",
+   "lines": [
+    735,
+    736,
+    737,
+    738,
+    739
+   ],
+   "spans": [
+    [
+     735,
+     739
+    ]
+   ],
+   "text": [
+    "    dphi = (",
+    "        state.theta[:, None]",
+    "        - delayed[None, :]",
+    "        - ((omega_arr[:, None] + omega_arr[None, :]) / 2.0) * config.tau",
+    "    )"
+   ]
+  },
+  "dt_config": {
+   "kind": "line",
+   "lines": [
+    326
+   ],
+   "text": [
+    "    dt=FROZEN_DT,"
+   ]
+  },
+  "ema": {
+   "kind": "span",
+   "lines": [
+    743,
+    744,
+    745
+   ],
+   "spans": [
+    [
+     743,
+     745
+    ]
+   ],
+   "text": [
+    "    state.coherence_acc[:] = (",
+    "        config.alpha * state.coherence_acc + (1.0 - config.alpha) * z_inst",
+    "    )"
+   ]
+  },
+  "gap_min": {
+   "kind": "line",
+   "lines": [
+    804
+   ],
+   "text": [
+    "    g_min_pre = float(np.min(config.a - config.q * row_sum_pre))"
+   ]
+  },
+  "gate_test": {
+   "kind": "line",
+   "lines": [
+    805
+   ],
+   "text": [
+    "    pre_violation = bool(g_min_pre < config.delta)"
+   ]
+  },
+  "history_append": {
+   "kind": "span",
+   "lines": [
+    842,
+    843,
+    844
+   ],
+   "spans": [
+    [
+     842,
+     844
+    ]
+   ],
+   "text": [
+    "    state.history.append(state.theta.copy())",
+    "    if len(state.history) > config.delay_steps + 1:",
+    "        state.history.pop(0)"
+   ]
+  },
+  "history_init": {
+   "kind": "line",
+   "lines": [
+    711
+   ],
+   "text": [
+    "    history = [theta.copy() for _ in range(config.delay_steps + 1)]"
+   ]
+  },
+  "outer_min": {
+   "kind": "line",
+   "lines": [
+    812
+   ],
+   "text": [
+    "        B_projected = B_unprojected * np.minimum.outer(scale, scale)"
+   ]
+  },
+  "post_check": {
+   "kind": "span",
+   "lines": [
+    822,
+    823,
+    824,
+    825,
+    826,
+    827,
+    828
+   ],
+   "spans": [
+    [
+     822,
+     828
+    ]
+   ],
+   "text": [
+    "    # Validate projection",
+    "    state.B = B_projected",
+    "    row_sum = np.sum(state.B, axis=1)",
+    "    g_min = float(np.min(config.a - config.q * row_sum))",
+    "    # Recommended #4: Use named constant FROZEN_GAP_TOL",
+    "    if g_min < config.delta - FROZEN_GAP_TOL:",
+    "        raise RuntimeError(f\"Gap projection failed: g_min={g_min}\")"
+   ]
+  },
+  "projected_diag": {
+   "kind": "line",
+   "lines": [
+    813
+   ],
+   "text": [
+    "        np.fill_diagonal(B_projected, 0.0)"
+   ]
+  },
+  "projection_block": {
+   "kind": "span",
+   "lines": [
+    807,
+    808,
+    809,
+    810,
+    811,
+    812,
+    813,
+    814
+   ],
+   "spans": [
+    [
+     807,
+     814
+    ]
+   ],
+   "text": [
+    "    # Project if needed",
+    "    B_projected = B_unprojected",
+    "    correction_norm = 0.0",
+    "    if pre_violation:",
+    "        scale = np.minimum(1.0, config.capacity / (row_sum_pre + config.scale_epsilon))",
+    "        B_projected = B_unprojected * np.minimum.outer(scale, scale)",
+    "        np.fill_diagonal(B_projected, 0.0)",
+    "        correction_norm = float(np.linalg.norm(B_projected - B_unprojected))"
+   ]
+  },
+  "proposed_update_norm": {
+   "kind": "line",
+   "lines": [
+    800
+   ],
+   "text": [
+    "    proposed_update_norm = float(np.linalg.norm(B_unprojected - B_previous))"
+   ]
+  },
+  "read_slot": {
+   "kind": "line",
+   "lines": [
+    730,
+    831
+   ],
+   "text": [
+    "    delayed = state.history[0]",
+    "    delayed = state.history[0]"
+   ]
+  },
+  "row_sums": {
+   "kind": "line",
+   "lines": [
+    803
+   ],
+   "text": [
+    "    row_sum_pre = np.sum(B_unprojected, axis=1)"
+   ]
+  },
+  "scale_epsilon_config": {
+   "kind": "line",
+   "lines": [
+    338
+   ],
+   "text": [
+    "    scale_epsilon=FROZEN_ZERO_TOL,"
+   ]
+  },
+  "scale_epsilon_field": {
+   "kind": "line",
+   "lines": [
+    148
+   ],
+   "text": [
+    "    scale_epsilon: float = 1e-12"
+   ]
+  },
+  "scale_epsilon_validate": {
+   "kind": "span",
+   "lines": [
+    213,
+    214
+   ],
+   "spans": [
+    [
+     213,
+     214
+    ]
+   ],
+   "text": [
+    "        if not np.isfinite(self.scale_epsilon) or self.scale_epsilon <= 0:",
+    "            raise ValueError(\"scale_epsilon must be finite and positive\")"
+   ]
+  },
+  "scale_line": {
+   "kind": "line",
+   "lines": [
+    811
+   ],
+   "text": [
+    "        scale = np.minimum(1.0, config.capacity / (row_sum_pre + config.scale_epsilon))"
+   ]
+  },
+  "shuffle_branch": {
+   "kind": "span",
+   "lines": [
+    782,
+    783,
+    784,
+    785,
+    786,
+    787
+   ],
+   "spans": [
+    [
+     782,
+     787
+    ]
+   ],
+   "text": [
+    "    if shuffle_driver:",
+    "        values = R_physical[edges].copy()",
+    "        rng.shuffle(values)",
+    "        R_driver = np.zeros_like(R_physical)",
+    "        R_driver[edges] = values",
+    "        R_driver[(edges[1], edges[0])] = values"
+   ]
+  },
+  "store_B": {
+   "kind": "line",
+   "lines": [
+    823
+   ],
+   "text": [
+    "    state.B = B_projected"
+   ]
+  },
+  "symm_R": {
+   "kind": "line",
+   "lines": [
+    749
+   ],
+   "text": [
+    "    result = 0.5 * (result + result.T)"
+   ]
+  },
+  "symmetrise_B": {
+   "kind": "line",
+   "lines": [
+    796
+   ],
+   "text": [
+    "    B_unprojected = 0.5 * (B_unprojected + B_unprojected.T)"
+   ]
+  },
+  "theta_update": {
+   "kind": "span",
+   "lines": [
+    836,
+    837,
+    838,
+    839
+   ],
+   "spans": [
+    [
+     836,
+     839
+    ]
+   ],
+   "text": [
+    "    state.theta = np.mod(",
+    "        state.theta + config.dt * (omega_arr + coupling), ",
+    "        2.0 * np.pi",
+    "    )"
+   ]
+  },
+  "validate_B_matrix": {
+   "kind": "span",
+   "lines": [
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397
+   ],
+   "spans": [
+    [
+     387,
+     397
+    ]
+   ],
+   "text": [
+    "def validate_B_matrix(B: np.ndarray, N: int, eps: float = FROZEN_ZERO_TOL) -> None:",
+    "    \"\"\"Validate B matrix: symmetric, nonnegative, zero diagonal.\"\"\"",
+    "    if B.shape != (N, N):",
+    "        raise ValueError(f\"B shape {B.shape} != ({N}, {N})\")",
+    "    # Recommended #5: Use strict rtol=0.0, atol=FROZEN_ZERO_TOL",
+    "    if not np.allclose(B, B.T, rtol=0.0, atol=eps):",
+    "        raise ValueError(\"B is not symmetric\")",
+    "    if not np.allclose(np.diag(B), 0, rtol=0.0, atol=eps):"
+   ]
+  },
+  "z_inst": {
+   "kind": "line",
+   "lines": [
+    740
+   ],
+   "text": [
+    "    z_inst = np.exp(1j * dphi)"
+   ]
+  },
+  "zero_diag_B": {
+   "kind": "line",
+   "lines": [
+    797
+   ],
+   "text": [
+    "    np.fill_diagonal(B_unprojected, 0.0)"
+   ]
+  }
+ },
+ "engine_sha256_verified": "ca4593fda86a1b0a3d450d68b5ce4bddd08583fdb93deaf17db20dd6b1acdede",
+ "engine_total_lines": 2819,
+ "ledger": {
+  "artifacts_current_rows_for_modules": [
+   "worktree,lean/AIEFGateCore/AIEFGateCore/Capacity.lean,6a63028c91eb38661e1f5281dd547d7a355827b95a5c6554f502e5f1c70a3e74,24691,,not_in_snapshot",
+   "worktree,lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean,daa75dc828c0e621767c432ef82ef179a092a0e2e2f7ed13fc2364fc4d8c8798,9341,,not_in_snapshot",
+   "worktree,lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean,26c5aa41d9076b00b9c3504990ce018c870ba57709861c7e241759f2ac2bde87,22817,,not_in_snapshot"
+  ],
+  "claims_fields": [
+   "claim_id",
+   "study_id",
+   "statement",
+   "artifact_status",
+   "evidence_scope",
+   "supporting_artifacts",
+   "scope_boundary_and_caveat",
+   "prior_status",
+   "audited_status",
+   "audited_qualifier",
+   "audit_source",
+   "reconciliation_note",
+   "legacy_list_refs"
+  ],
+  "claims_rows": 80,
+  "file_level_hits": [],
+  "literal_name_hits": [],
+  "prose_candidates_flagged": [
+   {
+    "claim_id": "EMP-AIEF14-01",
+    "keywords": [
+     "weight"
+    ],
+    "row_index": 2,
+    "statement_head": "Adaptive edge matrix B is not a unique memory bottleneck: resetting B at the split time (reset_B) reconstructs mature ne"
+   },
+   {
+    "claim_id": "EMP-AIEF14-02",
+    "keywords": [
+     "weight"
+    ],
+    "row_index": 3,
+    "statement_head": "Under matched split-time phase configurations across 40 seeds (controlled exploratory analysis with fixed recorded desig"
+   },
+   {
+    "claim_id": "IMPL-MODULAR-01",
+    "keywords": [
+     "trajector"
+    ],
+    "row_index": 5,
+    "statement_head": "On an identical host/libm environment, aief_modular reproduces monolithic AIEF_1_4_Twindow_sensitivity.py across all 344"
+   },
+   {
+    "claim_id": "LEAN-CF-01",
+    "keywords": [
+     "project"
+    ],
+    "row_index": 6,
+    "statement_head": "For the 2x3 controller incidence matrix C_{2,7} with rows [1, 1, 0] and [1, 0, 1] over R, ker(C_{2,7}) = span{(1, -1, -1"
+   },
+   {
+    "claim_id": "CF01",
+    "keywords": [
+     "capacity",
+     "row sum"
+    ],
+    "row_index": 8,
+    "statement_head": "The capacity tangent-cone lineality is obtained by zeroing inactive-edge directions and exact active-row sums."
+   },
+   {
+    "claim_id": "CF02",
+    "keywords": [
+     "capacity",
+     "clip",
+     "gate",
+     "project",
+     "weight"
+    ],
+    "row_index": 9,
+    "statement_head": "A clipped row is strictly interior in the gated (per-edge min-endpoint capacity scaling, min(s_i, s_j)) output at finite"
+   },
+   {
+    "claim_id": "CF03",
+    "keywords": [
+     "clip",
+     "gate",
+     "trajector"
+    ],
+    "row_index": 10,
+    "statement_head": "The admissibility map is exactly affine on multiplier-controller fibers, including active endpoint ties."
+   },
+   {
+    "claim_id": "CF07",
+    "keywords": [
+     "trajector"
+    ],
+    "row_index": 14,
+    "statement_head": "The fixed right carrier v is invariant if and only if s2=s7."
+   },
+   {
+    "claim_id": "CF08",
+    "keywords": [
+     "trajector"
+    ],
+    "row_index": 15,
+    "statement_head": "After right closure, u(r) is an exact normalized pointwise left covector."
+   },
+   {
+    "claim_id": "CF09",
+    "keywords": [
+     "clip"
+    ],
+    "row_index": 16,
+    "statement_head": "One-sided proposal equalization makes the selected K3 branch matrices converge to the fixed analytic family."
+   },
+   {
+    "claim_id": "CF10",
+    "keywords": [
+     "trajector"
+    ],
+    "row_index": 17,
+    "statement_head": "The selected frozen-driver K3 block becomes very close to the fixed analytic family by the saved final time."
+   },
+   {
+    "claim_id": "CF12",
+    "keywords": [
+     "clip",
+     "trajector"
+    ],
+    "row_index": 19,
+    "statement_head": "The exceptional support, clipping, and winner branch persist for all future time."
+   },
+   {
+    "claim_id": "S02",
+    "keywords": [
+     "gate",
+     "project"
+    ],
+    "row_index": 21,
+    "statement_head": "[RETIRED] Admissibility is a rare repair or soft regularizer. -> Replacement: The hard map is active on essentially ever"
+   },
+   {
+    "claim_id": "S03",
+    "keywords": [
+     "weight"
+    ],
+    "row_index": 22,
+    "statement_head": "[RETIRED] The mature full delayed system is at equilibrium. -> Replacement: The adaptive weight component is constraint-"
+   },
+   {
+    "claim_id": "S04",
+    "keywords": [
+     "trajector"
+    ],
+    "row_index": 23,
+    "statement_head": "[RETIRED] The exceptional trajectory undergoes an implemented active-face switch at t=124.05. -> Replacement: The event "
+   },
+   {
+    "claim_id": "S09",
+    "keywords": [
+     "gate"
+    ],
+    "row_index": 28,
+    "statement_head": "[RETIRED] The POD Rayleigh quotient is the exact memory propagation rate. -> Replacement: The relevant rate is measured "
+   },
+   {
+    "claim_id": "S12",
+    "keywords": [
+     "symmetriz"
+    ],
+    "row_index": 31,
+    "statement_head": "[RETIRED] Forward/reverse symmetrization creates the EMA-rate resonance mode. -> Replacement: Both directed magnitude ch"
+   },
+   {
+    "claim_id": "S15",
+    "keywords": [
+     "weight"
+    ],
+    "row_index": 34,
+    "statement_head": "[RETIRED] A rank-one weight tangent implies a one-dimensional full attractor or pointed torus. -> Replacement: The rank-"
+   },
+   {
+    "claim_id": "S16",
+    "keywords": [
+     "project"
+    ],
+    "row_index": 35,
+    "statement_head": "[RETIRED] The defect direction is only an empirical POD mode. -> Replacement: The dominant raw and projected defect matr"
+   },
+   {
+    "claim_id": "REJ-SPEC-01",
+    "keywords": [
+     "project"
+    ],
+    "row_index": 38,
+    "statement_head": "[REJECTED] 8D POD slow-subspace operator compression faithfully captures autonomous post-split dynamics."
+   },
+   {
+    "claim_id": "AUD-GATE",
+    "keywords": [
+     "capacity",
+     "gate",
+     "project"
+    ],
+    "row_index": 45,
+    "statement_head": "The capacity gate scales each edge (i, j) by min(s_i, s_j), with s_i = min(1, c/(q_i+eps)): per-edge min-endpoint capaci"
+   },
+   {
+    "claim_id": "AUD-SLOWPOLE",
+    "keywords": [
+     "clip",
+     "gate",
+     "weight"
+    ],
+    "row_index": 47,
+    "statement_head": "[QUARANTINED] 'The EMA pole alpha is the unique slow pole' (18-coordinate augmented spectrum). The derivation is invalid"
+   },
+   {
+    "claim_id": "AUD-RATELAW",
+    "keywords": [
+     "gate",
+     "row sum",
+     "row-sum"
+    ],
+    "row_index": 48,
+    "statement_head": "On complete, saturated, phase-locked components, for h in the unsigned-incidence controller kernel (row-sum-preserving e"
+   },
+   {
+    "claim_id": "AUD-FROZEN-TOPO",
+    "keywords": [
+     "weight"
+    ],
+    "row_index": 50,
+    "statement_head": "After the split, 0 of 29,040 edges change threshold status, 0 of 29,040 have non-binary P_future, and 0 have a P_future "
+   },
+   {
+    "claim_id": "AUD-K3",
+    "keywords": [
+     "weight"
+    ],
+    "row_index": 52,
+    "statement_head": "Strict K3 components have zero lineality and one-sided controller-selection rays; they are not eigenmodes. A two-sided f"
+   },
+   {
+    "claim_id": "AUD-TIES",
+    "keywords": [
+     "gate",
+     "row sum",
+     "weight"
+    ],
+    "row_index": 53,
+    "statement_head": "For an all-tied K_n (k = n - 1) with EQUAL EDGE WEIGHTS, the one-sided gate derivative has nonadditivity 1/sqrt(2k(k-1))"
+   },
+   {
+    "claim_id": "AUD-NOVELTY",
+    "keywords": [
+     "project"
+    ],
+    "row_index": 56,
+    "statement_head": "Novelty of the AIEF results is not established either way; the ingredients (delayed Kuramoto, Hebbian plasticity, normal"
+   },
+   {
+    "claim_id": "AUD-CYCLE-KERNEL",
+    "keywords": [
+     "capacity",
+     "gate",
+     "row-sum"
+    ],
+    "row_index": 59,
+    "statement_head": "At ties the capacity gate is piecewise linear and not differentiable, so the round-2 central-difference matrix was not a"
+   },
+   {
+    "claim_id": "LEAN-R4",
+    "keywords": [
+     "project"
+    ],
+    "row_index": 60,
+    "statement_head": "Round-4 Lean package lean/AIEFProofs (toolchain leanprover/lean4:v4.33.1; modules Basic, ControllerFiber, ControllerFibe"
+   },
+   {
+    "claim_id": "AUD-V4-HELDEVENT",
+    "keywords": [
+     "trajector"
+    ],
+    "row_index": 61,
+    "statement_head": "Blocker for citing Analysis v4 held-event rows at exact-duration boundaries (the fixed_physical_17p5 held events): _held"
+   },
+   {
+    "claim_id": "AUD-TIMESTEP",
+    "keywords": [
+     "trajector"
+    ],
+    "row_index": 64,
+    "statement_head": "OPEN ITEM: timestep accuracy is unverified. No timestep/safeguard convergence study (for example dt, dt/2, dt/4) has bee"
+   },
+   {
+    "claim_id": "AUD-B-SCAFFOLD",
+    "keywords": [
+     "weight"
+    ],
+    "row_index": 65,
+    "statement_head": "OPEN ITEM: 'B is a conditional (continuous-weight) scaffold' is audit wording (resp1 #6, line 19; resp2 #4). The conditi"
+   },
+   {
+    "claim_id": "LEAN-KN-01",
+    "keywords": [
+     "gate",
+     "project"
+    ],
+    "row_index": 68,
+    "statement_head": "For every n >= 3 and every edge list src, dst : Fin m -> Fin n that lists each pair i < j of K_n exactly once (IsComplet"
+   },
+   {
+    "claim_id": "LEAN-FREEZE-CORE",
+    "keywords": [
+     "gate",
+     "row sum"
+    ],
+    "row_index": 69,
+    "statement_head": "Lean 4 formalization of the per-edge freezing core only (lean/AIEFFreezeCore/AIEFFreezeCore/FreezeCore.lean): upper_geom"
+   },
+   {
+    "claim_id": "RES-FREEZE-GATED",
+    "keywords": [
+     "capacity",
+     "gate",
+     "row sum",
+     "weight"
+    ],
+    "row_index": 70,
+    "statement_head": "Conditional finite-time support freezing for the discrete AIEF weight map (default engine path, real arithmetic): if fro"
+   },
+   {
+    "claim_id": "RES-FREEZE-NOVELTY",
+    "keywords": [
+     "capacity",
+     "clip",
+     "gate",
+     "weight"
+    ],
+    "row_index": 72,
+    "statement_head": "Novelty assessment for the RES-FREEZE rows. Overlap (known variant): the mechanism 'phase-locking => relax-to-target Heb"
+   },
+   {
+    "claim_id": "SSRH-ORIG-01",
+    "keywords": [
+     "project"
+    ],
+    "row_index": 73,
+    "statement_head": "[ORIGIN CLAIM] Delay-coupled cross-feedback gives parametric amplification up to 10^8."
+   },
+   {
+    "claim_id": "SSRH-ORIG-02",
+    "keywords": [
+     "gate",
+     "project"
+    ],
+    "row_index": 74,
+    "statement_head": "[ORIGIN CLAIM] QBO imprints in sunspot records correlate with Rieger periods at r = 0.92 [0.84, 0.97], dAIC = 12.4."
+   },
+   {
+    "claim_id": "SSRH-ORIG-03",
+    "keywords": [
+     "gate",
+     "project"
+    ],
+    "row_index": 75,
+    "statement_head": "[ORIGIN CLAIM] 60Fe deposits show r = 0.85 Fourier correlation with tidal beats."
+   },
+   {
+    "claim_id": "SSRH-ORIG-04",
+    "keywords": [
+     "project"
+    ],
+    "row_index": 76,
+    "statement_head": "[ORIGIN CLAIM] Superionic ice phases correlate with piezoelectricity at r = 0.92."
+   },
+   {
+    "claim_id": "SSRH-ORIG-05",
+    "keywords": [
+     "project"
+    ],
+    "row_index": 77,
+    "statement_head": "[ORIGIN CLAIM] QBO-sunspot r = 0.75 [0.62, 0.85]; dAIC = 8.2 favouring a tidal model."
+   },
+   {
+    "claim_id": "SSRH-ORIG-06",
+    "keywords": [
+     "project"
+    ],
+    "row_index": 78,
+    "statement_head": "[ORIGIN CLAIM] Faraday rotation measures (RM ~10-100 rad m^-2; 'RM variances ~20%') probe resonantly amplified fields."
+   },
+   {
+    "claim_id": "SSRH-ORIG-07",
+    "keywords": [
+     "project"
+    ],
+    "row_index": 79,
+    "statement_head": "[ORIGIN CLAIM] SINDy hypergraph inference reaches F1 ~ 0.88."
+   }
+  ]
+ },
+ "limitations": "text extraction only; variable binders not elaborated; binders/conclusion split is a bracket heuristic; name hits are not semantic coverage",
+ "modules": {
+  "Capacity": {
+   "counts": {
+    "def": 9,
+    "theorem": 61
+   },
+   "declarations": [
+    {
+     "binders_heuristic": [
+      "(X : V \u2192 V \u2192 \u211d)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Row sum of a matrix. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 70,
+     "modifiers": [],
+     "name": "rowS",
+     "private": false,
+     "signature_verbatim": "def rowS (X : V \u2192 V \u2192 \u211d) (i : V) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(X : V \u2192 V \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "Prop",
+     "docstring": "/-- Gate test of an arbitrary matrix (as `GateOnM`, with `X` in place of `symM p D Bm`). -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 73,
+     "modifiers": [],
+     "name": "GateOnX",
+     "private": false,
+     "signature_verbatim": "def GateOnX (X : V \u2192 V \u2192 \u211d) : Prop",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(X : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Scaling kernel `x_ij \u00b7 min(s_i, s_j)` with zero diagonal. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 77,
+     "modifiers": [],
+     "name": "kernelM",
+     "private": false,
+     "signature_verbatim": "def kernelM (X : V \u2192 V \u2192 \u211d) (i j : V) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(X : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Guarded gate: the kernel if the gate fires, else the matrix unchanged. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 82,
+     "modifiers": [],
+     "name": "gateM",
+     "private": false,
+     "signature_verbatim": "def gateM (X : V \u2192 V \u2192 \u211d) (i j : V) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "stepM p D Bm = gateM p (symM p D Bm)",
+     "docstring": "/-- `stepM` is the gate of the symmetrised proposal. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 86,
+     "modifiers": [],
+     "name": "stepM_eq_gateM",
+     "private": false,
+     "signature_verbatim": "theorem stepM_eq_gateM (D Bm : V \u2192 V \u2192 \u211d) :\n    stepM p D Bm = gateM p (symM p D Bm)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(q : \u211d)"
+     ],
+     "conclusion_heuristic": "scale p q \u2264 1",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 89,
+     "modifiers": [],
+     "name": "scale_le_one",
+     "private": false,
+     "signature_verbatim": "theorem scale_le_one (q : \u211d) : scale p q \u2264 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(hc : 0 \u2264 p.cap)",
+      "(h\u03b5 : 0 \u2264 p.\u03b5)",
+      "{q : \u211d}",
+      "(hq : 0 \u2264 q)"
+     ],
+     "conclusion_heuristic": "0 \u2264 scale p q",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 91,
+     "modifiers": [],
+     "name": "scale_nonneg",
+     "private": false,
+     "signature_verbatim": "theorem scale_nonneg (hc : 0 \u2264 p.cap) (h\u03b5 : 0 \u2264 p.\u03b5) {q : \u211d} (hq : 0 \u2264 q) : 0 \u2264 scale p q",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{X : V \u2192 V \u2192 \u211d}",
+      "(hx : \u2200 i j, 0 \u2264 X i j)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "0 \u2264 rowS X i",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 95,
+     "modifiers": [],
+     "name": "rowS_nonneg",
+     "private": false,
+     "signature_verbatim": "theorem rowS_nonneg {X : V \u2192 V \u2192 \u211d} (hx : \u2200 i j, 0 \u2264 X i j) (i : V) : 0 \u2264 rowS X i",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(hc : 0 \u2264 p.cap)",
+      "(h\u03b5 : 0 \u2264 p.\u03b5)",
+      "{r : \u211d}",
+      "(hr : 0 \u2264 r)"
+     ],
+     "conclusion_heuristic": "scale p r * r \u2264 p.cap",
+     "docstring": "/-- `scale(r) \u00b7 r \u2264 cap` for `r \u2265 0`, `0 \u2264 cap`, `0 \u2264 \u03b5` (the `\u03b5 \u2265 0` scope). -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 99,
+     "modifiers": [],
+     "name": "scale_mul_le_cap",
+     "private": false,
+     "signature_verbatim": "theorem scale_mul_le_cap (hc : 0 \u2264 p.cap) (h\u03b5 : 0 \u2264 p.\u03b5) {r : \u211d} (hr : 0 \u2264 r) :\n    scale p r * r \u2264 p.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{X : V \u2192 V \u2192 \u211d}",
+      "(hx : \u2200 i j, 0 \u2264 X i j)",
+      "(hc : 0 \u2264 p.cap)",
+      "(h\u03b5 : 0 \u2264 p.\u03b5)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "\u2211 j, kernelM p X i j \u2264 scale p (rowS X i) * rowS X i",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 111,
+     "modifiers": [],
+     "name": "kernel_row_upper",
+     "private": false,
+     "signature_verbatim": "theorem kernel_row_upper {X : V \u2192 V \u2192 \u211d} (hx : \u2200 i j, 0 \u2264 X i j) (hc : 0 \u2264 p.cap)\n    (h\u03b5 : 0 \u2264 p.\u03b5) (i : V) :\n    \u2211 j, kernelM p X i j \u2264 scale p (rowS X i) * rowS X i",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{X : V \u2192 V \u2192 \u211d}",
+      "(hx : \u2200 i j, 0 \u2264 X i j)",
+      "(hc : 0 \u2264 p.cap)",
+      "(h\u03b5 : 0 \u2264 p.\u03b5)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "\u2211 j, kernelM p X i j \u2264 p.cap",
+     "docstring": "/-- **Kernel capacity, `0 \u2264 \u03b5` scope.** -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 125,
+     "modifiers": [],
+     "name": "kernel_row_le_cap",
+     "private": false,
+     "signature_verbatim": "theorem kernel_row_le_cap {X : V \u2192 V \u2192 \u211d} (hx : \u2200 i j, 0 \u2264 X i j) (hc : 0 \u2264 p.cap)\n    (h\u03b5 : 0 \u2264 p.\u03b5) (i : V) : \u2211 j, kernelM p X i j \u2264 p.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{X : V \u2192 V \u2192 \u211d}",
+      "(hx : \u2200 i j, 0 \u2264 X i j)",
+      "(hd : \u2200 i, X i i = 0)",
+      "(\u2113 : \u211d)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "\u2113 * rowS X i \u2264 \u2211 j, kernelM p X i j",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 129,
+     "modifiers": [],
+     "name": "kernel_row_lower",
+     "private": false,
+     "signature_verbatim": "theorem kernel_row_lower {X : V \u2192 V \u2192 \u211d} (hx : \u2200 i j, 0 \u2264 X i j) (hd : \u2200 i, X i i = 0)\n    (\u2113 : \u211d) (h\u2113 : \u2200 k, \u2113 \u2264 scale p (rowS X k)) (i : V) :\n    \u2113 * rowS X i \u2264 \u2211 j, kernelM p X i j",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{X : V \u2192 V \u2192 \u211d}",
+      "(hx : \u2200 i j, 0 \u2264 X i j)",
+      "(hc : 0 \u2264 p.cap)",
+      "(h\u03b5 : 0 \u2264 p.\u03b5)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "0 \u2264 kernelM p X i j",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 141,
+     "modifiers": [],
+     "name": "kernel_nonneg",
+     "private": false,
+     "signature_verbatim": "theorem kernel_nonneg {X : V \u2192 V \u2192 \u211d} (hx : \u2200 i j, 0 \u2264 X i j) (hc : 0 \u2264 p.cap) (h\u03b5 : 0 \u2264 p.\u03b5)\n    (i j : V) : 0 \u2264 kernelM p X i j",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{X : V \u2192 V \u2192 \u211d}",
+      "(hx : \u2200 i j, 0 \u2264 X i j)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "kernelM p X i j \u2264 X i j",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 149,
+     "modifiers": [],
+     "name": "kernel_le_input",
+     "private": false,
+     "signature_verbatim": "theorem kernel_le_input {X : V \u2192 V \u2192 \u211d} (hx : \u2200 i j, 0 \u2264 X i j) (i j : V) :\n    kernelM p X i j \u2264 X i j",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{X : V \u2192 V \u2192 \u211d}",
+      "(hs : \u2200 i j, X i j = X j i)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "kernelM p X i j = kernelM p X j i",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 156,
+     "modifiers": [],
+     "name": "kernel_symm",
+     "private": false,
+     "signature_verbatim": "theorem kernel_symm {X : V \u2192 V \u2192 \u211d} (hs : \u2200 i j, X i j = X j i) (i j : V) :\n    kernelM p X i j = kernelM p X j i",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(X : V \u2192 V \u2192 \u211d)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "kernelM p X i i = 0",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 163,
+     "modifiers": [],
+     "name": "kernel_diag",
+     "private": false,
+     "signature_verbatim": "theorem kernel_diag (X : V \u2192 V \u2192 \u211d) (i : V) : kernelM p X i i = 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(hp : EngineGate p)",
+      "(X : V \u2192 V \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "GateOnX p X \u2194 \u2203 i, p.cap < rowS X i",
+     "docstring": "/-- With `EngineGate`, the gate fires iff some row sum exceeds `cap`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 167,
+     "modifiers": [],
+     "name": "gateOnX_iff",
+     "private": false,
+     "signature_verbatim": "theorem gateOnX_iff (hp : EngineGate p) (X : V \u2192 V \u2192 \u211d) :\n    GateOnX p X \u2194 \u2203 i, p.cap < rowS X i",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(hp : EngineGate p)",
+      "{X : V \u2192 V \u2192 \u211d}",
+      "(h : \u00ac GateOnX p X)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "rowS X i \u2264 p.cap",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 179,
+     "modifiers": [],
+     "name": "rowS_le_cap_of_not_gateOn",
+     "private": false,
+     "signature_verbatim": "theorem rowS_le_cap_of_not_gateOn (hp : EngineGate p) {X : V \u2192 V \u2192 \u211d} (h : \u00ac GateOnX p X)\n    (i : V) : rowS X i \u2264 p.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{X : V \u2192 V \u2192 \u211d}",
+      "(hd : \u2200 i, X i i = 0)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "gateM p X i i = 0",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 184,
+     "modifiers": [],
+     "name": "gateM_diag",
+     "private": false,
+     "signature_verbatim": "theorem gateM_diag {X : V \u2192 V \u2192 \u211d} (hd : \u2200 i, X i i = 0) (i : V) : gateM p X i i = 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{X : V \u2192 V \u2192 \u211d}",
+      "(hx : \u2200 i j, 0 \u2264 X i j)",
+      "(hc : 0 \u2264 p.cap)",
+      "(h\u03b5 : 0 \u2264 p.\u03b5)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "0 \u2264 gateM p X i j",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 190,
+     "modifiers": [],
+     "name": "gateM_nonneg",
+     "private": false,
+     "signature_verbatim": "theorem gateM_nonneg {X : V \u2192 V \u2192 \u211d} (hx : \u2200 i j, 0 \u2264 X i j) (hc : 0 \u2264 p.cap) (h\u03b5 : 0 \u2264 p.\u03b5)\n    (i j : V) : 0 \u2264 gateM p X i j",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{X : V \u2192 V \u2192 \u211d}",
+      "(hx : \u2200 i j, 0 \u2264 X i j)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "gateM p X i j \u2264 X i j",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 197,
+     "modifiers": [],
+     "name": "gateM_le_input",
+     "private": false,
+     "signature_verbatim": "theorem gateM_le_input {X : V \u2192 V \u2192 \u211d} (hx : \u2200 i j, 0 \u2264 X i j) (i j : V) :\n    gateM p X i j \u2264 X i j",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{X : V \u2192 V \u2192 \u211d}",
+      "(hs : \u2200 i j, X i j = X j i)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "gateM p X i j = gateM p X j i",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 204,
+     "modifiers": [],
+     "name": "gateM_symm",
+     "private": false,
+     "signature_verbatim": "theorem gateM_symm {X : V \u2192 V \u2192 \u211d} (hs : \u2200 i j, X i j = X j i) (i j : V) :\n    gateM p X i j = gateM p X j i",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(hp : EngineGate p)",
+      "(X : V \u2192 V \u2192 \u211d)",
+      "(hx : \u2200 i j, 0 \u2264 X i j)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "rowS (gateM p X) i \u2264 p.cap",
+     "docstring": "/-- **Guarded capacity.** For `EngineGate p` and nonnegative `X`, the gated matrix has every row sum\n`\u2264 cap`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 213,
+     "modifiers": [],
+     "name": "gateM_feasible",
+     "private": false,
+     "signature_verbatim": "theorem gateM_feasible (hp : EngineGate p) (X : V \u2192 V \u2192 \u211d) (hx : \u2200 i j, 0 \u2264 X i j) (i : V) :\n    rowS (gateM p X) i \u2264 p.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(hp : EngineGate p)",
+      "(X : V \u2192 V \u2192 \u211d)",
+      "(hf : \u2200 i, rowS X i \u2264 p.cap)"
+     ],
+     "conclusion_heuristic": "gateM p X = X",
+     "docstring": "/-- A feasible matrix is a fixed point of the guarded gate. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 226,
+     "modifiers": [],
+     "name": "gateM_fixes_feasible",
+     "private": false,
+     "signature_verbatim": "theorem gateM_fixes_feasible (hp : EngineGate p) (X : V \u2192 V \u2192 \u211d) (hf : \u2200 i, rowS X i \u2264 p.cap) :\n    gateM p X = X",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(hp : EngineGate p)",
+      "(X : V \u2192 V \u2192 \u211d)",
+      "(hx : \u2200 i j, 0 \u2264 X i j)"
+     ],
+     "conclusion_heuristic": "gateM p (gateM p X) = gateM p X",
+     "docstring": "/-- **Idempotence of the guarded gate.** -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 237,
+     "modifiers": [],
+     "name": "gateM_idempotent",
+     "private": false,
+     "signature_verbatim": "theorem gateM_idempotent (hp : EngineGate p) (X : V \u2192 V \u2192 \u211d) (hx : \u2200 i j, 0 \u2264 X i j) :\n    gateM p (gateM p X) = gateM p X",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(X : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- The multiplier the gate applies to entry `(i, j)` of `X`: `min(s_i, s_j)` if the gate fires,\nelse `1`. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 244,
+     "modifiers": [],
+     "name": "appliedFactor",
+     "private": false,
+     "signature_verbatim": "def appliedFactor (X : V \u2192 V \u2192 \u211d) (i j : V) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{X Y : V \u2192 V \u2192 \u211d}",
+      "(hX : \u2200 i, X i i = 0)",
+      "(hY : \u2200 i, Y i i = 0)",
+      "(hrow : \u2200 i, rowS X i = rowS Y i)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "gateM p X i j - gateM p Y i j =\n      (X i j - Y i j) * appliedFactor p X i j",
+     "docstring": "/-- For `X`, `Y` with equal row sums the gate acts as one pointwise multiplier. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 248,
+     "modifiers": [],
+     "name": "gateM_sub_of_rowSum_eq",
+     "private": false,
+     "signature_verbatim": "theorem gateM_sub_of_rowSum_eq {X Y : V \u2192 V \u2192 \u211d} (hX : \u2200 i, X i i = 0) (hY : \u2200 i, Y i i = 0)\n    (hrow : \u2200 i, rowS X i = rowS Y i) (i j : V) :\n    gateM p X i j - gateM p Y i j =\n      (X i j - Y i j) * appliedFactor p X i j",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "0 \u2264 symM p D Bm i j",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 265,
+     "modifiers": [],
+     "name": "symM_nonneg",
+     "private": false,
+     "signature_verbatim": "theorem symM_nonneg (D Bm : V \u2192 V \u2192 \u211d) (i j : V) : 0 \u2264 symM p D Bm i j",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(hp : EngineGate p)",
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "\u2211 j, stepM p D Bm i j \u2264 p.cap",
+     "docstring": "/-- **The engine step respects the capacity** (`EngineGate p`; no symmetry hypothesis needed). -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 272,
+     "modifiers": [],
+     "name": "stepM_row_le_cap",
+     "private": false,
+     "signature_verbatim": "theorem stepM_row_le_cap (hp : EngineGate p) (D Bm : V \u2192 V \u2192 \u211d) (i : V) :\n    \u2211 j, stepM p D Bm i j \u2264 p.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(hp : EngineGate p)",
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "0 \u2264 stepM p D Bm i j",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 277,
+     "modifiers": [],
+     "name": "stepM_nonneg",
+     "private": false,
+     "signature_verbatim": "theorem stepM_nonneg (hp : EngineGate p) (D Bm : V \u2192 V \u2192 \u211d) (i j : V) :\n    0 \u2264 stepM p D Bm i j",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(hp : EngineGate p)",
+      "(D Bm : V \u2192 V \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "gateM p (stepM p D Bm) = stepM p D Bm",
+     "docstring": "/-- The gate fixes the engine step output. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 283,
+     "modifiers": [],
+     "name": "gateM_stepM",
+     "private": false,
+     "signature_verbatim": "theorem gateM_stepM (hp : EngineGate p) (D Bm : V \u2192 V \u2192 \u211d) :\n    gateM p (stepM p D Bm) = stepM p D Bm",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(h\u03b3 : p.\u03b3 \u2260 0)",
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "preM p D Bm i j = (1 - p.\u03b3 * p.dt) * Bm i j + p.\u03b3 * p.dt * (D i j / p.\u03b3)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 290,
+     "modifiers": [],
+     "name": "preM_eq_convex",
+     "private": false,
+     "signature_verbatim": "theorem preM_eq_convex (h\u03b3 : p.\u03b3 \u2260 0) (D Bm : V \u2192 V \u2192 \u211d) (i j : V) :\n    preM p D Bm i j = (1 - p.\u03b3 * p.dt) * Bm i j + p.\u03b3 * p.dt * (D i j / p.\u03b3)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(h\u03b3 : p.\u03b3 \u2260 0)",
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "symM p D Bm i j =\n      if i = j then 0 else\n        (max ((1 - p.\u03b3 * p.dt) * Bm i j + p.\u03b3 * p.dt * (D i j / p.\u03b3)) 0 +\n          max ((1 - p.\u03b3 * p.dt) * Bm j i + p.\u03b3 * p.dt * (D j i / p.\u03b3)) 0) / 2",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 295,
+     "modifiers": [],
+     "name": "symM_eq_convex",
+     "private": false,
+     "signature_verbatim": "theorem symM_eq_convex (h\u03b3 : p.\u03b3 \u2260 0) (D Bm : V \u2192 V \u2192 \u211d) (i j : V) :\n    symM p D Bm i j =\n      if i = j then 0 else\n        (max ((1 - p.\u03b3 * p.dt) * Bm i j + p.\u03b3 * p.dt * (D i j / p.\u03b3)) 0 +\n          max ((1 - p.\u03b3 * p.dt) * Bm j i + p.\u03b3 * p.dt * (D j i / p.\u03b3)) 0) / 2",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(h\u03b3 : p.\u03b3 \u2260 0)",
+      "(D Bm : V \u2192 V \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "stepM p D Bm = gateM p (fun i j =>\n      if i = j then 0 else\n        (max ((1 - p.\u03b3 * p.dt) * Bm i j + p.\u03b3 * p.dt * (D i j / p.\u03b3)) 0 +\n          max ((1 - p.\u03b3 * p.dt) * Bm j i + p.\u03b3 * p.dt * (D j i / p.\u03b3)) 0) / 2)",
+     "docstring": "/-- `stepM` is the guarded gate of the symmetrised clip of the proposal\n`(1 - \u03b3 dt) B + \u03b3 dt (D/\u03b3)`. Only `\u03b3 \u2260 0` is assumed, so this is an affine rewriting; the weights\nform a genuine convex pair only when `0 \u2264 \u03b3 dt \u2264 1` (`convex_weights_iff`, `preM_between`;\n`false_preM_between_no_bound` shows the bound is needed). The name is kept for the port. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 307,
+     "modifiers": [],
+     "name": "stepM_eq_gateM_convex",
+     "private": false,
+     "signature_verbatim": "theorem stepM_eq_gateM_convex (h\u03b3 : p.\u03b3 \u2260 0) (D Bm : V \u2192 V \u2192 \u211d) :\n    stepM p D Bm = gateM p (fun i j =>\n      if i = j then 0 else\n        (max ((1 - p.\u03b3 * p.dt) * Bm i j + p.\u03b3 * p.dt * (D i j / p.\u03b3)) 0 +\n          max ((1 - p.\u03b3 * p.dt) * Bm j i + p.\u03b3 * p.dt * (D j i / p.\u03b3)) 0) / 2)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "(0 \u2264 1 - p.\u03b3 * p.dt \u2227 0 \u2264 p.\u03b3 * p.dt) \u2194 (0 \u2264 p.\u03b3 * p.dt \u2227 p.\u03b3 * p.dt \u2264 1)",
+     "docstring": "/-- The proposal weights `1 - \u03b3 dt` and `\u03b3 dt` are both nonnegative (they always sum to `1`)\nexactly when `0 \u2264 \u03b3 dt \u2264 1`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 319,
+     "modifiers": [],
+     "name": "convex_weights_iff",
+     "private": false,
+     "signature_verbatim": "theorem convex_weights_iff :\n    (0 \u2264 1 - p.\u03b3 * p.dt \u2227 0 \u2264 p.\u03b3 * p.dt) \u2194 (0 \u2264 p.\u03b3 * p.dt \u2227 p.\u03b3 * p.dt \u2264 1)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(h\u03b3 : p.\u03b3 \u2260 0)",
+      "(h0 : 0 \u2264 p.\u03b3 * p.dt)",
+      "(h1 : p.\u03b3 * p.dt \u2264 1)",
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "min (Bm i j) (D i j / p.\u03b3) \u2264 preM p D Bm i j \u2227\n      preM p D Bm i j \u2264 max (Bm i j) (D i j / p.\u03b3)",
+     "docstring": "/-- Under `0 \u2264 \u03b3 dt \u2264 1` the proposal lies between the old weight `B` and the target `D/\u03b3`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 325,
+     "modifiers": [],
+     "name": "preM_between",
+     "private": false,
+     "signature_verbatim": "theorem preM_between (h\u03b3 : p.\u03b3 \u2260 0) (h0 : 0 \u2264 p.\u03b3 * p.dt) (h1 : p.\u03b3 * p.dt \u2264 1)\n    (D Bm : V \u2192 V \u2192 \u211d) (i j : V) :\n    min (Bm i j) (D i j / p.\u03b3) \u2264 preM p D Bm i j \u2227\n      preM p D Bm i j \u2264 max (Bm i j) (D i j / p.\u03b3)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac \u2200 (p : Params) (D Bm : Unit \u2192 Unit \u2192 \u211d) (i j : Unit), p.\u03b3 \u2260 0 \u2192 0 \u2264 p.\u03b3 * p.dt \u2192\n      min (Bm i j) (D i j / p.\u03b3) \u2264 preM p D Bm i j",
+     "docstring": "/-- Negative witness: without `\u03b3 dt \u2264 1` the proposal can leave `[min B (D/\u03b3), max B (D/\u03b3)]`\n(`\u03b3 = 1`, `dt = 2`, `B = 1`, `D = 0` gives `-1 < 0`), so `preM_between` needs its bound. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 341,
+     "modifiers": [],
+     "name": "false_preM_between_no_bound",
+     "private": false,
+     "signature_verbatim": "theorem false_preM_between_no_bound :\n    \u00ac \u2200 (p : Params) (D Bm : Unit \u2192 Unit \u2192 \u211d) (i j : Unit), p.\u03b3 \u2260 0 \u2192 0 \u2264 p.\u03b3 * p.dt \u2192\n      min (Bm i j) (D i j / p.\u03b3) \u2264 preM p D Bm i j",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(a : \u211d)"
+     ],
+     "conclusion_heuristic": "Fin 2 \u2192 Fin 2 \u2192 \u211d",
+     "docstring": "/-- Symmetric `2 \u00d7 2` matrix with zero diagonal and off-diagonal entries `a`. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 355,
+     "modifiers": [],
+     "name": "Xo",
+     "private": false,
+     "signature_verbatim": "def Xo (a : \u211d) : Fin 2 \u2192 Fin 2 \u2192 \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{a : \u211d}",
+      "(ha : 0 \u2264 a)",
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "0 \u2264 Xo a i j",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 357,
+     "modifiers": [],
+     "name": "Xo_nonneg",
+     "private": false,
+     "signature_verbatim": "theorem Xo_nonneg {a : \u211d} (ha : 0 \u2264 a) (i j : Fin 2) : 0 \u2264 Xo a i j",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(a : \u211d)",
+      "(i : Fin 2)"
+     ],
+     "conclusion_heuristic": "Xo a i i = 0",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 360,
+     "modifiers": [],
+     "name": "Xo_diag",
+     "private": false,
+     "signature_verbatim": "theorem Xo_diag (a : \u211d) (i : Fin 2) : Xo a i i = 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(a : \u211d)",
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "Xo a i j = Xo a j i",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 362,
+     "modifiers": [],
+     "name": "Xo_symm",
+     "private": false,
+     "signature_verbatim": "theorem Xo_symm (a : \u211d) (i j : Fin 2) : Xo a i j = Xo a j i",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{a b : \u211d}",
+      "(h : Xo a = Xo b)"
+     ],
+     "conclusion_heuristic": "a = b",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 365,
+     "modifiers": [],
+     "name": "Xo_inj",
+     "private": false,
+     "signature_verbatim": "theorem Xo_inj {a b : \u211d} (h : Xo a = Xo b) : a = b",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(a : \u211d)",
+      "(i : Fin 2)"
+     ],
+     "conclusion_heuristic": "rowS (Xo a) i = a",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 369,
+     "modifiers": [],
+     "name": "rowS_Xo",
+     "private": false,
+     "signature_verbatim": "theorem rowS_Xo (a : \u211d) (i : Fin 2) : rowS (Xo a) i = a",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(q : Params)",
+      "(a : \u211d)"
+     ],
+     "conclusion_heuristic": "kernelM q (Xo a) = Xo (a * scale q a)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 372,
+     "modifiers": [],
+     "name": "kernelM_Xo",
+     "private": false,
+     "signature_verbatim": "theorem kernelM_Xo (q : Params) (a : \u211d) : kernelM q (Xo a) = Xo (a * scale q a)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(q : Params)",
+      "(hq : EngineGate q)",
+      "{a : \u211d}",
+      "(ha : q.cap < a)"
+     ],
+     "conclusion_heuristic": "gateM q (Xo a) = Xo (a * scale q a)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 376,
+     "modifiers": [],
+     "name": "gateM_Xo_of_gt",
+     "private": false,
+     "signature_verbatim": "theorem gateM_Xo_of_gt (q : Params) (hq : EngineGate q) {a : \u211d} (ha : q.cap < a) :\n    gateM q (Xo a) = Xo (a * scale q a)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(q : Params)",
+      "(hq : EngineGate q)",
+      "{a : \u211d}",
+      "(ha : a \u2264 q.cap)"
+     ],
+     "conclusion_heuristic": "gateM q (Xo a) = Xo a",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 383,
+     "modifiers": [],
+     "name": "gateM_Xo_of_le",
+     "private": false,
+     "signature_verbatim": "theorem gateM_Xo_of_le (q : Params) (hq : EngineGate q) {a : \u211d} (ha : a \u2264 q.cap) :\n    gateM q (Xo a) = Xo a",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{a : \u211d}",
+      "(ha : pE.cap \u2264 a)"
+     ],
+     "conclusion_heuristic": "scale pE a = pE.cap / (a + pE.\u03b5)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 387,
+     "modifiers": [],
+     "name": "scale_pE_ge_cap",
+     "private": false,
+     "signature_verbatim": "theorem scale_pE_ge_cap {a : \u211d} (ha : pE.cap \u2264 a) : scale pE a = pE.cap / (a + pE.\u03b5)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "scale pE 1 < 1",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 393,
+     "modifiers": [],
+     "name": "scale_pE_one_lt",
+     "private": false,
+     "signature_verbatim": "theorem scale_pE_one_lt : scale pE 1 < 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "gateM pE (Xo pE.cap) = Xo pE.cap",
+     "docstring": "/-- At the boundary `row = cap` the guard leaves the matrix alone. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 398,
+     "modifiers": [],
+     "name": "gateM_Xo_boundary",
+     "private": false,
+     "signature_verbatim": "theorem gateM_Xo_boundary : gateM pE (Xo pE.cap) = Xo pE.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac kernelM pE (Xo pE.cap) = Xo pE.cap",
+     "docstring": "/-- Without the guard the kernel moves the boundary point (`\u03b5 > 0`). -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 402,
+     "modifiers": [],
+     "name": "false_kernel_fixes_boundary",
+     "private": false,
+     "signature_verbatim": "theorem false_kernel_fixes_boundary : \u00ac kernelM pE (Xo pE.cap) = Xo pE.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac kernelM pE (kernelM pE (Xo pE.cap)) = kernelM pE (Xo pE.cap)",
+     "docstring": "/-- The unguarded kernel is not idempotent (`\u03b5 > 0`, boundary input). -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 409,
+     "modifiers": [],
+     "name": "false_kernel_idempotent",
+     "private": false,
+     "signature_verbatim": "theorem false_kernel_idempotent :\n    \u00ac kernelM pE (kernelM pE (Xo pE.cap)) = kernelM pE (Xo pE.cap)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u211d, 0 \u2264 a \u2192 0 \u2264 b \u2192\n      |gateM pE (Xo a) 0 1 - gateM pE (Xo b) 0 1| \u2264 |a - b|",
+     "docstring": "/-- The guarded gate is not nonexpansive in the entry value: a boundary jump of size `~\u03b5`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 417,
+     "modifiers": [],
+     "name": "false_gate_nonexpansive",
+     "private": false,
+     "signature_verbatim": "theorem false_gate_nonexpansive :\n    \u00ac \u2200 a b : \u211d, 0 \u2264 a \u2192 0 \u2264 b \u2192\n      |gateM pE (Xo a) 0 1 - gateM pE (Xo b) 0 1| \u2264 |a - b|",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac gateM pE (Xo 1) = Xo 1",
+     "docstring": "/-- `gateM_fixes_feasible` needs feasibility. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 427,
+     "modifiers": [],
+     "name": "false_fixes_without_feasible",
+     "private": false,
+     "signature_verbatim": "theorem false_fixes_without_feasible : \u00ac gateM pE (Xo 1) = Xo 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac rowS (gateM pE (Xo pE.cap)) 0 < pE.cap",
+     "docstring": "/-- The capacity bound of `gateM_feasible` is attained: it cannot be strict. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 434,
+     "modifiers": [],
+     "name": "false_row_lt_cap",
+     "private": false,
+     "signature_verbatim": "theorem false_row_lt_cap : \u00ac rowS (gateM pE (Xo pE.cap)) 0 < pE.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac Xo 1 0 1 \u2264 gateM pE (Xo 1) 0 1",
+     "docstring": "/-- The gate really shrinks: `X \u2264 gateM X` fails. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 438,
+     "modifiers": [],
+     "name": "false_le_reversed",
+     "private": false,
+     "signature_verbatim": "theorem false_le_reversed : \u00ac Xo 1 0 1 \u2264 gateM pE (Xo 1) 0 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "appliedFactor pE (Xo 0) 0 1 = 1",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 444,
+     "modifiers": [],
+     "name": "appliedFactor_Xo_zero",
+     "private": false,
+     "signature_verbatim": "theorem appliedFactor_Xo_zero : appliedFactor pE (Xo 0) 0 1 = 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (gateM pE (Xo 0) 0 1 - gateM pE (Xo 1) 0 1 =\n      (Xo 0 0 1 - Xo 1 0 1) * appliedFactor pE (Xo 0) 0 1)",
+     "docstring": "/-- The equal-row-sum hypothesis of `gateM_sub_of_rowSum_eq` is needed. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 454,
+     "modifiers": [],
+     "name": "false_diff_without_equal_rows",
+     "private": false,
+     "signature_verbatim": "theorem false_diff_without_equal_rows :\n    \u00ac (gateM pE (Xo 0) 0 1 - gateM pE (Xo 1) 0 1 =\n      (Xo 0 0 1 - Xo 1 0 1) * appliedFactor pE (Xo 0) 0 1)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (1 * rowS (Xo 1) 0 \u2264 \u2211 j, kernelM pE (Xo 1) 0 j)",
+     "docstring": "/-- `kernel_row_lower` needs its scale hypothesis (`\u2113 = 1`). -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 465,
+     "modifiers": [],
+     "name": "false_kernel_lower_no_hyp",
+     "private": false,
+     "signature_verbatim": "theorem false_kernel_lower_no_hyp :\n    \u00ac (1 * rowS (Xo 1) 0 \u2264 \u2211 j, kernelM pE (Xo 1) 0 j)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Fin 2 \u2192 Fin 2 \u2192 \u211d",
+     "docstring": "/-- A nonsymmetric matrix with row sums `\u2264 cap`. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 473,
+     "modifiers": [],
+     "name": "Xn",
+     "private": false,
+     "signature_verbatim": "def Xn : Fin 2 \u2192 Fin 2 \u2192 \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(i j : Fin 2)"
+     ],
+     "conclusion_heuristic": "0 \u2264 Xn i j",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 475,
+     "modifiers": [],
+     "name": "Xn_nonneg",
+     "private": false,
+     "signature_verbatim": "theorem Xn_nonneg (i j : Fin 2) : 0 \u2264 Xn i j",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac GateOnX pE Xn",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 478,
+     "modifiers": [],
+     "name": "not_gateOn_Xn",
+     "private": false,
+     "signature_verbatim": "theorem not_gateOn_Xn : \u00ac GateOnX pE Xn",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac gateM pE Xn 0 1 = gateM pE Xn 1 0",
+     "docstring": "/-- `gateM_symm` needs symmetry of the input. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 484,
+     "modifiers": [],
+     "name": "false_gateM_symm_no_hs",
+     "private": false,
+     "signature_verbatim": "theorem false_gateM_symm_no_hs : \u00ac gateM pE Xn 0 1 = gateM pE Xn 1 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Params",
+     "docstring": "/-- Parameters whose guard threshold `(gapA - gapDelta)/gapQ = 1` differs from `cap = 1/2`\n(`EngineGate` fails: `link`). -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 493,
+     "modifiers": [],
+     "name": "pB",
+     "private": false,
+     "signature_verbatim": "def pB : Params",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac rowS (gateM pB (Xo (3 / 4))) 0 \u2264 pB.cap",
+     "docstring": "/-- `gateM_feasible` needs the link `cap \u00b7 gapQ = gapA - gapDelta` of `EngineGate`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 496,
+     "modifiers": [],
+     "name": "false_gateM_feasible_no_link",
+     "private": false,
+     "signature_verbatim": "theorem false_gateM_feasible_no_link : \u00ac rowS (gateM pB (Xo (3 / 4))) 0 \u2264 pB.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac \u2211 j, stepM pB (Xo 75) (fun _ _ => (0 : \u211d)) 0 j \u2264 pB.cap",
+     "docstring": "/-- `stepM_row_le_cap` needs `EngineGate`: at `pB` (guard threshold `1`, `cap = 1/2`) the\nengine step from drive `Xo 75`, `B = 0` (proposal `Xo (3/4)`) is not gated and its row sum\n`3/4` exceeds `cap`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 509,
+     "modifiers": [],
+     "name": "false_stepM_row_no_link",
+     "private": false,
+     "signature_verbatim": "theorem false_stepM_row_no_link :\n    \u00ac \u2211 j, stepM pB (Xo 75) (fun _ _ => (0 : \u211d)) 0 j \u2264 pB.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Params",
+     "docstring": "/-- Negative `\u03b5` (cap `1`, `\u03b5 = -1/2`): the kernel row sum exceeds `cap`. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 525,
+     "modifiers": [],
+     "name": "pN",
+     "private": false,
+     "signature_verbatim": "def pN : Params",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac \u2211 j, kernelM pN (Xo (3 / 2)) 0 j \u2264 pN.cap",
+     "docstring": "/-- `kernel_row_le_cap` needs `0 \u2264 \u03b5`; no claim is made for `\u03b5 < 0`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 528,
+     "modifiers": [],
+     "name": "false_kernel_row_no_eps",
+     "private": false,
+     "signature_verbatim": "theorem false_kernel_row_no_eps : \u00ac \u2211 j, kernelM pN (Xo (3 / 2)) 0 j \u2264 pN.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "EngineGate pE \u2227 GateOnX pE (Xo 1) \u2227 gateM pE (Xo 1) \u2260 Xo 1 \u2227\n      \u2200 i, rowS (gateM pE (Xo 1)) i < pE.cap",
+     "docstring": "/-- Non-vacuity: the gate fires on `Xo 1` at `pE`, changes it, and the output is strictly below\n`cap`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 535,
+     "modifiers": [],
+     "name": "witness_gate_active",
+     "private": false,
+     "signature_verbatim": "theorem witness_gate_active :\n    EngineGate pE \u2227 GateOnX pE (Xo 1) \u2227 gateM pE (Xo 1) \u2260 Xo 1 \u2227\n      \u2200 i, rowS (gateM pE (Xo 1)) i < pE.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac GateOnX pE (Xo (1 / 2)) \u2227 gateM pE (Xo (1 / 2)) = Xo (1 / 2)",
+     "docstring": "/-- Non-vacuity: the gate is off on `Xo (1/2)` at `pE` and leaves it fixed. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 545,
+     "modifiers": [],
+     "name": "witness_gate_inactive",
+     "private": false,
+     "signature_verbatim": "theorem witness_gate_inactive :\n    \u00ac GateOnX pE (Xo (1 / 2)) \u2227 gateM pE (Xo (1 / 2)) = Xo (1 / 2)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "symM pE (Xo 100) (fun _ _ => (0 : \u211d)) = Xo 1 \u2227\n    stepM pE (Xo 100) (fun _ _ => (0 : \u211d)) \u2260 symM pE (Xo 100) (fun _ _ => (0 : \u211d)) \u2227\n    \u2200 i, \u2211 j, stepM pE (Xo 100) (fun _ _ => (0 : \u211d)) i j < pE.cap",
+     "docstring": "/-- Non-vacuity for the `stepM` bridge: drive `Xo 100` from `B = 0` gives the proposal `Xo 1`\n(`dt = 1/100`), the gate fires, and the step output differs from the proposal and is `< cap`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 555,
+     "modifiers": [],
+     "name": "witness_stepM_active",
+     "private": false,
+     "signature_verbatim": "theorem witness_stepM_active :\n    symM pE (Xo 100) (fun _ _ => (0 : \u211d)) = Xo 1 \u2227\n    stepM pE (Xo 100) (fun _ _ => (0 : \u211d)) \u2260 symM pE (Xo 100) (fun _ _ => (0 : \u211d)) \u2227\n    \u2200 i, \u2211 j, stepM pE (Xo 100) (fun _ _ => (0 : \u211d)) i j < pE.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    }
+   ],
+   "git_blob": "fe441b628617d5312ec957727ea3cf1d6cf9c5ae",
+   "imports": [
+    "import AIEFGateCore.EngineWitness",
+    "import AIEFGateCore.MatrixForm"
+   ],
+   "module": "Capacity",
+   "path": "lean/AIEFGateCore/AIEFGateCore/Capacity.lean",
+   "print_eval_lines": [],
+   "private_decl_count": 0,
+   "private_decls": [],
+   "sha256": "6a63028c91eb38661e1f5281dd547d7a355827b95a5c6554f502e5f1c70a3e74",
+   "total_lines": 572,
+   "variable_lines": [
+    {
+     "line": 67,
+     "text": "variable {V : Type*} [Fintype V] [LinearOrder V] (p : Params)"
+    },
+    {
+     "line": 94,
+     "text": "omit [LinearOrder V] in"
+    },
+    {
+     "line": 165,
+     "text": "omit [LinearOrder V] in"
+    },
+    {
+     "line": 178,
+     "text": "omit [LinearOrder V] in"
+    },
+    {
+     "line": 264,
+     "text": "omit [Fintype V] in"
+    },
+    {
+     "line": 289,
+     "text": "omit [Fintype V] [LinearOrder V] in"
+    },
+    {
+     "line": 294,
+     "text": "omit [Fintype V] in"
+    },
+    {
+     "line": 323,
+     "text": "omit [Fintype V] [LinearOrder V] in"
+    }
+   ]
+  },
+  "MatrixForm": {
+   "counts": {
+    "abbrev": 1,
+    "def": 10,
+    "theorem": 12
+   },
+   "declarations": [
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "abbrev CE (V : Type*) [LinearOrder V]",
+     "docstring": "/-- Unordered pairs of nodes, represented as ordered pairs `i < j`. -/",
+     "end_rule": ":=",
+     "kind": "abbrev",
+     "line": 35,
+     "modifiers": [],
+     "name": "CE",
+     "private": false,
+     "signature_verbatim": "abbrev CE (V : Type*) [LinearOrder V]",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(V : Type*)"
+     ],
+     "conclusion_heuristic": "Graph V (CE V)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 37,
+     "modifiers": [],
+     "name": "KG",
+     "private": false,
+     "signature_verbatim": "def KG (V : Type*) [LinearOrder V] : Graph V (CE V)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "{V : Type*}",
+      "(M : V \u2192 V \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "CE V \u2192 \u211d",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 39,
+     "modifiers": [],
+     "name": "toEdge",
+     "private": false,
+     "signature_verbatim": "def toEdge {V : Type*} [LinearOrder V] (M : V \u2192 V \u2192 \u211d) : CE V \u2192 \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(f : V \u00d7 V \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "CE V, f e.1 = \u2211 a, \u2211 b, if a < b then f (a, b) else 0",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 43,
+     "modifiers": [],
+     "name": "sum_CE",
+     "private": false,
+     "signature_verbatim": "theorem sum_CE (f : V \u00d7 V \u2192 \u211d) :\n    \u2211 e : CE V, f e.1 = \u2211 a, \u2211 b, if a < b then f (a, b) else 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(x : V \u2192 V \u2192 \u211d)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "incAct (KG V) (toEdge x) i =\n      \u2211 j, ((if i < j then x i j else 0) + (if j < i then x j i else 0))",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 48,
+     "modifiers": [],
+     "name": "incAct_KG",
+     "private": false,
+     "signature_verbatim": "theorem incAct_KG (x : V \u2192 V \u2192 \u211d) (i : V) :\n    incAct (KG V) (toEdge x) i =\n      \u2211 j, ((if i < j then x i j else 0) + (if j < i then x j i else 0))",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(x : V \u2192 V \u2192 \u211d)",
+      "(hs : \u2200 i j, x i j = x j i)",
+      "(hd : \u2200 i, x i i = 0)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "\u2211 j, x i j = incAct (KG V) (toEdge x) i",
+     "docstring": "/-- Row sum of a symmetric zero-diagonal matrix = unsigned incidence action on its edge vector. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 63,
+     "modifiers": [],
+     "name": "rowSum_eq_incAct",
+     "private": false,
+     "signature_verbatim": "theorem rowSum_eq_incAct (x : V \u2192 V \u2192 \u211d) (hs : \u2200 i j, x i j = x j i) (hd : \u2200 i, x i i = 0)\n    (i : V) : \u2211 j, x i j = incAct (KG V) (toEdge x) i",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Matrix pre-clip proposal `B + dt (D \u2212 \u03b3 B)` (engine `:790-794`, `D = (\u03b7+\u03bc)R \u2212 \u03bc`). -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 77,
+     "modifiers": [],
+     "name": "preM",
+     "private": false,
+     "signature_verbatim": "def preM (D Bm : V \u2192 V \u2192 \u211d) (i j : V) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Clipped matrix proposal (engine `:795`). -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 81,
+     "modifiers": [],
+     "name": "clipM",
+     "private": false,
+     "signature_verbatim": "def clipM (D Bm : V \u2192 V \u2192 \u211d) (i j : V) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Symmetrised proposal with zero diagonal (engine `:796-797`). -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 85,
+     "modifiers": [],
+     "name": "symM",
+     "private": false,
+     "signature_verbatim": "def symM (D Bm : V \u2192 V \u2192 \u211d) (i j : V) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Row sums (engine `:803`). -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 89,
+     "modifiers": [],
+     "name": "rowM",
+     "private": false,
+     "signature_verbatim": "def rowM (D Bm : V \u2192 V \u2192 \u211d) (i : V) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "Prop",
+     "docstring": "/-- Matrix gate test (engine `:804-805`). -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 93,
+     "modifiers": [],
+     "name": "GateOnM",
+     "private": false,
+     "signature_verbatim": "def GateOnM (D Bm : V \u2192 V \u2192 \u211d) : Prop",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Matrix one-step `B` map (engine `:808-813`): gated `x_ij \u00b7 min(s_i, s_j)` with zero diagonal if\nthe gate fires, else the symmetrised proposal. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 99,
+     "modifiers": [],
+     "name": "stepM",
+     "private": false,
+     "signature_verbatim": "def stepM (D Bm : V \u2192 V \u2192 \u211d) (i j : V) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "symM p D Bm i j = symM p D Bm j i",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 105,
+     "modifiers": [],
+     "name": "symM_symm",
+     "private": false,
+     "signature_verbatim": "theorem symM_symm (D Bm : V \u2192 V \u2192 \u211d) (i j : V) : symM p D Bm i j = symM p D Bm j i",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "symM p D Bm i i = 0",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 112,
+     "modifiers": [],
+     "name": "symM_diag",
+     "private": false,
+     "signature_verbatim": "theorem symM_diag (D Bm : V \u2192 V \u2192 \u211d) (i : V) : symM p D Bm i i = 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "stepM p D Bm i j = stepM p D Bm j i",
+     "docstring": "/-- **The matrix output is symmetric.** -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 116,
+     "modifiers": [],
+     "name": "stepM_symm",
+     "private": false,
+     "signature_verbatim": "theorem stepM_symm (D Bm : V \u2192 V \u2192 \u211d) (i j : V) : stepM p D Bm i j = stepM p D Bm j i",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "stepM p D Bm i i = 0",
+     "docstring": "/-- **The matrix output has zero diagonal.** -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 126,
+     "modifiers": [],
+     "name": "stepM_diag",
+     "private": false,
+     "signature_verbatim": "theorem stepM_diag (D Bm : V \u2192 V \u2192 \u211d) (i : V) : stepM p D Bm i i = 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(hD : \u2200 i j, D i j = D j i)",
+      "(hB : \u2200 i j, Bm i j = Bm j i)"
+     ],
+     "conclusion_heuristic": "toEdge (symM p D Bm) = prop p (toEdge D) (toEdge Bm)",
+     "docstring": "/-- For symmetric `B` and drive, the symmetrised matrix proposal restricted to edges is the\nedge-vector proposal `prop`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 132,
+     "modifiers": [],
+     "name": "toEdge_symM",
+     "private": false,
+     "signature_verbatim": "theorem toEdge_symM (D Bm : V \u2192 V \u2192 \u211d) (hD : \u2200 i j, D i j = D j i) (hB : \u2200 i j, Bm i j = Bm j i) :\n    toEdge (symM p D Bm) = prop p (toEdge D) (toEdge Bm)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(hD : \u2200 i j, D i j = D j i)",
+      "(hB : \u2200 i j, Bm i j = Bm j i)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "rowM p D Bm i = incAct (KG V) (prop p (toEdge D) (toEdge Bm)) i",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 139,
+     "modifiers": [],
+     "name": "rowM_eq_incAct",
+     "private": false,
+     "signature_verbatim": "theorem rowM_eq_incAct (D Bm : V \u2192 V \u2192 \u211d) (hD : \u2200 i j, D i j = D j i)\n    (hB : \u2200 i j, Bm i j = Bm j i) (i : V) :\n    rowM p D Bm i = incAct (KG V) (prop p (toEdge D) (toEdge Bm)) i",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(hD : \u2200 i j, D i j = D j i)",
+      "(hB : \u2200 i j, Bm i j = Bm j i)"
+     ],
+     "conclusion_heuristic": "GateOnM p D Bm \u2194 GateOn p (KG V) (prop p (toEdge D) (toEdge Bm))",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 144,
+     "modifiers": [],
+     "name": "gateOnM_iff",
+     "private": false,
+     "signature_verbatim": "theorem gateOnM_iff (D Bm : V \u2192 V \u2192 \u211d) (hD : \u2200 i j, D i j = D j i)\n    (hB : \u2200 i j, Bm i j = Bm j i) :\n    GateOnM p D Bm \u2194 GateOn p (KG V) (prop p (toEdge D) (toEdge Bm))",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(D Bm : V \u2192 V \u2192 \u211d)",
+      "(hD : \u2200 i j, D i j = D j i)",
+      "(hB : \u2200 i j, Bm i j = Bm j i)",
+      "(e : CE V)"
+     ],
+     "conclusion_heuristic": "stepM p D Bm e.1.1 e.1.2 = stepB p (KG V) (toEdge D) (toEdge Bm) e",
+     "docstring": "/-- **(P2) Matrix form = edge-vector form.** For symmetric `B` and symmetric drive `D`, the engine's\nmatrix one-step map, read on any edge `i < j`, equals the edge-vector `stepB` on the complete graph\nwith edge-vector inputs `toEdge D`, `toEdge B`. With `stepM_symm` and `stepM_diag` this determines\nthe\nwhole matrix output. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 155,
+     "modifiers": [],
+     "name": "stepM_eq_stepB",
+     "private": false,
+     "signature_verbatim": "theorem stepM_eq_stepB (D Bm : V \u2192 V \u2192 \u211d) (hD : \u2200 i j, D i j = D j i)\n    (hB : \u2200 i j, Bm i j = Bm j i) (e : CE V) :\n    stepM p D Bm e.1.1 e.1.2 = stepB p (KG V) (toEdge D) (toEdge Bm) e",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Params",
+     "docstring": "/-- Concrete parameters for the negative control (`p0` of `RedTeam`: `dt = 1/10`, `\u03b3 = 1`,\n`cap = 1`, `\u03b5 = 0`, gate fires iff some row sum exceeds 1). -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 173,
+     "modifiers": [],
+     "name": "pT",
+     "private": false,
+     "signature_verbatim": "def pT : Params",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Fin 2 \u2192 Fin 2 \u2192 \u211d",
+     "docstring": "/-- A non-symmetric `B` on two nodes: `B\u2080\u2081 = 1`, `B\u2081\u2080 = 0`. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 176,
+     "modifiers": [],
+     "name": "Bns",
+     "private": false,
+     "signature_verbatim": "def Bns : Fin 2 \u2192 Fin 2 \u2192 \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac \u2200 (D Bm : Fin 2 \u2192 Fin 2 \u2192 \u211d) (e : CE (Fin 2)),\n    stepM pT D Bm e.1.1 e.1.2 = stepB pT (KG (Fin 2)) (toEdge D) (toEdge Bm) e",
+     "docstring": "/-- **The symmetry hypotheses of `stepM_eq_stepB` are needed.** For the non-symmetric `Bns` (zero\ndrive) the matrix map averages `B\u2080\u2081` and `B\u2081\u2080` (`9/20`), the edge-vector map reads `B\u2080\u2081` only\n(`9/10`); the gate is off in both. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 181,
+     "modifiers": [],
+     "name": "false_matrix_no_symm",
+     "private": false,
+     "signature_verbatim": "theorem false_matrix_no_symm : \u00ac \u2200 (D Bm : Fin 2 \u2192 Fin 2 \u2192 \u211d) (e : CE (Fin 2)),\n    stepM pT D Bm e.1.1 e.1.2 = stepB pT (KG (Fin 2)) (toEdge D) (toEdge Bm) e",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    }
+   ],
+   "git_blob": "b527fa6a96adb413df8fcefa1f1342aa05c49996",
+   "imports": [
+    "import AIEFGateCore.GateMap"
+   ],
+   "module": "MatrixForm",
+   "path": "lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean",
+   "print_eval_lines": [],
+   "private_decl_count": 0,
+   "private_decls": [],
+   "sha256": "daa75dc828c0e621767c432ef82ef179a092a0e2e2f7ed13fc2364fc4d8c8798",
+   "total_lines": 206,
+   "variable_lines": [
+    {
+     "line": 41,
+     "text": "variable {V : Type*} [Fintype V] [LinearOrder V]"
+    },
+    {
+     "line": 72,
+     "text": "variable (p : Params)"
+    },
+    {
+     "line": 104,
+     "text": "omit [Fintype V] in"
+    },
+    {
+     "line": 111,
+     "text": "omit [Fintype V] in"
+    },
+    {
+     "line": 129,
+     "text": "omit [Fintype V] in"
+    }
+   ]
+  },
+  "TrajectoryInvariants": {
+   "counts": {
+    "abbrev": 2,
+    "def": 26,
+    "theorem": 38
+   },
+   "declarations": [
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "abbrev Weights (V : Type*)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "abbrev",
+     "line": 46,
+     "modifiers": [],
+     "name": "Weights",
+     "private": false,
+     "signature_verbatim": "abbrev Weights (V : Type*)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : Params)",
+      "(D B : Weights V)"
+     ],
+     "conclusion_heuristic": "Weights V",
+     "docstring": "/-- Deliberately omit clipping; NOT the implementation used by trajectory. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 53,
+     "modifiers": [],
+     "name": "noClip",
+     "private": false,
+     "signature_verbatim": "def noClip (p : Params) (D B : Weights V) : Weights V",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : Params)",
+      "(D B : Weights V)"
+     ],
+     "conclusion_heuristic": "Weights V",
+     "docstring": "/-- Deliberately omit symmetrisation. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 57,
+     "modifiers": [],
+     "name": "noSym",
+     "private": false,
+     "signature_verbatim": "def noSym (p : Params) (D B : Weights V) : Weights V",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : Params)",
+      "(D B : Weights V)"
+     ],
+     "conclusion_heuristic": "Weights V",
+     "docstring": "/-- Deliberately retain the diagonal. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 61,
+     "modifiers": [],
+     "name": "noDiag",
+     "private": false,
+     "signature_verbatim": "def noDiag (p : Params) (D B : Weights V) : Weights V",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : Params)",
+      "(D B : Weights V)"
+     ],
+     "conclusion_heuristic": "Weights V",
+     "docstring": "/-- Deliberately bypass the capacity gate. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 65,
+     "modifiers": [],
+     "name": "noGate",
+     "private": false,
+     "signature_verbatim": "def noGate (p : Params) (D B : Weights V) : Weights V",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : Params)",
+      "(D B : Weights V)"
+     ],
+     "conclusion_heuristic": "Weights V",
+     "docstring": "/-- IMPLEMENTATION: real matrix operator from current main. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 71,
+     "modifiers": [],
+     "name": "weightUpdate",
+     "private": false,
+     "signature_verbatim": "def weightUpdate (p : Params) (D B : Weights V) : Weights V",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(B : Weights V)"
+     ],
+     "conclusion_heuristic": "Prop",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 73,
+     "modifiers": [],
+     "name": "Structural",
+     "private": false,
+     "signature_verbatim": "def Structural (B : Weights V) : Prop",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : \u2115 \u2192 Params)",
+      "(F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)",
+      "(U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)",
+      "(n : \u2115)",
+      "(state : S \u00d7 Weights V)"
+     ],
+     "conclusion_heuristic": "S \u00d7 Weights V",
+     "docstring": "/-- Drive is allowed to read the old auxiliary state AND old B. New B is computed\nbefore the auxiliary update, which can use both old and new B (as the phase does).\nNo restriction, invariant, symmetry or future-tail premise is imposed on F/U. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 79,
+     "modifiers": [],
+     "name": "feedbackStep",
+     "private": false,
+     "signature_verbatim": "def feedbackStep (p : \u2115 \u2192 Params) (F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)\n    (U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S) (n : \u2115)\n    (state : S \u00d7 Weights V) : S \u00d7 Weights V",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : \u2115 \u2192 Params)",
+      "(F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)",
+      "(U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)",
+      "(initial : S \u00d7 Weights V)"
+     ],
+     "conclusion_heuristic": "\u2115 \u2192 S \u00d7 Weights V\n  | 0 => initial\n  | n + 1 => feedbackStep p F U n (trajectory p F U initial n)",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 85,
+     "modifiers": [],
+     "name": "trajectory",
+     "private": false,
+     "signature_verbatim": "def trajectory (p : \u2115 \u2192 Params) (F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)\n    (U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S) (initial : S \u00d7 Weights V) :\n    \u2115 \u2192 S \u00d7 Weights V\n  | 0 => initial\n  | n + 1 => feedbackStep p F U n (trajectory p F U initial n)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : \u2115 \u2192 Params)",
+      "(F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)",
+      "(U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)",
+      "(initial : S \u00d7 Weights V)",
+      "(n : \u2115)"
+     ],
+     "conclusion_heuristic": "Weights V",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 91,
+     "modifiers": [],
+     "name": "weightsTrace",
+     "private": false,
+     "signature_verbatim": "def weightsTrace (p : \u2115 \u2192 Params) (F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)\n    (U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S) (initial : S \u00d7 Weights V)\n    (n : \u2115) : Weights V",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : \u2115 \u2192 Params)",
+      "(F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)",
+      "(U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)",
+      "(initial : S \u00d7 Weights V)",
+      "(n : \u2115)"
+     ],
+     "conclusion_heuristic": "weightsTrace p F U initial (n + 1) =\n      weightUpdate (p n) (F n (trajectory p F U initial n).1 (weightsTrace p F U initial n))\n        (weightsTrace p F U initial n)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 95,
+     "modifiers": [],
+     "name": "weightsTrace_succ",
+     "private": false,
+     "signature_verbatim": "theorem weightsTrace_succ (p : \u2115 \u2192 Params) (F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)\n    (U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S) (initial : S \u00d7 Weights V) (n : \u2115) :\n    weightsTrace p F U initial (n + 1) =\n      weightUpdate (p n) (F n (trajectory p F U initial n).1 (weightsTrace p F U initial n))\n        (weightsTrace p F U initial n)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : Params)",
+      "(hc : 0 \u2264 p.cap)",
+      "(he : 0 \u2264 p.\u03b5)",
+      "(D B : Weights V)"
+     ],
+     "conclusion_heuristic": "Structural (weightUpdate p D B)",
+     "docstring": "/-- Reuse one-step main facts; structural safety needs only cap,epsilon>=0.\nNo structural/feasibility/symmetry premise on D or B, no gamma/dt stability guard. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 103,
+     "modifiers": [],
+     "name": "weightUpdate_structural",
+     "private": false,
+     "signature_verbatim": "theorem weightUpdate_structural (p : Params) (hc : 0 \u2264 p.cap) (he : 0 \u2264 p.\u03b5)\n    (D B : Weights V) : Structural (weightUpdate p D B)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : \u2115 \u2192 Params)",
+      "(F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)",
+      "(U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)",
+      "(initial : S \u00d7 Weights V)",
+      "(n : \u2115)"
+     ],
+     "conclusion_heuristic": "Structural (weightsTrace p F U initial (n + 1))",
+     "docstring": "/-- Every positive-time state is repaired by its most recent step. Only that\nstep's sign hypotheses are needed; no assumptions about earlier steps or B0. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 115,
+     "modifiers": [],
+     "name": "positive_time_structural",
+     "private": false,
+     "signature_verbatim": "theorem positive_time_structural (p : \u2115 \u2192 Params)\n    (F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V) (U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)\n    (initial : S \u00d7 Weights V) (n : \u2115) (hc : 0 \u2264 (p n).cap) (he : 0 \u2264 (p n).\u03b5) :\n    Structural (weightsTrace p F U initial (n + 1))",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : \u2115 \u2192 Params)",
+      "(F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)",
+      "(U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)",
+      "(initial : S \u00d7 Weights V)",
+      "(hInit : Structural initial.2)"
+     ],
+     "conclusion_heuristic": "\u2200 n, Structural (weightsTrace p F U initial n)",
+     "docstring": "/-- Including time zero correctly requires the initial structural invariant. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 123,
+     "modifiers": [],
+     "name": "all_times_structural",
+     "private": false,
+     "signature_verbatim": "theorem all_times_structural (p : \u2115 \u2192 Params)\n    (F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V) (U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)\n    (initial : S \u00d7 Weights V) (hc : \u2200 n, 0 \u2264 (p n).cap) (he : \u2200 n, 0 \u2264 (p n).\u03b5)\n    (hInit : Structural initial.2) : \u2200 n, Structural (weightsTrace p F U initial n)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : \u2115 \u2192 Params)",
+      "(F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)",
+      "(U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)",
+      "(initial : S \u00d7 Weights V)",
+      "(n : \u2115)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "Capacity.rowS (weightsTrace p F U initial (n + 1)) i \u2264 (p n).cap",
+     "docstring": "/-- Capacity is tied to the parameters USED in this transition, not p_(n+1).\nNo initial feasibility and no restriction on the state-dependent drive. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 134,
+     "modifiers": [],
+     "name": "post_capacity",
+     "private": false,
+     "signature_verbatim": "theorem post_capacity (p : \u2115 \u2192 Params) (F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)\n    (U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S) (initial : S \u00d7 Weights V)\n    (n : \u2115) (hp : EngineGate (p n)) (i : V) :\n    Capacity.rowS (weightsTrace p F U initial (n + 1)) i \u2264 (p n).cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : Params)",
+      "(hp : EngineGate p)",
+      "(F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)",
+      "(U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)",
+      "(initial : S \u00d7 Weights V)",
+      "(n : \u2115)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "Capacity.rowS (weightsTrace (fun _ => p) F U initial (n + 1)) i \u2264 p.cap",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 141,
+     "modifiers": [],
+     "name": "fixed_parameter_capacity",
+     "private": false,
+     "signature_verbatim": "theorem fixed_parameter_capacity (p : Params) (hp : EngineGate p)\n    (F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V) (U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)\n    (initial : S \u00d7 Weights V) (n : \u2115) (i : V) :\n    Capacity.rowS (weightsTrace (fun _ => p) F U initial (n + 1)) i \u2264 p.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(B : Weights V)",
+      "(c : \u211d)",
+      "(hn : \u2200 i j, 0 \u2264 B i j)",
+      "(hr : \u2200 i, Capacity.rowS B i \u2264 c)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "0 \u2264 B i j \u2227 B i j \u2264 c",
+     "docstring": "/-- A row envelope controls each nonnegative edge, not just a matrix norm. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 149,
+     "modifiers": [],
+     "name": "entry_envelope",
+     "private": false,
+     "signature_verbatim": "theorem entry_envelope (B : Weights V) (c : \u211d) (hn : \u2200 i j, 0 \u2264 B i j)\n    (hr : \u2200 i, Capacity.rowS B i \u2264 c) (i j : V) : 0 \u2264 B i j \u2227 B i j \u2264 c",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : \u2115 \u2192 Params)",
+      "(F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)",
+      "(U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)",
+      "(initial : S \u00d7 Weights V)",
+      "(n : \u2115)",
+      "(i j : V)"
+     ],
+     "conclusion_heuristic": "0 \u2264 weightsTrace p F U initial (n + 1) i j \u2227\n      weightsTrace p F U initial (n + 1) i j \u2264 (p n).cap",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 155,
+     "modifiers": [],
+     "name": "post_entry_envelope",
+     "private": false,
+     "signature_verbatim": "theorem post_entry_envelope (p : \u2115 \u2192 Params) (F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)\n    (U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S) (initial : S \u00d7 Weights V)\n    (n : \u2115) (hp : EngineGate (p n)) (i j : V) :\n    0 \u2264 weightsTrace p F U initial (n + 1) i j \u2227\n      weightsTrace p F U initial (n + 1) i j \u2264 (p n).cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(B : Weights V)",
+      "(theta delayed : V \u2192 \u211d)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "\u211d :=\n  \u2211 j, B i j * Real.sin (delayed j - theta i)\n\nomit [LinearOrder V] in",
+     "docstring": "/-- The actual delayed-minus-current sine convention, with NEW weights. -/",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 165,
+     "modifiers": [],
+     "name": "sineCoupling",
+     "private": false,
+     "signature_verbatim": "def sineCoupling (B : Weights V) (theta delayed : V \u2192 \u211d) (i : V) : \u211d :=\n  \u2211 j, B i j * Real.sin (delayed j - theta i)\n\nomit [LinearOrder V] in\n/-- No phase-locking or small-angle assumption is needed for this envelope. -/",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(B : Weights V)",
+      "(c : \u211d)",
+      "(theta delayed : V \u2192 \u211d)",
+      "(hn : \u2200 i j, 0 \u2264 B i j)",
+      "(hr : \u2200 i, Capacity.rowS B i \u2264 c)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "|sineCoupling B theta delayed i| \u2264 c",
+     "docstring": "/-- No phase-locking or small-angle assumption is needed for this envelope. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 170,
+     "modifiers": [],
+     "name": "sineCoupling_bound",
+     "private": false,
+     "signature_verbatim": "theorem sineCoupling_bound (B : Weights V) (c : \u211d) (theta delayed : V \u2192 \u211d)\n    (hn : \u2200 i j, 0 \u2264 B i j) (hr : \u2200 i, Capacity.rowS B i \u2264 c) (i : V) :\n    |sineCoupling B theta delayed i| \u2264 c",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : \u2115 \u2192 Params)",
+      "(F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)",
+      "(U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)",
+      "(initial : S \u00d7 Weights V)",
+      "(n : \u2115)",
+      "(theta delayed : V \u2192 \u211d)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "|sineCoupling (weightsTrace p F U initial (n + 1)) theta delayed i| \u2264 (p n).cap",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 186,
+     "modifiers": [],
+     "name": "post_sineCoupling_bound",
+     "private": false,
+     "signature_verbatim": "theorem post_sineCoupling_bound (p : \u2115 \u2192 Params)\n    (F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V) (U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)\n    (initial : S \u00d7 Weights V) (n : \u2115) (hp : EngineGate (p n))\n    (theta delayed : V \u2192 \u211d) (i : V) :\n    |sineCoupling (weightsTrace p F U initial (n + 1)) theta delayed i| \u2264 (p n).cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : \u2115 \u2192 Params)",
+      "(F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)",
+      "(U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)",
+      "(initial : S \u00d7 Weights V)",
+      "(omega theta delayed : V \u2192 \u211d)",
+      "(n : \u2115)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Source-shaped phase increment; this is not a definition of the whole phase loop. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 196,
+     "modifiers": [],
+     "name": "phaseIncrement",
+     "private": false,
+     "signature_verbatim": "def phaseIncrement (p : \u2115 \u2192 Params) (F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)\n    (U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S) (initial : S \u00d7 Weights V)\n    (omega theta delayed : V \u2192 \u211d) (n : \u2115) (i : V) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(p : \u2115 \u2192 Params)",
+      "(F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V)",
+      "(U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)",
+      "(initial : S \u00d7 Weights V)",
+      "(omega theta delayed : V \u2192 \u211d)",
+      "(n : \u2115)",
+      "(i : V)"
+     ],
+     "conclusion_heuristic": "|phaseIncrement p F U initial omega theta delayed n i| \u2264\n      |(p n).dt| * (|omega i| + (p n).cap)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 201,
+     "modifiers": [],
+     "name": "post_phaseIncrement_bound",
+     "private": false,
+     "signature_verbatim": "theorem post_phaseIncrement_bound (p : \u2115 \u2192 Params)\n    (F : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V) (U : \u2115 \u2192 S \u2192 Weights V \u2192 Weights V \u2192 S)\n    (initial : S \u00d7 Weights V) (omega theta delayed : V \u2192 \u211d)\n    (n : \u2115) (hp : EngineGate (p n)) (i : V) :\n    |phaseIncrement p F U initial omega theta delayed n i| \u2264\n      |(p n).dt| * (|omega i| + (p n).cap)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Params := \u27e81, 1, 2, 1, 2, 1, 0\u27e9",
+     "docstring": "/-- Exact-real non-production witnesses; all have EngineGate except pB below. -/",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 215,
+     "modifiers": [],
+     "name": "pWide",
+     "private": false,
+     "signature_verbatim": "def pWide : Params := \u27e81, 1, 2, 1, 2, 1, 0\u27e9",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Params := \u27e81, 1, 1, 1, 1, 1, 0\u27e9",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 216,
+     "modifiers": [],
+     "name": "pTight",
+     "private": false,
+     "signature_verbatim": "def pTight : Params := \u27e81, 1, 1, 1, 1, 1, 0\u27e9",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Params := \u27e81, 1, 1/4, 1, 1/4, 1, 0\u27e9",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 217,
+     "modifiers": [],
+     "name": "pQuarter",
+     "private": false,
+     "signature_verbatim": "def pQuarter : Params := \u27e81, 1, 1/4, 1, 1/4, 1, 0\u27e9",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "EngineGate pWide := by constructor <;> norm_num [pWide]",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "theorem",
+     "line": 219,
+     "modifiers": [],
+     "name": "pWide_engine",
+     "private": false,
+     "signature_verbatim": "theorem pWide_engine : EngineGate pWide := by constructor <;> norm_num [pWide]",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "EngineGate pTight := by constructor <;> norm_num [pTight]",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "theorem",
+     "line": 220,
+     "modifiers": [],
+     "name": "pTight_engine",
+     "private": false,
+     "signature_verbatim": "theorem pTight_engine : EngineGate pTight := by constructor <;> norm_num [pTight]",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "EngineGate pQuarter := by constructor <;> norm_num [pQuarter]",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "theorem",
+     "line": 221,
+     "modifiers": [],
+     "name": "pQuarter_engine",
+     "private": false,
+     "signature_verbatim": "theorem pQuarter_engine : EngineGate pQuarter := by constructor <;> norm_num [pQuarter]",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "abbrev X := Capacity.Xo",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "abbrev",
+     "line": 223,
+     "modifiers": [],
+     "name": "X",
+     "private": false,
+     "signature_verbatim": "abbrev X := Capacity.Xo",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Weights (Fin 2) := fun _ _ => 0",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 225,
+     "modifiers": [],
+     "name": "zeroB",
+     "private": false,
+     "signature_verbatim": "def zeroB : Weights (Fin 2) := fun _ _ => 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Weights (Fin 2) := fun _ _ => 1",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 226,
+     "modifiers": [],
+     "name": "onesB",
+     "private": false,
+     "signature_verbatim": "def onesB : Weights (Fin 2) := fun _ _ => 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Weights (Fin 2) := fun i j => if i = j then -1 else 1",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 227,
+     "modifiers": [],
+     "name": "dirtyB",
+     "private": false,
+     "signature_verbatim": "def dirtyB : Weights (Fin 2) := fun i j => if i = j then -1 else 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Weights (Fin 2) := fun i j => if i = 0 \u2227 j = 1 then 2 else 0",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 229,
+     "modifiers": [],
+     "name": "asymDrive",
+     "private": false,
+     "signature_verbatim": "def asymDrive : Weights (Fin 2) := fun i j => if i = 0 \u2227 j = 1 then 2 else 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac Structural dirtyB := by\n  intro h\n  have hd",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 231,
+     "modifiers": [],
+     "name": "dirty_not_structural",
+     "private": false,
+     "signature_verbatim": "theorem dirty_not_structural : \u00ac Structural dirtyB := by\n  intro h\n  have hd",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "preM pWide D B = D := by\n  funext i j\n  dsimp [preM, pWide]\n  ring",
+     "docstring": "/-- Main's gamma*dt=1 reset ignores the old B, not a hypothesis of the general proof. -/",
+     "end_rule": "next-decl",
+     "kind": "theorem",
+     "line": 237,
+     "modifiers": [
+      "private"
+     ],
+     "name": "wide_pre",
+     "private": true,
+     "signature_verbatim": "private theorem wide_pre (D B : Weights (Fin 2)) : preM pWide D B = D := by\n  funext i j\n  dsimp [preM, pWide]\n  ring",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "symM pWide (X 0) B = X 0 := by\n  funext i j\n  fin_cases i <;> fin_cases j <;> simp [symM, clipM, wide_pre, Capacity.Xo]",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "theorem",
+     "line": 242,
+     "modifiers": [
+      "private"
+     ],
+     "name": "wide_sym_zero",
+     "private": true,
+     "signature_verbatim": "private theorem wide_sym_zero (B : Weights (Fin 2)) : symM pWide (X 0) B = X 0 := by\n  funext i j\n  fin_cases i <;> fin_cases j <;> simp [symM, clipM, wide_pre, Capacity.Xo]",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "symM pWide (X 1) B = X 1 := by\n  funext i j\n  fin_cases i <;> fin_cases j <;> simp [symM, clipM, wide_pre, Capacity.Xo]",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "theorem",
+     "line": 246,
+     "modifiers": [
+      "private"
+     ],
+     "name": "wide_sym_one",
+     "private": true,
+     "signature_verbatim": "private theorem wide_sym_one (B : Weights (Fin 2)) : symM pWide (X 1) B = X 1 := by\n  funext i j\n  fin_cases i <;> fin_cases j <;> simp [symM, clipM, wide_pre, Capacity.Xo]",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "weightUpdate pWide (X 0) B = X 0 := by\n  unfold weightUpdate\n  rw [Capacity.stepM_eq_gateM, wide_sym_zero]\n  exact Capacity.gateM_fixes_feasible pWide pWide_engine _\n    (by intro i; rw [Capacity.rowS_Xo]; norm_num [pWide])",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "theorem",
+     "line": 250,
+     "modifiers": [],
+     "name": "wide_resets_zero",
+     "private": false,
+     "signature_verbatim": "theorem wide_resets_zero (B : Weights (Fin 2)) : weightUpdate pWide (X 0) B = X 0 := by\n  unfold weightUpdate\n  rw [Capacity.stepM_eq_gateM, wide_sym_zero]\n  exact Capacity.gateM_fixes_feasible pWide pWide_engine _\n    (by intro i; rw [Capacity.rowS_Xo]; norm_num [pWide])",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "weightUpdate pWide (X 1) B = X 1 := by\n  unfold weightUpdate\n  rw [Capacity.stepM_eq_gateM, wide_sym_one]\n  exact Capacity.gateM_fixes_feasible pWide pWide_engine _\n    (by intro i; rw [Capacity.rowS_Xo]; norm_num [pWide])",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "theorem",
+     "line": 256,
+     "modifiers": [],
+     "name": "wide_resets_one",
+     "private": false,
+     "signature_verbatim": "theorem wide_resets_one (B : Weights (Fin 2)) : weightUpdate pWide (X 1) B = X 1 := by\n  unfold weightUpdate\n  rw [Capacity.stepM_eq_gateM, wide_sym_one]\n  exact Capacity.gateM_fixes_feasible pWide pWide_engine _\n    (by intro i; rw [Capacity.rowS_Xo]; norm_num [pWide])",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "weightUpdate pWide (X 1) dirtyB = X 1 := wide_resets_one dirtyB\n\nopen Classical in",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "theorem",
+     "line": 262,
+     "modifiers": [],
+     "name": "dirty_start_repaired",
+     "private": false,
+     "signature_verbatim": "theorem dirty_start_repaired : weightUpdate pWide (X 1) dirtyB = X 1 := wide_resets_one dirtyB\n\nopen Classical in\n/-- Genuine B-feedback: the drive flips when the previous edge is positive. -/",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(_ : \u2115)",
+      "(_ : Unit)"
+     ],
+     "conclusion_heuristic": "Weights (Fin 2) :=\n  X (if B 0 1 \u2264 0 then 1 else 0)",
+     "docstring": "/-- Genuine B-feedback: the drive flips when the previous edge is positive. -/",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 266,
+     "modifiers": [],
+     "name": "flipDrive",
+     "private": false,
+     "signature_verbatim": "def flipDrive (_ : \u2115) (_ : Unit) (B : Weights (Fin 2)) : Weights (Fin 2) :=\n  X (if B 0 1 \u2264 0 then 1 else 0)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(_ : \u2115)",
+      "(_ : Unit)"
+     ],
+     "conclusion_heuristic": "Unit := ()",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 269,
+     "modifiers": [],
+     "name": "keepAux",
+     "private": false,
+     "signature_verbatim": "def keepAux (_ : \u2115) (_ : Unit) (_ _ : Weights (Fin 2)) : Unit := ()",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "weightsTrace (fun _ => pWide) flipDrive keepAux ((), zeroB) 1 = X 1 \u2227\n    weightsTrace (fun _ => pWide) flipDrive keepAux ((), zeroB) 2 = X 0 \u2227\n    weightsTrace (fun _ => pWide) flipDrive keepAux ((), zeroB) 3 = X 1",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 271,
+     "modifiers": [],
+     "name": "feedback_three_steps",
+     "private": false,
+     "signature_verbatim": "theorem feedback_three_steps :\n    weightsTrace (fun _ => pWide) flipDrive keepAux ((), zeroB) 1 = X 1 \u2227\n    weightsTrace (fun _ => pWide) flipDrive keepAux ((), zeroB) 2 = X 0 \u2227\n    weightsTrace (fun _ => pWide) flipDrive keepAux ((), zeroB) 3 = X 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u2200 k,\n    weightsTrace (fun _ => pWide) flipDrive keepAux ((),zeroB) (2*k) = X 0 \u2227\n    weightsTrace (fun _ => pWide) flipDrive keepAux ((),zeroB) (2*k+1) = X 1",
+     "docstring": "/-- A complete two-cycle under valid parameters and genuinely state-dependent\nbounded drive. Safety is not an eventual-freezing theorem. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 292,
+     "modifiers": [],
+     "name": "feedback_two_cycle",
+     "private": false,
+     "signature_verbatim": "theorem feedback_two_cycle : \u2200 k,\n    weightsTrace (fun _ => pWide) flipDrive keepAux ((),zeroB) (2*k) = X 0 \u2227\n    weightsTrace (fun _ => pWide) flipDrive keepAux ((),zeroB) (2*k+1) = X 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac \u2203 N c, \u2200 n, N \u2264 n \u2192\n      weightsTrace (fun _ => pWide) flipDrive keepAux ((),zeroB) n 0 1 = c",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 317,
+     "modifiers": [],
+     "name": "feedback_not_eventually_constant",
+     "private": false,
+     "signature_verbatim": "theorem feedback_not_eventually_constant :\n    \u00ac \u2203 N c, \u2200 n, N \u2264 n \u2192\n      weightsTrace (fun _ => pWide) flipDrive keepAux ((),zeroB) n 0 1 = c",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(bc : \u211d)",
+      "(hb0 : 0 \u2264 bc)",
+      "(hb1 : bc < 1)",
+      "(N : \u2115)"
+     ],
+     "conclusion_heuristic": "\u2203 n, N \u2264 n \u2227\n      \u00ac weightsTrace (fun _ => pWide) flipDrive keepAux ((),zeroB) n 0 1 > bc \u2227\n      weightsTrace (fun _ => pWide) flipDrive keepAux ((),zeroB) (n + 1) 0 1 > bc",
+     "docstring": "/-- Even threshold support switches arbitrarily late in the general feedback\nclass. This is not a counterexample to the uninstantiated phase/EMA system. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 330,
+     "modifiers": [],
+     "name": "feedback_threshold_switches",
+     "private": false,
+     "signature_verbatim": "theorem feedback_threshold_switches (bc : \u211d) (hb0 : 0 \u2264 bc) (hb1 : bc < 1) (N : \u2115) :\n    \u2203 n, N \u2264 n \u2227\n      \u00ac weightsTrace (fun _ => pWide) flipDrive keepAux ((),zeroB) n 0 1 > bc \u2227\n      weightsTrace (fun _ => pWide) flipDrive keepAux ((),zeroB) (n + 1) 0 1 > bc",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Counterfactual.noClip pWide (X (-1)) zeroB 0 1 = -1 := by\n  norm_num [Counterfactual.noClip, Capacity.gateM, Capacity.GateOnX, Capacity.rowS,\n    preM, pWide, zeroB, Capacity.Xo, Fin.sum_univ_two, Fin.exists_fin_two]",
+     "docstring": "/-- Exact bad-component values, independent of a failed kept proof. -/",
+     "end_rule": "next-decl",
+     "kind": "theorem",
+     "line": 341,
+     "modifiers": [],
+     "name": "noClip_negative",
+     "private": false,
+     "signature_verbatim": "theorem noClip_negative : Counterfactual.noClip pWide (X (-1)) zeroB 0 1 = -1 := by\n  norm_num [Counterfactual.noClip, Capacity.gateM, Capacity.GateOnX, Capacity.rowS,\n    preM, pWide, zeroB, Capacity.Xo, Fin.sum_univ_two, Fin.exists_fin_two]",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Counterfactual.noSym pWide asymDrive zeroB 0 1 = 2 \u2227\n    Counterfactual.noSym pWide asymDrive zeroB 1 0 = 0",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 345,
+     "modifiers": [],
+     "name": "noSym_asymmetric",
+     "private": false,
+     "signature_verbatim": "theorem noSym_asymmetric :\n    Counterfactual.noSym pWide asymDrive zeroB 0 1 = 2 \u2227\n    Counterfactual.noSym pWide asymDrive zeroB 1 0 = 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Counterfactual.noDiag pWide onesB zeroB 0 0 = 1 := by\n  norm_num [Counterfactual.noDiag, Capacity.gateM, Capacity.GateOnX, Capacity.rowS,\n    clipM, preM, pWide, zeroB, onesB, Fin.sum_univ_two, Fin.exists_fin_two]",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "theorem",
+     "line": 351,
+     "modifiers": [],
+     "name": "noDiag_nonzero",
+     "private": false,
+     "signature_verbatim": "theorem noDiag_nonzero : Counterfactual.noDiag pWide onesB zeroB 0 0 = 1 := by\n  norm_num [Counterfactual.noDiag, Capacity.gateM, Capacity.GateOnX, Capacity.rowS,\n    clipM, preM, pWide, zeroB, onesB, Fin.sum_univ_two, Fin.exists_fin_two]",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Capacity.rowS (Counterfactual.noGate pTight (X 3) zeroB) 0 = 3",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 355,
+     "modifiers": [],
+     "name": "noGate_over_capacity",
+     "private": false,
+     "signature_verbatim": "theorem noGate_over_capacity :\n    Capacity.rowS (Counterfactual.noGate pTight (X 3) zeroB) 0 = 3",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "preM pTight D B = D := by\n  funext i j\n  dsimp [preM, pTight]\n  ring",
+     "docstring": "/-! ### Value probes for the mutation check (Auditor, c014 refresh)\n\nClosed-number equalities pinned by `research/lean_gate/lean_mutation_check.py` (definition\nmutants M74-M78). `probe_gate_scales_row`: the capacity gate fires and scales the over-capacity\nrow 3 to `cap \u00b7 3 / (3 + \u03b5) = 3/4` (a gate-bypass `weightUpdate := symM` gives 3).\n`probe_aux_reads_old_and_new`: the auxiliary update `U` receives the OLD weights as its third\nargument and the NEW weights as its fourth (`-1 + 10 \u00b7 0`; old-only gives `-11`, new-only\ngives `0`). `probe_aux_time_and_new_entry`: `U` receives the current time `n` and the gated new\noff-diagonal entry `3/4` (`0 + 10 \u00b7 3/4 = 15/2`; the raw drive gives `30`, time `n + 1` gives\n`17/2`). -/",
+     "end_rule": "next-decl",
+     "kind": "theorem",
+     "line": 371,
+     "modifiers": [
+      "private"
+     ],
+     "name": "tight_pre",
+     "private": true,
+     "signature_verbatim": "private theorem tight_pre (D B : Weights (Fin 2)) : preM pTight D B = D := by\n  funext i j\n  dsimp [preM, pTight]\n  ring",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "symM pTight (X 3) B = X 3 := by\n  funext i j\n  fin_cases i <;> fin_cases j <;> simp [symM, clipM, tight_pre, Capacity.Xo]",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "theorem",
+     "line": 376,
+     "modifiers": [
+      "private"
+     ],
+     "name": "tight_sym_three",
+     "private": true,
+     "signature_verbatim": "private theorem tight_sym_three (B : Weights (Fin 2)) : symM pTight (X 3) B = X 3 := by\n  funext i j\n  fin_cases i <;> fin_cases j <;> simp [symM, clipM, tight_pre, Capacity.Xo]",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Capacity.GateOnX pTight (X 3)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 380,
+     "modifiers": [],
+     "name": "probe_gate_scales_row",
+     "private": false,
+     "signature_verbatim": "theorem probe_gate_scales_row : Capacity.rowS (weightUpdate pTight (X 3) zeroB) 0 = 3 / 4 := by\n  unfold weightUpdate\n  rw [Capacity.stepM_eq_gateM, tight_sym_three]\n  have hg : Capacity.GateOnX pTight (X 3)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "Capacity.GateOnX pTight (X 3)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 388,
+     "modifiers": [
+      "private"
+     ],
+     "name": "tight_gate_entry",
+     "private": true,
+     "signature_verbatim": "private theorem tight_gate_entry : weightUpdate pTight (X 3) zeroB 0 1 = 3 / 4 := by\n  unfold weightUpdate\n  rw [Capacity.stepM_eq_gateM, tight_sym_three]\n  have hg : Capacity.GateOnX pTight (X 3)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(_ : \u2115)",
+      "(_ : \u211d)"
+     ],
+     "conclusion_heuristic": "Weights (Fin 2) := X 3",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 395,
+     "modifiers": [],
+     "name": "threeDriveR",
+     "private": false,
+     "signature_verbatim": "def threeDriveR (_ : \u2115) (_ : \u211d) (_ : Weights (Fin 2)) : Weights (Fin 2) := X 3",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n : \u2115)",
+      "(_ : \u211d)"
+     ],
+     "conclusion_heuristic": "\u211d := (n : \u211d) + 10 * Bnew 0 1",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 397,
+     "modifiers": [],
+     "name": "auxTimeNew",
+     "private": false,
+     "signature_verbatim": "def auxTimeNew (n : \u2115) (_ : \u211d) (_ Bnew : Weights (Fin 2)) : \u211d := (n : \u211d) + 10 * Bnew 0 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "(trajectory (fun _ => pTight) threeDriveR auxTimeNew ((0 : \u211d), zeroB) 1).1 = 15 / 2",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 399,
+     "modifiers": [],
+     "name": "probe_aux_time_and_new_entry",
+     "private": false,
+     "signature_verbatim": "theorem probe_aux_time_and_new_entry :\n    (trajectory (fun _ => pTight) threeDriveR auxTimeNew ((0 : \u211d), zeroB) 1).1 = 15 / 2",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(_ : \u2115)",
+      "(_ : \u211d)"
+     ],
+     "conclusion_heuristic": "Weights (Fin 2) := X 1",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 404,
+     "modifiers": [],
+     "name": "oneDriveR",
+     "private": false,
+     "signature_verbatim": "def oneDriveR (_ : \u2115) (_ : \u211d) (_ : Weights (Fin 2)) : Weights (Fin 2) := X 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(_ : \u2115)",
+      "(_ : \u211d)"
+     ],
+     "conclusion_heuristic": "\u211d := Bold 0 0 + 10 * Bnew 0 0",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 406,
+     "modifiers": [],
+     "name": "auxOldNew",
+     "private": false,
+     "signature_verbatim": "def auxOldNew (_ : \u2115) (_ : \u211d) (Bold Bnew : Weights (Fin 2)) : \u211d := Bold 0 0 + 10 * Bnew 0 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "(trajectory (fun _ => pWide) oneDriveR auxOldNew ((0 : \u211d), dirtyB) 1).1 = -1",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 408,
+     "modifiers": [],
+     "name": "probe_aux_reads_old_and_new",
+     "private": false,
+     "signature_verbatim": "theorem probe_aux_reads_old_and_new :\n    (trajectory (fun _ => pWide) oneDriveR auxOldNew ((0 : \u211d), dirtyB) 1).1 = -1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n : \u2115)"
+     ],
+     "conclusion_heuristic": "Params := if n = 0 then pWide else pQuarter",
+     "docstring": "/-- Current versus next capacity: shrinking a future parameter cannot retroactively\nbound a state produced by the preceding transition. -/",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 415,
+     "modifiers": [],
+     "name": "capSchedule",
+     "private": false,
+     "signature_verbatim": "def capSchedule (n : \u2115) : Params := if n = 0 then pWide else pQuarter",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(_ : \u2115)",
+      "(_ : Unit)"
+     ],
+     "conclusion_heuristic": "Weights (Fin 2) := X 1",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 417,
+     "modifiers": [],
+     "name": "oneDrive",
+     "private": false,
+     "signature_verbatim": "def oneDrive (_ : \u2115) (_ : Unit) (_ : Weights (Fin 2)) : Weights (Fin 2) := X 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac Capacity.rowS (weightsTrace capSchedule oneDrive keepAux ((),zeroB) 1) 0 \u2264\n      (capSchedule 1).cap",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 419,
+     "modifiers": [],
+     "name": "capacity_clock_refuted",
+     "private": false,
+     "signature_verbatim": "theorem capacity_clock_refuted :\n    \u00ac Capacity.rowS (weightsTrace capSchedule oneDrive keepAux ((),zeroB) 1) 0 \u2264\n      (capSchedule 1).cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac Capacity.rowS (weightUpdate Capacity.pB (X 75) zeroB) 0 \u2264 Capacity.pB.cap",
+     "docstring": "/-- Reuse main's independent guard-link counterexample; no duplicate gate audit. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 429,
+     "modifiers": [],
+     "name": "broken_link_refuted",
+     "private": false,
+     "signature_verbatim": "theorem broken_link_refuted :\n    \u00ac Capacity.rowS (weightUpdate Capacity.pB (X 75) zeroB) 0 \u2264 Capacity.pB.cap",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac Structural (weightsTrace (fun _ => pWide) oneDrive keepAux ((),dirtyB) 0)",
+     "docstring": "/-- A universal all-times safety claim without initial structure is false at time0. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 434,
+     "modifiers": [],
+     "name": "initial_time_refuted",
+     "private": false,
+     "signature_verbatim": "theorem initial_time_refuted :\n    \u00ac Structural (weightsTrace (fun _ => pWide) oneDrive keepAux ((),dirtyB) 0)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    }
+   ],
+   "git_blob": "a4f3bb6301f499337592346c111ddc9fd5cd952a",
+   "imports": [
+    "import AIEFGateCore.Capacity",
+    "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"
+   ],
+   "module": "TrajectoryInvariants",
+   "path": "lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean",
+   "print_eval_lines": [
+    {
+     "line": 443,
+     "text": "#print axioms AIEFGate.TrajectorySafety.weightsTrace_succ"
+    },
+    {
+     "line": 444,
+     "text": "#print axioms AIEFGate.TrajectorySafety.weightUpdate_structural"
+    },
+    {
+     "line": 445,
+     "text": "#print axioms AIEFGate.TrajectorySafety.positive_time_structural"
+    },
+    {
+     "line": 446,
+     "text": "#print axioms AIEFGate.TrajectorySafety.all_times_structural"
+    },
+    {
+     "line": 447,
+     "text": "#print axioms AIEFGate.TrajectorySafety.post_capacity"
+    },
+    {
+     "line": 448,
+     "text": "#print axioms AIEFGate.TrajectorySafety.fixed_parameter_capacity"
+    },
+    {
+     "line": 449,
+     "text": "#print axioms AIEFGate.TrajectorySafety.entry_envelope"
+    },
+    {
+     "line": 450,
+     "text": "#print axioms AIEFGate.TrajectorySafety.post_entry_envelope"
+    },
+    {
+     "line": 451,
+     "text": "#print axioms AIEFGate.TrajectorySafety.sineCoupling_bound"
+    },
+    {
+     "line": 452,
+     "text": "#print axioms AIEFGate.TrajectorySafety.post_sineCoupling_bound"
+    },
+    {
+     "line": 453,
+     "text": "#print axioms AIEFGate.TrajectorySafety.post_phaseIncrement_bound"
+    },
+    {
+     "line": 455,
+     "text": "#print axioms AIEFGate.TrajectorySafety.pWide_engine"
+    },
+    {
+     "line": 457,
+     "text": "#print axioms AIEFGate.TrajectorySafety.pTight_engine"
+    },
+    {
+     "line": 459,
+     "text": "#print axioms AIEFGate.TrajectorySafety.pQuarter_engine"
+    },
+    {
+     "line": 461,
+     "text": "#print axioms AIEFGate.TrajectorySafety.dirty_not_structural"
+    },
+    {
+     "line": 463,
+     "text": "#print axioms AIEFGate.TrajectorySafety.wide_resets_zero"
+    },
+    {
+     "line": 465,
+     "text": "#print axioms AIEFGate.TrajectorySafety.wide_resets_one"
+    },
+    {
+     "line": 467,
+     "text": "#print axioms AIEFGate.TrajectorySafety.dirty_start_repaired"
+    },
+    {
+     "line": 469,
+     "text": "#print axioms AIEFGate.TrajectorySafety.feedback_three_steps"
+    },
+    {
+     "line": 471,
+     "text": "#print axioms AIEFGate.TrajectorySafety.noClip_negative"
+    },
+    {
+     "line": 473,
+     "text": "#print axioms AIEFGate.TrajectorySafety.noSym_asymmetric"
+    },
+    {
+     "line": 475,
+     "text": "#print axioms AIEFGate.TrajectorySafety.noDiag_nonzero"
+    },
+    {
+     "line": 477,
+     "text": "#print axioms AIEFGate.TrajectorySafety.noGate_over_capacity"
+    },
+    {
+     "line": 479,
+     "text": "#print axioms AIEFGate.TrajectorySafety.probe_gate_scales_row"
+    },
+    {
+     "line": 481,
+     "text": "#print axioms AIEFGate.TrajectorySafety.probe_aux_reads_old_and_new"
+    },
+    {
+     "line": 482,
+     "text": "#print axioms AIEFGate.TrajectorySafety.probe_aux_time_and_new_entry"
+    },
+    {
+     "line": 484,
+     "text": "#print axioms AIEFGate.TrajectorySafety.capacity_clock_refuted"
+    },
+    {
+     "line": 486,
+     "text": "#print axioms AIEFGate.TrajectorySafety.broken_link_refuted"
+    },
+    {
+     "line": 488,
+     "text": "#print axioms AIEFGate.TrajectorySafety.initial_time_refuted"
+    },
+    {
+     "line": 490,
+     "text": "#print axioms AIEFGate.TrajectorySafety.feedback_two_cycle"
+    },
+    {
+     "line": 492,
+     "text": "#print axioms AIEFGate.TrajectorySafety.feedback_not_eventually_constant"
+    },
+    {
+     "line": 494,
+     "text": "#print axioms AIEFGate.TrajectorySafety.feedback_threshold_switches"
+    }
+   ],
+   "private_decl_count": 6,
+   "private_decls": [
+    {
+     "kind": "theorem",
+     "line": 237,
+     "name": "wide_pre"
+    },
+    {
+     "kind": "theorem",
+     "line": 242,
+     "name": "wide_sym_zero"
+    },
+    {
+     "kind": "theorem",
+     "line": 246,
+     "name": "wide_sym_one"
+    },
+    {
+     "kind": "theorem",
+     "line": 371,
+     "name": "tight_pre"
+    },
+    {
+     "kind": "theorem",
+     "line": 376,
+     "name": "tight_sym_three"
+    },
+    {
+     "kind": "theorem",
+     "line": 388,
+     "name": "tight_gate_entry"
+    }
+   ],
+   "sha256": "26c5aa41d9076b00b9c3504990ce018c870ba57709861c7e241759f2ac2bde87",
+   "total_lines": 494,
+   "variable_lines": [
+    {
+     "line": 44,
+     "text": "variable {V S : Type*} [Fintype V] [LinearOrder V]"
+    },
+    {
+     "line": 147,
+     "text": "omit [LinearOrder V] in"
+    },
+    {
+     "line": 168,
+     "text": "omit [LinearOrder V] in"
+    }
+   ]
+  }
+ },
+ "package_counts": {
+  "lean_files_total": 56,
+  "nonpinned_modules": 52,
+  "nonpinned_theorems_lemmas": 880,
+  "per_file": {
+   "lean/AIEFFreezeCore/AIEFFreezeCore.lean": {
+    "counts": {},
+    "theorems_lemmas": 0
+   },
+   "lean/AIEFFreezeCore/AIEFFreezeCore/FreezeCore.lean": {
+    "counts": {
+     "lemma": 1,
+     "theorem": 4
+    },
+    "theorems_lemmas": 5
+   },
+   "lean/AIEFGateCore/AIEFGateCore.lean": {
+    "counts": {},
+    "theorems_lemmas": 0
+   },
+   "lean/AIEFGateCore/AIEFGateCore/Bridge.lean": {
+    "counts": {
+     "def": 2,
+     "theorem": 21
+    },
+    "theorems_lemmas": 21
+   },
+   "lean/AIEFGateCore/AIEFGateCore/Capacity.lean": {
+    "counts": {
+     "def": 9,
+     "theorem": 61
+    },
+    "theorems_lemmas": 61
+   },
+   "lean/AIEFGateCore/AIEFGateCore/CausalEMATracking.lean": {
+    "counts": {
+     "def": 2,
+     "theorem": 8
+    },
+    "theorems_lemmas": 8
+   },
+   "lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean": {
+    "counts": {
+     "def": 9,
+     "theorem": 43
+    },
+    "theorems_lemmas": 43
+   },
+   "lean/AIEFGateCore/AIEFGateCore/CommonRootSimple.lean": {
+    "counts": {
+     "def": 1,
+     "theorem": 14
+    },
+    "theorems_lemmas": 14
+   },
+   "lean/AIEFGateCore/AIEFGateCore/DelayRoots.lean": {
+    "counts": {
+     "theorem": 24
+    },
+    "theorems_lemmas": 24
+   },
+   "lean/AIEFGateCore/AIEFGateCore/DiscreteHalanay.lean": {
+    "counts": {
+     "def": 10,
+     "theorem": 47
+    },
+    "theorems_lemmas": 47
+   },
+   "lean/AIEFGateCore/AIEFGateCore/EMAFiniteSum.lean": {
+    "counts": {
+     "theorem": 7
+    },
+    "theorems_lemmas": 7
+   },
+   "lean/AIEFGateCore/AIEFGateCore/EmaNearUnit.lean": {
+    "counts": {
+     "theorem": 9
+    },
+    "theorems_lemmas": 9
+   },
+   "lean/AIEFGateCore/AIEFGateCore/EmaWrapInvariant.lean": {
+    "counts": {
+     "def": 1,
+     "theorem": 7
+    },
+    "theorems_lemmas": 7
+   },
+   "lean/AIEFGateCore/AIEFGateCore/EngineRedTeam.lean": {
+    "counts": {
+     "def": 1,
+     "theorem": 10
+    },
+    "theorems_lemmas": 10
+   },
+   "lean/AIEFGateCore/AIEFGateCore/EngineStepRef.lean": {
+    "counts": {
+     "def": 9,
+     "theorem": 20
+    },
+    "theorems_lemmas": 20
+   },
+   "lean/AIEFGateCore/AIEFGateCore/EngineWitness.lean": {
+    "counts": {
+     "def": 6,
+     "theorem": 14
+    },
+    "theorems_lemmas": 14
+   },
+   "lean/AIEFGateCore/AIEFGateCore/Freeze.lean": {
+    "counts": {
+     "lemma": 1,
+     "theorem": 6
+    },
+    "theorems_lemmas": 7
+   },
+   "lean/AIEFGateCore/AIEFGateCore/FrequencyLock.lean": {
+    "counts": {
+     "def": 3,
+     "theorem": 21
+    },
+    "theorems_lemmas": 21
+   },
+   "lean/AIEFGateCore/AIEFGateCore/GateContraction.lean": {
+    "counts": {
+     "def": 7,
+     "theorem": 39
+    },
+    "theorems_lemmas": 39
+   },
+   "lean/AIEFGateCore/AIEFGateCore/GateMap.lean": {
+    "counts": {
+     "def": 15,
+     "structure": 3,
+     "theorem": 27
+    },
+    "theorems_lemmas": 27
+   },
+   "lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean": {
+    "counts": {
+     "def": 2,
+     "example": 2,
+     "theorem": 29
+    },
+    "theorems_lemmas": 29
+   },
+   "lean/AIEFGateCore/AIEFGateCore/HeteroGuard.lean": {
+    "counts": {
+     "theorem": 4
+    },
+    "theorems_lemmas": 4
+   },
+   "lean/AIEFGateCore/AIEFGateCore/HeteroStepRef.lean": {
+    "counts": {
+     "def": 5,
+     "theorem": 13
+    },
+    "theorems_lemmas": 13
+   },
+   "lean/AIEFGateCore/AIEFGateCore/HistoryBuffer.lean": {
+    "counts": {
+     "abbrev": 1,
+     "def": 2,
+     "theorem": 3
+    },
+    "theorems_lemmas": 3
+   },
+   "lean/AIEFGateCore/AIEFGateCore/K3.lean": {
+    "counts": {
+     "def": 3,
+     "theorem": 23
+    },
+    "theorems_lemmas": 23
+   },
+   "lean/AIEFGateCore/AIEFGateCore/MatrixForm.lean": {
+    "counts": {
+     "abbrev": 1,
+     "def": 10,
+     "theorem": 12
+    },
+    "theorems_lemmas": 12
+   },
+   "lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean": {
+    "counts": {
+     "def": 12,
+     "example": 2,
+     "structure": 1,
+     "theorem": 14
+    },
+    "theorems_lemmas": 14
+   },
+   "lean/AIEFGateCore/AIEFGateCore/Persistence.lean": {
+    "counts": {
+     "def": 2,
+     "theorem": 5
+    },
+    "theorems_lemmas": 5
+   },
+   "lean/AIEFGateCore/AIEFGateCore/PersistenceWitness.lean": {
+    "counts": {
+     "def": 6,
+     "theorem": 21
+    },
+    "theorems_lemmas": 21
+   },
+   "lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean": {
+    "counts": {
+     "def": 14,
+     "theorem": 50
+    },
+    "theorems_lemmas": 50
+   },
+   "lean/AIEFGateCore/AIEFGateCore/PhaseIncrement.lean": {
+    "counts": {
+     "def": 5,
+     "theorem": 6
+    },
+    "theorems_lemmas": 6
+   },
+   "lean/AIEFGateCore/AIEFGateCore/Pinned/CompleteGraphIncidence.lean": {
+    "counts": {
+     "def": 12,
+     "theorem": 20
+    },
+    "theorems_lemmas": 20
+   },
+   "lean/AIEFGateCore/AIEFGateCore/Pinned/ControllerFiber.lean": {
+    "counts": {
+     "def": 2,
+     "lemma": 13,
+     "theorem": 6
+    },
+    "theorems_lemmas": 19
+   },
+   "lean/AIEFGateCore/AIEFGateCore/Pinned/ControllerFiberProjector.lean": {
+    "counts": {
+     "def": 3,
+     "lemma": 8,
+     "theorem": 15
+    },
+    "theorems_lemmas": 23
+   },
+   "lean/AIEFGateCore/AIEFGateCore/Pinned/ControllerFiberQuotient.lean": {
+    "counts": {
+     "lemma": 1,
+     "theorem": 4
+    },
+    "theorems_lemmas": 5
+   },
+   "lean/AIEFGateCore/AIEFGateCore/QueueComposition.lean": {
+    "counts": {
+     "def": 2,
+     "theorem": 8
+    },
+    "theorems_lemmas": 8
+   },
+   "lean/AIEFGateCore/AIEFGateCore/ReachableQueue.lean": {
+    "counts": {
+     "def": 11,
+     "structure": 1,
+     "theorem": 11
+    },
+    "theorems_lemmas": 11
+   },
+   "lean/AIEFGateCore/AIEFGateCore/RedTeam.lean": {
+    "counts": {
+     "def": 12,
+     "theorem": 39
+    },
+    "theorems_lemmas": 39
+   },
+   "lean/AIEFGateCore/AIEFGateCore/TrajectoryInvariants.lean": {
+    "counts": {
+     "abbrev": 2,
+     "def": 26,
+     "theorem": 38
+    },
+    "theorems_lemmas": 38
+   },
+   "lean/AIEFGateCore/AIEFGateCore/TransientBridge.lean": {
+    "counts": {
+     "def": 6,
+     "theorem": 18
+    },
+    "theorems_lemmas": 18
+   },
+   "lean/AIEFGateCore/AIEFGateCore/TransientParameter.lean": {
+    "counts": {
+     "def": 4,
+     "theorem": 14
+    },
+    "theorems_lemmas": 14
+   },
+   "lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean": {
+    "counts": {
+     "def": 12,
+     "theorem": 57
+    },
+    "theorems_lemmas": 57
+   },
+   "lean/AIEFGateCore/AIEFGateCore/WindowMax.lean": {
+    "counts": {
+     "def": 2,
+     "theorem": 9
+    },
+    "theorems_lemmas": 9
+   },
+   "lean/AIEFGateCore/AIEFGateCore/WrapBridge.lean": {
+    "counts": {
+     "theorem": 9
+    },
+    "theorems_lemmas": 9
+   },
+   "lean/AIEFProofs/AIEFProofs.lean": {
+    "counts": {},
+    "theorems_lemmas": 0
+   },
+   "lean/AIEFProofs/AIEFProofs/Basic.lean": {
+    "counts": {
+     "def": 1
+    },
+    "theorems_lemmas": 0
+   },
+   "lean/AIEFProofs/AIEFProofs/CompleteGraphIncidence.lean": {
+    "counts": {
+     "def": 12,
+     "theorem": 20
+    },
+    "theorems_lemmas": 20
+   },
+   "lean/AIEFProofs/AIEFProofs/ControllerFiber.lean": {
+    "counts": {
+     "def": 2,
+     "lemma": 13,
+     "theorem": 6
+    },
+    "theorems_lemmas": 19
+   },
+   "lean/AIEFProofs/AIEFProofs/ControllerFiberProjector.lean": {
+    "counts": {
+     "def": 3,
+     "lemma": 8,
+     "theorem": 15
+    },
+    "theorems_lemmas": 23
+   },
+   "lean/AIEFProofs/AIEFProofs/ControllerFiberQuotient.lean": {
+    "counts": {
+     "lemma": 1,
+     "theorem": 4
+    },
+    "theorems_lemmas": 5
+   },
+   "lean/AIEFProofs/AIEFProofs/Smoke.lean": {
+    "counts": {
+     "example": 2
+    },
+    "theorems_lemmas": 0
+   },
+   "lean/AIEFProofsKn/AIEFProofsKn.lean": {
+    "counts": {},
+    "theorems_lemmas": 0
+   },
+   "lean/AIEFProofsKn/AIEFProofsKn/CompleteGraphKn.lean": {
+    "counts": {
+     "def": 2,
+     "theorem": 21
+    },
+    "theorems_lemmas": 21
+   },
+   "lean/AIEFProofsKn/AIEFProofsKn/CompleteGraphRightInverse.lean": {
+    "counts": {
+     "def": 3,
+     "theorem": 5
+    },
+    "theorems_lemmas": 5
+   },
+   "lean/AIEFProofsKn/AIEFProofsKn/IncMatrixRank.lean": {
+    "counts": {
+     "def": 1,
+     "theorem": 16
+    },
+    "theorems_lemmas": 16
+   },
+   "lean/AIEFProofsKn/AIEFProofsKn/KernelDimFormula.lean": {
+    "counts": {
+     "example": 1,
+     "theorem": 4
+    },
+    "theorems_lemmas": 4
+   }
+  },
+  "pinned_modules": 4,
+  "pinned_theorems_lemmas": 67
+ },
+ "subject_sha": "2c4a4605c675ee6b99e4b2f5ac4820080a98ae5b"
+}
