@@ -26,7 +26,7 @@ The short answer: **yes for source-level Lean checking and for math, partially f
 | Root-import reachability / orphan detection | **YES, ran it** | 0 orphans across 4 packages after a bug fix (§4) |
 | Do mathematics: exact rational arithmetic, recompute constants, check a stated number | **YES, ran it** | `R_c = 159/350 = 0.454286` confirmed (§5) |
 | Read a real Lean **build + axiom** result | **YES, via GitHub** | `lean (AIEFProofs / Kn / FreezeCore / GateCore)` all green at `e7b6d44` (§3) |
-| **Compile Lean / check a proof term in my own sandbox** | **NO** | no toolchain; release-asset hosts blocked (§2) |
+| **Compile Lean / check a proof term in my own sandbox** | **NO** | no toolchain; release-asset hosts blocked (§2); 6 routes tested in `2026-12-05_SECOND_ATTEMPT_local-lean.md` |
 | **Read the CI log text** (build warnings, `#print axioms` output) | **NO** | artifact blob host blocked (§2) |
 | Run Python analysis scripts from the repo | **PARTIAL** | stdlib only; **no numpy/sympy/scipy** installed (§2) |
 | Query GitHub (runs, PRs, issues, files) | **YES** | `gh` authenticated; `git push` works (§3) |
@@ -204,3 +204,5 @@ Arena_Integrator_Checker_02/
 - **2026-12-05 19:05 GMT** — first version. Written after testing every claim in §2 by running the command in the table. Contains the M-1 MINOR report and the withdrawal of my own wrong "519" number.
 
 - **2026-12-05 19:08 GMT** — added §6a (the stale-branch trap: `HEAD` shows 3 packages `ABSENT` because `audit-inbox` predates them; audit `origin/main` instead) and the matching row in the §2 table. No other change.
+
+- **2026-12-05 19:22 GMT** — added a pointer to `2026-12-05_SECOND_ATTEMPT_local-lean.md`, which re-tests the "compile Lean locally" limit with six routes (including real Lean 4 in WebAssembly via `lean4-wasm`, which ships no Mathlib and hits a V8 100k-export cap). The §2 conclusion is unchanged; the evidence is now much stronger. No other change.
