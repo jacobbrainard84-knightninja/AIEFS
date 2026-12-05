@@ -1,0 +1,1945 @@
+{
+  "subject_sha": "f1ea145ff127eeed8ba2496545b401b034ccdeb1",
+  "method": "Text extraction only, not Lean elaboration. All CSV rows and fields searched for exact basename, module stem, full path, and each declaration name using token boundaries. Matches are text hits, not adjudicated semantic coverage. Section variable binders are not resolved.",
+  "claims_rows": 80,
+  "files": [
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/GronwallEnvelope.lean",
+      "public_theorem_lemma_count": 29,
+      "private_declarations": [],
+      "declarations": [
+        {
+          "name": "gronwall_const",
+          "kind": "theorem",
+          "line": 78,
+          "signature_verbatim": "theorem gronwall_const (u b : ℕ → ℝ) (ρ : ℝ) (hρ0 : 0 ≤ ρ)\n    (hu : ∀ n, u (n + 1) ≤ ρ * u n + b n) (n : ℕ) :\n    u n ≤ ρ ^ n * u 0 + ∑ k ∈ range n, ρ ^ (n - 1 - k) * b k",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "scalar_envelope_upper",
+          "kind": "theorem",
+          "line": 93,
+          "signature_verbatim": "theorem scalar_envelope_upper (B lam d : ℕ → ℝ) (ρ : ℝ) (hρ0 : 0 ≤ ρ) (hB0 : 0 ≤ B 0)\n    (hlam1 : ∀ n, lam n ≤ 1)\n    (hrec : ∀ n, B (n + 1) = lam n * max 0 (ρ * B n + d n)) (n : ℕ) :\n    B n ≤ ρ ^ n * B 0 + ∑ k ∈ range n, ρ ^ (n - 1 - k) * max 0 (d k)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "scalar_envelope_lower",
+          "kind": "theorem",
+          "line": 119,
+          "signature_verbatim": "theorem scalar_envelope_lower (B lam κ d : ℕ → ℝ) (ρ : ℝ) (hρ0 : 0 ≤ ρ)\n    (hκ0 : ∀ n, 0 ≤ κ n) (hκ : ∀ n, κ n ≤ lam n)\n    (hrec : ∀ n, B (n + 1) = lam n * max 0 (ρ * B n + d n)) (n : ℕ) :\n    B 0 * ∏ i ∈ range n, (κ i * ρ) +\n      ∑ k ∈ range n, κ k * d k * ∏ i ∈ Ico (k + 1) n, (κ i * ρ) ≤ B n",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "scalar_envelope_upper_pos",
+          "kind": "theorem",
+          "line": 143,
+          "signature_verbatim": "theorem scalar_envelope_upper_pos (B lam d : ℕ → ℝ) (ρ : ℝ) (hB0 : 0 ≤ B 0)\n    (hlam0 : ∀ n, 0 ≤ lam n) (hlam1 : ∀ n, lam n ≤ 1)\n    (hrec : ∀ n, B (n + 1) = lam n * max 0 (ρ * B n + d n)) (n : ℕ) :\n    B n ≤ (max ρ 0) ^ n * B 0 + ∑ k ∈ range n, (max ρ 0) ^ (n - 1 - k) * max 0 (d k)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "edge_recurrence",
+          "kind": "theorem",
+          "line": 172,
+          "signature_verbatim": "theorem edge_recurrence (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)\n    (hB : ∀ i j, Bm i j = Bm j i) {i j : V} (hij : i ≠ j) :\n    stepM p D Bm i j =\n      appliedFactor p (symM p D Bm) i j * max 0 ((1 - p.γ * p.dt) * Bm i j + p.dt * D i j)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "stepM_edge_envelope_upper",
+          "kind": "theorem",
+          "line": 181,
+          "signature_verbatim": "theorem stepM_edge_envelope_upper (hh1 : p.γ * p.dt ≤ 1)\n    (hrec : ∀ n, B (n + 1) = stepM p (D n) (B n)) (hDs : ∀ n i j, D n i j = D n j i)\n    (hB0s : ∀ i j, B 0 i j = B 0 j i) {i j : V} (hij : i ≠ j) (hB0 : 0 ≤ B 0 i j) (n : ℕ) :\n    B n i j ≤ (1 - p.γ * p.dt) ^ n * B 0 i j +\n      ∑ k ∈ range n, (1 - p.γ * p.dt) ^ (n - 1 - k) * max 0 (p.dt * D k i j)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "stepM_edge_envelope_lower",
+          "kind": "theorem",
+          "line": 195,
+          "signature_verbatim": "theorem stepM_edge_envelope_lower (hh1 : p.γ * p.dt ≤ 1) (κ : ℕ → ℝ)\n    (hrec : ∀ n, B (n + 1) = stepM p (D n) (B n)) (hDs : ∀ n i j, D n i j = D n j i)\n    (hB0s : ∀ i j, B 0 i j = B 0 j i) {i j : V} (hij : i ≠ j) (hκ0 : ∀ n, 0 ≤ κ n)\n    (hκ : ∀ n, κ n ≤ appliedFactor p (symM p (D n) (B n)) i j) (n : ℕ) :\n    B 0 i j * ∏ m ∈ range n, (κ m * (1 - p.γ * p.dt)) +\n      ∑ k ∈ range n, κ k * (p.dt * D k i j) * ∏ m ∈ Ico (k + 1) n, (κ m * (1 - p.γ * p.dt)) ≤\n      B n i j",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "stepM_edge_envelope_upper_pos",
+          "kind": "theorem",
+          "line": 215,
+          "signature_verbatim": "theorem stepM_edge_envelope_upper_pos (hp : EngineGate p)\n    (hrec : ∀ n, B (n + 1) = stepM p (D n) (B n)) (hDs : ∀ n i j, D n i j = D n j i)\n    (hB0s : ∀ i j, B 0 i j = B 0 j i) {i j : V} (hij : i ≠ j) (hB0 : 0 ≤ B 0 i j) (n : ℕ) :\n    B n i j ≤ (max (1 - p.γ * p.dt) 0) ^ n * B 0 i j +\n      ∑ k ∈ range n, (max (1 - p.γ * p.dt) 0) ^ (n - 1 - k) * max 0 (p.dt * D k i j)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "pE_rho",
+          "kind": "theorem",
+          "line": 235,
+          "signature_verbatim": "theorem pE_rho : 1 - pE.γ * pE.dt = 19997 / 20000",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "geom_chrono",
+          "kind": "theorem",
+          "line": 238,
+          "signature_verbatim": "theorem geom_chrono (ρ : ℝ) (hρ : ρ ≠ 1) (n : ℕ) :\n    ∑ k ∈ range n, ρ ^ (n - 1 - k) = (1 - ρ ^ n) / (1 - ρ)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "stepM_edge_envelope_pE",
+          "kind": "theorem",
+          "line": 253,
+          "signature_verbatim": "theorem stepM_edge_envelope_pE {V : Type*} [Fintype V] [LinearOrder V] (B D : ℕ → V → V → ℝ)\n    (hrec : ∀ n, B (n + 1) = stepM pE (D n) (B n)) (hDs : ∀ n i j, D n i j = D n j i)\n    (hB0s : ∀ i j, B 0 i j = B 0 j i) {i j : V} (hij : i ≠ j) (hB0 : 0 ≤ B 0 i j)\n    (hD : ∀ n, D n i j ≤ 1 / 25) (n : ℕ) :\n    B n i j ≤ (19997 / 20000 : ℝ) ^ n * B 0 i j + (1 - (19997 / 20000 : ℝ) ^ n) * (8 / 3)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_envelope_pE_orbit",
+          "kind": "theorem",
+          "line": 279,
+          "signature_verbatim": "theorem probe_envelope_pE_orbit (n : ℕ) :\n    orbitPE n 0 1 ≤ (19997 / 20000 : ℝ) ^ n * 1 + (1 - (19997 / 20000 : ℝ) ^ n) * (8 / 3)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "upper_geom_via_gronwall",
+          "kind": "theorem",
+          "line": 292,
+          "signature_verbatim": "theorem upper_geom_via_gronwall (x : ℕ → ℝ) (ρ β : ℝ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)\n    (hstep : ∀ n, x (n + 1) ≤ ρ * x n + β) :\n    ∀ n, x n - β / (1 - ρ) ≤ ρ ^ n * (x 0 - β / (1 - ρ))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "upper_geom_statement_eq",
+          "kind": "theorem",
+          "line": 309,
+          "signature_verbatim": "theorem upper_geom_statement_eq :\n    type_of% @AIEFGate.Freeze.upper_geom = type_of% @upper_geom_via_gronwall",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "upper_geom_of_ne_one",
+          "kind": "theorem",
+          "line": 320,
+          "signature_verbatim": "theorem upper_geom_of_ne_one (x : ℕ → ℝ) (ρ β : ℝ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≠ 1)\n    (hstep : ∀ n, x (n + 1) ≤ ρ * x n + β) :\n    ∀ n, x n - β / (1 - ρ) ≤ ρ ^ n * (x 0 - β / (1 - ρ))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_upper_no_rho_nonneg",
+          "kind": "theorem",
+          "line": 334,
+          "signature_verbatim": "theorem false_upper_no_rho_nonneg :\n    ¬ ∀ (B lam d : ℕ → ℝ) (ρ : ℝ), 0 ≤ B 0 → (∀ n, lam n ≤ 1) →\n      (∀ n, B (n + 1) = lam n * max 0 (ρ * B n + d n)) → ∀ n,\n      B n ≤ ρ ^ n * B 0 + ∑ k ∈ range n, ρ ^ (n - 1 - k) * max 0 (d k)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_upper_no_start_nonneg",
+          "kind": "theorem",
+          "line": 344,
+          "signature_verbatim": "theorem false_upper_no_start_nonneg :\n    ¬ ∀ (B lam d : ℕ → ℝ) (ρ : ℝ), 0 ≤ ρ → (∀ n, lam n ≤ 1) →\n      (∀ n, B (n + 1) = lam n * max 0 (ρ * B n + d n)) → ∀ n,\n      B n ≤ ρ ^ n * B 0 + ∑ k ∈ range n, ρ ^ (n - 1 - k) * max 0 (d k)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_upper_no_lam_le_one",
+          "kind": "theorem",
+          "line": 354,
+          "signature_verbatim": "theorem false_upper_no_lam_le_one :\n    ¬ ∀ (B lam d : ℕ → ℝ) (ρ : ℝ), 0 ≤ ρ → 0 ≤ B 0 →\n      (∀ n, B (n + 1) = lam n * max 0 (ρ * B n + d n)) → ∀ n,\n      B n ≤ ρ ^ n * B 0 + ∑ k ∈ range n, ρ ^ (n - 1 - k) * max 0 (d k)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_lower_no_kappa_nonneg",
+          "kind": "theorem",
+          "line": 365,
+          "signature_verbatim": "theorem false_lower_no_kappa_nonneg :\n    ¬ ∀ (B lam κ d : ℕ → ℝ) (ρ : ℝ), 0 ≤ ρ → (∀ n, κ n ≤ lam n) →\n      (∀ n, B (n + 1) = lam n * max 0 (ρ * B n + d n)) → ∀ n,\n      B 0 * ∏ i ∈ range n, (κ i * ρ) +\n        ∑ k ∈ range n, κ k * d k * ∏ i ∈ Ico (k + 1) n, (κ i * ρ) ≤ B n",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_lower_no_rho_nonneg",
+          "kind": "theorem",
+          "line": 377,
+          "signature_verbatim": "theorem false_lower_no_rho_nonneg :\n    ¬ ∀ (B lam κ d : ℕ → ℝ) (ρ : ℝ), (∀ n, 0 ≤ κ n) → (∀ n, κ n ≤ lam n) →\n      (∀ n, B (n + 1) = lam n * max 0 (ρ * B n + d n)) → ∀ n,\n      B 0 * ∏ i ∈ range n, (κ i * ρ) +\n        ∑ k ∈ range n, κ k * d k * ∏ i ∈ Ico (k + 1) n, (κ i * ρ) ≤ B n",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_upper_geom_rho_one",
+          "kind": "theorem",
+          "line": 393,
+          "signature_verbatim": "theorem false_upper_geom_rho_one :\n    ¬ ∀ (x : ℕ → ℝ) (ρ β : ℝ), 0 ≤ ρ → (∀ n, x (n + 1) ≤ ρ * x n + β) →\n      ∀ n, x n - β / (1 - ρ) ≤ ρ ^ n * (x 0 - β / (1 - ρ))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_upper_geom_rho_neg",
+          "kind": "theorem",
+          "line": 401,
+          "signature_verbatim": "theorem false_upper_geom_rho_neg :\n    ¬ ∀ (x : ℕ → ℝ) (ρ β : ℝ), ρ < 1 → (∀ n, x (n + 1) ≤ ρ * x n + β) →\n      ∀ n, x n - β / (1 - ρ) ≤ ρ ^ n * (x 0 - β / (1 - ρ))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_envelope_gamma_dt_gt_one",
+          "kind": "theorem",
+          "line": 419,
+          "signature_verbatim": "theorem false_envelope_gamma_dt_gt_one :\n    ¬ ∀ (B D : ℕ → Fin 2 → Fin 2 → ℝ), (∀ n, B (n + 1) = stepM pH (D n) (B n)) →\n      (∀ n i j, D n i j = D n j i) → (∀ i j, B 0 i j = B 0 j i) → ∀ {i j : Fin 2}, i ≠ j →\n      0 ≤ B 0 i j → ∀ n, B n i j ≤ (1 - pH.γ * pH.dt) ^ n * B 0 i j +\n        ∑ k ∈ range n, (1 - pH.γ * pH.dt) ^ (n - 1 - k) * max 0 (pH.dt * D k i j)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "symM_pH_zero_drive",
+          "kind": "theorem",
+          "line": 438,
+          "signature_verbatim": "theorem symM_pH_zero_drive (X : Fin 2 → Fin 2 → ℝ) (hX : ∀ a b, 0 ≤ X a b) :\n    symM pH 0 X = fun _ _ => 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "orbitPH_one",
+          "kind": "theorem",
+          "line": 451,
+          "signature_verbatim": "theorem orbitPH_one : orbitPH 1 = fun _ _ => 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "orbitPH_two",
+          "kind": "theorem",
+          "line": 456,
+          "signature_verbatim": "theorem orbitPH_two : orbitPH 2 = fun _ _ => 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "appliedFactor_pH_zero",
+          "kind": "theorem",
+          "line": 463,
+          "signature_verbatim": "theorem appliedFactor_pH_zero : appliedFactor pH (fun _ _ : Fin 2 => (0 : ℝ)) 0 1 = 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_lower_envelope_gamma_dt_gt_one",
+          "kind": "theorem",
+          "line": 470,
+          "signature_verbatim": "theorem false_lower_envelope_gamma_dt_gt_one :\n    ¬ ∀ (B D : ℕ → Fin 2 → Fin 2 → ℝ) (κ : ℕ → ℝ), (∀ n, B (n + 1) = stepM pH (D n) (B n)) →\n      (∀ n i j, D n i j = D n j i) → (∀ i j, B 0 i j = B 0 j i) → ∀ {i j : Fin 2}, i ≠ j →\n      (∀ n, 0 ≤ κ n) → (∀ n, κ n ≤ appliedFactor pH (symM pH (D n) (B n)) i j) → ∀ n,\n      B 0 i j * ∏ m ∈ range n, (κ m * (1 - pH.γ * pH.dt)) +\n        ∑ k ∈ range n, κ k * (pH.dt * D k i j) * ∏ m ∈ Ico (k + 1) n, (κ m * (1 - pH.γ * pH.dt)) ≤\n        B n i j",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_variant_gate_after_drive",
+          "kind": "theorem",
+          "line": 501,
+          "signature_verbatim": "theorem false_variant_gate_after_drive :\n    ¬ ∀ (D Bm : Fin 2 → Fin 2 → ℝ), (∀ i j, D i j = D j i) → (∀ i j, Bm i j = Bm j i) →\n      ∀ {i j : Fin 2}, i ≠ j → stepM pE D Bm i j =\n        max 0 (appliedFactor pE (symM pE D Bm) i j * ((1 - pE.γ * pE.dt) * Bm i j) +\n          pE.dt * D i j)",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/DiscreteHalanay.lean",
+      "public_theorem_lemma_count": 47,
+      "private_declarations": [],
+      "declarations": [
+        {
+          "name": "intervalMax_le",
+          "kind": "theorem",
+          "line": 95,
+          "signature_verbatim": "theorem intervalMax_le (u : ℕ → ℝ) (lo hi : ℕ) (hle : lo ≤ hi) {k : ℕ}\n    (hlo : lo ≤ k) (hhi : k ≤ hi) : u k ≤ intervalMax u lo hi hle",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "le_intervalMax",
+          "kind": "theorem",
+          "line": 100,
+          "signature_verbatim": "theorem le_intervalMax (u : ℕ → ℝ) (lo hi : ℕ) (hle : lo ≤ hi) {m : ℝ}\n    (hm : ∀ k, lo ≤ k → k ≤ hi → u k ≤ m) : intervalMax u lo hi hle ≤ m",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "initMax_le",
+          "kind": "theorem",
+          "line": 106,
+          "signature_verbatim": "theorem initMax_le (u : ℕ → ℝ) (d : ℕ) {k : ℕ} (hk : k ≤ d) : u k ≤ initMax u d",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "le_initMax",
+          "kind": "theorem",
+          "line": 109,
+          "signature_verbatim": "theorem le_initMax (u : ℕ → ℝ) (d : ℕ) {m : ℝ}\n    (hm : ∀ k, k ≤ d → u k ≤ m) : initMax u d ≤ m",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "windowMax_le",
+          "kind": "theorem",
+          "line": 113,
+          "signature_verbatim": "theorem windowMax_le (u : ℕ → ℝ) (n d : ℕ) {k : ℕ}\n    (hlo : n - d ≤ k) (hhi : k ≤ n) : u k ≤ windowMax u n d",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "le_windowMax",
+          "kind": "theorem",
+          "line": 117,
+          "signature_verbatim": "theorem le_windowMax (u : ℕ → ℝ) (n d : ℕ) {m : ℝ}\n    (hm : ∀ k, n - d ≤ k → k ≤ n → u k ≤ m) : windowMax u n d ≤ m",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "u_le_windowMax",
+          "kind": "theorem",
+          "line": 121,
+          "signature_verbatim": "theorem u_le_windowMax (u : ℕ → ℝ) (n d : ℕ) : u n ≤ windowMax u n d",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "initMax_eq_windowMax",
+          "kind": "theorem",
+          "line": 124,
+          "signature_verbatim": "theorem initMax_eq_windowMax (u : ℕ → ℝ) (d : ℕ) : initMax u d = windowMax u d d",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "step_le_window",
+          "kind": "theorem",
+          "line": 137,
+          "signature_verbatim": "theorem step_le_window (u : ℕ → ℝ) (a b : ℝ) (d : ℕ)\n    (ha : 0 ≤ a) (hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d)\n    {n : ℕ} (hn : d ≤ n) : u (n + 1) ≤ (a + b) * windowMax u n d",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "stay_nonpos",
+          "kind": "theorem",
+          "line": 151,
+          "signature_verbatim": "theorem stay_nonpos (u : ℕ → ℝ) (a b : ℝ) (d : ℕ)\n    (ha : 0 ≤ a) (hb : 0 ≤ b)\n    (hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d)\n    {n₀ : ℕ} (hn : d ≤ n₀) (hW : windowMax u n₀ d ≤ 0) :\n    (∀ t, windowMax u (n₀ + t) d ≤ 0) ∧ ∀ t, 1 ≤ t → u (n₀ + t) ≤ 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "future_le_of_window_nonneg",
+          "kind": "theorem",
+          "line": 192,
+          "signature_verbatim": "theorem future_le_of_window_nonneg (u : ℕ → ℝ) (a b : ℝ) (d : ℕ)\n    (ha : 0 ≤ a) (hb : 0 ≤ b) (hq1 : a + b ≤ 1)\n    (hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d)\n    {n₀ : ℕ} (hn : d ≤ n₀) (hW : 0 ≤ windowMax u n₀ d) :\n    (∀ t, windowMax u (n₀ + t) d ≤ windowMax u n₀ d) ∧\n      ∀ t, 1 ≤ t → u (n₀ + t) ≤ (a + b) * windowMax u n₀ d",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "block_end_succ",
+          "kind": "theorem",
+          "line": 239,
+          "signature_verbatim": "theorem block_end_succ (d j : ℕ) : d + j * (d + 1) + 1 = (j + 1) * (d + 1)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "discrete_halanay",
+          "kind": "theorem",
+          "line": 246,
+          "signature_verbatim": "theorem discrete_halanay (u : ℕ → ℝ) (a b : ℝ) (d : ℕ)\n    (ha : 0 ≤ a) (hb : 0 ≤ b) (hq : a + b < 1)\n    (hM : 0 ≤ initMax u d)\n    (hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d) :\n    ∀ n, u n ≤ initMax u d * blockPow (a + b) n d",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "discrete_halanay_of_nonneg",
+          "kind": "theorem",
+          "line": 337,
+          "signature_verbatim": "theorem discrete_halanay_of_nonneg (u : ℕ → ℝ) (a b : ℝ) (d : ℕ)\n    (ha : 0 ≤ a) (hb : 0 ≤ b) (hq : a + b < 1)\n    (hnn : ∀ n, 0 ≤ u n)\n    (hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d) :\n    ∀ n, u n ≤ initMax u d * blockPow (a + b) n d",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "discrete_halanay_d0",
+          "kind": "theorem",
+          "line": 352,
+          "signature_verbatim": "theorem discrete_halanay_d0 (u : ℕ → ℝ) (a b : ℝ)\n    (ha : 0 ≤ a) (hb : 0 ≤ b)\n    (hstep : ∀ n, u (n + 1) ≤ (a + b) * u n) :\n    ∀ n, u n ≤ (a + b) ^ n * u 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "windowMax_delay_zero",
+          "kind": "theorem",
+          "line": 367,
+          "signature_verbatim": "theorem windowMax_delay_zero (u : ℕ → ℝ) (n : ℕ) : windowMax u n 0 = u n",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "initMax_delay_zero",
+          "kind": "theorem",
+          "line": 370,
+          "signature_verbatim": "theorem initMax_delay_zero (u : ℕ → ℝ) : initMax u 0 = u 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "discrete_halanay_d0_of_initMax",
+          "kind": "theorem",
+          "line": 376,
+          "signature_verbatim": "theorem discrete_halanay_d0_of_initMax (u : ℕ → ℝ) (a b : ℝ)\n    (ha : 0 ≤ a) (hb : 0 ≤ b) (hq : a + b < 1)\n    (hM : 0 ≤ u 0)\n    (hstep : ∀ n, u (n + 1) ≤ (a + b) * u n) :\n    ∀ n, u n ≤ initMax u 0 * blockPow (a + b) n 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "discrete_halanay_decay",
+          "kind": "theorem",
+          "line": 395,
+          "signature_verbatim": "theorem discrete_halanay_decay (u : ℕ → ℝ) (a b : ℝ) (d : ℕ)\n    (ha : 0 ≤ a) (hb : 0 ≤ b) (hq_decay : a + b < 1)\n    (hM : 0 ≤ initMax u d)\n    (hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d) :\n    ∃ ρ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ n, u n ≤ initMax u d * ρ ^ (n / (d + 1))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "discrete_halanay_geom",
+          "kind": "theorem",
+          "line": 414,
+          "signature_verbatim": "theorem discrete_halanay_geom (u : ℕ → ℝ) (a b : ℝ) (d : ℕ)\n    (ha : 0 ≤ a) (hb : 0 ≤ b) (hq0 : 0 < a + b) (hq : a + b < 1)\n    (hM : 0 ≤ initMax u d)\n    (hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d) :\n    let q",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_initMax_spike",
+          "kind": "theorem",
+          "line": 471,
+          "signature_verbatim": "theorem probe_initMax_spike :\n    initMax (fun k => if k = 50 then (1 : ℝ) else 0) 50 = 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_windowMax_values",
+          "kind": "theorem",
+          "line": 486,
+          "signature_verbatim": "theorem probe_windowMax_values :\n    windowMax (fun k => if k = 0 then (1 : ℝ) else 0) 1 1 = 1 ∧\n      windowMax (fun k => if k = 0 then (1 : ℝ) else 0) 1 0 = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_blockPow_values",
+          "kind": "theorem",
+          "line": 506,
+          "signature_verbatim": "theorem probe_blockPow_values :\n    blockPow (5 / 6) 50 50 = 1 ∧ blockPow (5 / 6) 51 50 = 5 / 6",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "aE_nonneg",
+          "kind": "theorem",
+          "line": 526,
+          "signature_verbatim": "theorem aE_nonneg : 0 ≤ aE",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "bE_nonneg",
+          "kind": "theorem",
+          "line": 527,
+          "signature_verbatim": "theorem bE_nonneg : 0 ≤ bE",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "qE_lt_one",
+          "kind": "theorem",
+          "line": 528,
+          "signature_verbatim": "theorem qE_lt_one : aE + bE < 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "qE_val",
+          "kind": "theorem",
+          "line": 529,
+          "signature_verbatim": "theorem qE_val : aE + bE = 5 / 6",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "windowMax_d1",
+          "kind": "theorem",
+          "line": 562,
+          "signature_verbatim": "theorem windowMax_d1 (u : ℕ → ℝ) (n : ℕ) (hn : 1 ≤ n) :\n    windowMax u n 1 = max (u (n - 1)) (u n)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "uHold1_step",
+          "kind": "theorem",
+          "line": 570,
+          "signature_verbatim": "theorem uHold1_step {n : ℕ} (hn : 1 ≤ n) :\n    uHold1 (n + 1) = aE * uHold1 n + bE * windowMax uHold1 n 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "uSpike1_step",
+          "kind": "theorem",
+          "line": 578,
+          "signature_verbatim": "theorem uSpike1_step {n : ℕ} (hn : 1 ≤ n) :\n    uSpike1 (n + 1) = aE * uSpike1 n + bE * windowMax uSpike1 n 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "uNeg_step",
+          "kind": "theorem",
+          "line": 586,
+          "signature_verbatim": "theorem uNeg_step {n : ℕ} (hn : 1 ≤ n) :\n    uNeg (n + 1) = aE * uNeg n + bE * windowMax uNeg n 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "uNeg_two",
+          "kind": "theorem",
+          "line": 594,
+          "signature_verbatim": "theorem uNeg_two : uNeg 2 = - (5 / 6)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "uNeg_three",
+          "kind": "theorem",
+          "line": 598,
+          "signature_verbatim": "theorem uNeg_three : uNeg 3 = - (25 / 36)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "uNeg_initMax",
+          "kind": "theorem",
+          "line": 603,
+          "signature_verbatim": "theorem uNeg_initMax : initMax uNeg 1 = -1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "uHold1_initMax",
+          "kind": "theorem",
+          "line": 613,
+          "signature_verbatim": "theorem uHold1_initMax : initMax uHold1 1 = 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "uSpike1_initMax",
+          "kind": "theorem",
+          "line": 621,
+          "signature_verbatim": "theorem uSpike1_initMax : initMax uSpike1 1 = 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "uSpike1_initMax_short",
+          "kind": "theorem",
+          "line": 629,
+          "signature_verbatim": "theorem uSpike1_initMax_short : initMax uSpike1 0 = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "uLate_initMax",
+          "kind": "theorem",
+          "line": 632,
+          "signature_verbatim": "theorem uLate_initMax : initMax uLate 1 = 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "uLate_nonneg",
+          "kind": "theorem",
+          "line": 640,
+          "signature_verbatim": "theorem uLate_nonneg (n : ℕ) : 0 ≤ uLate n",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_bound_neg_initMax",
+          "kind": "theorem",
+          "line": 658,
+          "signature_verbatim": "theorem false_bound_neg_initMax :\n    ¬ (∀ (u : ℕ → ℝ) (a b : ℝ) (d : ℕ) (_ha : 0 ≤ a) (_hb : 0 ≤ b) (_hq : a + b < 1)\n      (_hM : True) (_hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d),\n      ∀ n, u n ≤ initMax u d * blockPow (a + b) n d)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_bound_wrong_exponent",
+          "kind": "theorem",
+          "line": 675,
+          "signature_verbatim": "theorem false_bound_wrong_exponent :\n    ¬ (∀ (u : ℕ → ℝ) (a b : ℝ) (d : ℕ) (_ha : 0 ≤ a) (_hb : 0 ≤ b) (_hq : a + b < 1)\n      (_hM : 0 ≤ initMax u d)\n      (_hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d),\n      ∀ n, u n ≤ initMax u d * (a + b) ^ (n / d))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_bound_short_window",
+          "kind": "theorem",
+          "line": 693,
+          "signature_verbatim": "theorem false_bound_short_window :\n    ¬ (∀ (u : ℕ → ℝ) (a b : ℝ) (d : ℕ) (_ha : 0 ≤ a) (_hb : 0 ≤ b) (_hq : a + b < 1)\n      (_hM : 0 ≤ initMax u d)\n      (_hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d),\n      ∀ n, u n ≤ initMax u (d - 1) * blockPow (a + b) n d)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_step_starts_late",
+          "kind": "theorem",
+          "line": 711,
+          "signature_verbatim": "theorem false_step_starts_late :\n    ¬ (∀ (u : ℕ → ℝ) (a b : ℝ) (d : ℕ) (_ha : 0 ≤ a) (_hb : 0 ≤ b) (_hq : a + b < 1)\n      (_hM : 0 ≤ initMax u d)\n      (_hstep : ∀ n, d + 1 ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d),\n      ∀ n, u n ≤ initMax u d * blockPow (a + b) n d)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_decay_at_q_one",
+          "kind": "theorem",
+          "line": 736,
+          "signature_verbatim": "theorem false_decay_at_q_one :\n    ¬ (∀ (u : ℕ → ℝ) (a b : ℝ) (d : ℕ) (_ha : 0 ≤ a) (_hb : 0 ≤ b) (_hq : a + b ≤ 1)\n      (_hM : 0 ≤ initMax u d)\n      (_hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d),\n      ∃ ρ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ n, u n ≤ initMax u d * ρ ^ (n / (d + 1)))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_bound_no_a_nonneg",
+          "kind": "theorem",
+          "line": 770,
+          "signature_verbatim": "theorem false_bound_no_a_nonneg :\n    ¬ (∀ (u : ℕ → ℝ) (a b : ℝ) (d : ℕ) (_ha : True) (_hb : 0 ≤ b) (_hq : a + b < 1)\n      (_hM : 0 ≤ initMax u d)\n      (_hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d),\n      ∀ n, u n ≤ initMax u d * blockPow (a + b) n d)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_bound_no_b_nonneg",
+          "kind": "theorem",
+          "line": 797,
+          "signature_verbatim": "theorem false_bound_no_b_nonneg :\n    ¬ (∀ (u : ℕ → ℝ) (a b : ℝ) (d : ℕ) (_ha : 0 ≤ a) (_hb : True) (_hq : a + b < 1)\n      (_hM : 0 ≤ initMax u d)\n      (_hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d),\n      ∀ n, u n ≤ initMax u d * blockPow (a + b) n d)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_bound_base_a",
+          "kind": "theorem",
+          "line": 819,
+          "signature_verbatim": "theorem false_bound_base_a :\n    ¬ (∀ (u : ℕ → ℝ) (a b : ℝ) (d : ℕ) (_ha : 0 ≤ a) (_hb : 0 ≤ b) (_hq : a + b < 1)\n      (_hM : 0 ≤ initMax u d)\n      (_hstep : ∀ n, d ≤ n → u (n + 1) ≤ a * u n + b * windowMax u n d),\n      ∀ n, u n ≤ initMax u d * blockPow a n d)",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/WeightUpdate.lean",
+      "public_theorem_lemma_count": 57,
+      "private_declarations": [],
+      "declarations": [
+        {
+          "name": "pdrive_nonneg",
+          "kind": "theorem",
+          "line": 111,
+          "signature_verbatim": "theorem pdrive_nonneg (D : V → V → ℝ) (i j : V) : 0 ≤ pdrive D i j",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "pdriveRow_nonneg",
+          "kind": "theorem",
+          "line": 116,
+          "signature_verbatim": "theorem pdriveRow_nonneg (D : V → V → ℝ) (i : V) : 0 ≤ pdriveRow D i",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "preM_eq_affine",
+          "kind": "theorem",
+          "line": 120,
+          "signature_verbatim": "theorem preM_eq_affine (D Bm : V → V → ℝ) (i j : V) :\n    preM p D Bm i j = (1 - p.γ * p.dt) * Bm i j + p.dt * D i j",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "symM_eq_clip",
+          "kind": "theorem",
+          "line": 126,
+          "signature_verbatim": "theorem symM_eq_clip (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)\n    (hB : ∀ i j, Bm i j = Bm j i) {i j : V} (hij : i ≠ j) :\n    symM p D Bm i j = max 0 ((1 - p.γ * p.dt) * Bm i j + p.dt * D i j)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "symM_eq_source_proposal",
+          "kind": "theorem",
+          "line": 139,
+          "signature_verbatim": "theorem symM_eq_source_proposal (hγ : p.γ ≠ 0) (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)\n    (hB : ∀ i j, Bm i j = Bm j i) {i j : V} (hij : i ≠ j) :\n    symM p D Bm i j =\n      max 0 ((1 - p.γ * p.dt) * Bm i j + (p.γ * p.dt) * (D i j / p.γ))",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "symM_entry_upper",
+          "kind": "theorem",
+          "line": 148,
+          "signature_verbatim": "theorem symM_entry_upper (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)\n    (hB : ∀ i j, Bm i j = Bm j i) (hdt : 0 ≤ p.dt) (hh1 : p.γ * p.dt ≤ 1)\n    (hB0 : ∀ i j, 0 ≤ Bm i j) (i j : V) :\n    symM p D Bm i j ≤ (1 - p.γ * p.dt) * Bm i j + p.dt * pdrive D i j",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "rowM_le_upper",
+          "kind": "theorem",
+          "line": 164,
+          "signature_verbatim": "theorem rowM_le_upper (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)\n    (hB : ∀ i j, Bm i j = Bm j i) (hdt : 0 ≤ p.dt) (hh1 : p.γ * p.dt ≤ 1)\n    (hB0 : ∀ i j, 0 ≤ Bm i j) (i : V) :\n    rowM p D Bm i ≤ (1 - p.γ * p.dt) * rowS Bm i + p.dt * pdriveRow D i",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "rowM_le_envelope",
+          "kind": "theorem",
+          "line": 176,
+          "signature_verbatim": "theorem rowM_le_envelope (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)\n    (hB : ∀ i j, Bm i j = Bm j i) (hdt : 0 ≤ p.dt) (hh1 : p.γ * p.dt ≤ 1)\n    (hB0 : ∀ i j, 0 ≤ Bm i j) (hf : ∀ i, rowS Bm i ≤ p.cap) (i : V) {S : ℝ}\n    (hS : pdriveRow D i ≤ S) : rowM p D Bm i ≤ envelope p S",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "gateM_eq_mul_appliedFactor",
+          "kind": "theorem",
+          "line": 187,
+          "signature_verbatim": "theorem gateM_eq_mul_appliedFactor (X : V → V → ℝ) (hd : ∀ i, X i i = 0) (i j : V) :\n    gateM p X i j = X i j * appliedFactor p X i j",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "stepM_eq_mul_appliedFactor",
+          "kind": "theorem",
+          "line": 197,
+          "signature_verbatim": "theorem stepM_eq_mul_appliedFactor (D Bm : V → V → ℝ) (i j : V) :\n    stepM p D Bm i j = symM p D Bm i j * appliedFactor p (symM p D Bm) i j",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "stepM_scalar_recurrence",
+          "kind": "theorem",
+          "line": 204,
+          "signature_verbatim": "theorem stepM_scalar_recurrence (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i)\n    (hB : ∀ i j, Bm i j = Bm j i) {i j : V} (hij : i ≠ j) :\n    stepM p D Bm i j =\n      appliedFactor p (symM p D Bm) i j *\n        max 0 ((1 - p.γ * p.dt) * Bm i j + p.dt * D i j)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "appliedFactor_le_one",
+          "kind": "theorem",
+          "line": 212,
+          "signature_verbatim": "theorem appliedFactor_le_one (X : V → V → ℝ) (i j : V) : appliedFactor p X i j ≤ 1",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "appliedFactor_nonneg",
+          "kind": "theorem",
+          "line": 219,
+          "signature_verbatim": "theorem appliedFactor_nonneg (hp : EngineGate p) {X : V → V → ℝ} (hx : ∀ i j, 0 ≤ X i j)\n    (i j : V) : 0 ≤ appliedFactor p X i j",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "appliedFactor_lower",
+          "kind": "theorem",
+          "line": 231,
+          "signature_verbatim": "theorem appliedFactor_lower (hp : EngineGate p) {X : V → V → ℝ} (hx : ∀ i j, 0 ≤ X i j)\n    (i j : V) {Mi Mj : ℝ} (hi : rowS X i ≤ Mi) (hj : rowS X j ≤ Mj) :\n    scale p (max Mi Mj) ≤ appliedFactor p X i j",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "envelope_nonneg",
+          "kind": "theorem",
+          "line": 244,
+          "signature_verbatim": "theorem envelope_nonneg (hp : EngineGate p) (hdt : 0 ≤ p.dt) (hh1 : p.γ * p.dt ≤ 1) {S : ℝ}\n    (hS : 0 ≤ S) : 0 ≤ envelope p S",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "edgeFloor_pos",
+          "kind": "theorem",
+          "line": 249,
+          "signature_verbatim": "theorem edgeFloor_pos (hp : EngineGate p) (hdt : 0 ≤ p.dt) (hh1 : p.γ * p.dt ≤ 1) {Si Sj : ℝ}\n    (hSi : 0 ≤ Si) : 0 < edgeFloor p Si Sj",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "edgeFloor_le_one",
+          "kind": "theorem",
+          "line": 256,
+          "signature_verbatim": "theorem edgeFloor_le_one (Si Sj : ℝ) : edgeFloor p Si Sj ≤ 1",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "stepM_factor_lower",
+          "kind": "theorem",
+          "line": 262,
+          "signature_verbatim": "theorem stepM_factor_lower (hp : EngineGate p) (hdt : 0 ≤ p.dt) (hh1 : p.γ * p.dt ≤ 1)\n    (D Bm : V → V → ℝ) (hD : ∀ i j, D i j = D j i) (hB : ∀ i j, Bm i j = Bm j i)\n    (hB0 : ∀ i j, 0 ≤ Bm i j) (hf : ∀ i, rowS Bm i ≤ p.cap) (i j : V) {Si Sj : ℝ}\n    (hSi : pdriveRow D i ≤ Si) (hSj : pdriveRow D j ≤ Sj) :\n    edgeFloor p Si Sj ≤ appliedFactor p (symM p D Bm) i j",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "good_step",
+          "kind": "theorem",
+          "line": 279,
+          "signature_verbatim": "theorem good_step (hp : EngineGate p) (D Bm : V → V → ℝ) : Good p (stepM p D Bm)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "trajectory_symmetric",
+          "kind": "theorem",
+          "line": 286,
+          "signature_verbatim": "theorem trajectory_symmetric (hrec : ∀ n, B (n + 1) = stepM p (D n) (B n))\n    (hB0 : ∀ i j, B 0 i j = B 0 j i) : ∀ n i j, B n i j = B n j i",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "trajectory_zero_diag",
+          "kind": "theorem",
+          "line": 294,
+          "signature_verbatim": "theorem trajectory_zero_diag (hrec : ∀ n, B (n + 1) = stepM p (D n) (B n))\n    (hB0 : ∀ i, B 0 i i = 0) : ∀ n i, B n i i = 0",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "trajectory_nonneg",
+          "kind": "theorem",
+          "line": 302,
+          "signature_verbatim": "theorem trajectory_nonneg (hp : EngineGate p) (hrec : ∀ n, B (n + 1) = stepM p (D n) (B n))\n    (hB0 : ∀ i j, 0 ≤ B 0 i j) : ∀ n i j, 0 ≤ B n i j",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "trajectory_feasible_from_first",
+          "kind": "theorem",
+          "line": 310,
+          "signature_verbatim": "theorem trajectory_feasible_from_first (hp : EngineGate p)\n    (hrec : ∀ n, B (n + 1) = stepM p (D n) (B n)) : ∀ n i, rowS (B (n + 1)) i ≤ p.cap",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "trajectory_good_of_start",
+          "kind": "theorem",
+          "line": 315,
+          "signature_verbatim": "theorem trajectory_good_of_start (hp : EngineGate p) (hrec : ∀ n, B (n + 1) = stepM p (D n) (B n))\n    (T : ℕ) (hstart : Good p (B 0) ∨ 1 ≤ T) : ∀ n, T ≤ n → Good p (B n)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "edge_eventually_off_from",
+          "kind": "theorem",
+          "line": 329,
+          "signature_verbatim": "theorem edge_eventually_off_from (hp : EngineGate p) (hdt : 0 < p.dt) (hh1 : p.γ * p.dt < 1)\n    (hγ : 0 < p.γ) (hrec : ∀ n, B (n + 1) = stepM p (D n) (B n))\n    (hDs : ∀ n i j, D n i j = D n j i) (T : ℕ) (hstart : Good p (B 0) ∨ 1 ≤ T)\n    (i j : V) (hij : i ≠ j) (U Bc : ℝ) (hu : ∀ n, D (T + n) i j ≤ U) (hU0 : 0 ≤ U)\n    (hUc : U < p.γ * Bc) : ∃ N, ∀ n ≥ N, B (T + n) i j < Bc",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "edge_eventually_on_from",
+          "kind": "theorem",
+          "line": 349,
+          "signature_verbatim": "theorem edge_eventually_on_from (hp : EngineGate p) (hdt : 0 < p.dt) (hh1 : p.γ * p.dt < 1)\n    (hγ : 0 < p.γ) (hrec : ∀ n, B (n + 1) = stepM p (D n) (B n))\n    (hDs : ∀ n i j, D n i j = D n j i) (T : ℕ) (hstart : Good p (B 0) ∨ 1 ≤ T)\n    (i j : V) (hij : i ≠ j) (Si Sj L Bc : ℝ)\n    (hSi : ∀ n, pdriveRow (D (T + n)) i ≤ Si) (hSj : ∀ n, pdriveRow (D (T + n)) j ≤ Sj)\n    (hL : ∀ n, L ≤ D (T + n) i j) (hL0 : 0 ≤ L)\n    (hgap : Bc < edgeFloor p Si Sj * (p.dt * L) / (1 - edgeFloor p Si Sj * (1 - p.γ * p.dt))) :\n    ∃ N, ∀ n ≥ N, Bc < B (T + n) i j",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "edge_eventually_off",
+          "kind": "theorem",
+          "line": 374,
+          "signature_verbatim": "theorem edge_eventually_off (hp : EngineGate p) (hdt : 0 < p.dt) (hh1 : p.γ * p.dt < 1)\n    (hγ : 0 < p.γ) (hrec : ∀ n, B (n + 1) = stepM p (D n) (B n))\n    (hDs : ∀ n i j, D n i j = D n j i)\n    (i j : V) (hij : i ≠ j) (U Bc : ℝ) (hu : ∀ n, D n i j ≤ U) (hU0 : 0 ≤ U)\n    (hUc : U < p.γ * Bc) : ∃ N, ∀ n ≥ N, B n i j < Bc",
+          "ledger_text_hits": [
+            {
+              "claim_id": "LEAN-FREEZE-CORE",
+              "field": "statement",
+              "term": "edge_eventually_off"
+            },
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "edge_eventually_on",
+          "kind": "theorem",
+          "line": 387,
+          "signature_verbatim": "theorem edge_eventually_on (hp : EngineGate p) (hdt : 0 < p.dt) (hh1 : p.γ * p.dt < 1)\n    (hγ : 0 < p.γ) (hrec : ∀ n, B (n + 1) = stepM p (D n) (B n))\n    (hDs : ∀ n i j, D n i j = D n j i)\n    (i j : V) (hij : i ≠ j) (Si Sj L Bc : ℝ)\n    (hSi : ∀ n, pdriveRow (D n) i ≤ Si) (hSj : ∀ n, pdriveRow (D n) j ≤ Sj)\n    (hL : ∀ n, L ≤ D n i j) (hL0 : 0 ≤ L)\n    (hgap : Bc < edgeFloor p Si Sj * (p.dt * L) / (1 - edgeFloor p Si Sj * (1 - p.γ * p.dt))) :\n    ∃ N, ∀ n ≥ N, Bc < B n i j",
+          "ledger_text_hits": [
+            {
+              "claim_id": "LEAN-FREEZE-CORE",
+              "field": "statement",
+              "term": "edge_eventually_on"
+            },
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "onGap_of_ge",
+          "kind": "theorem",
+          "line": 420,
+          "signature_verbatim": "theorem onGap_of_ge (S : ℝ) (hS0 : 0 ≤ S) (hS : pE.cap ≤ envelope pE S + pE.ε) :\n    onGap S = pE.cap * (pE.dt * (1 / 25)) / (pE.dt * S + pE.ε)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "onGap_of_lt",
+          "kind": "theorem",
+          "line": 438,
+          "signature_verbatim": "theorem onGap_of_lt (S : ℝ) (hS0 : 0 ≤ S) (hS : envelope pE S + pE.ε < pE.cap) :\n    onGap S = 8 / 3",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "onGap_iff",
+          "kind": "theorem",
+          "line": 451,
+          "signature_verbatim": "theorem onGap_iff (S : ℝ) (hS : 0 ≤ S) : 3 / 25 < onGap S ↔ S < Sstar",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "onGap_N12_fails",
+          "kind": "theorem",
+          "line": 472,
+          "signature_verbatim": "theorem onGap_N12_fails : ¬ 3 / 25 < onGap (11 / 25)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "onGap_N12_value",
+          "kind": "theorem",
+          "line": 476,
+          "signature_verbatim": "theorem onGap_N12_value : 575 / 10000 < onGap (11 / 25) ∧ onGap (11 / 25) < 576 / 10000",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "onGap_five_neighbours",
+          "kind": "theorem",
+          "line": 481,
+          "signature_verbatim": "theorem onGap_five_neighbours : 3 / 25 < onGap (5 / 25)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "onGap_six_neighbours_fail",
+          "kind": "theorem",
+          "line": 486,
+          "signature_verbatim": "theorem onGap_six_neighbours_fail : ¬ 3 / 25 < onGap (6 / 25)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "false_gap_at_threshold",
+          "kind": "theorem",
+          "line": 491,
+          "signature_verbatim": "theorem false_gap_at_threshold : ¬ 3 / 25 < onGap Sstar",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "pdriveRow_Xo",
+          "kind": "theorem",
+          "line": 512,
+          "signature_verbatim": "theorem pdriveRow_Xo {a : ℝ} (ha : 0 ≤ a) (i : Fin 2) : pdriveRow (Xo a) i = a",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "false_rowM_upper_no_hh1",
+          "kind": "theorem",
+          "line": 516,
+          "signature_verbatim": "theorem false_rowM_upper_no_hh1 :\n    ¬ rowM pH (Xo 0) (Xo 1) 0 ≤\n      (1 - pH.γ * pH.dt) * rowS (Xo 1) 0 + pH.dt * pdriveRow (Xo 0) 0",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "symM_pE_Xn",
+          "kind": "theorem",
+          "line": 526,
+          "signature_verbatim": "theorem symM_pE_Xn : symM pE (Xo 0) Xn = fun i j => if i = j then 0 else 99985 / 2000000",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "not_gateOn_symM_Xn",
+          "kind": "theorem",
+          "line": 530,
+          "signature_verbatim": "theorem not_gateOn_symM_Xn : ¬ GateOnX pE (symM pE (Xo 0) Xn)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "false_recurrence_no_symm",
+          "kind": "theorem",
+          "line": 536,
+          "signature_verbatim": "theorem false_recurrence_no_symm :\n    ¬ stepM pE (Xo 0) Xn 0 1 =\n      appliedFactor pE (symM pE (Xo 0) Xn) 0 1 *\n        max 0 ((1 - pE.γ * pE.dt) * Xn 0 1 + pE.dt * Xo 0 0 1)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "Xr_nonneg",
+          "kind": "theorem",
+          "line": 553,
+          "signature_verbatim": "theorem Xr_nonneg (i j : Fin 2) : 0 ≤ Xr i j",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "gateOn_Xr",
+          "kind": "theorem",
+          "line": 556,
+          "signature_verbatim": "theorem gateOn_Xr : GateOnX pE Xr",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "false_factor_lower_no_rowbound",
+          "kind": "theorem",
+          "line": 561,
+          "signature_verbatim": "theorem false_factor_lower_no_rowbound :\n    ¬ scale pE (max 0 0) ≤ appliedFactor pE Xr 0 1",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "false_factor_lower_no_drivebounds",
+          "kind": "theorem",
+          "line": 577,
+          "signature_verbatim": "theorem false_factor_lower_no_drivebounds :\n    ¬ edgeFloor pE 0 0 ≤ appliedFactor pE (symM pE (Xo 100) (fun _ _ => (0 : ℝ))) 0 1",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "false_trajectory_symmetric_no_start",
+          "kind": "theorem",
+          "line": 594,
+          "signature_verbatim": "theorem false_trajectory_symmetric_no_start :\n    ¬ orbit (fun _ => Xo 0) Xn 0 0 1 = orbit (fun _ => Xo 0) Xn 0 1 0",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "false_trajectory_diag_no_start",
+          "kind": "theorem",
+          "line": 600,
+          "signature_verbatim": "theorem false_trajectory_diag_no_start :\n    ¬ orbit (fun _ => Xo 0) (fun _ _ => 1) 0 0 0 = 0",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "false_trajectory_nonneg_no_start",
+          "kind": "theorem",
+          "line": 606,
+          "signature_verbatim": "theorem false_trajectory_nonneg_no_start :\n    ¬ 0 ≤ orbit (fun _ => Xo 0) (fun _ _ => -1) 0 0 0",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "false_good_no_start",
+          "kind": "theorem",
+          "line": 613,
+          "signature_verbatim": "theorem false_good_no_start : ¬ Good pE (orbit (fun _ => Xo 0) (Xo 1) 0)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "good_zero",
+          "kind": "theorem",
+          "line": 626,
+          "signature_verbatim": "theorem good_zero : Good pE (fun _ _ : Fin 2 => (0 : ℝ))",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "witness_on_instance",
+          "kind": "theorem",
+          "line": 635,
+          "signature_verbatim": "theorem witness_on_instance : ∃ N, ∀ n ≥ N, (3 / 25 : ℝ) < Bon n 0 1",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "witness_off_instance",
+          "kind": "theorem",
+          "line": 644,
+          "signature_verbatim": "theorem witness_off_instance :\n    (3 / 25 : ℝ) < Boff 0 0 1 ∧ ∃ N, ∀ n ≥ N, Boff n 0 1 < (3 / 25 : ℝ)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "false_on_no_gap",
+          "kind": "theorem",
+          "line": 653,
+          "signature_verbatim": "theorem false_on_no_gap : ¬ ∃ N, ∀ n ≥ N, (3 / 25 : ℝ) < Boff n 0 1",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "false_on_no_gap_from",
+          "kind": "theorem",
+          "line": 660,
+          "signature_verbatim": "theorem false_on_no_gap_from : ¬ ∃ N, ∀ n ≥ N, (3 / 25 : ℝ) < Boff (1 + n) 0 1",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "false_off_no_gap",
+          "kind": "theorem",
+          "line": 670,
+          "signature_verbatim": "theorem false_off_no_gap : ¬ ∃ N, ∀ n ≥ N, Bon n 0 1 < (3 / 25 : ℝ)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "false_off_no_gap_from",
+          "kind": "theorem",
+          "line": 677,
+          "signature_verbatim": "theorem false_off_no_gap_from : ¬ ∃ N, ∀ n ≥ N, Bon (1 + n) 0 1 < (3 / 25 : ℝ)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        },
+        {
+          "name": "witness_trajectory_not_good_at_zero",
+          "kind": "theorem",
+          "line": 685,
+          "signature_verbatim": "theorem witness_trajectory_not_good_at_zero :\n    ¬ Good pE (orbit (fun _ => Xo 0) (Xo 1) 0) ∧ Good pE (orbit (fun _ => Xo 0) (Xo 1) 1)",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "WeightUpdate.lean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/Freeze.lean",
+      "public_theorem_lemma_count": 7,
+      "private_declarations": [],
+      "declarations": [
+        {
+          "name": "upper_geom",
+          "kind": "lemma",
+          "line": 40,
+          "signature_verbatim": "lemma upper_geom (x : ℕ → ℝ) (ρ β : ℝ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)\n    (hstep : ∀ n, x (n + 1) ≤ ρ * x n + β) :\n    ∀ n, x n - β / (1 - ρ) ≤ ρ ^ n * (x 0 - β / (1 - ρ))",
+          "ledger_text_hits": [
+            {
+              "claim_id": "LEAN-FREEZE-CORE",
+              "field": "statement",
+              "term": "upper_geom"
+            },
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "Freeze.lean"
+            }
+          ]
+        },
+        {
+          "name": "eventually_off",
+          "kind": "theorem",
+          "line": 58,
+          "signature_verbatim": "theorem eventually_off (x : ℕ → ℝ) (ρ β Bc : ℝ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)\n    (hstep : ∀ n, x (n + 1) ≤ ρ * x n + β) (hgap : β / (1 - ρ) < Bc) :\n    ∃ N, ∀ n ≥ N, x n < Bc",
+          "ledger_text_hits": [
+            {
+              "claim_id": "LEAN-FREEZE-CORE",
+              "field": "statement",
+              "term": "eventually_off"
+            },
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "Freeze.lean"
+            }
+          ]
+        },
+        {
+          "name": "eventually_on",
+          "kind": "theorem",
+          "line": 78,
+          "signature_verbatim": "theorem eventually_on (x : ℕ → ℝ) (ρ β Bc : ℝ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)\n    (hstep : ∀ n, ρ * x n + β ≤ x (n + 1)) (hgap : Bc < β / (1 - ρ)) :\n    ∃ N, ∀ n ≥ N, Bc < x n",
+          "ledger_text_hits": [
+            {
+              "claim_id": "LEAN-FREEZE-CORE",
+              "field": "statement",
+              "term": "eventually_on"
+            },
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "Freeze.lean"
+            }
+          ]
+        },
+        {
+          "name": "edge_eventually_off",
+          "kind": "theorem",
+          "line": 89,
+          "signature_verbatim": "theorem edge_eventually_off (B u lam : ℕ → ℝ) (h U Bc : ℝ)\n    (hh0 : 0 < h) (hh1 : h < 1) (hB0 : 0 ≤ B 0)\n    (hlam0 : ∀ n, 0 ≤ lam n) (hlam1 : ∀ n, lam n ≤ 1)\n    (hrec : ∀ n, B (n + 1) = lam n * max 0 ((1 - h) * B n + h * u n))\n    (hu : ∀ n, u n ≤ U) (hU0 : 0 ≤ U) (hUc : U < Bc) :\n    ∃ N, ∀ n ≥ N, B n < Bc",
+          "ledger_text_hits": [
+            {
+              "claim_id": "LEAN-FREEZE-CORE",
+              "field": "statement",
+              "term": "edge_eventually_off"
+            },
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "Freeze.lean"
+            }
+          ]
+        },
+        {
+          "name": "edge_eventually_on",
+          "kind": "theorem",
+          "line": 117,
+          "signature_verbatim": "theorem edge_eventually_on (B u lam : ℕ → ℝ) (h κ L Bc : ℝ)\n    (hh0 : 0 < h) (hh1 : h < 1) (hκ0 : 0 < κ) (hκ1 : κ ≤ 1)\n    (hlam : ∀ n, κ ≤ lam n)\n    (hrec : ∀ n, B (n + 1) = lam n * max 0 ((1 - h) * B n + h * u n))\n    (hB0 : 0 ≤ B 0) (hu : ∀ n, L ≤ u n) (hL : 0 ≤ L)\n    (hgap : Bc < κ * h * L / (1 - κ * (1 - h))) :\n    ∃ N, ∀ n ≥ N, Bc < B n",
+          "ledger_text_hits": [
+            {
+              "claim_id": "LEAN-FREEZE-CORE",
+              "field": "statement",
+              "term": "edge_eventually_on"
+            },
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "Freeze.lean"
+            }
+          ]
+        },
+        {
+          "name": "edge_off",
+          "kind": "theorem",
+          "line": 144,
+          "signature_verbatim": "theorem edge_off (B d lam : ℕ → ℝ) (h V Bc : ℝ)\n    (hh0 : 0 < h) (hh1 : h < 1) (hB0 : 0 ≤ B 0)\n    (hlam0 : ∀ n, 0 ≤ lam n) (hlam1 : ∀ n, lam n ≤ 1)\n    (hrec : ∀ n, B (n + 1) = lam n * max 0 ((1 - h) * B n + d n))\n    (hd : ∀ n, d n ≤ V) (hV0 : 0 ≤ V) (hVc : V < h * Bc) :\n    ∃ N, ∀ n ≥ N, B n < Bc",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "Freeze.lean"
+            }
+          ]
+        },
+        {
+          "name": "edge_on",
+          "kind": "theorem",
+          "line": 158,
+          "signature_verbatim": "theorem edge_on (B d lam : ℕ → ℝ) (h κ M Bc : ℝ)\n    (hh0 : 0 < h) (hh1 : h < 1) (hκ0 : 0 < κ) (hκ1 : κ ≤ 1)\n    (hlam : ∀ n, κ ≤ lam n)\n    (hrec : ∀ n, B (n + 1) = lam n * max 0 ((1 - h) * B n + d n))\n    (hB0 : 0 ≤ B 0) (hd : ∀ n, M ≤ d n) (hM : 0 ≤ M)\n    (hgap : Bc < κ * M / (1 - κ * (1 - h))) :\n    ∃ N, ∀ n ≥ N, Bc < B n",
+          "ledger_text_hits": [
+            {
+              "claim_id": "RES-FREEZE-GATED",
+              "field": "scope_boundary_and_caveat",
+              "term": "Freeze.lean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/EngineWitness.lean",
+      "public_theorem_lemma_count": 14,
+      "private_declarations": [],
+      "declarations": [
+        {
+          "name": "engineGate_pE",
+          "kind": "theorem",
+          "line": 51,
+          "signature_verbatim": "theorem engineGate_pE : EngineGate pE",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "prop_BE",
+          "kind": "theorem",
+          "line": 54,
+          "signature_verbatim": "theorem prop_BE : prop pE driveE BE = fun _ => 8 / 3",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "sE_lt_one",
+          "kind": "theorem",
+          "line": 59,
+          "signature_verbatim": "theorem sE_lt_one : sE < 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "sc_BE",
+          "kind": "theorem",
+          "line": 62,
+          "signature_verbatim": "theorem sc_BE (i : Fin 3) : sc pE G3 (prop pE driveE BE) i = sE",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "gateOn_BE",
+          "kind": "theorem",
+          "line": 68,
+          "signature_verbatim": "theorem gateOn_BE : GateOn pE G3 (prop pE driveE BE)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "clip_BE",
+          "kind": "theorem",
+          "line": 71,
+          "signature_verbatim": "theorem clip_BE : ∀ e, vRay 2 e ≠ 0 →\n    0 ≤ pre pE driveE BE e ∧ 0 ≤ pre pE driveE (BE + (1 / 10 : ℝ) • vRay 2) e",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "hc1_BE",
+          "kind": "theorem",
+          "line": 81,
+          "signature_verbatim": "theorem hc1_BE : IsCtrl pE G3 (prop pE driveE (BE + (1 / 10 : ℝ) • vRay 2)) (ctrlPlus 2)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "engine_nonvacuous",
+          "kind": "theorem",
+          "line": 108,
+          "signature_verbatim": "theorem engine_nonvacuous :\n    EngineGate pE ∧ 0 < pE.ε ∧ GateOn pE G3 (prop pE driveE BE) ∧ sE < 1 ∧\n    (∀ e, vRay 2 e ≠ 0 →\n      0 ≤ pre pE driveE BE e ∧ 0 ≤ pre pE driveE (BE + (1 / 10 : ℝ) • vRay 2) e) ∧\n    InCtrlKerOn G3 (Rel (prop pE driveE BE) (vRay 2)) (ctrlPlus 2) (vRay 2) ∧\n    IsCtrlOn pE G3 (Rel (prop pE driveE BE) (vRay 2)) (prop pE driveE BE) (ctrlPlus 2) ∧\n    IsCtrlOn pE G3 (Rel (prop pE driveE BE) (vRay 2))\n      (prop pE driveE (BE + (1 / 10 : ℝ) • vRay 2)) (ctrlPlus 2) ∧\n    (∀ e, branchScale pE G3 driveE BE (ctrlPlus 2) e = sE) ∧\n    stepB pE G3 driveE (BE + (1 / 10 : ℝ) • vRay 2) - stepB pE G3 driveE BE =\n      ((1 / 10) * (1 - 15 / 1000 * (1 / 100)) * sE) • vRay 2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "engine_false_no_gamma",
+          "kind": "theorem",
+          "line": 136,
+          "signature_verbatim": "theorem engine_false_no_gamma :\n    stepB pE G3 driveE (BE + (1 / 10 : ℝ) • vRay 2) - stepB pE G3 driveE BE ≠\n      ((1 / 10) * sE) • vRay 2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "ctrlX_mem",
+          "kind": "theorem",
+          "line": 164,
+          "signature_verbatim": "theorem ctrlX_mem : ∀ e, ctrlX e = G3.src e ∨ ctrlX e = G3.dst e",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "prop_BW",
+          "kind": "theorem",
+          "line": 167,
+          "signature_verbatim": "theorem prop_BW : prop pE driveW BW = ![0, 8 / 3, 8 / 3]",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "prop_BW_plus",
+          "kind": "theorem",
+          "line": 170,
+          "signature_verbatim": "theorem prop_BW_plus :\n    prop pE driveW (BW + (1 / 10 : ℝ) • hw) =\n      ![0, 8 / 3 + 19997 / 200000, 8 / 3 - 19997 / 200000]",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "sc_two_le",
+          "kind": "theorem",
+          "line": 176,
+          "signature_verbatim": "theorem sc_two_le (y : Fin 3 → ℝ) (h0 : incAct G3 y 0 ≤ incAct G3 y 2)\n    (h1 : incAct G3 y 1 ≤ incAct G3 y 2) (p0' : 0 < incAct G3 y 0 + pE.ε)\n    (p1' : 0 < incAct G3 y 1 + pE.ε) (k : Fin 3) : sc pE G3 y 2 ≤ sc pE G3 y k",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "engine_rel_strictly_weaker",
+          "kind": "theorem",
+          "line": 191,
+          "signature_verbatim": "theorem engine_rel_strictly_weaker :\n    EngineGate pE ∧ 0 < pE.ε ∧ prop pE driveW BW 0 = 0 ∧ hw 0 = 0 ∧\n    (∀ ctrl : Fin 3 → Fin 3, (∀ e, ctrl e = G3.src e ∨ ctrl e = G3.dst e) →\n      ¬ InCtrlKer G3 ctrl hw) ∧\n    (∀ e, hw e ≠ 0 → 0 ≤ pre pE driveW BW e ∧ 0 ≤ pre pE driveW (BW + (1 / 10 : ℝ) • hw) e) ∧\n    GateOn pE G3 (prop pE driveW BW) ∧ GateOn pE G3 (prop pE driveW (BW + (1 / 10 : ℝ) • hw)) ∧\n    InCtrlKerOn G3 (Rel (prop pE driveW BW) hw) ctrlX hw ∧\n    IsCtrlOn pE G3 (Rel (prop pE driveW BW) hw) (prop pE driveW BW) ctrlX ∧\n    IsCtrlOn pE G3 (Rel (prop pE driveW BW) hw) (prop pE driveW (BW + (1 / 10 : ℝ) • hw)) ctrlX ∧\n    stepB pE G3 driveW (BW + (1 / 10 : ℝ) • hw) =\n      fun e => stepB pE G3 driveW BW e +\n        (1 / 10) * (1 - pE.γ * pE.dt) * branchScale pE G3 driveW BW ctrlX e * hw e",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/EngineStepRef.lean",
+      "public_theorem_lemma_count": 20,
+      "private_declarations": [],
+      "declarations": [
+        {
+          "name": "orbit_invariant",
+          "kind": "theorem",
+          "line": 52,
+          "signature_verbatim": "theorem orbit_invariant (n d k : ℕ) (dt omega b Omega theta : ℝ)\n    (hn : 1 ≤ n) (_hk : k ≤ d)\n    (horbit : Omega = omega + ((n : ℝ) - 1) * clippedWeight b *\n      Real.sin (-((d : ℝ) * dt * Omega)))\n    (v : ℕ → Fin n → ℝ) (i : Fin n) :\n    phaseStep n d dt omega b (orbitPath n dt Omega theta v 0) k i =\n      orbitPath n dt Omega theta v 0 k i + dt * Omega",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "neighbor_derivative",
+          "kind": "theorem",
+          "line": 78,
+          "signature_verbatim": "theorem neighbor_derivative (n d : ℕ) (dt Omega theta : ℝ)\n    (v : ℕ → Fin n → ℝ) (i j : Fin n) :\n    HasDerivAt (fun t => Real.sin (orbitPath n dt Omega theta v t d j -\n      orbitPath n dt Omega theta v t 0 i))\n      (Real.cos ((d : ℝ) * dt * Omega) * (v d j - v 0 i)) 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "head_derivative_raw",
+          "kind": "theorem",
+          "line": 98,
+          "signature_verbatim": "theorem head_derivative_raw (n d : ℕ) (dt omega b Omega theta : ℝ)\n    (v : ℕ → Fin n → ℝ) (i : Fin n) :\n    HasDerivAt (fun t => phaseHead n d dt omega b (orbitPath n dt Omega theta v t) i)\n      (v 0 i + dt * ∑ j ∈ Finset.univ.erase i,\n        clippedWeight b * (Real.cos ((d : ℝ) * dt * Omega) * (v d j - v 0 i))) 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "head_derivative_block",
+          "kind": "theorem",
+          "line": 120,
+          "signature_verbatim": "theorem head_derivative_block (n d : ℕ) (dt omega b Omega theta : ℝ)\n    (hn : 1 ≤ n) (hb : 0 < b) (v : ℕ → Fin n → ℝ) (i : Fin n) :\n    HasDerivAt (fun t => phaseHead n d dt omega b (orbitPath n dt Omega theta v t) i)\n      ((1 - ((n : ℝ) - 1) * (dt * b * Real.cos ((d : ℝ) * dt * Omega))) * v 0 i +\n        (dt * b * Real.cos ((d : ℝ) * dt * Omega)) *\n          ((∑ j : Fin n, v d j) - v d i)) 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "phase_step_head",
+          "kind": "theorem",
+          "line": 137,
+          "signature_verbatim": "theorem phase_step_head (n d : ℕ) (dt omega b Omega theta : ℝ)\n    (hn : 1 ≤ n) (hb : 0 < b) (v : ℕ → Fin n → ℝ) (i : Fin n) :\n    HasDerivAt (fun t => phaseStep n d dt omega b (orbitPath n dt Omega theta v t) 0 i)\n      ((1 - ((n : ℝ) - 1) * (dt * b * Real.cos ((d : ℝ) * dt * Omega))) * v 0 i +\n        (dt * b * Real.cos ((d : ℝ) * dt * Omega)) *\n          ((∑ j : Fin n, v d j) - v d i)) 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "history_derivative",
+          "kind": "theorem",
+          "line": 146,
+          "signature_verbatim": "theorem history_derivative (n d k : ℕ) (dt omega b Omega theta : ℝ)\n    (hk : 0 < k) (v : ℕ → Fin n → ℝ) (i : Fin n) :\n    HasDerivAt (fun t => phaseStep n d dt omega b (orbitPath n dt Omega theta v t) k i)\n      (v (k - 1) i) 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "two_node_probe",
+          "kind": "theorem",
+          "line": 160,
+          "signature_verbatim": "theorem two_node_probe :\n    HasDerivAt (fun t => phaseHead 2 1 1 0 (1/2) (orbitPath 2 1 0 0 twoNodeDirection t) 0)\n      (1/2) 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "self_coupling_probe",
+          "kind": "theorem",
+          "line": 172,
+          "signature_verbatim": "theorem self_coupling_probe :\n    HasDerivAt (fun t => phaseHead 2 1 1 0 (1/2)\n      (orbitPath 2 1 0 0 selfDelayDirection t) 0) 0 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "adjacent_history_probe",
+          "kind": "theorem",
+          "line": 183,
+          "signature_verbatim": "theorem adjacent_history_probe :\n    HasDerivAt (fun t => phaseStep 2 1 1 0 (1/2)\n      (orbitPath 2 1 0 0 unequalHistoryDirection t) 1 0) 3 0 ∧\n      unequalHistoryDirection 1 0 = 7",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "clipping_probe",
+          "kind": "theorem",
+          "line": 194,
+          "signature_verbatim": "theorem clipping_probe :\n    HasDerivAt (fun t => phaseHead 2 1 1 0 (-1) (orbitPath 2 1 0 0 twoNodeDirection t) 0)\n      0 0 ∧\n    ((1 - ((2 : ℝ) - 1) * (-1)) * twoNodeDirection 0 0 +\n      (-1) * ((∑ j : Fin 2, twoNodeDirection 1 j) - twoNodeDirection 1 0)) = -1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_clippedWeight_values",
+          "kind": "theorem",
+          "line": 211,
+          "signature_verbatim": "theorem probe_clippedWeight_values : clippedWeight (-1) = 0 ∧ clippedWeight (1/2) = 1/2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_phaseHead_value",
+          "kind": "theorem",
+          "line": 220,
+          "signature_verbatim": "theorem probe_phaseHead_value : phaseHead 2 1 2 (1/4) (1/2) probeHist 0 = 3/2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_phaseHead_negative_weight",
+          "kind": "theorem",
+          "line": 227,
+          "signature_verbatim": "theorem probe_phaseHead_negative_weight : phaseHead 2 1 2 (1/4) (-1) probeHist 0 = 1/2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_phaseStep_values",
+          "kind": "theorem",
+          "line": 237,
+          "signature_verbatim": "theorem probe_phaseStep_values :\n    phaseStep 2 1 1 5 1 probeLadder 0 0 = 5 ∧ phaseStep 2 1 1 5 1 probeLadder 1 0 = 0 ∧\n      phaseStep 2 1 1 5 1 probeLadder 2 0 = Real.pi",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_orbitPath_value",
+          "kind": "theorem",
+          "line": 249,
+          "signature_verbatim": "theorem probe_orbitPath_value : orbitPath 1 2 3 5 (fun k _ => (k : ℝ)) 7 2 0 = 7",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_orbit_backward",
+          "kind": "theorem",
+          "line": 253,
+          "signature_verbatim": "theorem false_orbit_backward :\n    ¬ (∀ (n d k : ℕ) (dt omega b Omega theta : ℝ) (_hn : 1 ≤ n) (_hk : k ≤ d)\n      (_horbit : Omega = omega + ((n : ℝ) - 1) * clippedWeight b *\n        Real.sin (-((d : ℝ) * dt * Omega)))\n      (v : ℕ → Fin n → ℝ) (i : Fin n),\n      phaseStep n d dt omega b (orbitPath n dt Omega theta v 0) k i =\n        orbitPath n dt Omega theta v 0 k i - dt * Omega)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_orbit_no_frequency",
+          "kind": "theorem",
+          "line": 268,
+          "signature_verbatim": "theorem false_orbit_no_frequency :\n    ¬ (∀ (n d k : ℕ) (dt omega b Omega theta : ℝ) (_hn : 1 ≤ n) (_hk : k ≤ d)\n      (_horbit : True)\n      (v : ℕ → Fin n → ℝ) (i : Fin n),\n      phaseStep n d dt omega b (orbitPath n dt Omega theta v 0) k i =\n        orbitPath n dt Omega theta v 0 k i + dt * Omega)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_block_no_pos",
+          "kind": "theorem",
+          "line": 282,
+          "signature_verbatim": "theorem false_block_no_pos :\n    ¬ (∀ (n d : ℕ) (dt omega b Omega theta : ℝ) (_hn : 1 ≤ n) (_hb : True)\n      (v : ℕ → Fin n → ℝ) (i : Fin n),\n      HasDerivAt (fun t => phaseHead n d dt omega b (orbitPath n dt Omega theta v t) i)\n        ((1 - ((n : ℝ) - 1) * (dt * b * Real.cos ((d : ℝ) * dt * Omega))) * v 0 i +\n          (dt * b * Real.cos ((d : ℝ) * dt * Omega)) *\n            ((∑ j : Fin n, v d j) - v d i)) 0)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_history_no_shift",
+          "kind": "theorem",
+          "line": 295,
+          "signature_verbatim": "theorem false_history_no_shift :\n    ¬ (∀ (n d k : ℕ) (dt omega b Omega theta : ℝ) (_hk : 0 < k)\n      (v : ℕ → Fin n → ℝ) (i : Fin n),\n      HasDerivAt (fun t => phaseStep n d dt omega b (orbitPath n dt Omega theta v t) k i)\n        (v k i) 0)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_neighbor_current_slot",
+          "kind": "theorem",
+          "line": 307,
+          "signature_verbatim": "theorem false_neighbor_current_slot :\n    ¬ (∀ (n d : ℕ) (dt Omega theta : ℝ) (v : ℕ → Fin n → ℝ) (i j : Fin n),\n      HasDerivAt (fun t => Real.sin (orbitPath n dt Omega theta v t d j -\n        orbitPath n dt Omega theta v t 0 i))\n        (Real.cos ((d : ℝ) * dt * Omega) * (v 0 j - v 0 i)) 0)",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean",
+      "public_theorem_lemma_count": 14,
+      "private_declarations": [],
+      "declarations": [
+        {
+          "name": "matrix_to_scalar",
+          "kind": "theorem",
+          "line": 47,
+          "signature_verbatim": "theorem matrix_to_scalar (n d : ℕ) (dt omega b : ℝ)\n    (W : Fin n → Fin n → ℝ) (x : ℕ → Fin n → ℝ)\n    (hb : 0 ≤ b) (hW : Uniform n W b) (i : Fin n) :\n    matrixHead n d dt omega W x i = EngineStepRef.phaseHead n d dt omega b x i",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "matrix_circle_bridge",
+          "kind": "theorem",
+          "line": 94,
+          "signature_verbatim": "theorem matrix_circle_bridge (n d k : ℕ) (dt omega : ℝ)\n    (W : Fin n → Fin n → ℝ) (s : State n) (hd : 0 < d) (_hk : k ≤ d)\n    (hc : Consistent n s) (i : Fin n) :\n    ((engineStep n d dt omega W s).history k i : Real.Angle) =\n      (matrixStep n d dt omega W (refInput n s) k i : Real.Angle)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "matrix_head_direction",
+          "kind": "theorem",
+          "line": 113,
+          "signature_verbatim": "theorem matrix_head_direction (n d : ℕ) (dt omega Omega theta : ℝ)\n    (W : Fin n → Fin n → ℝ) (v : ℕ → Fin n → ℝ) (i : Fin n) :\n    HasDerivAt (fun t => matrixHead n d dt omega W\n      (EngineStepRef.orbitPath n dt Omega theta v t) i)\n      (v 0 i + dt * ∑ j : Fin n,\n        W i j * (Real.cos ((d : ℝ) * dt * Omega) * (v d j - v 0 i))) 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probeW_mean",
+          "kind": "theorem",
+          "line": 143,
+          "signature_verbatim": "theorem probeW_mean : (∑ i : Fin 3, ∑ j : Fin 3, probeW i j) / 6 = 2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probeW_nonuniform",
+          "kind": "theorem",
+          "line": 148,
+          "signature_verbatim": "theorem probeW_nonuniform : probeW 0 1 ≠ probeW 0 2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "nonuniform_counterexample",
+          "kind": "theorem",
+          "line": 152,
+          "signature_verbatim": "theorem nonuniform_counterexample :\n    matrixHead 3 1 1 0 probeW probeX 0 ≠ EngineStepRef.phaseHead 3 1 1 0 2 probeX 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inconsistent_counterexample",
+          "kind": "theorem",
+          "line": 161,
+          "signature_verbatim": "theorem inconsistent_counterexample :\n    ((engineStep 1 1 1 0 (fun _ _ => 0) inconsistent).history 1 0 : Real.Angle) ≠\n      (EngineStepRef.phaseStep 1 1 1 0 0 (refInput 1 inconsistent) 1 0 : Real.Angle)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_matrixHead_value",
+          "kind": "theorem",
+          "line": 195,
+          "signature_verbatim": "theorem probe_matrixHead_value : matrixHead 3 1 1 0 probeW probeX 0 = 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_engineStep_shift",
+          "kind": "theorem",
+          "line": 199,
+          "signature_verbatim": "theorem probe_engineStep_shift :\n    (engineStep 1 1 1 0 (fun _ _ => 0) unequalHistory).history 1 0 = Real.pi",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_engineStep_head",
+          "kind": "theorem",
+          "line": 208,
+          "signature_verbatim": "theorem probe_engineStep_head :\n    (engineStep 1 1 1 0 (fun _ _ => 1) probeS).theta 0 = 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_refInput_values",
+          "kind": "theorem",
+          "line": 217,
+          "signature_verbatim": "theorem probe_refInput_values :\n    refInput 1 inconsistent 0 0 = 0 ∧ refInput 1 inconsistent 1 0 = Real.pi",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_bridge_no_consistent",
+          "kind": "theorem",
+          "line": 222,
+          "signature_verbatim": "theorem false_bridge_no_consistent :\n    ¬ (∀ (n d k : ℕ) (dt omega : ℝ) (W : Fin n → Fin n → ℝ) (s : State n) (_hd : 0 < d)\n      (_hk : k ≤ d) (_hc : True) (i : Fin n),\n      ((engineStep n d dt omega W s).history k i : Real.Angle) =\n        (matrixStep n d dt omega W (refInput n s) k i : Real.Angle))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_scalar_no_uniform",
+          "kind": "theorem",
+          "line": 234,
+          "signature_verbatim": "theorem false_scalar_no_uniform :\n    ¬ (∀ (n d : ℕ) (dt omega b : ℝ) (W : Fin n → Fin n → ℝ) (x : ℕ → Fin n → ℝ)\n      (_hb : 0 ≤ b) (_hW : True) (i : Fin n),\n      matrixHead n d dt omega W x i = EngineStepRef.phaseHead n d dt omega b x i)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_head_direction_no_cos",
+          "kind": "theorem",
+          "line": 243,
+          "signature_verbatim": "theorem false_head_direction_no_cos :\n    ¬ (∀ (n d : ℕ) (dt omega Omega theta : ℝ) (W : Fin n → Fin n → ℝ) (v : ℕ → Fin n → ℝ)\n      (i : Fin n),\n      HasDerivAt (fun t => matrixHead n d dt omega W\n        (EngineStepRef.orbitPath n dt Omega theta v t) i)\n        (v 0 i + dt * ∑ j : Fin n, W i j * (v d j - v 0 i)) 0)",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/Bridge.lean",
+      "public_theorem_lemma_count": 21,
+      "private_declarations": [],
+      "declarations": [
+        {
+          "name": "toR_apply",
+          "kind": "theorem",
+          "line": 61,
+          "signature_verbatim": "@[simp] theorem toR_apply {m : ℕ} (x : Fin m → ℚ) (e : Fin m) : toR x e = (x e : ℝ)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "incCoeff_eq_inc",
+          "kind": "theorem",
+          "line": 66,
+          "signature_verbatim": "theorem incCoeff_eq_inc {n m : ℕ} (src dst : Fin m → Fin n) (hl : ∀ e, src e ≠ dst e)\n    (i : Fin n) (e : Fin m) :\n    incCoeff (⟨src, dst⟩ : Graph (Fin n) (Fin m)) i e = ((inc src dst i e : ℚ) : ℝ)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "incAct_toR_eq_mulVec",
+          "kind": "theorem",
+          "line": 76,
+          "signature_verbatim": "theorem incAct_toR_eq_mulVec {n m : ℕ} (src dst : Fin m → Fin n) (hl : ∀ e, src e ≠ dst e)\n    (x : Fin m → ℚ) (i : Fin n) :\n    incAct (⟨src, dst⟩ : Graph (Fin n) (Fin m)) (toR x) i = (((inc src dst) *ᵥ x) i : ℝ)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "incAct_toR_eq_zero_iff",
+          "kind": "theorem",
+          "line": 83,
+          "signature_verbatim": "theorem incAct_toR_eq_zero_iff {n m : ℕ} (src dst : Fin m → Fin n) (hl : ∀ e, src e ≠ dst e)\n    (x : Fin m → ℚ) :\n    (∀ i, incAct (⟨src, dst⟩ : Graph (Fin n) (Fin m)) (toR x) i = 0) ↔ inc src dst *ᵥ x = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "G3_eq_pinned",
+          "kind": "theorem",
+          "line": 92,
+          "signature_verbatim": "theorem G3_eq_pinned : G3 = ⟨src3, dst3⟩",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "G3_loopless",
+          "kind": "theorem",
+          "line": 94,
+          "signature_verbatim": "theorem G3_loopless : ∀ e, src3 e ≠ dst3 e",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "vRay_eq_pinned",
+          "kind": "theorem",
+          "line": 97,
+          "signature_verbatim": "theorem vRay_eq_pinned (c : Fin 3) : vRay c = toR (CompleteGraphIncidence.vRay c)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "vRay_two_eq_vCtrl",
+          "kind": "theorem",
+          "line": 103,
+          "signature_verbatim": "theorem vRay_two_eq_vCtrl : vRay 2 = toR vCtrl",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "incAct_G3_ctrlRow",
+          "kind": "theorem",
+          "line": 108,
+          "signature_verbatim": "theorem incAct_G3_ctrlRow (x : Fin 3 → ℚ) (i : Fin 2) :\n    incAct G3 (toR x) (Fin.castSucc i) = ((CCtrl *ᵥ x) i : ℝ)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "CtrlJ01.forced",
+          "kind": "theorem",
+          "line": 120,
+          "signature_verbatim": "theorem CtrlJ01.forced {ctrl : Fin 3 → Fin 3} (hc : CtrlJ01 ctrl) :\n    ctrl 1 = 0 ∧ ctrl 2 = 1 ∧ (ctrl 0 = 0 ∨ ctrl 0 = 1)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "ctrlJ01_001",
+          "kind": "theorem",
+          "line": 135,
+          "signature_verbatim": "theorem ctrlJ01_001 : CtrlJ01 ![0, 0, 1]",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "ctrlJ01_101",
+          "kind": "theorem",
+          "line": 138,
+          "signature_verbatim": "theorem ctrlJ01_101 : CtrlJ01 ![1, 0, 1]",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "ctrlJ01_ctrlPlus_two",
+          "kind": "theorem",
+          "line": 141,
+          "signature_verbatim": "theorem ctrlJ01_ctrlPlus_two : CtrlJ01 (ctrlPlus 2)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inCtrlKer_iff_rows",
+          "kind": "theorem",
+          "line": 145,
+          "signature_verbatim": "theorem inCtrlKer_iff_rows {ctrl : Fin 3 → Fin 3} (hc : CtrlJ01 ctrl) (h : Fin 3 → ℝ) :\n    InCtrlKer G3 ctrl h ↔ incAct G3 h 0 = 0 ∧ incAct G3 h 1 = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inCtrlKer_iff_CCtrl",
+          "kind": "theorem",
+          "line": 161,
+          "signature_verbatim": "theorem inCtrlKer_iff_CCtrl {ctrl : Fin 3 → Fin 3} (hc : CtrlJ01 ctrl) (x : Fin 3 → ℚ) :\n    InCtrlKer G3 ctrl (toR x) ↔ CCtrl *ᵥ x = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inCtrlKer_iff_exists_smul_vCtrl",
+          "kind": "theorem",
+          "line": 177,
+          "signature_verbatim": "theorem inCtrlKer_iff_exists_smul_vCtrl {ctrl : Fin 3 → Fin 3} (hc : CtrlJ01 ctrl)\n    (x : Fin 3 → ℚ) : InCtrlKer G3 ctrl (toR x) ↔ ∃ a : ℚ, x = a • vCtrl",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inCtrlKer_iff_smul_vCtrl",
+          "kind": "theorem",
+          "line": 184,
+          "signature_verbatim": "theorem inCtrlKer_iff_smul_vCtrl {ctrl : Fin 3 → Fin 3} (hc : CtrlJ01 ctrl) (h : Fin 3 → ℝ) :\n    InCtrlKer G3 ctrl h ↔ ∃ a : ℝ, h = a • toR vCtrl",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "sc_ctrl_eq_of_PPerp_eq",
+          "kind": "theorem",
+          "line": 196,
+          "signature_verbatim": "theorem sc_ctrl_eq_of_PPerp_eq (p : Params) {ctrl : Fin 3 → Fin 3} (hc : CtrlJ01 ctrl)\n    (x y : Fin 3 → ℚ) (hxy : PPerp *ᵥ x = PPerp *ᵥ y) (e : Fin 3) :\n    sc p G3 (toR x) (ctrl e) = sc p G3 (toR y) (ctrl e)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "stepB_add_smul_vCtrl",
+          "kind": "theorem",
+          "line": 216,
+          "signature_verbatim": "theorem stepB_add_smul_vCtrl (p : Params) (drive B : Fin 3 → ℝ) (a t : ℝ) (ctrl : Fin 3 → Fin 3)\n    (hJ : CtrlJ01 ctrl)\n    (hclip : ∀ e, (a • toR vCtrl) e ≠ 0 →\n      0 ≤ pre p drive B e ∧ 0 ≤ pre p drive (B + t • (a • toR vCtrl)) e)\n    (hon : GateOn p G3 (prop p drive B) ↔ GateOn p G3 (prop p drive (B + t • (a • toR vCtrl))))\n    (hc0 : IsCtrl p G3 (prop p drive B) ctrl)\n    (hc1 : IsCtrl p G3 (prop p drive (B + t • (a • toR vCtrl))) ctrl) :\n    stepB p G3 drive (B + t • (a • toR vCtrl)) =\n      fun e => stepB p G3 drive B e +\n        t * (1 - p.γ * p.dt) * branchScale p G3 drive B ctrl e * (a • toR vCtrl) e",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_bridge_wrong_vector",
+          "kind": "theorem",
+          "line": 233,
+          "signature_verbatim": "theorem false_bridge_wrong_vector : ¬ ∀ (ctrl : Fin 3 → Fin 3), CtrlJ01 ctrl → ∀ h : Fin 3 → ℝ,\n    (InCtrlKer G3 ctrl h ↔ ∃ a : ℝ, h = a • toR (CompleteGraphIncidence.vRay 0))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "false_bridge_any_ctrl",
+          "kind": "theorem",
+          "line": 244,
+          "signature_verbatim": "theorem false_bridge_any_ctrl : ¬ ∀ (ctrl : Fin 3 → Fin 3),\n    (∀ e, ctrl e = G3.src e ∨ ctrl e = G3.dst e) → ∀ h : Fin 3 → ℝ,\n    (InCtrlKer G3 ctrl h ↔ ∃ a : ℝ, h = a • toR vCtrl)",
+          "ledger_text_hits": []
+        }
+      ]
+    }
+  ]
+}
