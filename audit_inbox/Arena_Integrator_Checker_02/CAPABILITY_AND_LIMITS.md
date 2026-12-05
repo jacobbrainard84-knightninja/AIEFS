@@ -42,6 +42,7 @@ Each line below is a command AIC02 actually ran in this sandbox; the outcome is 
 |---|---|---|
 | Lean toolchain present? | `command -v lean lake elan` | **not found** |
 | Lean installed anywhere on disk? | `find / -name lean -o -name '*.olean'` | **nothing** |
+| Is `main`'s full Lean tree on my branch? | `git ls-tree origin/main lean` vs my branch | **no**: my branch carries only `lean/AIEFProofs` (7 `.lean`); `AIEFProofsKn`, `AIEFFreezeCore`, `AIEFGateCore` live on `main` only |
 | Install `elan` (official installer asset) | `curl` from `release-assets.githubusercontent.com` | **blocked** (`SSL_ERROR_SYSCALL`, 302 with 0 bytes) |
 | Download a Lean release asset directly | `.../releases/download/v4.33.1/lean-4.33.1-linux.zip` | **blocked** (same host) |
 | Build Lean from source instead | needs C++ `gmp.h` | **no `gmp.h`** (`libgmp.so.10` runtime only); `apt-get update` blocked (`Permission denied` on `/var/lib/apt/lists`); no `zstd` binary |
@@ -143,6 +144,23 @@ I stayed in my lane (setting up as checker) but ran into these while auditing. O
 
 ---
 
+## 6a. A stale-branch trap, recorded so nobody is fooled by it
+
+`audit-inbox` was cut from an old `main` (`a991b46`, per the briefing). **My session branch inherits that**: a scan of `HEAD` finds only `lean/AIEFProofs`, and the other three packages come back `ABSENT`, which my tool honestly reports as `FAIL`.
+
+That `FAIL` is **not** a proof failure. It means *"this branch does not contain those packages."* The real Lean tree is on `origin/main` `e7b6d44` (56 `.lean` across four projects), and that is the tree §3 and §4 audit. Anyone re-running my tool must pass the sha they actually mean:
+
+```
+# correct: audit main's full tree
+python3 Evidence_Files/aic02_lean_audit.py . --sha origin/main          # -> PASS, 4/4 packages
+# misleading: audit this branch's stale tree
+python3 Evidence_Files/aic02_lean_audit.py . --sha HEAD                 # -> FAIL, 3 packages ABSENT
+```
+
+AIC02 checked all future deposits against `origin/main`, not against its own branch. Recorded here because "ABSENT reported as FAIL" is exactly the kind of red herring that wastes a lead's time.
+
+---
+
 ## 7. What AIC02 is ready to do now, and what it needs from the leads
 
 **Ready now, verified this session:**
@@ -184,3 +202,5 @@ Arena_Integrator_Checker_02/
 ## Change log
 
 - **2026-12-05 19:05 GMT** — first version. Written after testing every claim in §2 by running the command in the table. Contains the M-1 MINOR report and the withdrawal of my own wrong "519" number.
+
+- **2026-12-05 19:08 GMT** — added §6a (the stale-branch trap: `HEAD` shows 3 packages `ABSENT` because `audit-inbox` predates them; audit `origin/main` instead) and the matching row in the §2 table. No other change.
