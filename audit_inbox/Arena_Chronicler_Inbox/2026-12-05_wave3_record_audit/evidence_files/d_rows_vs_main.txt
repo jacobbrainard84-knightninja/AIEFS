@@ -1,0 +1,25 @@
+# (d) PR #68 rows: does main at 2c4a460 show the claimed 'after' text?
+# method: git show 2c4a460:<path>, literal substring test. NOT a diff; a hit is placement, not proof of exclusivity.
+
+row              file                                                 found  count
+1                registry/claims.csv                                  YES    1
+1+11             registry/claims.csv                                  YES    1
+2a               README.md                                            YES    1
+2b               README.md                                            YES    1
+2c               lean/AIEFGateCore/README.md                          NO     0
+3a               CURRENT_STATUS.md                                    NO     0
+3b               CURRENT_STATUS.md                                    YES    1
+3b-not-edited    CURRENT_STATUS.md                                    YES    1
+4                docs/architecture/EPISTEMIC_GOVERNANCE_AND_LAYOUT.md YES    1
+4b               docs/architecture/EPISTEMIC_GOVERNANCE_AND_LAYOUT.md YES    1
+5                registry/claims.csv                                  YES    1
+6                lean/AIEFGateCore/README.md                          YES    1
+7a-superseded    research/lean_gate/lean_mutation_check.py            NO     0
+7a+10            research/lean_gate/lean_mutation_check.py            YES    1
+7a+10-spec       research/lean_gate/SPEC_P1_gate_identities.md        YES    1
+7b-repochecks    .github/workflows/repo-checks.yml                    NO     0
+7b-current_status CURRENT_STATUS.md                                    YES    1
+7b-readme        README.md                                            YES    1
+8                CURRENT_STATUS.md                                    YES    1
+10               research/lean_gate/lean_mutation_check.py            YES    1
+12               README.md                                            YES    1

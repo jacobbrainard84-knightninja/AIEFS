@@ -1,0 +1,37 @@
+# (c) LEAN-KN-01: the audit comment, the dates, and the searches, collected Sat Dec  5 02:24:24 UTC 2026
+
+## the comment (gh api repos/:owner/:repo/issues/comments/6536420905)
+  author login: jacobbrainard84-knightninja   (the owner's account; the seat name appears only in the body)
+  created_at: 2026-10-31T00:22:17Z   url: https://github.com/jacobbrainard84-knightninja/AIEFS/pull/1#issuecomment-6536420905
+  body, verbatim (1,499 bytes):
+    **Researcher 001 audit of 0c8cad0 (KernelDimFormula, dim ker = n(n-3)/2): SOUND.** Audit comment only, not an approval; merging is the owner's call.
+    
+    Checked at round5 head 893e0b6 (the file is unchanged since 0c8cad0; only check_lean_kn.sh's mode changed):
+    - **Math:** for n ≥ 3, 2·C(n,2) = n(n−1), so 2(C(n,2) − n) = n(n−1) − 2n = n(n−3), and n(n−3) is even, so the ℕ floor division is exact. The ℕ truncated-subtraction steps are guarded by `3 ≤ n` (n = k+3 substitution). `finrank_ker_inc_eq_half` just rewrites `finrank_ker_inc_eq_choose` with `choose_two_sub_eq`, so it adds no new hypotheses. The n < 3 note in the docstring is accurate.
+    - **Build:** compiled independently against a project with identical pins (CompleteGraphKn 56547e74…, IncMatrixRank 1d610de8…, CompleteGraphRightInverse 85f1d119…, lake-manifest 3c274000…): exit 0, no warnings, no `sorry`/`admit`/`axiom`.
+    - **Axioms:** `finrank_ker_inc_eq_half` and `choose_two_sub_eq` depend only on [propext, Classical.choice, Quot.sound].
+    - **Pins:** `sha256sum -c AIEF_LEAN_KN_SOURCE_SHA256SUMS.txt` at 893e0b6 gives all 9 files OK; no repository pin list touched.
+    - **Ledger:** LEAN-KN-01's `= n(n−3)/2` wording is now formally covered (previously only the C(n,2) − n form was proved). The row's evidence pointer can cite `finrank_ker_inc_eq_half` in a later ledger update. Not blocking.
+    
+    Authorship is correctly labeled as the merge-prep agent, not Researcher 001, so this is an independent check.
+
+## the commits it names
+  0c8cad0 2026-10-30T00:20:39+00:00 lean-kn: KernelDimFormula, dim ker = n(n-3)/2 for n >= 3 [MERGE-PREP AGENT, NOT RESEARCHER 001; for audit]
+  893e0b6 2026-10-31T00:14:53+00:00 Restore executable bits on 17 entry-point scripts; check_modes --strict in CI
+
+## dates of the two 'not audited' strings
+  claims.csv, all commits that changed the string:
+    8e5e212 2026-10-29T19:09:40-04:00 research/lean-kn upload of local 2fc1110 (part 1/4): CURRENT_STATUS, ERRATA E11, claims registry. By Researcher 001; audited CLEAN by Auditor Seat 002.
+    5b8a8ee 2026-10-29T07:09:31-04:00 post-push-1 (2/4): registry claims, reconciliation builder, relocation map, README (from local 0493f26)
+    a7d7e3d 2026-10-28T20:12:22-04:00 merge-prep (1/25): registry
+  Kn README 'pending their audit' -> audit cite:
+    c0e05ee 2026-10-31T17:10:29+00:00 R026 cleanup: driver CLI test + erratum (S7), v4.1 tolerance/semantics labels (S8), remove test_01.py, Kn README audit cite
+    0c8cad0 2026-10-30T00:20:39+00:00 lean-kn: KernelDimFormula, dim ker = n(n-3)/2 for n >= 3 [MERGE-PREP AGENT, NOT RESEARCHER 001; for audit]
+    c0e05ee 2026-10-31T17:10:29+00:00 R026 cleanup: driver CLI test + erratum (S7), v4.1 tolerance/semantics labels (S8), remove test_01.py, Kn README audit cite
+
+## search scopes for other audits
+  S1 tracked tree at 2c4a460: git grep -l '<module>' -> 10/9/8/7 files for CompleteGraphKn/IncMatrixRank/CompleteGraphRightInverse/KernelDimFormula
+  S1b 'AI Agent Audits/' at 2c4a460 (148 files): git grep -l -i 'AIEFProofsKn|lean-kn' -> no files
+  S2 audit_inbox at 4ac1d40: 308 files mention AIEFProofsKn, 99 KernelDimFormula, 15 '893e0b6', 14 '6536420905'
+     of those, the files naming KernelDimFormula with any verdict word are copies of this comment, the Lead's own
+     DIRECTION/REVIEW files, and claims.csv copies; no second verdict names another Kn module
