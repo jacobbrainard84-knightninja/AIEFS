@@ -1,0 +1,34 @@
+# errata evidence — provenance and the misnamed file, run Sat Dec  5 01:37:23 UTC 2026
+# command: git log -1 --format='%h %cI %s' <sha>;  git show --name-only --format='' <sha>
+
+## which commit introduces each Lead document
+  7982210: 2026-12-04T22:10:30+00:00 Lead REVIEW-3: Chronicler Wave 1 (PR #63) CLEAN WITH NOTES; TRIAGE (u) row; STATE line
+    files: audit_inbox/Arena_Chronicler_Inbox/Lead Direction/2026-12-04_REVIEW-3_wave1.md audit_inbox/TRIAGE.md audit_inbox/briefing/STATE.md 
+  37e6869: 2026-12-04T22:11:41+00:00 Lead: Chronicler DIRECTION-02 (Wave 2 corrections); TRIAGE (u) row; STATE line
+    files: audit_inbox/Arena_Chronicler_Inbox/Lead Direction/2026-12-04_DIRECTION-02.md audit_inbox/TRIAGE.md audit_inbox/briefing/STATE.md 
+
+## the citations currently in the Wave 2 deposit (grep -n '@ `37e6869`')
+audit_inbox/Arena_Chronicler_Inbox/2026-12-04_wave2/PREDICTION.md:4:- **Answers:** `Lead Direction/2026-12-04_DIRECTION-02.md` @ `37e6869`; review `Lead Direction/2026-12-04_REVIEW-3_wave1.md` @ `37e6869`
+audit_inbox/Arena_Chronicler_Inbox/2026-12-04_wave2/PREDICTION.md:6:  `37e6869`; open PRs = **#62 only**; #63 merged into `audit-inbox` 22:09:58 GMT, #64 at 22:10:54 GMT.
+audit_inbox/Arena_Chronicler_Inbox/2026-12-04_wave2/SUMMARY.md:4:- **Answers:** `DIRECTION-02` @ `37e6869`; review `2026-12-04_REVIEW-3_wave1.md` @ `37e6869`
+audit_inbox/Arena_Chronicler_Inbox/2026-12-04_wave2/SUMMARY.md:5:- **Branch:** `arena/52cc6689-aiefs`, fast-forwarded onto `audit-inbox` `37e6869` before the first wave-2 commit
+audit_inbox/Arena_Chronicler_Inbox/2026-12-04_wave2/SUMMARY.md:7:- **Facts re-checked at writing:** `main` `17305c9`; `audit-inbox` `37e6869`; open PRs **#62 only**; #63 merged
+
+## the three (a) evidence files: name, last line, and how README:37 describes them
+  --- a_n2_old_root_fails.txt
+      header: # (a) fixed N2 test against the ROOT chronicler/facts.py (audit-inbox 37e6869): history_depth() takes no ref
+      tail:   FAILED (errors=1) EXIT=1 
+  --- a_n2_old_headcount_fails.txt
+      header: # (a) fixed N2 test against a mutant that keeps the new signature but counts HEAD (old behaviour)
+      tail:   FAILED (failures=1) EXIT=1 
+  --- a_n2_test_old_code_fails.txt
+      header: # (a) the fixed N2 test run against Wave 1's facts.py (history_depth counts HEAD)
+      tail:   OK EXIT=0 
+
+## README.md:35-37 verbatim
+| `a_n2_old_root_fails.txt` | root `chronicler/facts.py` (`history_depth()` takes no ref) | `TypeError: history_depth() takes 0 positional arguments but 1 was given` — FAILED (errors=1) |
+| `a_n2_old_headcount_fails.txt` | mutant that keeps the new signature but counts `HEAD` | `AssertionError: 4 != 2` — FAILED (failures=1) |
+| `a_n2_test_old_code_fails.txt` | Wave 1's `A_toolkit_fix/chronicler/facts.py` | **OK** — and that is the point: Wave 1's *code* was right; the defect was that its test was never collected. Run against the code that existed before the fix (root `chronicler/`, and the `HEAD`-counting mutant), it fails. |
+
+## SUMMARY.md:14 verbatim
+| (a) N2 test made real, fails on the old code | **DONE** | `A_toolkit/`, `evidence_files/a_n2_old_root_fails.txt`, `a_n2_old_headcount_fails.txt` |
