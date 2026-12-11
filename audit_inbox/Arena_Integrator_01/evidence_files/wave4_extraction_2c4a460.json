@@ -1,0 +1,1255 @@
+{
+  "subject_sha": "2c4a4605c675ee6b99e4b2f5ac4820080a98ae5b",
+  "claim_rows": 80,
+  "method": "Comment-stripped source text; captures private declarations, signatures before proof assignment, and literal all-field ledger hits. Section variable binders not elaborated. This is not a Lean parser.",
+  "files": [
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/PhaseIncrement.lean",
+      "kinds": {
+        "def": 5,
+        "theorem": 6
+      },
+      "private_theorems": 0,
+      "defs": [
+        {
+          "name": "phasor",
+          "line": 45,
+          "private": false
+        },
+        {
+          "name": "wrapPhase",
+          "line": 47,
+          "private": false
+        },
+        {
+          "name": "phaseTrace",
+          "line": 50,
+          "private": false
+        },
+        {
+          "name": "inputPhasor",
+          "line": 54,
+          "private": false
+        },
+        {
+          "name": "delayedIncrement",
+          "line": 60,
+          "private": false
+        }
+      ],
+      "print_axioms": [],
+      "declarations": [
+        {
+          "name": "phasor_wrap",
+          "kind": "theorem",
+          "line": 64,
+          "private": false,
+          "signature_verbatim": "theorem phasor_wrap (t : ℝ) : phasor (wrapPhase t) = phasor t",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "delayed_input_step",
+          "kind": "theorem",
+          "line": 71,
+          "private": false,
+          "signature_verbatim": "theorem delayed_input_step (d : ℕ) (x0 : ι → ℝ) (u : ℕ → ι → ℝ)\n    (omega : ι → ℝ) (tau : ℝ) (n : ℕ) (i j : ι) :\n    inputPhasor d x0 u omega tau (n + 1) i j =\n      inputPhasor d x0 u omega tau n i j *\n        phasor (u n i - delayedIncrement d u n j)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "delayed_input_chord_bound",
+          "kind": "theorem",
+          "line": 97,
+          "private": false,
+          "signature_verbatim": "theorem delayed_input_chord_bound (d : ℕ) (x0 : ι → ℝ) (u : ℕ → ι → ℝ)\n    (omega : ι → ℝ) (tau : ℝ) (n : ℕ) (i j : ι) :\n    ‖inputPhasor d x0 u omega tau (n + 1) i j - inputPhasor d x0 u omega tau n i j‖ ≤\n      |u n i - delayedIncrement d u n j|",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_delayed_increment_values",
+          "kind": "theorem",
+          "line": 119,
+          "private": false,
+          "signature_verbatim": "theorem probe_delayed_increment_values :\n    delayedIncrement 2 (fun (n : ℕ) (_ : Unit) => (n : ℝ) + 1) 0 () = 0 ∧\n    delayedIncrement 2 (fun (n : ℕ) (_ : Unit) => (n : ℝ) + 1) 1 () = 0 ∧\n    delayedIncrement 2 (fun (n : ℕ) (_ : Unit) => (n : ℝ) + 1) 2 () = 1 ∧\n    delayedIncrement 2 (fun (n : ℕ) (_ : Unit) => (n : ℝ) + 1) 3 () = 2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_input_delay_values",
+          "kind": "theorem",
+          "line": 128,
+          "private": false,
+          "signature_verbatim": "theorem probe_input_delay_values :\n    inputPhasor 1 (fun _ : Fin 2 => (0 : ℝ)) (fun _ i => if i = 0 then Real.pi / 2 else 0)\n      (fun _ => (0 : ℝ)) 0 1 0 0 = Complex.I",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_input_asym_omega_value",
+          "kind": "theorem",
+          "line": 150,
+          "private": false,
+          "signature_verbatim": "theorem probe_input_asym_omega_value :\n    inputPhasor 1 (fun _ : Fin 2 => (0 : ℝ)) (fun _ _ => (0 : ℝ))\n      (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) Real.pi 0 0 0 = -1 ∧\n    inputPhasor 1 (fun _ : Fin 2 => (0 : ℝ)) (fun _ _ => (0 : ℝ))\n      (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) Real.pi 0 0 1 = -Complex.I ∧\n    inputPhasor 1 (fun _ : Fin 2 => (0 : ℝ)) (fun _ _ => (0 : ℝ))\n      (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) Real.pi 0 1 0 = -Complex.I ∧\n    inputPhasor 1 (fun _ : Fin 2 => (0 : ℝ)) (fun _ _ => (0 : ℝ))\n      (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) Real.pi 0 1 1 = 1",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean",
+      "kinds": {
+        "def": 14,
+        "theorem": 50
+      },
+      "private_theorems": 5,
+      "defs": [
+        {
+          "name": "coherenceInput",
+          "line": 58,
+          "private": false
+        },
+        {
+          "name": "lateSource",
+          "line": 63,
+          "private": false
+        },
+        {
+          "name": "coherenceStep",
+          "line": 67,
+          "private": false
+        },
+        {
+          "name": "coherenceTrace",
+          "line": 71,
+          "private": false
+        },
+        {
+          "name": "reported",
+          "line": 77,
+          "private": false
+        },
+        {
+          "name": "sourceDrive",
+          "line": 81,
+          "private": false
+        },
+        {
+          "name": "probeX",
+          "line": 282,
+          "private": false
+        },
+        {
+          "name": "probeU",
+          "line": 283,
+          "private": false
+        },
+        {
+          "name": "probeOmega",
+          "line": 284,
+          "private": false
+        },
+        {
+          "name": "probeC0",
+          "line": 285,
+          "private": false
+        },
+        {
+          "name": "probeParams",
+          "line": 407,
+          "private": false
+        },
+        {
+          "name": "probeU2",
+          "line": 471,
+          "private": false
+        },
+        {
+          "name": "probeOmega0",
+          "line": 472,
+          "private": false
+        },
+        {
+          "name": "probeC00",
+          "line": 473,
+          "private": false
+        }
+      ],
+      "print_axioms": [],
+      "declarations": [
+        {
+          "name": "input_engine_convention",
+          "kind": "theorem",
+          "line": 87,
+          "private": false,
+          "signature_verbatim": "theorem input_engine_convention (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ)\n    (omega : V → ℝ) (tau : ℝ) (n : ℕ) (i j : V) :\n    coherenceInput d x0 u omega tau n i j =\n      Complex.exp (Complex.I * ((phaseTrace x0 u n i - phaseTrace x0 u (n - d) j -\n        ((omega i + omega j) / 2) * tau : ℝ) : ℂ))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "input_norm",
+          "kind": "theorem",
+          "line": 95,
+          "private": false,
+          "signature_verbatim": "theorem input_norm (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ)\n    (tau : ℝ) (n : ℕ) (i j : V) : ‖coherenceInput d x0 u omega tau n i j‖ = 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "innovation_engine_convention",
+          "kind": "theorem",
+          "line": 101,
+          "private": false,
+          "signature_verbatim": "theorem innovation_engine_convention (alpha : ℝ) (C : V → V → ℂ)\n    (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ)\n    (tau : ℝ) (n : ℕ) (i j : V) :\n    coherenceStep alpha C d x0 u omega tau n i j - (alpha : ℂ) * C i j =\n      ((1 - alpha : ℝ) : ℂ) * Complex.exp (Complex.I *\n        ((phaseTrace x0 u n i - phaseTrace x0 u (n - d) j -\n          ((omega i + omega j) / 2) * tau : ℝ) : ℂ))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "lateSource_startup",
+          "kind": "theorem",
+          "line": 111,
+          "private": false,
+          "signature_verbatim": "theorem lateSource_startup (d : ℕ) (u : ℕ → V → ℝ) (n : ℕ) (j : V)\n    (h : n < d) : lateSource d u n j = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "innovation_transport",
+          "kind": "theorem",
+          "line": 115,
+          "private": false,
+          "signature_verbatim": "theorem innovation_transport (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ) (n : ℕ) (i j : V) :\n    coherenceTrace alpha C0 d x0 u omega tau (n + 2) i j -\n        (alpha : ℂ) * coherenceTrace alpha C0 d x0 u omega tau (n + 1) i j =\n      (coherenceTrace alpha C0 d x0 u omega tau (n + 1) i j -\n        (alpha : ℂ) * coherenceTrace alpha C0 d x0 u omega tau n i j) *\n          phasor (u n i - lateSource d u n j)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "coherenceTrace_unitDisk",
+          "kind": "theorem",
+          "line": 140,
+          "private": false,
+          "signature_verbatim": "theorem coherenceTrace_unitDisk (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1) (hC : ∀ i j, ‖C0 i j‖ ≤ 1) :\n    ∀ n i j, ‖coherenceTrace alpha C0 d x0 u omega tau n i j‖ ≤ 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "reported_bounds",
+          "kind": "theorem",
+          "line": 161,
+          "private": false,
+          "signature_verbatim": "theorem reported_bounds (C : V → V → ℂ) (hC : ∀ i j, ‖C i j‖ ≤ 1) (i j : V) :\n    0 ≤ reported C i j ∧ reported C i j ≤ 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "phase_drive_bounds",
+          "kind": "theorem",
+          "line": 173,
+          "private": false,
+          "signature_verbatim": "theorem phase_drive_bounds (eta mu alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (heta : 0 ≤ eta) (hmu : 0 ≤ mu) (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1)\n    (hC : ∀ i j, ‖C0 i j‖ ≤ 1) (n : ℕ) (i j : V) :\n    -mu ≤ sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j ∧\n      sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j ≤ eta",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "phase_normalized_drive_bounds",
+          "kind": "theorem",
+          "line": 186,
+          "private": false,
+          "signature_verbatim": "theorem phase_normalized_drive_bounds (p : AIEFGate.Params) (eta mu alpha : ℝ)\n    (C0 : V → V → ℂ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ)\n    (omega : V → ℝ) (tau : ℝ) (heta : 0 ≤ eta) (hmu : 0 ≤ mu)\n    (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1) (hC : ∀ i j, ‖C0 i j‖ ≤ 1)\n    (hg : 0 < p.γ) (n : ℕ) (i j : V) :\n    -mu / p.γ ≤\n        sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j / p.γ ∧\n      sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j / p.γ ≤\n        eta / p.γ",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "phase_positiveRow_bound",
+          "kind": "theorem",
+          "line": 200,
+          "private": false,
+          "signature_verbatim": "theorem phase_positiveRow_bound [Fintype V] [DecidableEq V]\n    (p : AIEFGate.Params) (eta mu alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (heta : 0 ≤ eta) (hmu : 0 ≤ mu) (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1)\n    (hC : ∀ i j, ‖C0 i j‖ ≤ 1) (hg : 0 < p.γ) (n : ℕ) (i : V) :\n    (∑ j ∈ (Finset.univ : Finset V).erase i,\n      max 0 (sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j / p.γ)) ≤\n      ((Fintype.card V - 1 : ℕ) : ℝ) * (eta / p.γ)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "drive_eta_response",
+          "kind": "theorem",
+          "line": 218,
+          "private": false,
+          "signature_verbatim": "theorem drive_eta_response (eta mu delta : ℝ) (C : V → V → ℂ) (i j : V) :\n    sourceDrive (eta + delta) mu C i j - sourceDrive eta mu C i j = delta * reported C i j",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "reported_diag",
+          "kind": "theorem",
+          "line": 224,
+          "private": false,
+          "signature_verbatim": "theorem reported_diag (C : V → V → ℂ) (i : V) : reported C i i = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "reported_offdiag",
+          "kind": "theorem",
+          "line": 228,
+          "private": false,
+          "signature_verbatim": "theorem reported_offdiag (C : V → V → ℂ) {i j : V} (h : i ≠ j) :\n    reported C i j = (‖C i j‖ + ‖C j i‖) / 2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "reported_symm",
+          "kind": "theorem",
+          "line": 234,
+          "private": false,
+          "signature_verbatim": "theorem reported_symm (C : V → V → ℂ) (i j : V) : reported C i j = reported C j i",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "sourceDrive_diag",
+          "kind": "theorem",
+          "line": 239,
+          "private": false,
+          "signature_verbatim": "theorem sourceDrive_diag (eta mu : ℝ) (C : V → V → ℂ) (i : V) : sourceDrive eta mu C i i = -mu",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "sourceDrive_symm",
+          "kind": "theorem",
+          "line": 242,
+          "private": false,
+          "signature_verbatim": "theorem sourceDrive_symm (eta mu : ℝ) (C : V → V → ℂ) (i j : V) :\n    sourceDrive eta mu C i j = sourceDrive eta mu C j i",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "main_preM_source_formula",
+          "kind": "theorem",
+          "line": 249,
+          "private": false,
+          "signature_verbatim": "theorem main_preM_source_formula (p : AIEFGate.Params) (eta mu : ℝ)\n    (C : V → V → ℂ) (B : V → V → ℝ) (i j : V) :\n    AIEFGate.MatrixForm.preM p (sourceDrive eta mu C) B i j =\n      B i j + p.dt * ((eta + mu) * reported C i j - mu - p.γ * B i j)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "main_phase_preM",
+          "kind": "theorem",
+          "line": 255,
+          "private": false,
+          "signature_verbatim": "theorem main_phase_preM (p : AIEFGate.Params) (eta mu alpha : ℝ)\n    (C0 : V → V → ℂ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ)\n    (omega : V → ℝ) (tau : ℝ) (n : ℕ) (B : V → V → ℝ) (i j : V) :\n    AIEFGate.MatrixForm.preM p\n      (sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1))) B i j =\n      B i j + p.dt * ((eta + mu) *\n        reported (coherenceTrace alpha C0 d x0 u omega tau (n + 1)) i j - mu - p.γ * B i j)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "main_phase_stepM_eq_stepB",
+          "kind": "theorem",
+          "line": 266,
+          "private": false,
+          "signature_verbatim": "theorem main_phase_stepM_eq_stepB [Fintype V] [LinearOrder V] (p : AIEFGate.Params)\n    (eta mu alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ)\n    (omega : V → ℝ) (tau : ℝ) (n : ℕ) (B : V → V → ℝ) (hB : ∀ i j, B i j = B j i)\n    (e : AIEFGate.MatrixForm.CE V) :\n    AIEFGate.MatrixForm.stepM p\n        (sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1))) B e.1.1 e.1.2 =\n      AIEFGate.stepB p (AIEFGate.MatrixForm.KG V)\n        (AIEFGate.MatrixForm.toEdge\n          (sourceDrive eta mu (coherenceTrace alpha C0 d x0 u omega tau (n + 1))))\n        (AIEFGate.MatrixForm.toEdge B) e",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "reference_zero",
+          "kind": "theorem",
+          "line": 287,
+          "private": true,
+          "signature_verbatim": "private theorem reference_zero (d : ℕ) (i j : Fin 2) :\n    inputPhasor d probeX probeU probeOmega Real.pi 0 i j = -1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "reference_step",
+          "kind": "theorem",
+          "line": 291,
+          "private": true,
+          "signature_verbatim": "private theorem reference_step (d n : ℕ) (i j : Fin 2) :\n    inputPhasor d probeX probeU probeOmega Real.pi (n + 1) i j =\n      inputPhasor d probeX probeU probeOmega Real.pi n i j *\n        (if n < d then Complex.I else 1)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "reference_values",
+          "kind": "theorem",
+          "line": 302,
+          "private": true,
+          "signature_verbatim": "private theorem reference_values (i j : Fin 2) :\n    inputPhasor 2 probeX probeU probeOmega Real.pi 0 i j = -1 ∧\n    inputPhasor 2 probeX probeU probeOmega Real.pi 1 i j = -Complex.I ∧\n    inputPhasor 2 probeX probeU probeOmega Real.pi 2 i j = 1 ∧\n    inputPhasor 2 probeX probeU probeOmega Real.pi 3 i j = 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_coherence_values",
+          "kind": "theorem",
+          "line": 326,
+          "private": false,
+          "signature_verbatim": "theorem probe_coherence_values (i j : Fin 2) :\n    coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 1 i j = 0 ∧\n    coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2 i j = -Complex.I/2 ∧\n    coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 3 i j = 1/2-Complex.I/4 ∧\n    coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 4 i j = 3/4-Complex.I/8",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_input_offset_value",
+          "kind": "theorem",
+          "line": 337,
+          "private": false,
+          "signature_verbatim": "theorem probe_input_offset_value :\n    coherenceInput 2 probeX probeU probeOmega Real.pi 0 0 1 = -1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_coherence_input_asym_omega",
+          "kind": "theorem",
+          "line": 344,
+          "private": false,
+          "signature_verbatim": "theorem probe_coherence_input_asym_omega :\n    coherenceInput 1 (fun _ : Fin 2 => (0 : ℝ)) (fun _ _ => (0 : ℝ))\n      (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) Real.pi 0 0 1 = -Complex.I ∧\n    coherenceInput 1 (fun _ : Fin 2 => (0 : ℝ)) (fun _ _ => (0 : ℝ))\n      (fun i : Fin 2 => if i = 0 then (1 : ℝ) else 0) Real.pi 0 1 0 = -Complex.I",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_late_start",
+          "kind": "theorem",
+          "line": 352,
+          "private": false,
+          "signature_verbatim": "theorem probe_late_start : lateSource 2 probeU 1 (0 : Fin 2) = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_reported_second",
+          "kind": "theorem",
+          "line": 355,
+          "private": false,
+          "signature_verbatim": "theorem probe_reported_second :\n    reported (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2) (0 : Fin 2) 1 =\n      1/2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_drive_second",
+          "kind": "theorem",
+          "line": 361,
+          "private": false,
+          "signature_verbatim": "theorem probe_drive_second :\n    sourceDrive 2 1 (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2) (0 : Fin 2)\n      1 = 1/2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inputPhasor_delay_three_value",
+          "kind": "theorem",
+          "line": 370,
+          "private": false,
+          "signature_verbatim": "theorem inputPhasor_delay_three_value :\n    inputPhasor 3 probeX probeU probeOmega Real.pi 3 (0 : Fin 2) 1 = Complex.I",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inputPhasor_delay_one_value",
+          "kind": "theorem",
+          "line": 383,
+          "private": false,
+          "signature_verbatim": "theorem inputPhasor_delay_one_value :\n    inputPhasor 1 probeX probeU probeOmega Real.pi 2 (0 : Fin 2) 1 = -Complex.I",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inputPhasor_delay_zero_value",
+          "kind": "theorem",
+          "line": 393,
+          "private": false,
+          "signature_verbatim": "theorem inputPhasor_delay_zero_value :\n    inputPhasor 0 probeX probeU probeOmega Real.pi 1 (0 : Fin 2) 1 = -1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inputPhasor_no_offset_value",
+          "kind": "theorem",
+          "line": 398,
+          "private": false,
+          "signature_verbatim": "theorem inputPhasor_no_offset_value :\n    inputPhasor 2 probeX probeU probeOmega 0 0 (0 : Fin 2) 1 = 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "early_start_nonzero",
+          "kind": "theorem",
+          "line": 402,
+          "private": false,
+          "signature_verbatim": "theorem early_start_nonzero : probeU 0 (0 : Fin 2) ≠ 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_main_preM",
+          "kind": "theorem",
+          "line": 416,
+          "private": false,
+          "signature_verbatim": "theorem probe_main_preM :\n    AIEFGate.MatrixForm.preM probeParams\n      (sourceDrive 2 1 (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2))\n      (fun _ _ => 0) (0 : Fin 2) 1 = Real.pi / 4",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inputPhasor_delay_three_differs",
+          "kind": "theorem",
+          "line": 423,
+          "private": false,
+          "signature_verbatim": "theorem inputPhasor_delay_three_differs :\n    inputPhasor 3 probeX probeU probeOmega Real.pi 3 (0 : Fin 2) 1 ≠\n      coherenceInput 2 probeX probeU probeOmega Real.pi 3 0 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inputPhasor_delay_one_differs",
+          "kind": "theorem",
+          "line": 431,
+          "private": false,
+          "signature_verbatim": "theorem inputPhasor_delay_one_differs :\n    inputPhasor 1 probeX probeU probeOmega Real.pi 2 (0 : Fin 2) 1 ≠\n      coherenceInput 2 probeX probeU probeOmega Real.pi 2 0 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inputPhasor_delay_zero_differs",
+          "kind": "theorem",
+          "line": 439,
+          "private": false,
+          "signature_verbatim": "theorem inputPhasor_delay_zero_differs :\n    inputPhasor 0 probeX probeU probeOmega Real.pi 1 (0 : Fin 2) 1 ≠\n      coherenceInput 2 probeX probeU probeOmega Real.pi 1 0 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "inputPhasor_no_offset_differs",
+          "kind": "theorem",
+          "line": 447,
+          "private": false,
+          "signature_verbatim": "theorem inputPhasor_no_offset_differs :\n    inputPhasor 2 probeX probeU probeOmega 0 0 (0 : Fin 2) 1 ≠\n      coherenceInput 2 probeX probeU probeOmega Real.pi 0 0 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "constant_input_differs",
+          "kind": "theorem",
+          "line": 453,
+          "private": false,
+          "signature_verbatim": "theorem constant_input_differs :\n    (1 / 2 : ℂ) * probeC0 0 1 + ((1 - 1/2 : ℝ) : ℂ) * Complex.exp 0 ≠\n      coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 1 0 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "drive_without_eta_differs",
+          "kind": "theorem",
+          "line": 459,
+          "private": false,
+          "signature_verbatim": "theorem drive_without_eta_differs :\n    (1 : ℝ) * reported (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2)\n        (0 : Fin 2) 1 - 1 ≠\n      sourceDrive 2 1 (coherenceTrace (1/2) probeC0 2 probeX probeU probeOmega Real.pi 2) 0 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "asym_input_zero",
+          "kind": "theorem",
+          "line": 475,
+          "private": true,
+          "signature_verbatim": "private theorem asym_input_zero (i j : Fin 2) :\n    inputPhasor 1 probeX probeU2 probeOmega0 0 0 i j = 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "asym_input_one",
+          "kind": "theorem",
+          "line": 479,
+          "private": true,
+          "signature_verbatim": "private theorem asym_input_one (i j : Fin 2) :\n    inputPhasor 1 probeX probeU2 probeOmega0 0 1 i j = if i = 0 then Complex.I else 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_asym_coherence_values",
+          "kind": "theorem",
+          "line": 484,
+          "private": false,
+          "signature_verbatim": "theorem probe_asym_coherence_values (j : Fin 2) :\n    (∀ i, coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 1 i j = 1/2) ∧\n    coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 0 j = 1/4 + Complex.I/2 ∧\n    coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 1 j = 3/4",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_asym_directed_magnitudes",
+          "kind": "theorem",
+          "line": 494,
+          "private": false,
+          "signature_verbatim": "theorem probe_asym_directed_magnitudes :\n    ‖coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 0 1‖ = Real.sqrt 5 / 4 ∧\n    ‖coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 1 0‖ = 3 / 4",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_asym_directed_ne",
+          "kind": "theorem",
+          "line": 510,
+          "private": false,
+          "signature_verbatim": "theorem probe_asym_directed_ne :\n    ‖coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 0 1‖ ≠\n      ‖coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2 1 0‖",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_asym_reported",
+          "kind": "theorem",
+          "line": 525,
+          "private": false,
+          "signature_verbatim": "theorem probe_asym_reported :\n    reported (coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2) (0 : Fin 2) 1 =\n      (3 + Real.sqrt 5) / 8",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_asym_reported_swapped",
+          "kind": "theorem",
+          "line": 532,
+          "private": false,
+          "signature_verbatim": "theorem probe_asym_reported_swapped :\n    reported (coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2) (1 : Fin 2) 0 =\n      (3 + Real.sqrt 5) / 8",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_asym_drive",
+          "kind": "theorem",
+          "line": 539,
+          "private": false,
+          "signature_verbatim": "theorem probe_asym_drive :\n    sourceDrive 2 1 (coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2) (0 : Fin 2)\n      1 = 3 * ((3 + Real.sqrt 5) / 8) - 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_asym_reported_diag",
+          "kind": "theorem",
+          "line": 546,
+          "private": false,
+          "signature_verbatim": "theorem probe_asym_reported_diag :\n    reported (coherenceTrace (1/2) probeC00 1 probeX probeU2 probeOmega0 0 2) (0 : Fin 2) 0 =\n      0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_alpha_quarter",
+          "kind": "theorem",
+          "line": 554,
+          "private": false,
+          "signature_verbatim": "theorem probe_alpha_quarter (i j : Fin 2) :\n    coherenceTrace (1/4) probeC00 1 probeX probeU2 probeOmega0 0 1 i j = 3/4",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean",
+      "kinds": {
+        "theorem": 43,
+        "def": 9
+      },
+      "private_theorems": 7,
+      "defs": [
+        {
+          "name": "rTrace",
+          "line": 170,
+          "private": false
+        },
+        {
+          "name": "valueX",
+          "line": 262,
+          "private": false
+        },
+        {
+          "name": "valueU",
+          "line": 263,
+          "private": false
+        },
+        {
+          "name": "valueOmega",
+          "line": 264,
+          "private": false
+        },
+        {
+          "name": "valueC",
+          "line": 265,
+          "private": false
+        },
+        {
+          "name": "Rval",
+          "line": 305,
+          "private": false
+        },
+        {
+          "name": "valueCA",
+          "line": 406,
+          "private": false
+        },
+        {
+          "name": "RvalA",
+          "line": 409,
+          "private": false
+        },
+        {
+          "name": "alphaE",
+          "line": 421,
+          "private": false
+        }
+      ],
+      "print_axioms": [],
+      "declarations": [
+        {
+          "name": "complex_step_bounds",
+          "kind": "theorem",
+          "line": 93,
+          "private": false,
+          "signature_verbatim": "theorem complex_step_bounds (alpha : ℝ) (C z : ℂ) (ha0 : 0 ≤ alpha)\n    (ha1 : alpha ≤ 1) (hz : ‖z‖ = 1) :\n    alpha * ‖C‖ - (1-alpha) ≤ ‖(alpha : ℂ)*C + ((1-alpha : ℝ) : ℂ)*z‖ ∧\n      ‖(alpha : ℂ)*C + ((1-alpha : ℝ) : ℂ)*z‖ ≤ alpha * ‖C‖ + (1-alpha)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "reported_nonneg",
+          "kind": "theorem",
+          "line": 109,
+          "private": false,
+          "signature_verbatim": "theorem reported_nonneg (C : V → V → ℂ) (i j : V) :\n    0 ≤ PhaseCoherence.reported C i j",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "reported_step_bounds",
+          "kind": "theorem",
+          "line": 117,
+          "private": false,
+          "signature_verbatim": "theorem reported_step_bounds (alpha : ℝ) (C : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1) (n : ℕ) (i j : V) :\n    alpha * PhaseCoherence.reported C i j - (1-alpha) ≤\n      PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j ∧\n    PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j ≤\n      alpha * PhaseCoherence.reported C i j + (1-alpha)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "reported_step_signed",
+          "kind": "theorem",
+          "line": 147,
+          "private": false,
+          "signature_verbatim": "theorem reported_step_signed (alpha : ℝ) (C : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1) (n : ℕ) (i j : V) :\n    -(1-alpha)*(1 + PhaseCoherence.reported C i j) ≤\n      PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j -\n        PhaseCoherence.reported C i j ∧\n    PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j -\n        PhaseCoherence.reported C i j ≤ (1-alpha)*(1 - PhaseCoherence.reported C i j)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "reported_step_abs_state_bound",
+          "kind": "theorem",
+          "line": 158,
+          "private": false,
+          "signature_verbatim": "theorem reported_step_abs_state_bound (alpha : ℝ) (C : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1) (n : ℕ) (i j : V) :\n    |PhaseCoherence.reported (PhaseCoherence.coherenceStep alpha C d x0 u omega tau n) i j -\n        PhaseCoherence.reported C i j| ≤ (1-alpha)*(1 + PhaseCoherence.reported C i j)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "trace_step_bounds",
+          "kind": "theorem",
+          "line": 174,
+          "private": false,
+          "signature_verbatim": "theorem trace_step_bounds (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1) (n : ℕ) (i j : V) :\n    alpha * rTrace alpha C0 d x0 u omega tau n i j - (1-alpha) ≤\n      rTrace alpha C0 d x0 u omega tau (n+1) i j ∧\n    rTrace alpha C0 d x0 u omega tau (n+1) i j ≤\n      alpha * rTrace alpha C0 d x0 u omega tau n i j + (1-alpha)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "trace_step_abs_state_bound",
+          "kind": "theorem",
+          "line": 184,
+          "private": false,
+          "signature_verbatim": "theorem trace_step_abs_state_bound (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1) (n : ℕ) (i j : V) :\n    |rTrace alpha C0 d x0 u omega tau (n+1) i j - rTrace alpha C0 d x0 u omega tau n i j| ≤\n      (1-alpha)*(1 + rTrace alpha C0 d x0 u omega tau n i j)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "trace_step_abs_le",
+          "kind": "theorem",
+          "line": 194,
+          "private": false,
+          "signature_verbatim": "theorem trace_step_abs_le (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1) (hC0 : ∀ i j, ‖C0 i j‖ ≤ 1)\n    (n : ℕ) (i j : V) :\n    |rTrace alpha C0 d x0 u omega tau (n+1) i j - rTrace alpha C0 d x0 u omega tau n i j| ≤\n      2*(1-alpha)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "trace_step_abs_le_min",
+          "kind": "theorem",
+          "line": 207,
+          "private": false,
+          "signature_verbatim": "theorem trace_step_abs_le_min (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1) (hC0 : ∀ i j, ‖C0 i j‖ ≤ 1)\n    (n : ℕ) (i j : V) :\n    |rTrace alpha C0 d x0 u omega tau (n+1) i j - rTrace alpha C0 d x0 u omega tau n i j| ≤\n      min 1 (2*(1-alpha))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "trace_diagonal",
+          "kind": "theorem",
+          "line": 225,
+          "private": false,
+          "signature_verbatim": "theorem trace_diagonal (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ) (n : ℕ) (i : V) :\n    rTrace alpha C0 d x0 u omega tau n i i = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "trace_rise_bound",
+          "kind": "theorem",
+          "line": 232,
+          "private": false,
+          "signature_verbatim": "theorem trace_rise_bound (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1) (n : ℕ) (i j : V) :\n    alpha ^ n * (1 - rTrace alpha C0 d x0 u omega tau 0 i j) ≤\n      1 - rTrace alpha C0 d x0 u omega tau n i j",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "trace_fall_bound",
+          "kind": "theorem",
+          "line": 247,
+          "private": false,
+          "signature_verbatim": "theorem trace_fall_bound (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ)\n    (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1) (n : ℕ) (i j : V) :\n    alpha ^ n * (1 + rTrace alpha C0 d x0 u omega tau 0 i j) ≤\n      1 + rTrace alpha C0 d x0 u omega tau n i j",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "value_phase_zero",
+          "kind": "theorem",
+          "line": 267,
+          "private": true,
+          "signature_verbatim": "private theorem value_phase_zero (n : ℕ) (i : Fin 2) :\n    Phase.phaseTrace valueX valueU n i = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "value_input",
+          "kind": "theorem",
+          "line": 276,
+          "private": true,
+          "signature_verbatim": "private theorem value_input (n : ℕ) (i j : Fin 2) :\n    PhaseCoherence.coherenceInput 1 valueX valueU valueOmega Real.pi n i j = -1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "value_first_gen",
+          "kind": "theorem",
+          "line": 288,
+          "private": true,
+          "signature_verbatim": "private theorem value_first_gen (alpha : ℝ) (C : Fin 2 → Fin 2 → ℂ) (i j : Fin 2) :\n    PhaseCoherence.coherenceTrace alpha C 1 valueX valueU valueOmega Real.pi 1 i j =\n      (alpha : ℂ)*C i j - ((1-alpha : ℝ) : ℂ)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "value_first",
+          "kind": "theorem",
+          "line": 296,
+          "private": true,
+          "signature_verbatim": "private theorem value_first (alpha : ℝ) (c : ℂ) (i j : Fin 2) :\n    PhaseCoherence.coherenceTrace alpha (valueC c) 1 valueX valueU valueOmega Real.pi 1 i j =\n      (alpha : ℂ)*c - ((1-alpha : ℝ) : ℂ)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "value_zero",
+          "kind": "theorem",
+          "line": 301,
+          "private": true,
+          "signature_verbatim": "private theorem value_zero (alpha : ℝ) (C : Fin 2 → Fin 2 → ℂ) :\n    PhaseCoherence.coherenceTrace alpha C 1 valueX valueU valueOmega Real.pi 0 = C",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_half_drop",
+          "kind": "theorem",
+          "line": 308,
+          "private": false,
+          "signature_verbatim": "theorem probe_half_drop : Rval (1/2) 1 0 = 1 ∧ Rval (1/2) 1 1 = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_half_increase",
+          "kind": "theorem",
+          "line": 312,
+          "private": false,
+          "signature_verbatim": "theorem probe_half_increase : Rval (1/2) 0 0 = 0 ∧ Rval (1/2) 0 1 = 1/2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "factor_two_attained",
+          "kind": "theorem",
+          "line": 318,
+          "private": false,
+          "signature_verbatim": "theorem factor_two_attained (alpha : ℝ) (hh : 1 / 2 ≤ alpha) (ha1 : alpha ≤ 1) :\n    |Rval alpha 1 1 - Rval alpha 1 0| = 2*(1-alpha)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "increase_factor_attained",
+          "kind": "theorem",
+          "line": 329,
+          "private": false,
+          "signature_verbatim": "theorem increase_factor_attained (alpha : ℝ) (ha1 : alpha ≤ 1) :\n    Rval alpha 0 1 - Rval alpha 0 0 = 1-alpha",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "value_second",
+          "kind": "theorem",
+          "line": 339,
+          "private": true,
+          "signature_verbatim": "private theorem value_second (i j : Fin 2) :\n    PhaseCoherence.coherenceTrace (3/4) (valueC 1) 1 valueX valueU valueOmega Real.pi 2 i j =\n      1/8",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_two_step",
+          "kind": "theorem",
+          "line": 348,
+          "private": false,
+          "signature_verbatim": "theorem probe_two_step : Rval (3/4) 1 0 = 1 ∧ Rval (3/4) 1 2 = 1/8",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "factor_one_refuted",
+          "kind": "theorem",
+          "line": 352,
+          "private": false,
+          "signature_verbatim": "theorem factor_one_refuted : ¬ |Rval (1/2) 1 1 - Rval (1/2) 1 0| ≤ 1-(1/2 : ℝ)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "increase_only_abs_refuted",
+          "kind": "theorem",
+          "line": 356,
+          "private": false,
+          "signature_verbatim": "theorem increase_only_abs_refuted :\n    ¬ |Rval (1/2) 1 1 - Rval (1/2) 1 0| ≤ (1-(1/2 : ℝ))*(1-Rval (1/2) 1 0)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "negative_alpha_upper_refuted",
+          "kind": "theorem",
+          "line": 361,
+          "private": false,
+          "signature_verbatim": "theorem negative_alpha_upper_refuted :\n    ¬ Rval (-1) 1 1 ≤ (-1 : ℝ)*Rval (-1) 1 0 + (1-(-1 : ℝ))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "alpha_gt_one_upper_refuted",
+          "kind": "theorem",
+          "line": 367,
+          "private": false,
+          "signature_verbatim": "theorem alpha_gt_one_upper_refuted :\n    ¬ Rval 2 0 1 ≤ (2 : ℝ)*Rval 2 0 0 + (1-(2 : ℝ))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "nonunit_initial_refuted",
+          "kind": "theorem",
+          "line": 373,
+          "private": false,
+          "signature_verbatim": "theorem nonunit_initial_refuted :\n    ¬ |Rval (1/2) 3 1 - Rval (1/2) 3 0| ≤ 2*(1-(1/2 : ℝ))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "two_step_one_allowance_refuted",
+          "kind": "theorem",
+          "line": 379,
+          "private": false,
+          "signature_verbatim": "theorem two_step_one_allowance_refuted :\n    ¬ |Rval (3/4) 1 2 - Rval (3/4) 1 0| ≤ 2*(1-(3/4 : ℝ))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_diagonal_zero",
+          "kind": "theorem",
+          "line": 385,
+          "private": false,
+          "signature_verbatim": "theorem probe_diagonal_zero :\n    rTrace (1/2) (valueC 1) 1 valueX valueU valueOmega Real.pi 0 0 0 = 0 ∧\n    rTrace (1/2) (valueC 1) 1 valueX valueU valueOmega Real.pi 1 1 1 = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "diagonal_one_refuted",
+          "kind": "theorem",
+          "line": 391,
+          "private": false,
+          "signature_verbatim": "theorem diagonal_one_refuted :\n    ¬ rTrace (1/2) (valueC 1) 1 valueX valueU valueOmega Real.pi 1 1 1 = 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "half_increase_upper_refuted",
+          "kind": "theorem",
+          "line": 396,
+          "private": false,
+          "signature_verbatim": "theorem half_increase_upper_refuted :\n    ¬ Rval (1/2) 0 1 ≤ (1/2 : ℝ)*Rval (1/2) 0 0 + (1-(1/2 : ℝ))/2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_asym_state",
+          "kind": "theorem",
+          "line": 412,
+          "private": false,
+          "signature_verbatim": "theorem probe_asym_state : RvalA (1/2) 0 = 1/2 ∧ RvalA (1/2) 1 = 1/4",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "alphaE_exact",
+          "kind": "theorem",
+          "line": 424,
+          "private": false,
+          "signature_verbatim": "theorem alphaE_exact : alphaE = Real.exp (-(857/1500000))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "alphaE_range",
+          "kind": "theorem",
+          "line": 428,
+          "private": true,
+          "signature_verbatim": "private theorem alphaE_range : 1/2 ≤ alphaE ∧ alphaE < 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "engine_speed_limit_value",
+          "kind": "theorem",
+          "line": 439,
+          "private": false,
+          "signature_verbatim": "theorem engine_speed_limit_value :\n    (114 : ℝ)/100000 < 2*(1-alphaE) ∧ 2*(1-alphaE) < 115/100000",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "engine_factor_two_attained",
+          "kind": "theorem",
+          "line": 455,
+          "private": false,
+          "signature_verbatim": "theorem engine_factor_two_attained :\n    |Rval alphaE 1 1 - Rval alphaE 1 0| = 2*(1-alphaE)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "engine_step_value",
+          "kind": "theorem",
+          "line": 468,
+          "private": false,
+          "signature_verbatim": "theorem engine_step_value :\n    (114 : ℝ)/100000 < |Rval alphaE 1 1 - Rval alphaE 1 0| ∧\n      |Rval alphaE 1 1 - Rval alphaE 1 0| < 115/100000",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "engine_factor_one_refuted",
+          "kind": "theorem",
+          "line": 474,
+          "private": false,
+          "signature_verbatim": "theorem engine_factor_one_refuted :\n    ¬ |Rval alphaE 1 1 - Rval alphaE 1 0| ≤ 1-alphaE",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "engine_pow_1213_gt_half",
+          "kind": "theorem",
+          "line": 483,
+          "private": false,
+          "signature_verbatim": "theorem engine_pow_1213_gt_half : (1:ℝ)/2 < alphaE ^ 1213",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "engine_pow_1214_lt_half",
+          "kind": "theorem",
+          "line": 497,
+          "private": false,
+          "signature_verbatim": "theorem engine_pow_1214_lt_half : alphaE ^ 1214 < (1:ℝ)/2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "engine_rise_half_not_before_1214",
+          "kind": "theorem",
+          "line": 513,
+          "private": false,
+          "signature_verbatim": "theorem engine_rise_half_not_before_1214 (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ) (i j : V)\n    (hR0 : rTrace alphaE C0 d x0 u omega tau 0 i j = 0) (n : ℕ) (hn : n ≤ 1213) :\n    rTrace alphaE C0 d x0 u omega tau n i j < 1/2",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "engine_fall_zero_not_before_1214",
+          "kind": "theorem",
+          "line": 526,
+          "private": false,
+          "signature_verbatim": "theorem engine_fall_zero_not_before_1214 (C0 : V → V → ℂ) (d : ℕ)\n    (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ) (i j : V)\n    (hR0 : rTrace alphaE C0 d x0 u omega tau 0 i j = 1) (n : ℕ) (hn : n ≤ 1213) :\n    0 < rTrace alphaE C0 d x0 u omega tau n i j",
+          "ledger_text_hits": []
+        }
+      ]
+    },
+    {
+      "path": "lean/AIEFGateCore/AIEFGateCore/FrequencyLock.lean",
+      "kinds": {
+        "theorem": 21,
+        "def": 3
+      },
+      "private_theorems": 0,
+      "defs": [
+        {
+          "name": "unitRate",
+          "line": 170,
+          "private": false
+        },
+        {
+          "name": "altU",
+          "line": 186,
+          "private": false
+        },
+        {
+          "name": "splitU",
+          "line": 288,
+          "private": false
+        }
+      ],
+      "print_axioms": [
+        {
+          "name": "AIEFGate.FrequencyLock.input_step_of_common_increment",
+          "line": 335
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.coherenceInput_constant_of_periodicPairRate",
+          "line": 336
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.coherenceInput_constant_of_pairLock",
+          "line": 337
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.coherenceTrace_error_of_pairLock",
+          "line": 338
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.coherenceTrace_norm_of_pairLock",
+          "line": 339
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.reported_of_pairLock",
+          "line": 340
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.pairLock_nonzero_rate",
+          "line": 341
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.probe_unitRate_nonzero",
+          "line": 342
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.common_rate_input_not_constant",
+          "line": 343
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.periodic_rate_input_constant",
+          "line": 344
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.probe_altU_not_constant",
+          "line": 345
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.probe_altU_period_two",
+          "line": 346
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.probe_unitRate_constant",
+          "line": 347
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.probe_altU_values",
+          "line": 348
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.probe_pairLock_one_step",
+          "line": 349
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.pairLock_factor_two_refuted",
+          "line": 350
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.pairLock_norm_factor_two_refuted",
+          "line": 351
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.half_lock_refuted",
+          "line": 352
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.delay_start_refuted",
+          "line": 353
+        },
+        {
+          "name": "AIEFGate.FrequencyLock.nonperiodic_rate_refuted",
+          "line": 354
+        }
+      ],
+      "declarations": [
+        {
+          "name": "input_step_of_common_increment",
+          "kind": "theorem",
+          "line": 70,
+          "private": false,
+          "signature_verbatim": "theorem input_step_of_common_increment\n    (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ) (c : ℕ → ℝ)\n    (n : ℕ) (i j : V) (hn : u n i = c n) (hd : d ≤ n) (hnd : u (n - d) j = c (n - d)) :\n    coherenceInput d x0 u omega tau (n + 1) i j =\n      coherenceInput d x0 u omega tau n i j * phasor (c n - c (n - d))",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "coherenceInput_constant_of_periodicPairRate",
+          "kind": "theorem",
+          "line": 81,
+          "private": false,
+          "signature_verbatim": "theorem coherenceInput_constant_of_periodicPairRate\n    (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ) (c : ℕ → ℝ)\n    (N : ℕ) (i j : V) (hlock : ∀ n, N ≤ n → u n i = c n ∧ u n j = c n)\n    (hper : ∀ n, N + d ≤ n → c n = c (n - d))\n    (n : ℕ) (hn : N + d ≤ n) :\n    coherenceInput d x0 u omega tau n i j = coherenceInput d x0 u omega tau (N + d) i j",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "coherenceInput_constant_of_pairLock",
+          "kind": "theorem",
+          "line": 95,
+          "private": false,
+          "signature_verbatim": "theorem coherenceInput_constant_of_pairLock\n    (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ) (tau : ℝ) (c : ℝ)\n    (N : ℕ) (i j : V) (hlock : ∀ n, N ≤ n → u n i = c ∧ u n j = c)\n    (n : ℕ) (hn : N + d ≤ n) :\n    coherenceInput d x0 u omega tau n i j = coherenceInput d x0 u omega tau (N + d) i j",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "coherenceTrace_error_of_pairLock",
+          "kind": "theorem",
+          "line": 104,
+          "private": false,
+          "signature_verbatim": "theorem coherenceTrace_error_of_pairLock\n    (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ)\n    (tau : ℝ) (c : ℝ) (N : ℕ) (i j : V) (hlock : ∀ n, N ≤ n → u n i = c ∧ u n j = c) (k : ℕ) :\n    coherenceTrace alpha C0 d x0 u omega tau (N + d + k) i j -\n        coherenceInput d x0 u omega tau (N + d) i j =\n      (alpha : ℂ) ^ k * (coherenceTrace alpha C0 d x0 u omega tau (N + d) i j -\n        coherenceInput d x0 u omega tau (N + d) i j)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "coherenceTrace_norm_of_pairLock",
+          "kind": "theorem",
+          "line": 130,
+          "private": false,
+          "signature_verbatim": "theorem coherenceTrace_norm_of_pairLock\n    (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ)\n    (tau : ℝ) (c : ℝ) (N : ℕ) (i j : V) (hlock : ∀ n, N ≤ n → u n i = c ∧ u n j = c)\n    (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1) (hC : ∀ i j, ‖C0 i j‖ ≤ 1) (k : ℕ) :\n    1 - 2 * alpha ^ k ≤ ‖coherenceTrace alpha C0 d x0 u omega tau (N + d + k) i j‖",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "reported_of_pairLock",
+          "kind": "theorem",
+          "line": 155,
+          "private": false,
+          "signature_verbatim": "theorem reported_of_pairLock\n    (alpha : ℝ) (C0 : V → V → ℂ) (d : ℕ) (x0 : V → ℝ) (u : ℕ → V → ℝ) (omega : V → ℝ)\n    (tau : ℝ) (c : ℝ) (N : ℕ) {i j : V} (hij : i ≠ j)\n    (hlock : ∀ n, N ≤ n → u n i = c ∧ u n j = c)\n    (ha0 : 0 ≤ alpha) (ha1 : alpha ≤ 1) (hC : ∀ i j, ‖C0 i j‖ ≤ 1) (k : ℕ) :\n    1 - 2 * alpha ^ k ≤ reported (coherenceTrace alpha C0 d x0 u omega tau (N + d + k)) i j",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_unitRate_nonzero",
+          "kind": "theorem",
+          "line": 173,
+          "private": false,
+          "signature_verbatim": "theorem probe_unitRate_nonzero : unitRate 0 0 ≠ 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "pairLock_nonzero_rate",
+          "kind": "theorem",
+          "line": 177,
+          "private": false,
+          "signature_verbatim": "theorem pairLock_nonzero_rate (x0 : Fin 2 → ℝ) (omega : Fin 2 → ℝ) (tau : ℝ) :\n    unitRate 0 0 ≠ 0 ∧ ∀ n, 3 ≤ n → ∀ i j : Fin 2,\n      coherenceInput 3 x0 unitRate omega tau n i j =\n        coherenceInput 3 x0 unitRate omega tau 3 i j",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "common_rate_input_not_constant",
+          "kind": "theorem",
+          "line": 191,
+          "private": false,
+          "signature_verbatim": "theorem common_rate_input_not_constant (n : ℕ) (hn : 1 ≤ n) :\n    coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 (n + 1) 0 1 =\n      - coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 n 0 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "common_rate_input_ne_zero",
+          "kind": "theorem",
+          "line": 205,
+          "private": false,
+          "signature_verbatim": "theorem common_rate_input_ne_zero (n : ℕ) :\n    coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 n (0 : Fin 2) 1 ≠ 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "periodic_rate_input_constant",
+          "kind": "theorem",
+          "line": 214,
+          "private": false,
+          "signature_verbatim": "theorem periodic_rate_input_constant (n : ℕ) (hn : 2 ≤ n) :\n    coherenceInput 2 (fun _ => 0) altU (fun _ => 0) 0 n 0 1 =\n      coherenceInput 2 (fun _ => 0) altU (fun _ => 0) 0 2 0 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_altU_not_constant",
+          "kind": "theorem",
+          "line": 224,
+          "private": false,
+          "signature_verbatim": "theorem probe_altU_not_constant : altU 0 0 ≠ altU 1 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_altU_period_two",
+          "kind": "theorem",
+          "line": 229,
+          "private": false,
+          "signature_verbatim": "theorem probe_altU_period_two : altU 2 1 = altU 0 0 ∧ altU 3 1 = altU 1 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_unitRate_constant",
+          "kind": "theorem",
+          "line": 233,
+          "private": false,
+          "signature_verbatim": "theorem probe_unitRate_constant : unitRate 7 1 = unitRate 0 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_altU_values",
+          "kind": "theorem",
+          "line": 238,
+          "private": false,
+          "signature_verbatim": "theorem probe_altU_values : altU 0 0 = Real.pi ∧ altU 1 0 = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "nonperiodic_rate_refuted",
+          "kind": "theorem",
+          "line": 243,
+          "private": false,
+          "signature_verbatim": "theorem nonperiodic_rate_refuted :\n    coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 2 0 1 ≠\n      coherenceInput 1 (fun _ => 0) altU (fun _ => 0) 0 (0 + 1) 0 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "probe_pairLock_one_step",
+          "kind": "theorem",
+          "line": 254,
+          "private": false,
+          "signature_verbatim": "theorem probe_pairLock_one_step :\n    coherenceTrace (1/2) probeC0 0 probeX probeU probeOmega Real.pi (0 + 0 + 1) 0 1 = 0 ∧\n    reported (coherenceTrace (1/2) probeC0 0 probeX probeU probeOmega Real.pi (0 + 0 + 1)) 0 1\n      = 0",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "pairLock_factor_two_refuted",
+          "kind": "theorem",
+          "line": 273,
+          "private": false,
+          "signature_verbatim": "theorem pairLock_factor_two_refuted :\n    ¬ (1 - (1/2 : ℝ) ^ 1 ≤\n      reported (coherenceTrace (1/2) probeC0 0 probeX probeU probeOmega Real.pi (0 + 0 + 1))\n        0 1)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "pairLock_norm_factor_two_refuted",
+          "kind": "theorem",
+          "line": 281,
+          "private": false,
+          "signature_verbatim": "theorem pairLock_norm_factor_two_refuted :\n    ¬ (1 - (1/2 : ℝ) ^ 1 ≤\n      ‖coherenceTrace (1/2) probeC0 0 probeX probeU probeOmega Real.pi (0 + 0 + 1) 0 1‖)",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "half_lock_refuted",
+          "kind": "theorem",
+          "line": 291,
+          "private": false,
+          "signature_verbatim": "theorem half_lock_refuted :\n    coherenceInput 0 (fun _ => 0) splitU (fun _ => 0) 0 1 0 1 ≠\n      coherenceInput 0 (fun _ => 0) splitU (fun _ => 0) 0 (0 + 0) 0 1",
+          "ledger_text_hits": []
+        },
+        {
+          "name": "delay_start_refuted",
+          "kind": "theorem",
+          "line": 311,
+          "private": false,
+          "signature_verbatim": "theorem delay_start_refuted :\n    coherenceInput 2 probeX probeU probeOmega Real.pi 0 0 1 ≠\n      coherenceInput 2 probeX probeU probeOmega Real.pi (0 + 2) 0 1",
+          "ledger_text_hits": []
+        }
+      ]
+    }
+  ]
+}
