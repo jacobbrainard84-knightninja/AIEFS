@@ -1,0 +1,1262 @@
+{
+  "lean/AIEFGateCore/AIEFGateCore/PhaseIncrement.lean": {
+    "counts": {
+      "def": 5,
+      "theorem": 6
+    },
+    "theorems_and_lemmas": 6,
+    "theorem_kind": 6,
+    "lemma_kind": 0,
+    "private_total": 0,
+    "private_theorems": 0,
+    "declarations": [
+      {
+        "line": 45,
+        "kind": "def",
+        "name": "phasor",
+        "namespace": "AIEFGate.Phase",
+        "private": false,
+        "text": "noncomputable def phasor (t : \u211d) : \u2102 := Complex.exp ((t : \u2102) * Complex.I)"
+      },
+      {
+        "line": 47,
+        "kind": "def",
+        "name": "wrapPhase",
+        "namespace": "AIEFGate.Phase",
+        "private": false,
+        "text": "noncomputable def wrapPhase (t : \u211d) : \u211d :="
+      },
+      {
+        "line": 50,
+        "kind": "def",
+        "name": "phaseTrace",
+        "namespace": "AIEFGate.Phase",
+        "private": false,
+        "text": "noncomputable def phaseTrace (x0 : \u03b9 \u2192 \u211d) (u : \u2115 \u2192 \u03b9 \u2192 \u211d) : \u2115 \u2192 \u03b9 \u2192 \u211d"
+      },
+      {
+        "line": 54,
+        "kind": "def",
+        "name": "inputPhasor",
+        "namespace": "AIEFGate.Phase",
+        "private": false,
+        "text": "noncomputable def inputPhasor (d : \u2115) (x0 : \u03b9 \u2192 \u211d) (u : \u2115 \u2192 \u03b9 \u2192 \u211d)"
+      },
+      {
+        "line": 60,
+        "kind": "def",
+        "name": "delayedIncrement",
+        "namespace": "AIEFGate.Phase",
+        "private": false,
+        "text": "noncomputable def delayedIncrement (d : \u2115) (u : \u2115 \u2192 \u03b9 \u2192 \u211d) (n : \u2115) (j : \u03b9) : \u211d :="
+      },
+      {
+        "line": 64,
+        "kind": "theorem",
+        "name": "phasor_wrap",
+        "namespace": "AIEFGate.Phase",
+        "private": false,
+        "text": "theorem phasor_wrap (t : \u211d) : phasor (wrapPhase t) = phasor t := by"
+      },
+      {
+        "line": 71,
+        "kind": "theorem",
+        "name": "delayed_input_step",
+        "namespace": "AIEFGate.Phase",
+        "private": false,
+        "text": "theorem delayed_input_step (d : \u2115) (x0 : \u03b9 \u2192 \u211d) (u : \u2115 \u2192 \u03b9 \u2192 \u211d)"
+      },
+      {
+        "line": 97,
+        "kind": "theorem",
+        "name": "delayed_input_chord_bound",
+        "namespace": "AIEFGate.Phase",
+        "private": false,
+        "text": "theorem delayed_input_chord_bound (d : \u2115) (x0 : \u03b9 \u2192 \u211d) (u : \u2115 \u2192 \u03b9 \u2192 \u211d)"
+      },
+      {
+        "line": 119,
+        "kind": "theorem",
+        "name": "probe_delayed_increment_values",
+        "namespace": "AIEFGate.Phase",
+        "private": false,
+        "text": "theorem probe_delayed_increment_values :"
+      },
+      {
+        "line": 128,
+        "kind": "theorem",
+        "name": "probe_input_delay_values",
+        "namespace": "AIEFGate.Phase",
+        "private": false,
+        "text": "theorem probe_input_delay_values :"
+      },
+      {
+        "line": 150,
+        "kind": "theorem",
+        "name": "probe_input_asym_omega_value",
+        "namespace": "AIEFGate.Phase",
+        "private": false,
+        "text": "theorem probe_input_asym_omega_value :"
+      }
+    ]
+  },
+  "lean/AIEFGateCore/AIEFGateCore/PhaseCoherence.lean": {
+    "counts": {
+      "def": 14,
+      "theorem": 50
+    },
+    "theorems_and_lemmas": 50,
+    "theorem_kind": 50,
+    "lemma_kind": 0,
+    "private_total": 5,
+    "private_theorems": 5,
+    "declarations": [
+      {
+        "line": 58,
+        "kind": "def",
+        "name": "coherenceInput",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def coherenceInput (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d)"
+      },
+      {
+        "line": 63,
+        "kind": "def",
+        "name": "lateSource",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def lateSource (d : \u2115) (u : \u2115 \u2192 V \u2192 \u211d) (n : \u2115) (j : V) : \u211d :="
+      },
+      {
+        "line": 67,
+        "kind": "def",
+        "name": "coherenceStep",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def coherenceStep (alpha : \u211d) (C : V \u2192 V \u2192 \u2102) (d : \u2115) (x0 : V \u2192 \u211d)"
+      },
+      {
+        "line": 71,
+        "kind": "def",
+        "name": "coherenceTrace",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def coherenceTrace (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115) (x0 : V \u2192 \u211d)"
+      },
+      {
+        "line": 77,
+        "kind": "def",
+        "name": "reported",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def reported (C : V \u2192 V \u2192 \u2102) (i j : V) : \u211d :="
+      },
+      {
+        "line": 81,
+        "kind": "def",
+        "name": "sourceDrive",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def sourceDrive (eta mu : \u211d) (C : V \u2192 V \u2192 \u2102) (i j : V) : \u211d :="
+      },
+      {
+        "line": 87,
+        "kind": "theorem",
+        "name": "input_engine_convention",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem input_engine_convention (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d)"
+      },
+      {
+        "line": 95,
+        "kind": "theorem",
+        "name": "input_norm",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem input_norm (d : \u2115) (x0 : V \u2192 \u211d) (u : \u2115 \u2192 V \u2192 \u211d) (omega : V \u2192 \u211d)"
+      },
+      {
+        "line": 101,
+        "kind": "theorem",
+        "name": "innovation_engine_convention",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem innovation_engine_convention (alpha : \u211d) (C : V \u2192 V \u2192 \u2102)"
+      },
+      {
+        "line": 111,
+        "kind": "theorem",
+        "name": "lateSource_startup",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem lateSource_startup (d : \u2115) (u : \u2115 \u2192 V \u2192 \u211d) (n : \u2115) (j : V)"
+      },
+      {
+        "line": 115,
+        "kind": "theorem",
+        "name": "innovation_transport",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem innovation_transport (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 140,
+        "kind": "theorem",
+        "name": "coherenceTrace_unitDisk",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem coherenceTrace_unitDisk (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 161,
+        "kind": "theorem",
+        "name": "reported_bounds",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem reported_bounds (C : V \u2192 V \u2192 \u2102) (hC : \u2200 i j, \u2016C i j\u2016 \u2264 1) (i j : V) :"
+      },
+      {
+        "line": 173,
+        "kind": "theorem",
+        "name": "phase_drive_bounds",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem phase_drive_bounds (eta mu alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 186,
+        "kind": "theorem",
+        "name": "phase_normalized_drive_bounds",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem phase_normalized_drive_bounds (p : AIEFGate.Params) (eta mu alpha : \u211d)"
+      },
+      {
+        "line": 200,
+        "kind": "theorem",
+        "name": "phase_positiveRow_bound",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem phase_positiveRow_bound [Fintype V] [DecidableEq V]"
+      },
+      {
+        "line": 218,
+        "kind": "theorem",
+        "name": "drive_eta_response",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem drive_eta_response (eta mu delta : \u211d) (C : V \u2192 V \u2192 \u2102) (i j : V) :"
+      },
+      {
+        "line": 224,
+        "kind": "theorem",
+        "name": "reported_diag",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem reported_diag (C : V \u2192 V \u2192 \u2102) (i : V) : reported C i i = 0 := by"
+      },
+      {
+        "line": 228,
+        "kind": "theorem",
+        "name": "reported_offdiag",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem reported_offdiag (C : V \u2192 V \u2192 \u2102) {i j : V} (h : i \u2260 j) :"
+      },
+      {
+        "line": 234,
+        "kind": "theorem",
+        "name": "reported_symm",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem reported_symm (C : V \u2192 V \u2192 \u2102) (i j : V) : reported C i j = reported C j i := by"
+      },
+      {
+        "line": 239,
+        "kind": "theorem",
+        "name": "sourceDrive_diag",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem sourceDrive_diag (eta mu : \u211d) (C : V \u2192 V \u2192 \u2102) (i : V) : sourceDrive eta mu C i i = -mu := by"
+      },
+      {
+        "line": 242,
+        "kind": "theorem",
+        "name": "sourceDrive_symm",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem sourceDrive_symm (eta mu : \u211d) (C : V \u2192 V \u2192 \u2102) (i j : V) :"
+      },
+      {
+        "line": 249,
+        "kind": "theorem",
+        "name": "main_preM_source_formula",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem main_preM_source_formula (p : AIEFGate.Params) (eta mu : \u211d)"
+      },
+      {
+        "line": 255,
+        "kind": "theorem",
+        "name": "main_phase_preM",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem main_phase_preM (p : AIEFGate.Params) (eta mu alpha : \u211d)"
+      },
+      {
+        "line": 266,
+        "kind": "theorem",
+        "name": "main_phase_stepM_eq_stepB",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem main_phase_stepM_eq_stepB [Fintype V] [LinearOrder V] (p : AIEFGate.Params)"
+      },
+      {
+        "line": 282,
+        "kind": "def",
+        "name": "probeX",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def probeX (_ : Fin 2) : \u211d := 0"
+      },
+      {
+        "line": 283,
+        "kind": "def",
+        "name": "probeU",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def probeU (_ : \u2115) (_ : Fin 2) : \u211d := Real.pi / 2"
+      },
+      {
+        "line": 284,
+        "kind": "def",
+        "name": "probeOmega",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def probeOmega (_ : Fin 2) : \u211d := 1"
+      },
+      {
+        "line": 285,
+        "kind": "def",
+        "name": "probeC0",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def probeC0 (_ _ : Fin 2) : \u2102 := 1"
+      },
+      {
+        "line": 287,
+        "kind": "theorem",
+        "name": "reference_zero",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": true,
+        "text": "private theorem reference_zero (d : \u2115) (i j : Fin 2) :"
+      },
+      {
+        "line": 291,
+        "kind": "theorem",
+        "name": "reference_step",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": true,
+        "text": "private theorem reference_step (d n : \u2115) (i j : Fin 2) :"
+      },
+      {
+        "line": 302,
+        "kind": "theorem",
+        "name": "reference_values",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": true,
+        "text": "private theorem reference_values (i j : Fin 2) :"
+      },
+      {
+        "line": 326,
+        "kind": "theorem",
+        "name": "probe_coherence_values",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_coherence_values (i j : Fin 2) :"
+      },
+      {
+        "line": 337,
+        "kind": "theorem",
+        "name": "probe_input_offset_value",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_input_offset_value :"
+      },
+      {
+        "line": 344,
+        "kind": "theorem",
+        "name": "probe_coherence_input_asym_omega",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_coherence_input_asym_omega :"
+      },
+      {
+        "line": 352,
+        "kind": "theorem",
+        "name": "probe_late_start",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_late_start : lateSource 2 probeU 1 (0 : Fin 2) = 0 := by"
+      },
+      {
+        "line": 355,
+        "kind": "theorem",
+        "name": "probe_reported_second",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_reported_second :"
+      },
+      {
+        "line": 361,
+        "kind": "theorem",
+        "name": "probe_drive_second",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_drive_second :"
+      },
+      {
+        "line": 370,
+        "kind": "theorem",
+        "name": "inputPhasor_delay_three_value",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem inputPhasor_delay_three_value :"
+      },
+      {
+        "line": 383,
+        "kind": "theorem",
+        "name": "inputPhasor_delay_one_value",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem inputPhasor_delay_one_value :"
+      },
+      {
+        "line": 393,
+        "kind": "theorem",
+        "name": "inputPhasor_delay_zero_value",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem inputPhasor_delay_zero_value :"
+      },
+      {
+        "line": 398,
+        "kind": "theorem",
+        "name": "inputPhasor_no_offset_value",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem inputPhasor_no_offset_value :"
+      },
+      {
+        "line": 402,
+        "kind": "theorem",
+        "name": "early_start_nonzero",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem early_start_nonzero : probeU 0 (0 : Fin 2) \u2260 0 := by"
+      },
+      {
+        "line": 407,
+        "kind": "def",
+        "name": "probeParams",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def probeParams : AIEFGate.Params where"
+      },
+      {
+        "line": 416,
+        "kind": "theorem",
+        "name": "probe_main_preM",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_main_preM :"
+      },
+      {
+        "line": 423,
+        "kind": "theorem",
+        "name": "inputPhasor_delay_three_differs",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem inputPhasor_delay_three_differs :"
+      },
+      {
+        "line": 431,
+        "kind": "theorem",
+        "name": "inputPhasor_delay_one_differs",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem inputPhasor_delay_one_differs :"
+      },
+      {
+        "line": 439,
+        "kind": "theorem",
+        "name": "inputPhasor_delay_zero_differs",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem inputPhasor_delay_zero_differs :"
+      },
+      {
+        "line": 447,
+        "kind": "theorem",
+        "name": "inputPhasor_no_offset_differs",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem inputPhasor_no_offset_differs :"
+      },
+      {
+        "line": 453,
+        "kind": "theorem",
+        "name": "constant_input_differs",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem constant_input_differs :"
+      },
+      {
+        "line": 459,
+        "kind": "theorem",
+        "name": "drive_without_eta_differs",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem drive_without_eta_differs :"
+      },
+      {
+        "line": 471,
+        "kind": "def",
+        "name": "probeU2",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def probeU2 (_ : \u2115) (i : Fin 2) : \u211d := if i = 0 then Real.pi / 2 else 0"
+      },
+      {
+        "line": 472,
+        "kind": "def",
+        "name": "probeOmega0",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def probeOmega0 (_ : Fin 2) : \u211d := 0"
+      },
+      {
+        "line": 473,
+        "kind": "def",
+        "name": "probeC00",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "def probeC00 (_ _ : Fin 2) : \u2102 := 0"
+      },
+      {
+        "line": 475,
+        "kind": "theorem",
+        "name": "asym_input_zero",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": true,
+        "text": "private theorem asym_input_zero (i j : Fin 2) :"
+      },
+      {
+        "line": 479,
+        "kind": "theorem",
+        "name": "asym_input_one",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": true,
+        "text": "private theorem asym_input_one (i j : Fin 2) :"
+      },
+      {
+        "line": 484,
+        "kind": "theorem",
+        "name": "probe_asym_coherence_values",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_asym_coherence_values (j : Fin 2) :"
+      },
+      {
+        "line": 494,
+        "kind": "theorem",
+        "name": "probe_asym_directed_magnitudes",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_asym_directed_magnitudes :"
+      },
+      {
+        "line": 510,
+        "kind": "theorem",
+        "name": "probe_asym_directed_ne",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_asym_directed_ne :"
+      },
+      {
+        "line": 525,
+        "kind": "theorem",
+        "name": "probe_asym_reported",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_asym_reported :"
+      },
+      {
+        "line": 532,
+        "kind": "theorem",
+        "name": "probe_asym_reported_swapped",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_asym_reported_swapped :"
+      },
+      {
+        "line": 539,
+        "kind": "theorem",
+        "name": "probe_asym_drive",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_asym_drive :"
+      },
+      {
+        "line": 546,
+        "kind": "theorem",
+        "name": "probe_asym_reported_diag",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_asym_reported_diag :"
+      },
+      {
+        "line": 554,
+        "kind": "theorem",
+        "name": "probe_alpha_quarter",
+        "namespace": "AIEFGate.PhaseCoherence",
+        "private": false,
+        "text": "theorem probe_alpha_quarter (i j : Fin 2) :"
+      }
+    ]
+  },
+  "lean/AIEFGateCore/AIEFGateCore/CoherenceMotion.lean": {
+    "counts": {
+      "theorem": 43,
+      "def": 9
+    },
+    "theorems_and_lemmas": 43,
+    "theorem_kind": 43,
+    "lemma_kind": 0,
+    "private_total": 7,
+    "private_theorems": 7,
+    "declarations": [
+      {
+        "line": 93,
+        "kind": "theorem",
+        "name": "complex_step_bounds",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem complex_step_bounds (alpha : \u211d) (C z : \u2102) (ha0 : 0 \u2264 alpha)"
+      },
+      {
+        "line": 109,
+        "kind": "theorem",
+        "name": "reported_nonneg",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem reported_nonneg (C : V \u2192 V \u2192 \u2102) (i j : V) :"
+      },
+      {
+        "line": 117,
+        "kind": "theorem",
+        "name": "reported_step_bounds",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem reported_step_bounds (alpha : \u211d) (C : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 147,
+        "kind": "theorem",
+        "name": "reported_step_signed",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem reported_step_signed (alpha : \u211d) (C : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 158,
+        "kind": "theorem",
+        "name": "reported_step_abs_state_bound",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem reported_step_abs_state_bound (alpha : \u211d) (C : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 170,
+        "kind": "def",
+        "name": "rTrace",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "def rTrace (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115) (x0 : V \u2192 \u211d)"
+      },
+      {
+        "line": 174,
+        "kind": "theorem",
+        "name": "trace_step_bounds",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem trace_step_bounds (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 184,
+        "kind": "theorem",
+        "name": "trace_step_abs_state_bound",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem trace_step_abs_state_bound (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 194,
+        "kind": "theorem",
+        "name": "trace_step_abs_le",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem trace_step_abs_le (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 207,
+        "kind": "theorem",
+        "name": "trace_step_abs_le_min",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem trace_step_abs_le_min (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 225,
+        "kind": "theorem",
+        "name": "trace_diagonal",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem trace_diagonal (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 232,
+        "kind": "theorem",
+        "name": "trace_rise_bound",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem trace_rise_bound (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 247,
+        "kind": "theorem",
+        "name": "trace_fall_bound",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem trace_fall_bound (alpha : \u211d) (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 262,
+        "kind": "def",
+        "name": "valueX",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "def valueX (_ : Fin 2) : \u211d := 0"
+      },
+      {
+        "line": 263,
+        "kind": "def",
+        "name": "valueU",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "def valueU (_ : \u2115) (_ : Fin 2) : \u211d := 0"
+      },
+      {
+        "line": 264,
+        "kind": "def",
+        "name": "valueOmega",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "def valueOmega (_ : Fin 2) : \u211d := 1"
+      },
+      {
+        "line": 265,
+        "kind": "def",
+        "name": "valueC",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "def valueC (c : \u2102) (_ _ : Fin 2) : \u2102 := c"
+      },
+      {
+        "line": 267,
+        "kind": "theorem",
+        "name": "value_phase_zero",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": true,
+        "text": "private theorem value_phase_zero (n : \u2115) (i : Fin 2) :"
+      },
+      {
+        "line": 276,
+        "kind": "theorem",
+        "name": "value_input",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": true,
+        "text": "private theorem value_input (n : \u2115) (i j : Fin 2) :"
+      },
+      {
+        "line": 288,
+        "kind": "theorem",
+        "name": "value_first_gen",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": true,
+        "text": "private theorem value_first_gen (alpha : \u211d) (C : Fin 2 \u2192 Fin 2 \u2192 \u2102) (i j : Fin 2) :"
+      },
+      {
+        "line": 296,
+        "kind": "theorem",
+        "name": "value_first",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": true,
+        "text": "private theorem value_first (alpha : \u211d) (c : \u2102) (i j : Fin 2) :"
+      },
+      {
+        "line": 301,
+        "kind": "theorem",
+        "name": "value_zero",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": true,
+        "text": "private theorem value_zero (alpha : \u211d) (C : Fin 2 \u2192 Fin 2 \u2192 \u2102) :"
+      },
+      {
+        "line": 305,
+        "kind": "def",
+        "name": "Rval",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "def Rval (alpha : \u211d) (c : \u2102) (n : \u2115) : \u211d :="
+      },
+      {
+        "line": 308,
+        "kind": "theorem",
+        "name": "probe_half_drop",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem probe_half_drop : Rval (1/2) 1 0 = 1 \u2227 Rval (1/2) 1 1 = 0 := by"
+      },
+      {
+        "line": 312,
+        "kind": "theorem",
+        "name": "probe_half_increase",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem probe_half_increase : Rval (1/2) 0 0 = 0 \u2227 Rval (1/2) 0 1 = 1/2 := by"
+      },
+      {
+        "line": 318,
+        "kind": "theorem",
+        "name": "factor_two_attained",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem factor_two_attained (alpha : \u211d) (hh : 1 / 2 \u2264 alpha) (ha1 : alpha \u2264 1) :"
+      },
+      {
+        "line": 329,
+        "kind": "theorem",
+        "name": "increase_factor_attained",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem increase_factor_attained (alpha : \u211d) (ha1 : alpha \u2264 1) :"
+      },
+      {
+        "line": 339,
+        "kind": "theorem",
+        "name": "value_second",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": true,
+        "text": "private theorem value_second (i j : Fin 2) :"
+      },
+      {
+        "line": 348,
+        "kind": "theorem",
+        "name": "probe_two_step",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem probe_two_step : Rval (3/4) 1 0 = 1 \u2227 Rval (3/4) 1 2 = 1/8 := by"
+      },
+      {
+        "line": 352,
+        "kind": "theorem",
+        "name": "factor_one_refuted",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem factor_one_refuted : \u00ac |Rval (1/2) 1 1 - Rval (1/2) 1 0| \u2264 1-(1/2 : \u211d) := by"
+      },
+      {
+        "line": 356,
+        "kind": "theorem",
+        "name": "increase_only_abs_refuted",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem increase_only_abs_refuted :"
+      },
+      {
+        "line": 361,
+        "kind": "theorem",
+        "name": "negative_alpha_upper_refuted",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem negative_alpha_upper_refuted :"
+      },
+      {
+        "line": 367,
+        "kind": "theorem",
+        "name": "alpha_gt_one_upper_refuted",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem alpha_gt_one_upper_refuted :"
+      },
+      {
+        "line": 373,
+        "kind": "theorem",
+        "name": "nonunit_initial_refuted",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem nonunit_initial_refuted :"
+      },
+      {
+        "line": 379,
+        "kind": "theorem",
+        "name": "two_step_one_allowance_refuted",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem two_step_one_allowance_refuted :"
+      },
+      {
+        "line": 385,
+        "kind": "theorem",
+        "name": "probe_diagonal_zero",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem probe_diagonal_zero :"
+      },
+      {
+        "line": 391,
+        "kind": "theorem",
+        "name": "diagonal_one_refuted",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem diagonal_one_refuted :"
+      },
+      {
+        "line": 396,
+        "kind": "theorem",
+        "name": "half_increase_upper_refuted",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem half_increase_upper_refuted :"
+      },
+      {
+        "line": 406,
+        "kind": "def",
+        "name": "valueCA",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "def valueCA (i j : Fin 2) : \u2102 := if i = 0 \u2227 j = 1 then 1 else 0"
+      },
+      {
+        "line": 409,
+        "kind": "def",
+        "name": "RvalA",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "def RvalA (alpha : \u211d) (n : \u2115) : \u211d :="
+      },
+      {
+        "line": 412,
+        "kind": "theorem",
+        "name": "probe_asym_state",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem probe_asym_state : RvalA (1/2) 0 = 1/2 \u2227 RvalA (1/2) 1 = 1/4 := by"
+      },
+      {
+        "line": 421,
+        "kind": "def",
+        "name": "alphaE",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "def alphaE : \u211d := Real.exp (-((1/100) / (25 / (857/600))))"
+      },
+      {
+        "line": 424,
+        "kind": "theorem",
+        "name": "alphaE_exact",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem alphaE_exact : alphaE = Real.exp (-(857/1500000)) := by"
+      },
+      {
+        "line": 428,
+        "kind": "theorem",
+        "name": "alphaE_range",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": true,
+        "text": "private theorem alphaE_range : 1/2 \u2264 alphaE \u2227 alphaE < 1 := by"
+      },
+      {
+        "line": 439,
+        "kind": "theorem",
+        "name": "engine_speed_limit_value",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem engine_speed_limit_value :"
+      },
+      {
+        "line": 455,
+        "kind": "theorem",
+        "name": "engine_factor_two_attained",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem engine_factor_two_attained :"
+      },
+      {
+        "line": 468,
+        "kind": "theorem",
+        "name": "engine_step_value",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem engine_step_value :"
+      },
+      {
+        "line": 474,
+        "kind": "theorem",
+        "name": "engine_factor_one_refuted",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem engine_factor_one_refuted :"
+      },
+      {
+        "line": 483,
+        "kind": "theorem",
+        "name": "engine_pow_1213_gt_half",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem engine_pow_1213_gt_half : (1:\u211d)/2 < alphaE ^ 1213 := by"
+      },
+      {
+        "line": 497,
+        "kind": "theorem",
+        "name": "engine_pow_1214_lt_half",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem engine_pow_1214_lt_half : alphaE ^ 1214 < (1:\u211d)/2 := by"
+      },
+      {
+        "line": 513,
+        "kind": "theorem",
+        "name": "engine_rise_half_not_before_1214",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem engine_rise_half_not_before_1214 (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      },
+      {
+        "line": 526,
+        "kind": "theorem",
+        "name": "engine_fall_zero_not_before_1214",
+        "namespace": "AIEFGate.CoherenceMotion",
+        "private": false,
+        "text": "theorem engine_fall_zero_not_before_1214 (C0 : V \u2192 V \u2192 \u2102) (d : \u2115)"
+      }
+    ]
+  },
+  "lean/AIEFGateCore/AIEFGateCore/FrequencyLock.lean": {
+    "counts": {
+      "theorem": 21,
+      "def": 3
+    },
+    "theorems_and_lemmas": 21,
+    "theorem_kind": 21,
+    "lemma_kind": 0,
+    "private_total": 0,
+    "private_theorems": 0,
+    "declarations": [
+      {
+        "line": 70,
+        "kind": "theorem",
+        "name": "input_step_of_common_increment",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem input_step_of_common_increment"
+      },
+      {
+        "line": 81,
+        "kind": "theorem",
+        "name": "coherenceInput_constant_of_periodicPairRate",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem coherenceInput_constant_of_periodicPairRate"
+      },
+      {
+        "line": 95,
+        "kind": "theorem",
+        "name": "coherenceInput_constant_of_pairLock",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem coherenceInput_constant_of_pairLock"
+      },
+      {
+        "line": 104,
+        "kind": "theorem",
+        "name": "coherenceTrace_error_of_pairLock",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem coherenceTrace_error_of_pairLock"
+      },
+      {
+        "line": 130,
+        "kind": "theorem",
+        "name": "coherenceTrace_norm_of_pairLock",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem coherenceTrace_norm_of_pairLock"
+      },
+      {
+        "line": 155,
+        "kind": "theorem",
+        "name": "reported_of_pairLock",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem reported_of_pairLock"
+      },
+      {
+        "line": 170,
+        "kind": "def",
+        "name": "unitRate",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "def unitRate (_ : \u2115) (_ : Fin 2) : \u211d := 1"
+      },
+      {
+        "line": 173,
+        "kind": "theorem",
+        "name": "probe_unitRate_nonzero",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem probe_unitRate_nonzero : unitRate 0 0 \u2260 0 := by norm_num [unitRate]"
+      },
+      {
+        "line": 177,
+        "kind": "theorem",
+        "name": "pairLock_nonzero_rate",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem pairLock_nonzero_rate (x0 : Fin 2 \u2192 \u211d) (omega : Fin 2 \u2192 \u211d) (tau : \u211d) :"
+      },
+      {
+        "line": 186,
+        "kind": "def",
+        "name": "altU",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "def altU (n : \u2115) (_ : Fin 2) : \u211d := if n % 2 = 0 then Real.pi else 0"
+      },
+      {
+        "line": 191,
+        "kind": "theorem",
+        "name": "common_rate_input_not_constant",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem common_rate_input_not_constant (n : \u2115) (hn : 1 \u2264 n) :"
+      },
+      {
+        "line": 205,
+        "kind": "theorem",
+        "name": "common_rate_input_ne_zero",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem common_rate_input_ne_zero (n : \u2115) :"
+      },
+      {
+        "line": 214,
+        "kind": "theorem",
+        "name": "periodic_rate_input_constant",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem periodic_rate_input_constant (n : \u2115) (hn : 2 \u2264 n) :"
+      },
+      {
+        "line": 224,
+        "kind": "theorem",
+        "name": "probe_altU_not_constant",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem probe_altU_not_constant : altU 0 0 \u2260 altU 1 0 := by"
+      },
+      {
+        "line": 229,
+        "kind": "theorem",
+        "name": "probe_altU_period_two",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem probe_altU_period_two : altU 2 1 = altU 0 0 \u2227 altU 3 1 = altU 1 0 := by"
+      },
+      {
+        "line": 233,
+        "kind": "theorem",
+        "name": "probe_unitRate_constant",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem probe_unitRate_constant : unitRate 7 1 = unitRate 0 0 := by"
+      },
+      {
+        "line": 238,
+        "kind": "theorem",
+        "name": "probe_altU_values",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem probe_altU_values : altU 0 0 = Real.pi \u2227 altU 1 0 = 0 := by"
+      },
+      {
+        "line": 243,
+        "kind": "theorem",
+        "name": "nonperiodic_rate_refuted",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem nonperiodic_rate_refuted :"
+      },
+      {
+        "line": 254,
+        "kind": "theorem",
+        "name": "probe_pairLock_one_step",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem probe_pairLock_one_step :"
+      },
+      {
+        "line": 273,
+        "kind": "theorem",
+        "name": "pairLock_factor_two_refuted",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem pairLock_factor_two_refuted :"
+      },
+      {
+        "line": 281,
+        "kind": "theorem",
+        "name": "pairLock_norm_factor_two_refuted",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem pairLock_norm_factor_two_refuted :"
+      },
+      {
+        "line": 288,
+        "kind": "def",
+        "name": "splitU",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "def splitU (_ : \u2115) (i : Fin 2) : \u211d := if i = 0 then Real.pi else 0"
+      },
+      {
+        "line": 291,
+        "kind": "theorem",
+        "name": "half_lock_refuted",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem half_lock_refuted :"
+      },
+      {
+        "line": 311,
+        "kind": "theorem",
+        "name": "delay_start_refuted",
+        "namespace": "AIEFGate.FrequencyLock",
+        "private": false,
+        "text": "theorem delay_start_refuted :"
+      }
+    ]
+  }
+}
