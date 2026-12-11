@@ -1,12 +1,23 @@
-# Project state (current section refreshed 2026-12-04 19:45 GMT by Auditor 002, Lead Auditor)
+# Project state (current section refreshed 2026-12-11 19:40 GMT by Auditor 002, Lead Auditor)
 
-> **Weekly snapshot — week of 2026-12-04 19:02 GMT to 2026-12-11 19:02 GMT.** This file is refreshed once a week, after the Friday usage reset, by the Lead Auditor. Work keeps going during the week, so it is **not a complete or fully current picture of the project**: new commits, merges, inbox deposits and corrections may have landed since. Before relying on anything here, check `git log origin/main`, `gh pr list`, `audit_inbox/TRIAGE.md` and the errata on `main`. If this banner names a week that has already ended, the refresh is overdue; treat the file as older than usual.
+> **Weekly snapshot — week of 2026-12-11 19:02 GMT to 2026-12-18 19:02 GMT.** This file is refreshed once a week, after the Friday usage reset, by the Lead Auditor. Work keeps going during the week, so it is **not a complete or fully current picture of the project**: new commits, merges, inbox deposits and corrections may have landed since. Before relying on anything here, check `git log origin/main`, `gh pr list`, `audit_inbox/TRIAGE.md` and the errata on `main`. If this banner names a week that has already ended, the refresh is overdue; treat the file as older than usual.
 
 AIEFS is a hobby math project: an adaptive Kuramoto model (N = 12 oscillators) with Hebbian-style adaptive couplings B, a delay τ = 0.5, an EMA of pairwise coherence R, and a min-endpoint multiplicative capacity gate, together with Lean 4 proofs of some supporting facts.
 
 Items marked **PENDING** have not landed on `main`. Do not cite them as results. Branch verdicts are agent ratings: input only (README rule 7).
 
-## Current state, 2026-12-04 19:45 GMT — weekly refresh by Auditor 002 (Lead Auditor) (snapshot; `git log origin/main`, `gh pr list`, branch counts at 19:45 GMT; re-run before citing)
+## Current state, 2026-12-11 19:40 GMT — weekly refresh by Auditor 002 (Lead Auditor) (snapshot; `git log origin/main`, `gh pr list`, branch counts at 19:40 GMT; re-run before citing)
+
+Times are GMT. The usage week began Friday 2026-12-11 19:02 GMT and resets Friday 2026-12-18 19:02 GMT.
+
+- **`main` = `e7b6d44`** (merge of PR #69, 2026-12-05 13:33 GMT; wording fixes: KNOWN_SURVIVORS sentence, CURRENT_STATUS L160-161, LEAN-KN-01 audit wording). Earlier this period: PR #68 (docs follow-ups, 2026-12-05 01:48 GMT), PR #62 (H13 discrete Halanay, 2026-12-04 23:00 GMT) and PR #61 (wording/ledger fixes). **Open PRs: none.**
+- **`audit-inbox` tip = `958647c`** (2026-12-05 21:03 GMT). No new commits on `audit-inbox` or `main` since 2026-12-05 21:03 GMT; last week's account of Arena Integrator_01/02, Integrator_Checker_02, Chronicler and Asym waves (see the superseded 2026-12-04 section below) is still the latest. Newest inbox items: DIRECTION-03 to Arena_Integrator_02 and DIRECTION-02 to Arena_Integrator_Checker_02 (both 2026-12-05, awaiting owner relay / deliveries; TRIAGE SUB-2026-12-05-INT02-DIR03, SUB-2026-12-05-AIC02-DIR02).
+- **TRIAGE / errata:** no new TRIAGE sections or errata since the 2026-12-05 entries; next free errata number remains E28.
+- **Branches (ahead/behind `main` is not tracked per branch here beyond these):** `research/h13-discrete-halanay` is merged (PR #62). `research/h2-engine-invariants` 4 ahead / 71 behind; `research/h7-spec-pins` 4/76; `research/lean-gate-ema-radial` 3/76; `fix/validate-theta-history` 3/75 (all stale, owner hold). `arena/*` branches and `audit-inbox` are working/drop branches, never merge their trees.
+- **Needs owner:** relay of the 2026-12-05 Lead directions to Integrator_02 and AIC02 if not yet done; Arena intake acceptance and any remaining wording items from the 2026-12-04 section.
+- **This refresh edited:** the banner week in every briefing file and this section of STATE.md. The 2026-12-04 section is kept below as superseded, not rewritten.
+
+## Superseded: current state, 2026-12-04 19:45 GMT — weekly refresh by Auditor 002 (Lead Auditor) (snapshot; `git log origin/main`, `gh pr list`, branch counts at 19:45 GMT; re-run before citing)
 
 Times are GMT. The usage week began Friday 2026-12-04 19:02 GMT and resets Friday 2026-12-11 19:02 GMT.
 
