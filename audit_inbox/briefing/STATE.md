@@ -1,4 +1,4 @@
-# Project state (current section refreshed 2026-12-11 19:40 GMT by Auditor 002, Lead Auditor)
+# Project state (current section refreshed 2026-12-11 1:02 PM MST by Grok Bot for the Lead Auditor; prior refresh 12:40 PM MST)
 
 > **Weekly snapshot — week of 2026-12-11 19:02 GMT to 2026-12-18 19:02 GMT.** This file is refreshed once a week, after the Friday usage reset, by the Lead Auditor. Work keeps going during the week, so it is **not a complete or fully current picture of the project**: new commits, merges, inbox deposits and corrections may have landed since. Before relying on anything here, check `git log origin/main`, `gh pr list`, `audit_inbox/TRIAGE.md` and the errata on `main`. If this banner names a week that has already ended, the refresh is overdue; treat the file as older than usual.
 
@@ -6,7 +6,29 @@ AIEFS is a hobby math project: an adaptive Kuramoto model (N = 12 oscillators) w
 
 Items marked **PENDING** have not landed on `main`. Do not cite them as results. Branch verdicts are agent ratings: input only (README rule 7).
 
-## Current state, 2026-12-11 19:40 GMT — weekly refresh by Auditor 002 (Lead Auditor) (snapshot; `git log origin/main`, `gh pr list`, branch counts at 19:40 GMT; re-run before citing)
+## Current state, 2026-12-11 1:02 PM MST — start-of-week refresh (snapshot; `git ls-remote origin` and `gh pr list` at 1:02 PM MST; re-run before citing)
+
+**Time zone note.** Times in this section are MST (UTC-7), as the owner asked for this refresh. Older entries below keep the GMT they were written in (GMT = MST + 7 hours). The usage week began Friday 2026-12-11 12:02 PM MST (19:02 GMT) and resets Friday 2026-12-18 12:02 PM MST. Weekly usage at the start of this refresh was reported as 13.6% (told to me by the requester; not checked by me).
+
+- **`main` = `e7b6d449a019faeb1ce06428a2f4534fd72c2bad`** (verified with `git ls-remote origin`; merge of PR #69, 2026-12-05 6:33 AM MST). No change on `main` since the 2026-12-04 and 2026-12-05 merges (PRs #61, #62, #68, #69). **Open PRs: none** (`gh pr list --state all`: newest is #69 merged; newest PR into `audit-inbox` is #67 merged 2026-12-04 4:58 PM MST; #66 closed unmerged and replaced by #67; #51 closed).
+- **`audit-inbox` tip = `7899661188303a2e5e0706919c87a6f534e53dfc`** (2026-12-11 12:47 PM MST, `7899661`, Lead REVIEW-3 and REVIEW-2). This corrects the superseded 12:40 PM MST section below, which said the tip was `958647c` with nothing new since 2026-12-05; that line was already out of date, and several lifts and reviews landed at 12:45-12:47 PM MST.
+- **What landed on `audit-inbox` since the 12:40 PM MST refresh (all from TRIAGE/STATE/commit log; I did not re-run any Lean or Python):**
+  - Integrator_01 Wave 4 (phase cluster, 120 interpretations): lifted `1202b59`; REVIEW-7: PASS, CLEAN WITH NOTES, B+ (TRIAGE SUB-2026-12-11-INT-W4, SUB-2026-12-11-INT-W4-REVIEW).
+  - Arena_Integrator_Checker_02 (AIC02) check01 of Integrator_01 Wave 4: lifted `37001cd`; REVIEW-1: ACCEPT, CLEAN WITH NOTES, checker B+; REVIEW-1a addendum revised the checker score to B (verdict unchanged). TRIAGE SUB-2026-12-11-AIC02-CHK01 and its REVIEW-1a row.
+  - Arena_Integrator_02 DIRECTION-03 delivery (HeteroStepRef/HeteroGuard/ReachableQueue/QueueComposition): lifted `8293b14`; REVIEW-3: CLEAN WITH NOTES, A- (TRIAGE SUB-2026-12-11-INT02-W3).
+  - AIC02 check02 (with CI report and addendum) and check03: lifted `d44045a`; REVIEW-2: ACCEPT, CLEAN WITH NOTES, checker B+ (TRIAGE SUB-2026-12-11-AIC02-CHK02-CHK03).
+  - Second Auditor checks of these four reviews are recorded in STATE/TRIAGE as pending; I did not find a Researcher 001 verdict file for them in `Project_Seats/` (newest there is dated 2026-12-05).
+- **Errata:** no new errata found on `main` or in TRIAGE since 2026-12-05; next free errata number stays E28 as far as the earlier STATE says (not re-verified against `ERRATA_2026-10-28.md` on `main`).
+- **Workflow standards check (README rule 2, 7-day answer rule; rule 4, roll-ups). Cutoff: a deposit that arrived before 2026-12-04 1:02 PM MST with no TRIAGE answer.**
+  - **Overdue outside deposits (no accepted / rejected / needs-fix answer for 7+ days): none found.** Checked: Arena_Researcher_06020041 (newest deposit ff44ae7 / 46a2888 answered NOT ACCEPTED in TRIAGE section (r), 2026-12-04; nothing newer deposited); Asym_Researcher_01 Waves 1-4 (PRs #58, #59, #60, #64; all in TRIAGE sections (q), (t), (v)); Arena_Chronicler waves 1-3 (SUB-2026-12-04-CHRON-W1, SUB-2026-12-05-CHRON-W2, SUB-2026-12-05-CHRON-W3); Arena_Integrator_01 Waves 1-4; Arena_Integrator_02 T1, DIR02, DIR03 deliveries; AIC02 check01-03. The three idle lanes (0282416, 0448126, 0046882) have deposited nothing since 2026-11-22. Method: I matched deposit folders and `git log` dates against TRIAGE rows by name; I did not read every TRIAGE verdict in full.
+  - **Waiting on the owner or the bot, not overdue deposits:** Arena_Researcher DIRECTION-25 and addendum (2026-12-04), Asym_Researcher_01 DIRECTION-05 / Wave 5 (2026-12-04 3:19 PM MST), Chronicler DIRECTION-03 (2026-12-05) have no matching new deposit yet. These are Lead directions awaiting a reply, so the 7-day answer rule does not apply, but they have been open 6-7 days; whether the owner relayed them is unknown to me.
+  - **Missing team roll-ups: none due.** No team lead currently has support bots. No README or direction I read names a "Team: ... (support)" assignment; Integrator_01, Integrator_02 and AIC02 are each independent seats, not support bots on one team. (The Chronicler's `status_rollup` files are its own status notes, not TEAM-ROLLUPs.)
+- **Branches:** the 2026-12-05 branch notes are unchanged as far as `git ls-remote` shows (arena/* session branches, `audit-inbox`, `docs/*`). I did not recompute ahead/behind counts this refresh.
+- **Needs owner:** relay of Arena_Researcher DIRECTION-25 and Asym DIRECTION-05 if not done; Arena intake acceptance and the wording items in the 2026-12-04 section; merge decisions stay with the owner (nothing is waiting to merge into `main` per `gh pr list`).
+- **This refresh edited:** this section of STATE.md, the Lanes and teams table in README.md, and dated notes in RESEARCH_LEADS.md. OPEN_QUESTIONS.md, NORTH_STAR.md and INTAKE_GUARD_PROPOSAL.md had no item I could show had changed, so they are untouched. No Lead Direction file, TRIAGE verdict or other agent's file was written.
+
+
+## Superseded: current state, 2026-12-11 19:40 GMT (= 12:40 PM MST; superseded 1:02 PM MST by the section above) — weekly refresh by Auditor 002 (Lead Auditor) (snapshot; `git log origin/main`, `gh pr list`, branch counts at 19:40 GMT; re-run before citing)
 
 Times are GMT. The usage week began Friday 2026-12-11 19:02 GMT and resets Friday 2026-12-18 19:02 GMT.
 
