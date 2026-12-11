@@ -1,0 +1,2783 @@
+{
+ "context": {
+  "EngineStepRef": {
+   "counts": {
+    "def": 9,
+    "theorem": 20
+   },
+   "declarations": [
+    {
+     "kind": "def",
+     "line": 27,
+     "name": "clippedWeight",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 33,
+     "name": "phaseHead",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 40,
+     "name": "phaseStep",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 45,
+     "name": "orbitPath",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 52,
+     "name": "orbit_invariant",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 78,
+     "name": "neighbor_derivative",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 98,
+     "name": "head_derivative_raw",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 120,
+     "name": "head_derivative_block",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 137,
+     "name": "phase_step_head",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 146,
+     "name": "history_derivative",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 155,
+     "name": "twoNodeDirection",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 160,
+     "name": "two_node_probe",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 168,
+     "name": "selfDelayDirection",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 172,
+     "name": "self_coupling_probe",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 179,
+     "name": "unequalHistoryDirection",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 183,
+     "name": "adjacent_history_probe",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 194,
+     "name": "clipping_probe",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 211,
+     "name": "probe_clippedWeight_values",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 215,
+     "name": "probeHist",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 220,
+     "name": "probe_phaseHead_value",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 227,
+     "name": "probe_phaseHead_negative_weight",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 233,
+     "name": "probeLadder",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 237,
+     "name": "probe_phaseStep_values",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 249,
+     "name": "probe_orbitPath_value",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 253,
+     "name": "false_orbit_backward",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 268,
+     "name": "false_orbit_no_frequency",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 282,
+     "name": "false_block_no_pos",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 295,
+     "name": "false_history_no_shift",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 307,
+     "name": "false_neighbor_current_slot",
+     "private": false
+    }
+   ],
+   "git_blob": "23ac2c1cc411641a4d3953073e7a746c12928cda",
+   "imports": [
+    "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "import Mathlib.Analysis.Calculus.Deriv.Add",
+    "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "import Mathlib.Tactic.Ring",
+    "import Mathlib.Tactic.NormNum"
+   ],
+   "module": "EngineStepRef",
+   "path": "lean/AIEFGateCore/AIEFGateCore/EngineStepRef.lean",
+   "print_eval_lines": [
+    {
+     "line": 317,
+     "text": "#print axioms orbit_invariant"
+    },
+    {
+     "line": 318,
+     "text": "#print axioms neighbor_derivative"
+    },
+    {
+     "line": 319,
+     "text": "#print axioms head_derivative_raw"
+    },
+    {
+     "line": 320,
+     "text": "#print axioms head_derivative_block"
+    },
+    {
+     "line": 321,
+     "text": "#print axioms phase_step_head"
+    },
+    {
+     "line": 322,
+     "text": "#print axioms history_derivative"
+    },
+    {
+     "line": 323,
+     "text": "#print axioms two_node_probe"
+    },
+    {
+     "line": 324,
+     "text": "#print axioms self_coupling_probe"
+    },
+    {
+     "line": 325,
+     "text": "#print axioms adjacent_history_probe"
+    },
+    {
+     "line": 326,
+     "text": "#print axioms clipping_probe"
+    },
+    {
+     "line": 327,
+     "text": "#print axioms probe_clippedWeight_values"
+    },
+    {
+     "line": 328,
+     "text": "#print axioms probe_phaseHead_value"
+    },
+    {
+     "line": 329,
+     "text": "#print axioms probe_phaseHead_negative_weight"
+    },
+    {
+     "line": 330,
+     "text": "#print axioms probe_phaseStep_values"
+    },
+    {
+     "line": 331,
+     "text": "#print axioms probe_orbitPath_value"
+    },
+    {
+     "line": 332,
+     "text": "#print axioms false_orbit_backward"
+    },
+    {
+     "line": 333,
+     "text": "#print axioms false_orbit_no_frequency"
+    },
+    {
+     "line": 334,
+     "text": "#print axioms false_block_no_pos"
+    },
+    {
+     "line": 335,
+     "text": "#print axioms false_history_no_shift"
+    },
+    {
+     "line": 336,
+     "text": "#print axioms false_neighbor_current_slot"
+    }
+   ],
+   "print_mentions_in_comments": [],
+   "private_decl_count": 0,
+   "private_decls": [],
+   "sha256": "573adfd6d98181d5734c2293f8867236e78c55c3fe0a5bdaa8f120d4844c2666",
+   "total_lines": 338
+  },
+  "MatrixPhaseBridge": {
+   "counts": {
+    "def": 12,
+    "example": 2,
+    "structure": 1,
+    "theorem": 14
+   },
+   "declarations": [
+    {
+     "kind": "def",
+     "line": 31,
+     "name": "matrixHead",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 36,
+     "name": "matrixStep",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 42,
+     "name": "Uniform",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 47,
+     "name": "matrix_to_scalar",
+     "private": false
+    },
+    {
+     "kind": "structure",
+     "line": 68,
+     "name": "State",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 73,
+     "name": "wrap",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 76,
+     "name": "engineStep",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 85,
+     "name": "Consistent",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 89,
+     "name": "refInput",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 94,
+     "name": "matrix_circle_bridge",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 113,
+     "name": "matrix_head_direction",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 135,
+     "name": "probeW",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 139,
+     "name": "probeX",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 143,
+     "name": "probeW_mean",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 148,
+     "name": "probeW_nonuniform",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 152,
+     "name": "nonuniform_counterexample",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 158,
+     "name": "inconsistent",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 161,
+     "name": "inconsistent_counterexample",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 167,
+     "name": "unequalHistory",
+     "private": false
+    },
+    {
+     "kind": "example",
+     "line": 171,
+     "name": null,
+     "private": false
+    },
+    {
+     "kind": "example",
+     "line": 176,
+     "name": null,
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 195,
+     "name": "probe_matrixHead_value",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 199,
+     "name": "probe_engineStep_shift",
+     "private": false
+    },
+    {
+     "kind": "def",
+     "line": 204,
+     "name": "probeS",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 208,
+     "name": "probe_engineStep_head",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 217,
+     "name": "probe_refInput_values",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 222,
+     "name": "false_bridge_no_consistent",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 234,
+     "name": "false_scalar_no_uniform",
+     "private": false
+    },
+    {
+     "kind": "theorem",
+     "line": 243,
+     "name": "false_head_direction_no_cos",
+     "private": false
+    }
+   ],
+   "git_blob": "f826e982c8a508c54858003cb767014bda3a9d34",
+   "imports": [
+    "import AIEFGateCore.EngineStepRef",
+    "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle"
+   ],
+   "module": "MatrixPhaseBridge",
+   "path": "lean/AIEFGateCore/AIEFGateCore/MatrixPhaseBridge.lean",
+   "print_eval_lines": [
+    {
+     "line": 179,
+     "text": "#print axioms matrix_to_scalar"
+    },
+    {
+     "line": 180,
+     "text": "#print axioms matrix_circle_bridge"
+    },
+    {
+     "line": 181,
+     "text": "#print axioms matrix_head_direction"
+    },
+    {
+     "line": 182,
+     "text": "#print axioms probeW_mean"
+    },
+    {
+     "line": 183,
+     "text": "#print axioms probeW_nonuniform"
+    },
+    {
+     "line": 184,
+     "text": "#print axioms nonuniform_counterexample"
+    },
+    {
+     "line": 185,
+     "text": "#print axioms inconsistent_counterexample"
+    },
+    {
+     "line": 256,
+     "text": "#print axioms false_head_direction_no_cos"
+    },
+    {
+     "line": 257,
+     "text": "#print axioms probe_matrixHead_value"
+    },
+    {
+     "line": 258,
+     "text": "#print axioms probe_engineStep_shift"
+    },
+    {
+     "line": 259,
+     "text": "#print axioms probe_engineStep_head"
+    },
+    {
+     "line": 260,
+     "text": "#print axioms probe_refInput_values"
+    },
+    {
+     "line": 261,
+     "text": "#print axioms false_bridge_no_consistent"
+    },
+    {
+     "line": 262,
+     "text": "#print axioms false_scalar_no_uniform"
+    }
+   ],
+   "print_mentions_in_comments": [],
+   "private_decl_count": 0,
+   "private_decls": [],
+   "sha256": "feac12d4183b46e0565046bebe4d733102fca7fc501f2fc6095bb47f056ce77f",
+   "total_lines": 265
+  }
+ },
+ "engine_anchors": {
+  "FROZEN_A": {
+   "kind": "line",
+   "lines": [
+    70
+   ],
+   "text": [
+    "FROZEN_A = 1.0"
+   ]
+  },
+  "FROZEN_ALPHA": {
+   "kind": "line",
+   "lines": [
+    86
+   ],
+   "text": [
+    "FROZEN_ALPHA = float(np.exp(-FROZEN_DT / FROZEN_T_WINDOW))"
+   ]
+  },
+  "FROZEN_CAPACITY": {
+   "kind": "line",
+   "lines": [
+    87
+   ],
+   "text": [
+    "FROZEN_CAPACITY = (FROZEN_A - FROZEN_DELTA) / FROZEN_Q"
+   ]
+  },
+  "FROZEN_DELTA": {
+   "kind": "line",
+   "lines": [
+    72
+   ],
+   "text": [
+    "FROZEN_DELTA = 0.05"
+   ]
+  },
+  "FROZEN_DT": {
+   "kind": "line",
+   "lines": [
+    64
+   ],
+   "text": [
+    "FROZEN_DT = 0.01"
+   ]
+  },
+  "FROZEN_GAP_TOL": {
+   "kind": "line",
+   "lines": [
+    80
+   ],
+   "text": [
+    "FROZEN_GAP_TOL = 1e-9"
+   ]
+  },
+  "FROZEN_Q": {
+   "kind": "line",
+   "lines": [
+    71
+   ],
+   "text": [
+    "FROZEN_Q = 1.5"
+   ]
+  },
+  "capacity_property": {
+   "kind": "around",
+   "lines": [
+    166,
+    167,
+    168,
+    169
+   ],
+   "text": [
+    "    @property",
+    "    def capacity(self) -> float:",
+    "        \"\"\"Projection capacity: (a - delta) / q\"\"\"",
+    "        return (self.a - self.delta) / self.q"
+   ]
+  },
+  "coupling": {
+   "kind": "span",
+   "lines": [
+    833,
+    834,
+    835
+   ],
+   "spans": [
+    [
+     833,
+     835
+    ]
+   ],
+   "text": [
+    "    coupling = np.sum(",
+    "        state.B * np.sin(delayed[None, :] - state.theta[:, None]), axis=1",
+    "    )"
+   ]
+  },
+  "delayed_read_theta": {
+   "kind": "line",
+   "lines": [
+    730,
+    831
+   ],
+   "text": [
+    "    delayed = state.history[0]",
+    "    delayed = state.history[0]"
+   ]
+  },
+  "history_append": {
+   "kind": "span",
+   "lines": [
+    842,
+    843,
+    844
+   ],
+   "spans": [
+    [
+     842,
+     844
+    ]
+   ],
+   "text": [
+    "    state.history.append(state.theta.copy())",
+    "    if len(state.history) > config.delay_steps + 1:",
+    "        state.history.pop(0)"
+   ]
+  },
+  "history_region": {
+   "kind": "around",
+   "lines": [
+    841,
+    842,
+    843,
+    844
+   ],
+   "text": [
+    "    # Update history",
+    "    state.history.append(state.theta.copy())",
+    "    if len(state.history) > config.delay_steps + 1:",
+    "        state.history.pop(0)"
+   ]
+  },
+  "post_check": {
+   "kind": "span",
+   "lines": [
+    822,
+    823,
+    824,
+    825,
+    826,
+    827,
+    828
+   ],
+   "spans": [
+    [
+     822,
+     828
+    ]
+   ],
+   "text": [
+    "    # Validate projection",
+    "    state.B = B_projected",
+    "    row_sum = np.sum(state.B, axis=1)",
+    "    g_min = float(np.min(config.a - config.q * row_sum))",
+    "    # Recommended #4: Use named constant FROZEN_GAP_TOL",
+    "    if g_min < config.delta - FROZEN_GAP_TOL:",
+    "        raise RuntimeError(f\"Gap projection failed: g_min={g_min}\")"
+   ]
+  },
+  "theta_update": {
+   "kind": "span",
+   "lines": [
+    836,
+    837,
+    838,
+    839
+   ],
+   "spans": [
+    [
+     836,
+     839
+    ]
+   ],
+   "text": [
+    "    state.theta = np.mod(",
+    "        state.theta + config.dt * (omega_arr + coupling), ",
+    "        2.0 * np.pi",
+    "    )"
+   ]
+  },
+  "theta_update_region": {
+   "kind": "around",
+   "lines": [
+    830,
+    831,
+    832,
+    833,
+    834,
+    835,
+    836,
+    837,
+    838,
+    839
+   ],
+   "text": [
+    "    # Update theta",
+    "    delayed = state.history[0]",
+    "    omega_arr = get_omega_array(config.omega)",
+    "    coupling = np.sum(",
+    "        state.B * np.sin(delayed[None, :] - state.theta[:, None]), axis=1",
+    "    )",
+    "    state.theta = np.mod(",
+    "        state.theta + config.dt * (omega_arr + coupling), ",
+    "        2.0 * np.pi",
+    "    )"
+   ]
+  }
+ },
+ "ledger": {
+  "artifacts_current_rows_for_modules": [
+   "worktree,lean/AIEFGateCore/AIEFGateCore/HeteroGuard.lean,e7b670d0dd16c2db6ff94b3887d8f777aa596c3238a7ec791f4d5c4f2750fb03,3823,,not_in_snapshot",
+   "worktree,lean/AIEFGateCore/AIEFGateCore/HeteroStepRef.lean,3993695b87077e8fa820994aad874173f67626a7e0c2862ac8dd461f60a78c79,13477,,not_in_snapshot",
+   "worktree,lean/AIEFGateCore/AIEFGateCore/QueueComposition.lean,73d21ee7511a111895caddadb3ff8ecd14619dc07e521c206e7090a8d71fab6c,6883,,not_in_snapshot",
+   "worktree,lean/AIEFGateCore/AIEFGateCore/ReachableQueue.lean,358b2a7b4345485cec0474eb047c8acb78a5eac94d7285e0e6ef9b8ddfadaaac,7748,,not_in_snapshot"
+  ],
+  "claims_fields": [
+   "claim_id",
+   "study_id",
+   "statement",
+   "artifact_status",
+   "evidence_scope",
+   "supporting_artifacts",
+   "scope_boundary_and_caveat",
+   "prior_status",
+   "audited_status",
+   "audited_qualifier",
+   "audit_source",
+   "reconciliation_note",
+   "legacy_list_refs"
+  ],
+  "claims_rows": 80,
+  "file_level_hits": [],
+  "literal_name_hits": [
+   {
+    "claim_id": "EMP-AIEF13-01",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 0
+   },
+   {
+    "claim_id": "EMP-AIEF13-02",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 1
+   },
+   {
+    "claim_id": "EMP-AIEF14-01",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 2
+   },
+   {
+    "claim_id": "EMP-AIEF14-03",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 4
+   },
+   {
+    "claim_id": "LEAN-CF-01",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 6
+   },
+   {
+    "claim_id": "CAVEAT-MS-8.4",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 7
+   },
+   {
+    "claim_id": "CF01",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 8
+   },
+   {
+    "claim_id": "CF02",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 9
+   },
+   {
+    "claim_id": "CF03",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 10
+   },
+   {
+    "claim_id": "CF04",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 11
+   },
+   {
+    "claim_id": "CF07",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 14
+   },
+   {
+    "claim_id": "CF08",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 15
+   },
+   {
+    "claim_id": "CF09",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 16
+   },
+   {
+    "claim_id": "S02",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 21
+   },
+   {
+    "claim_id": "AUD-CORR-0995",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 43
+   },
+   {
+    "claim_id": "AUD-TOPO-OMEGA",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 44
+   },
+   {
+    "claim_id": "AUD-GATE",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 45
+   },
+   {
+    "claim_id": "AUD-SCOPE-1.4",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 46
+   },
+   {
+    "claim_id": "AUD-RATELAW",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 48
+   },
+   {
+    "claim_id": "AUD-KAPPA-TW",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 49
+   },
+   {
+    "claim_id": "AUD-TIES",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 53
+   },
+   {
+    "claim_id": "AUD-HELDOUT-LABEL",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 58
+   },
+   {
+    "claim_id": "AUD-CYCLE-KERNEL",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 59
+   },
+   {
+    "claim_id": "LEAN-R4",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 60
+   },
+   {
+    "claim_id": "AUD-V4-HELDEVENT",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 61
+   },
+   {
+    "claim_id": "LEAN-KN-01",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 68
+   },
+   {
+    "claim_id": "LEAN-FREEZE-CORE",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 69
+   },
+   {
+    "claim_id": "RES-FREEZE-GATED",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 70
+   },
+   {
+    "claim_id": "RES-FREEZE-NOVELTY",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 72
+   },
+   {
+    "claim_id": "SSRH-ORIG-01",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 73
+   },
+   {
+    "claim_id": "SSRH-ORIG-02",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 74
+   },
+   {
+    "claim_id": "SSRH-ORIG-03",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 75
+   },
+   {
+    "claim_id": "SSRH-ORIG-04",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 76
+   },
+   {
+    "claim_id": "SSRH-ORIG-05",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 77
+   },
+   {
+    "claim_id": "SSRH-ORIG-06",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 78
+   },
+   {
+    "claim_id": "SSRH-ORIG-07",
+    "module": "HeteroStepRef",
+    "name": "row",
+    "row_index": 79
+   },
+   {
+    "claim_id": "EMP-AIEF13-02",
+    "module": "ReachableQueue",
+    "name": "shift",
+    "row_index": 1
+   },
+   {
+    "claim_id": "IMPL-MODULAR-01",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 5
+   },
+   {
+    "claim_id": "S04",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 23
+   },
+   {
+    "claim_id": "S05",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 24
+   },
+   {
+    "claim_id": "AUD-SLOWPOLE",
+    "module": "ReachableQueue",
+    "name": "shift",
+    "row_index": 47
+   },
+   {
+    "claim_id": "AUD-SLOWPOLE",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 47
+   },
+   {
+    "claim_id": "AUD-RATELAW",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 48
+   },
+   {
+    "claim_id": "AUD-TIES",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 53
+   },
+   {
+    "claim_id": "AUD-CYCLE-KERNEL",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 59
+   },
+   {
+    "claim_id": "AUD-V4-HELDEVENT",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 61
+   },
+   {
+    "claim_id": "AUD-TIMESTEP",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 64
+   },
+   {
+    "claim_id": "LEAN-KN-01",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 68
+   },
+   {
+    "claim_id": "LEAN-FREEZE-CORE",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 69
+   },
+   {
+    "claim_id": "RES-FREEZE-GATED",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 70
+   },
+   {
+    "claim_id": "RES-FREEZE-NUM",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 71
+   },
+   {
+    "claim_id": "RES-FREEZE-NOVELTY",
+    "module": "ReachableQueue",
+    "name": "step",
+    "row_index": 72
+   }
+  ],
+  "prose_candidates_flagged": [
+   {
+    "claim_id": "EMP-AIEF13-02",
+    "keywords": [
+     "coupling",
+     "delay",
+     "shift"
+    ],
+    "row_index": 1,
+    "statement_head": "Removing adaptive memory feedback (no_mu) reduces persistent topology (D_B = +0.271061, dz = 4.900), whereas removing co"
+   },
+   {
+    "claim_id": "EMP-AIEF14-01",
+    "keywords": [
+     "delay",
+     "history",
+     "phase",
+     "sin"
+    ],
+    "row_index": 2,
+    "statement_head": "Adaptive edge matrix B is not a unique memory bottleneck: resetting B at the split time (reset_B) reconstructs mature ne"
+   },
+   {
+    "claim_id": "EMP-AIEF14-02",
+    "keywords": [
+     "delay",
+     "history",
+     "phase",
+     "window"
+    ],
+    "row_index": 3,
+    "statement_head": "Under matched split-time phase configurations across 40 seeds (controlled exploratory analysis with fixed recorded desig"
+   },
+   {
+    "claim_id": "EMP-AIEF14-03",
+    "keywords": [
+     "window"
+    ],
+    "row_index": 4,
+    "statement_head": "Across rho in {0.50, 0.75, 1.00, 1.50, 2.00} (200 conditions), separating fixed physical evaluation horizons from normal"
+   },
+   {
+    "claim_id": "IMPL-MODULAR-01",
+    "keywords": [
+     "gap",
+     "window"
+    ],
+    "row_index": 5,
+    "statement_head": "On an identical host/libm environment, aief_modular reproduces monolithic AIEF_1_4_Twindow_sensitivity.py across all 344"
+   },
+   {
+    "claim_id": "LEAN-CF-01",
+    "keywords": [
+     "head"
+    ],
+    "row_index": 6,
+    "statement_head": "For the 2x3 controller incidence matrix C_{2,7} with rows [1, 1, 0] and [1, 0, 1] over R, ker(C_{2,7}) = span{(1, -1, -1"
+   },
+   {
+    "claim_id": "CF01",
+    "keywords": [
+     "guard",
+     "sin"
+    ],
+    "row_index": 8,
+    "statement_head": "The capacity tangent-cone lineality is obtained by zeroing inactive-edge directions and exact active-row sums."
+   },
+   {
+    "claim_id": "CF03",
+    "keywords": [
+     "sin"
+    ],
+    "row_index": 10,
+    "statement_head": "The admissibility map is exactly affine on multiplier-controller fibers, including active endpoint ties."
+   },
+   {
+    "claim_id": "CF04",
+    "keywords": [
+     "sin"
+    ],
+    "row_index": 11,
+    "statement_head": "Kernel preservation is equivalent to a row-space intertwining factorization CD=Gamma C."
+   },
+   {
+    "claim_id": "CF05",
+    "keywords": [
+     "sin"
+    ],
+    "row_index": 12,
+    "statement_head": "The exceptional K3 effective winner map is (7,2,7) throughout 32,001 saved states."
+   },
+   {
+    "claim_id": "CF06",
+    "keywords": [
+     "sin"
+    ],
+    "row_index": 13,
+    "statement_head": "Conditional on the audited winner map, the exceptional controller kernel is span(1,-1,-1)."
+   },
+   {
+    "claim_id": "CF07",
+    "keywords": [
+     "sin"
+    ],
+    "row_index": 14,
+    "statement_head": "The fixed right carrier v is invariant if and only if s2=s7."
+   },
+   {
+    "claim_id": "CF08",
+    "keywords": [
+     "sin"
+    ],
+    "row_index": 15,
+    "statement_head": "After right closure, u(r) is an exact normalized pointwise left covector."
+   },
+   {
+    "claim_id": "CF09",
+    "keywords": [
+     "sin"
+    ],
+    "row_index": 16,
+    "statement_head": "One-sided proposal equalization makes the selected K3 branch matrices converge to the fixed analytic family."
+   },
+   {
+    "claim_id": "CF10",
+    "keywords": [
+     "sin"
+    ],
+    "row_index": 17,
+    "statement_head": "The selected frozen-driver K3 block becomes very close to the fixed analytic family by the saved final time."
+   },
+   {
+    "claim_id": "CF11",
+    "keywords": [
+     "phase"
+    ],
+    "row_index": 18,
+    "statement_head": "Coupled phase/EMA feedback forces both K3 proposal differences to zero asymptotically."
+   },
+   {
+    "claim_id": "S03",
+    "keywords": [
+     "delay",
+     "history",
+     "phase"
+    ],
+    "row_index": 22,
+    "statement_head": "[RETIRED] The mature full delayed system is at equilibrium. -> Replacement: The adaptive weight component is constraint-"
+   },
+   {
+    "claim_id": "S05",
+    "keywords": [
+     "rational"
+    ],
+    "row_index": 24,
+    "statement_head": "[RETIRED] The finite-step exceptional K3 has an operational bare-gamma edge mode. -> Replacement: Node 2 is proposal-vio"
+   },
+   {
+    "claim_id": "S09",
+    "keywords": [
+     "gap"
+    ],
+    "row_index": 28,
+    "statement_head": "[RETIRED] The POD Rayleigh quotient is the exact memory propagation rate. -> Replacement: The relevant rate is measured "
+   },
+   {
+    "claim_id": "S13",
+    "keywords": [
+     "phase"
+    ],
+    "row_index": 32,
+    "statement_head": "[RETIRED] The alignment law is cancellation free. -> Replacement: Tracking and tangential alignment terms are comparable"
+   },
+   {
+    "claim_id": "S18",
+    "keywords": [
+     "coupling",
+     "history",
+     "phase",
+     "sin"
+    ],
+    "row_index": 37,
+    "statement_head": "[RETIRED] Phase-source stabilization occurs because intrinsic/coupling/history terms vanish separately. -> Replacement: "
+   },
+   {
+    "claim_id": "REJ-SPEC-01",
+    "keywords": [
+     "coupling"
+    ],
+    "row_index": 38,
+    "statement_head": "[REJECTED] 8D POD slow-subspace operator compression faithfully captures autonomous post-split dynamics."
+   },
+   {
+    "claim_id": "REJ-LOCK-03",
+    "keywords": [
+     "coupling",
+     "sin"
+    ],
+    "row_index": 40,
+    "statement_head": "[REJECTED] Mature oscillator frequencies satisfy bare zero-sum locking omega_i + G_i = 0."
+   },
+   {
+    "claim_id": "AUD-CORR-0995",
+    "keywords": [
+     "delay",
+     "history"
+    ],
+    "row_index": 43,
+    "statement_head": "Corr_physical \u2248 0.995 (AIEF-1.3 baseline) is specific to the repository's hand-picked natural frequencies; with random f"
+   },
+   {
+    "claim_id": "AUD-TOPO-OMEGA",
+    "keywords": [
+     "delay"
+    ],
+    "row_index": 44,
+    "statement_head": "The persistent topology is largely set by the chosen frequencies: the closed-form rule R_pred(dw) > mu/(eta+mu) is an in"
+   },
+   {
+    "claim_id": "AUD-SCOPE-1.4",
+    "keywords": [
+     "sin"
+    ],
+    "row_index": 46,
+    "statement_head": "AIEF-1.4 has two scopes: the split-state memory ablation is a 40-seed cohort result; the operator / cocycle / Duhamel / "
+   },
+   {
+    "claim_id": "AUD-SLOWPOLE",
+    "keywords": [
+     "gap",
+     "phase",
+     "shift",
+     "sin",
+     "theta"
+    ],
+    "row_index": 47,
+    "statement_head": "[QUARANTINED] 'The EMA pole alpha is the unique slow pole' (18-coordinate augmented spectrum). The derivation is invalid"
+   },
+   {
+    "claim_id": "AUD-RATELAW",
+    "keywords": [
+     "gap",
+     "history",
+     "phase",
+     "rational",
+     "sin"
+    ],
+    "row_index": 48,
+    "statement_head": "On complete, saturated, phase-locked components, for h in the unsigned-incidence controller kernel (row-sum-preserving e"
+   },
+   {
+    "claim_id": "AUD-KAPPA-TW",
+    "keywords": [
+     "sin"
+    ],
+    "row_index": 49,
+    "statement_head": "Per component, kappa_k := r_B,k - 1/T_w (k = number of controlling row edges, 2..5; r_B,k the frozen-fiber B-rate, 1/T_w"
+   },
+   {
+    "claim_id": "AUD-DELAY",
+    "keywords": [
+     "delay",
+     "sin"
+    ],
+    "row_index": 51,
+    "statement_head": "Delay is not necessary but not inert: in sampled ensembles the delayed condition gave more distinct four-seed final topo"
+   },
+   {
+    "claim_id": "AUD-K3",
+    "keywords": [
+     "sin"
+    ],
+    "row_index": 52,
+    "statement_head": "Strict K3 components have zero lineality and one-sided controller-selection rays; they are not eigenmodes. A two-sided f"
+   },
+   {
+    "claim_id": "AUD-REPRO13",
+    "keywords": [
+     "head"
+    ],
+    "row_index": 54,
+    "statement_head": "AIEF-1.3 reproduction: 500/500 runs bit-exact on the 7 arrays and 4 headline scalars; 78/500 bit-exact on all 38 keys (t"
+   },
+   {
+    "claim_id": "AUD-REPRO-B2A95",
+    "keywords": [
+     "head"
+    ],
+    "row_index": 55,
+    "statement_head": "Run b2a95dfbfbe3 reproduces the official run 5a9f093a2fe0 from the committed code (repository commit 6b49a7b): all 40 se"
+   },
+   {
+    "claim_id": "AUD-NOVELTY",
+    "keywords": [
+     "delay"
+    ],
+    "row_index": 56,
+    "statement_head": "Novelty of the AIEF results is not established either way; the ingredients (delayed Kuramoto, Hebbian plasticity, normal"
+   },
+   {
+    "claim_id": "AUD-HELDOUT-LABEL",
+    "keywords": [
+     "delay"
+    ],
+    "row_index": 58,
+    "statement_head": "The audit's held-out prediction target was B_final > B_C, not P_future > 0.5. The two labels are identical in all 440 ru"
+   },
+   {
+    "claim_id": "AUD-CYCLE-KERNEL",
+    "keywords": [
+     "phase"
+    ],
+    "row_index": 59,
+    "statement_head": "At ties the capacity gate is piecewise linear and not differentiable, so the round-2 central-difference matrix was not a"
+   },
+   {
+    "claim_id": "LEAN-R4",
+    "keywords": [
+     "head",
+     "sin"
+    ],
+    "row_index": 60,
+    "statement_head": "Round-4 Lean package lean/AIEFProofs (toolchain leanprover/lean4:v4.33.1; modules Basic, ControllerFiber, ControllerFibe"
+   },
+   {
+    "claim_id": "AUD-V4-HELDEVENT",
+    "keywords": [
+     "sin",
+     "window"
+    ],
+    "row_index": 61,
+    "statement_head": "Blocker for citing Analysis v4 held-event rows at exact-duration boundaries (the fixed_physical_17p5 held events): _held"
+   },
+   {
+    "claim_id": "AUD-V4-RECOVERY-WORDING",
+    "keywords": [
+     "sin",
+     "window"
+    ],
+    "row_index": 62,
+    "statement_head": "Analysis v4 reports first-crossing and held events as 'recovery', but _first_index / _held_index return index 0 when the"
+   },
+   {
+    "claim_id": "AUD-MODULAR-ORACLE",
+    "keywords": [
+     "gap",
+     "window"
+    ],
+    "row_index": 63,
+    "statement_head": "The modular platform is not oracle-certified by the tests in this repository: tests_modular/test_twindow_oracle_equivale"
+   },
+   {
+    "claim_id": "AUD-TIMESTEP",
+    "keywords": [
+     "gap",
+     "guard",
+     "sin"
+    ],
+    "row_index": 64,
+    "statement_head": "OPEN ITEM: timestep accuracy is unverified. No timestep/safeguard convergence study (for example dt, dt/2, dt/4) has bee"
+   },
+   {
+    "claim_id": "AUD-B-SCAFFOLD",
+    "keywords": [
+     "history",
+     "phase"
+    ],
+    "row_index": 65,
+    "statement_head": "OPEN ITEM: 'B is a conditional (continuous-weight) scaffold' is audit wording (resp1 #6, line 19; resp2 #4). The conditi"
+   },
+   {
+    "claim_id": "AUD-CORR-0995-SCOPE",
+    "keywords": [
+     "delay"
+    ],
+    "row_index": 66,
+    "statement_head": "Corr_physical ~0.995 is scoped to the repository's fixed natural-frequency vector. First pass with random omega: mean ~0"
+   },
+   {
+    "claim_id": "AUD-RESP1-UNIFORM",
+    "keywords": [
+     "delay"
+    ],
+    "row_index": 67,
+    "statement_head": "Erratum: AIEFS_audit_response.md \u00a73 item 3 (line 42) says past R 'adds over \u0394\u03c9-only for uniform and repo \u03c9'. For uniform"
+   },
+   {
+    "claim_id": "LEAN-KN-01",
+    "keywords": [
+     "sin"
+    ],
+    "row_index": 68,
+    "statement_head": "For every n >= 3 and every edge list src, dst : Fin m -> Fin n that lists each pair i < j of K_n exactly once (IsComplet"
+   },
+   {
+    "claim_id": "LEAN-FREEZE-CORE",
+    "keywords": [
+     "delay",
+     "phase"
+    ],
+    "row_index": 69,
+    "statement_head": "Lean 4 formalization of the per-edge freezing core only (lean/AIEFFreezeCore/AIEFFreezeCore/FreezeCore.lean): upper_geom"
+   },
+   {
+    "claim_id": "RES-FREEZE-GATED",
+    "keywords": [
+     "phase",
+     "tail",
+     "window"
+    ],
+    "row_index": 70,
+    "statement_head": "Conditional finite-time support freezing for the discrete AIEF weight map (default engine path, real arithmetic): if fro"
+   },
+   {
+    "claim_id": "RES-FREEZE-NUM",
+    "keywords": [
+     "delay",
+     "guard",
+     "window"
+    ],
+    "row_index": 71,
+    "statement_head": "Finite numerical check of the freezing certificates: no finite-window violation was observed among 1,412 issued (run, T)"
+   },
+   {
+    "claim_id": "RES-FREEZE-NOVELTY",
+    "keywords": [
+     "coupling",
+     "delay",
+     "phase",
+     "tail",
+     "theta"
+    ],
+    "row_index": 72,
+    "statement_head": "Novelty assessment for the RES-FREEZE rows. Overlap (known variant): the mechanism 'phase-locking => relax-to-target Heb"
+   },
+   {
+    "claim_id": "SSRH-ORIG-01",
+    "keywords": [
+     "delay",
+     "history"
+    ],
+    "row_index": 73,
+    "statement_head": "[ORIGIN CLAIM] Delay-coupled cross-feedback gives parametric amplification up to 10^8."
+   },
+   {
+    "claim_id": "SSRH-ORIG-02",
+    "keywords": [
+     "history",
+     "phase"
+    ],
+    "row_index": 74,
+    "statement_head": "[ORIGIN CLAIM] QBO imprints in sunspot records correlate with Rieger periods at r = 0.92 [0.84, 0.97], dAIC = 12.4."
+   },
+   {
+    "claim_id": "SSRH-ORIG-03",
+    "keywords": [
+     "history"
+    ],
+    "row_index": 75,
+    "statement_head": "[ORIGIN CLAIM] 60Fe deposits show r = 0.85 Fourier correlation with tidal beats."
+   },
+   {
+    "claim_id": "SSRH-ORIG-04",
+    "keywords": [
+     "phase"
+    ],
+    "row_index": 76,
+    "statement_head": "[ORIGIN CLAIM] Superionic ice phases correlate with piezoelectricity at r = 0.92."
+   },
+   {
+    "claim_id": "SSRH-ORIG-06",
+    "keywords": [
+     "history"
+    ],
+    "row_index": 78,
+    "statement_head": "[ORIGIN CLAIM] Faraday rotation measures (RM ~10-100 rad m^-2; 'RM variances ~20%') probe resonantly amplified fields."
+   },
+   {
+    "claim_id": "SSRH-ORIG-07",
+    "keywords": [
+     "history",
+     "sin"
+    ],
+    "row_index": 79,
+    "statement_head": "[ORIGIN CLAIM] SINDy hypergraph inference reaches F1 ~ 0.88."
+   }
+  ]
+ },
+ "meta": {
+  "counting_rule": "d02 rule (comments blanked; line-start decls; print commands on blanked code)",
+  "direction": "DIRECTION-03",
+  "engine_path": "aief_experiment_engine_v1.py",
+  "engine_sha256": "ca4593fda86a1b0a3d450d68b5ce4bddd08583fdb93deaf17db20dd6b1acdede",
+  "engine_total_lines": 2819,
+  "pin": "2c4a4605c675ee6b99e4b2f5ac4820080a98ae5b"
+ },
+ "modules": {
+  "HeteroGuard": {
+   "counts": {
+    "theorem": 4
+   },
+   "declarations": [
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt M a q delta tol : \u211d)",
+      "(B : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(v : \u2115 \u2192 Fin n \u2192 \u211d)",
+      "(hdt : 0 \u2264 dt)",
+      "(hB : \u2200 i j, 0 \u2264 B i j)",
+      "(hq : 0 < q)",
+      "(hguard : \u2200 i, delta - tol \u2264 a - q * row n B i)",
+      "(hM : 0 \u2264 M)",
+      "(hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M)"
+     ],
+     "conclusion_heuristic": "\u2200 t k, k \u2264 d \u2192 \u2200 i, |iterate n d dt B v t k i| \u2264 M",
+     "docstring": "/-- The guard bound implies the fixed-B model's all-time window invariant. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 25,
+     "modifiers": [],
+     "name": "guarded_window_all_steps",
+     "private": false,
+     "signature_verbatim": "theorem guarded_window_all_steps (n d : \u2115) (dt M a q delta tol : \u211d)\n    (B : Fin n \u2192 Fin n \u2192 \u211d) (v : \u2115 \u2192 Fin n \u2192 \u211d)\n    (hdt : 0 \u2264 dt) (hB : \u2200 i j, 0 \u2264 B i j) (hq : 0 < q)\n    (hguard : \u2200 i, delta - tol \u2264 a - q * row n B i)\n    (hcap : dt * ((a - delta + tol) / q) \u2264 1)\n    (hM : 0 \u2264 M) (hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M) :\n    \u2200 t k, k \u2264 d \u2192 \u2200 i, |iterate n d dt B v t k i| \u2264 M",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "(1 / 100 : \u211d) * ((1 - 1 / 20 + 1 / 1000000000) / (3 / 2)) < 1",
+     "docstring": "/-- Exact-rational comparison for the read default constants. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 40,
+     "modifiers": [],
+     "name": "engine_constants_safe",
+     "private": false,
+     "signature_verbatim": "theorem engine_constants_safe :\n    (1 / 100 : \u211d) * ((1 - 1 / 20 + 1 / 1000000000) / (3 / 2)) < 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (\u2200 (n d : \u2115) (dt M a q delta tol : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d) (v : \u2115 \u2192 Fin n \u2192 \u211d)\n      (_hdt : 0 \u2264 dt) (_hB : \u2200 i j, 0 \u2264 B i j) (_hq : 0 < q)\n      (_hguard : \u2200 i, delta - tol \u2264 a - q * row n B i) (_hcap : True)\n      (_hM : 0 \u2264 M) (_hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M),\n      \u2200 t k, k \u2264 d \u2192 \u2200 i, |iterate n d dt B v t k i| \u2264 M)",
+     "docstring": "/-- Dropping the cap from `guarded_window_all_steps` is false (`n = 1`, `B = 2`, `a = 2`, `q =\n1`). -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 51,
+     "modifiers": [],
+     "name": "false_guarded_no_cap",
+     "private": false,
+     "signature_verbatim": "theorem false_guarded_no_cap :\n    \u00ac (\u2200 (n d : \u2115) (dt M a q delta tol : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d) (v : \u2115 \u2192 Fin n \u2192 \u211d)\n      (_hdt : 0 \u2264 dt) (_hB : \u2200 i j, 0 \u2264 B i j) (_hq : 0 < q)\n      (_hguard : \u2200 i, delta - tol \u2264 a - q * row n B i) (_hcap : True)\n      (_hM : 0 \u2264 M) (_hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M),\n      \u2200 t k, k \u2264 d \u2192 \u2200 i, |iterate n d dt B v t k i| \u2264 M)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (\u2200 (n d : \u2115) (dt M a q delta tol : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d) (v : \u2115 \u2192 Fin n \u2192 \u211d)\n      (_hdt : 0 \u2264 dt) (_hB : \u2200 i j, 0 \u2264 B i j) (_hq : True)\n      (_hguard : \u2200 i, delta - tol \u2264 a - q * row n B i)\n      (_hcap : dt * ((a - delta + tol) / q) \u2264 1)\n      (_hM : 0 \u2264 M) (_hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M),\n      \u2200 t k, k \u2264 d \u2192 \u2200 i, |iterate n d dt B v t k i| \u2264 M)",
+     "docstring": "/-- Dropping `0 < q` from `guarded_window_all_steps` is false (`q = 0`: the cap reads `dt\u00b70 \u2264\n1`). -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 65,
+     "modifiers": [],
+     "name": "false_guarded_no_q",
+     "private": false,
+     "signature_verbatim": "theorem false_guarded_no_q :\n    \u00ac (\u2200 (n d : \u2115) (dt M a q delta tol : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d) (v : \u2115 \u2192 Fin n \u2192 \u211d)\n      (_hdt : 0 \u2264 dt) (_hB : \u2200 i j, 0 \u2264 B i j) (_hq : True)\n      (_hguard : \u2200 i, delta - tol \u2264 a - q * row n B i)\n      (_hcap : dt * ((a - delta + tol) / q) \u2264 1)\n      (_hM : 0 \u2264 M) (_hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M),\n      \u2200 t k, k \u2264 d \u2192 \u2200 i, |iterate n d dt B v t k i| \u2264 M)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    }
+   ],
+   "git_blob": "094af09336ec4c237cd553c4b5cea8cbe033ae61",
+   "imports": [
+    "import AIEFGateCore.HeteroStepRef"
+   ],
+   "module": "HeteroGuard",
+   "path": "lean/AIEFGateCore/AIEFGateCore/HeteroGuard.lean",
+   "print_eval_lines": [
+    {
+     "line": 44,
+     "text": "#print axioms guarded_window_all_steps"
+    },
+    {
+     "line": 45,
+     "text": "#print axioms engine_constants_safe"
+    },
+    {
+     "line": 78,
+     "text": "#print axioms false_guarded_no_cap"
+    },
+    {
+     "line": 79,
+     "text": "#print axioms false_guarded_no_q"
+    }
+   ],
+   "print_mentions_in_comments": [],
+   "private_decl_count": 0,
+   "private_decls": [],
+   "sha256": "e7b670d0dd16c2db6ff94b3887d8f777aa596c3238a7ec791f4d5c4f2750fb03",
+   "total_lines": 82,
+   "variable_lines": []
+  },
+  "HeteroStepRef": {
+   "counts": {
+    "def": 5,
+    "theorem": 13
+   },
+   "declarations": [
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt omega : \u211d)",
+      "(B : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(x : \u2115 \u2192 Fin n \u2192 \u211d)",
+      "(i : Fin n)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Mirrors the fixed-B unwrapped phase coupling in engine lines 830\u2013839.\n    Excludes modulo, shuffle, B dynamics and the gate; B is not clipped here. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 30,
+     "modifiers": [],
+     "name": "phaseHeadW",
+     "private": false,
+     "signature_verbatim": "def phaseHeadW (n d : \u2115) (dt omega : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d)\n    (x : \u2115 \u2192 Fin n \u2192 \u211d) (i : Fin n) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt omega : \u211d)",
+      "(B : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(x : \u2115 \u2192 Fin n \u2192 \u211d)",
+      "(k : \u2115)",
+      "(i : Fin n)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 35,
+     "modifiers": [],
+     "name": "phaseStepW",
+     "private": false,
+     "signature_verbatim": "def phaseStepW (n d : \u2115) (dt omega : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d)\n    (x : \u2115 \u2192 Fin n \u2192 \u211d) (k : \u2115) (i : Fin n) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt omega b : \u211d)",
+      "(B : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(hB : \u2200 i j, i \u2260 j \u2192 B i j = clippedWeight b)",
+      "(x : \u2115 \u2192 Fin n \u2192 \u211d)",
+      "(k : \u2115)",
+      "(i : Fin n)"
+     ],
+     "conclusion_heuristic": "phaseStepW n d dt omega B x k i = phaseStep n d dt omega b x k i",
+     "docstring": "/-- The new step exactly recovers main's scalar step for common off-diagonal B. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 40,
+     "modifiers": [],
+     "name": "agrees_main",
+     "private": false,
+     "signature_verbatim": "theorem agrees_main (n d : \u2115) (dt omega b : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d)\n    (hB : \u2200 i j, i \u2260 j \u2192 B i j = clippedWeight b)\n    (x : \u2115 \u2192 Fin n \u2192 \u211d) (k : \u2115) (i : Fin n) :\n    phaseStepW n d dt omega B x k i = phaseStep n d dt omega b x k i",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n : \u2115)",
+      "(B : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(i : Fin n)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 54,
+     "modifiers": [],
+     "name": "row",
+     "private": false,
+     "signature_verbatim": "def row (n : \u2115) (B : Fin n \u2192 Fin n \u2192 \u211d) (i : Fin n) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt : \u211d)",
+      "(B : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(v : \u2115 \u2192 Fin n \u2192 \u211d)",
+      "(k : \u2115)",
+      "(i : Fin n)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 57,
+     "modifiers": [],
+     "name": "linearStep",
+     "private": false,
+     "signature_verbatim": "def linearStep (n d : \u2115) (dt : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d)\n    (v : \u2115 \u2192 Fin n \u2192 \u211d) (k : \u2115) (i : Fin n) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt : \u211d)",
+      "(B : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(v : \u2115 \u2192 Fin n \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "\u2115 \u2192 (\u2115 \u2192 Fin n \u2192 \u211d)\n  | 0 => v\n  | t + 1 => linearStep n d dt B (iterate n d dt B v t)",
+     "docstring": "",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 62,
+     "modifiers": [],
+     "name": "iterate",
+     "private": false,
+     "signature_verbatim": "def iterate (n d : \u2115) (dt : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d)\n    (v : \u2115 \u2192 Fin n \u2192 \u211d) : \u2115 \u2192 (\u2115 \u2192 Fin n \u2192 \u211d)\n  | 0 => v\n  | t + 1 => linearStep n d dt B (iterate n d dt B v t)\n\n/-- Weighted head derivative at the prepared rotating orbit. -/",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt omega Omega theta : \u211d)",
+      "(B : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(hdiag : \u2200 i, B i i = 0)",
+      "(v : \u2115 \u2192 Fin n \u2192 \u211d)",
+      "(i : Fin n)"
+     ],
+     "conclusion_heuristic": "HasDerivAt (fun t => phaseHeadW n d dt omega B (orbitPath n dt Omega theta v t) i)\n      ((1 - dt * row n B i * Real.cos ((d : \u211d) * dt * Omega)) * v 0 i +\n        dt * Real.cos ((d : \u211d) * dt * Omega) * \u2211 j, B i j * v d j) 0",
+     "docstring": "/-- Weighted head derivative at the prepared rotating orbit. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 68,
+     "modifiers": [],
+     "name": "weighted_head_derivative",
+     "private": false,
+     "signature_verbatim": "theorem weighted_head_derivative (n d : \u2115) (dt omega Omega theta : \u211d)\n    (B : Fin n \u2192 Fin n \u2192 \u211d) (hdiag : \u2200 i, B i i = 0)\n    (v : \u2115 \u2192 Fin n \u2192 \u211d) (i : Fin n) :\n    HasDerivAt (fun t => phaseHeadW n d dt omega B (orbitPath n dt Omega theta v t) i)\n      ((1 - dt * row n B i * Real.cos ((d : \u211d) * dt * Omega)) * v 0 i +\n        dt * Real.cos ((d : \u211d) * dt * Omega) * \u2211 j, B i j * v d j) 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt omega theta : \u211d)",
+      "(B : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(hdiag : \u2200 i, B i i = 0)",
+      "(v : \u2115 \u2192 Fin n \u2192 \u211d)",
+      "(k : \u2115)",
+      "(i : Fin n)"
+     ],
+     "conclusion_heuristic": "HasDerivAt (fun t => phaseStepW n d dt omega B (orbitPath n dt 0 theta v t) k i)\n      (linearStep n d dt B v k i) 0",
+     "docstring": "/-- Full step derivative at \u03a9=0; retained slots use main's history derivative. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 101,
+     "modifiers": [],
+     "name": "weighted_step_derivative",
+     "private": false,
+     "signature_verbatim": "theorem weighted_step_derivative (n d : \u2115) (dt omega theta : \u211d)\n    (B : Fin n \u2192 Fin n \u2192 \u211d) (hdiag : \u2200 i, B i i = 0)\n    (v : \u2115 \u2192 Fin n \u2192 \u211d) (k : \u2115) (i : Fin n) :\n    HasDerivAt (fun t => phaseStepW n d dt omega B (orbitPath n dt 0 theta v t) k i)\n      (linearStep n d dt B v k i) 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt M : \u211d)",
+      "(B : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(v : \u2115 \u2192 Fin n \u2192 \u211d)",
+      "(hdt : 0 \u2264 dt)",
+      "(hB : \u2200 i j, 0 \u2264 B i j)",
+      "(hrow : \u2200 i, dt * row n B i \u2264 1)",
+      "(_hM : 0 \u2264 M)",
+      "(hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M)"
+     ],
+     "conclusion_heuristic": "\u2200 k, k \u2264 d \u2192 \u2200 i, |linearStep n d dt B v k i| \u2264 M",
+     "docstring": "/-- One step is a convex combination of current and delayed components. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 113,
+     "modifiers": [],
+     "name": "window_step",
+     "private": false,
+     "signature_verbatim": "theorem window_step (n d : \u2115) (dt M : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d)\n    (v : \u2115 \u2192 Fin n \u2192 \u211d) (hdt : 0 \u2264 dt) (hB : \u2200 i j, 0 \u2264 B i j)\n    (hrow : \u2200 i, dt * row n B i \u2264 1) (_hM : 0 \u2264 M)\n    (hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M) :\n    \u2200 k, k \u2264 d \u2192 \u2200 i, |linearStep n d dt B v k i| \u2264 M",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt M : \u211d)",
+      "(B : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(v : \u2115 \u2192 Fin n \u2192 \u211d)",
+      "(hdt : 0 \u2264 dt)",
+      "(hB : \u2200 i j, 0 \u2264 B i j)",
+      "(hrow : \u2200 i, dt * row n B i \u2264 1)",
+      "(hM : 0 \u2264 M)",
+      "(hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M)"
+     ],
+     "conclusion_heuristic": "\u2200 t k, k \u2264 d \u2192 \u2200 i, |iterate n d dt B v t k i| \u2264 M",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 143,
+     "modifiers": [],
+     "name": "window_all_steps",
+     "private": false,
+     "signature_verbatim": "theorem window_all_steps (n d : \u2115) (dt M : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d)\n    (v : \u2115 \u2192 Fin n \u2192 \u211d) (hdt : 0 \u2264 dt) (hB : \u2200 i j, 0 \u2264 B i j)\n    (hrow : \u2200 i, dt * row n B i \u2264 1) (hM : 0 \u2264 M)\n    (hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M) :\n    \u2200 t k, k \u2264 d \u2192 \u2200 i, |iterate n d dt B v t k i| \u2264 M",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(a q delta tol r : \u211d)",
+      "(hq : 0 < q)",
+      "(hguard : delta - tol \u2264 a - q * r)"
+     ],
+     "conclusion_heuristic": "r \u2264 (a - delta + tol) / q",
+     "docstring": "/-- Guard algebra; valid for both gate branches on non-raising exact-real steps. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 154,
+     "modifiers": [],
+     "name": "guard_row_bound",
+     "private": false,
+     "signature_verbatim": "theorem guard_row_bound (a q delta tol r : \u211d) (hq : 0 < q)\n    (hguard : delta - tol \u2264 a - q * r) : r \u2264 (a - delta + tol) / q",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt : \u211d)",
+      "(B : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(i : Fin n)",
+      "(hd : 0 < d)",
+      "(hr : 1 < dt * row n B i)"
+     ],
+     "conclusion_heuristic": "\u2115 \u2192 Fin n \u2192 \u211d := fun k _ => if k = 0 then 1 else -1\n    (\u2200 k, k \u2264 d \u2192 \u2200 j, |v k j| \u2264 1) \u2227\n    |linearStep n d dt B v 0 i| = 2 * dt * row n B i - 1 \u2227\n    1 < |linearStep n d dt B v 0 i|",
+     "docstring": "/-- For d\u22651, a failing row has an exact head growth witness. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 160,
+     "modifiers": [],
+     "name": "growth_witness",
+     "private": false,
+     "signature_verbatim": "theorem growth_witness (n d : \u2115) (dt : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d)\n    (i : Fin n) (hd : 0 < d) (hr : 1 < dt * row n B i) :\n    let v : \u2115 \u2192 Fin n \u2192 \u211d := fun k _ => if k = 0 then 1 else -1\n    (\u2200 k, k \u2264 d \u2192 \u2200 j, |v k j| \u2264 1) \u2227\n    |linearStep n d dt B v 0 i| = 2 * dt * row n B i - 1 \u2227\n    1 < |linearStep n d dt B v 0 i|",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "linearStep 1 1 (1/2) (fun _ _ => 1) (fun k _ => if k = 0 then 1 else 3) 0 0 = 2 \u2227\n      linearStep 1 1 (1/2) (fun _ _ => 1) (fun k _ => if k = 0 then 1 else 3) 1 0 = 1",
+     "docstring": "/-- `linearStep` with `n = 1`, `d = 1`, `dt = 1/2`, `B = 1`, window `(1, 3)`: head\n`(1 - 1/2)\u00b71 + (1/2)\u00b73 = 2`, slot 1 copies slot 0. `1 + dt\u00b7row` gives `3`, reading slot 0 in the sum\ngives `1`, a row sum without the diagonal gives `5/2`, an unshifted slot 1 gives `3`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 195,
+     "modifiers": [],
+     "name": "probe_linearStep_values",
+     "private": false,
+     "signature_verbatim": "theorem probe_linearStep_values :\n    linearStep 1 1 (1/2) (fun _ _ => 1) (fun k _ => if k = 0 then 1 else 3) 0 0 = 2 \u2227\n      linearStep 1 1 (1/2) (fun _ _ => 1) (fun k _ => if k = 0 then 1 else 3) 1 0 = 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "phaseHeadW 2 1 2 (1/4) (fun _ _ => 1/2) probeHist 0 = 3/2",
+     "docstring": "/-- Head with `dt = 2`, `\u03c9 = 1/4`, `B = 1/2` on `EngineStepRef.probeHist`: one delayed neighbour,\nso `2\u00b7(1/4 + 1/2) = 3/2`. Reading the current slot of the neighbour gives `1/2`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 202,
+     "modifiers": [],
+     "name": "probe_phaseHeadW_value",
+     "private": false,
+     "signature_verbatim": "theorem probe_phaseHeadW_value :\n    phaseHeadW 2 1 2 (1/4) (fun _ _ => 1/2) probeHist 0 = 3/2",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (\u2200 (n d : \u2115) (dt M : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d) (v : \u2115 \u2192 Fin n \u2192 \u211d) (_hdt : 0 \u2264 dt)\n      (_hB : \u2200 i j, 0 \u2264 B i j) (_hrow : True) (_hM : 0 \u2264 M)\n      (_hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M),\n      \u2200 k, k \u2264 d \u2192 \u2200 i, |linearStep n d dt B v k i| \u2264 M)",
+     "docstring": "/-- Dropping the row condition from `window_step` is false (`n = 1`, `B = 2`, `dt = 1`: head\n`-3`). -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 210,
+     "modifiers": [],
+     "name": "false_window_step_no_row",
+     "private": false,
+     "signature_verbatim": "theorem false_window_step_no_row :\n    \u00ac (\u2200 (n d : \u2115) (dt M : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d) (v : \u2115 \u2192 Fin n \u2192 \u211d) (_hdt : 0 \u2264 dt)\n      (_hB : \u2200 i j, 0 \u2264 B i j) (_hrow : True) (_hM : 0 \u2264 M)\n      (_hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M),\n      \u2200 k, k \u2264 d \u2192 \u2200 i, |linearStep n d dt B v k i| \u2264 M)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (\u2200 (n d : \u2115) (dt M : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d) (v : \u2115 \u2192 Fin n \u2192 \u211d) (_hdt : 0 \u2264 dt)\n      (_hB : True) (_hrow : \u2200 i, dt * row n B i \u2264 1) (_hM : 0 \u2264 M)\n      (_hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M),\n      \u2200 k, k \u2264 d \u2192 \u2200 i, |linearStep n d dt B v k i| \u2264 M)",
+     "docstring": "/-- Dropping `0 \u2264 B` from `window_step` is false (`n = 2`, `B = [[1,-1],[-1,1]]`, row sums `0`). -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 222,
+     "modifiers": [],
+     "name": "false_window_step_no_nonneg",
+     "private": false,
+     "signature_verbatim": "theorem false_window_step_no_nonneg :\n    \u00ac (\u2200 (n d : \u2115) (dt M : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d) (v : \u2115 \u2192 Fin n \u2192 \u211d) (_hdt : 0 \u2264 dt)\n      (_hB : True) (_hrow : \u2200 i, dt * row n B i \u2264 1) (_hM : 0 \u2264 M)\n      (_hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M),\n      \u2200 k, k \u2264 d \u2192 \u2200 i, |linearStep n d dt B v k i| \u2264 M)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (\u2200 (n d : \u2115) (dt M : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d) (v : \u2115 \u2192 Fin n \u2192 \u211d) (_hdt : True)\n      (_hB : \u2200 i j, 0 \u2264 B i j) (_hrow : \u2200 i, dt * row n B i \u2264 1) (_hM : 0 \u2264 M)\n      (_hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M),\n      \u2200 k, k \u2264 d \u2192 \u2200 i, |linearStep n d dt B v k i| \u2264 M)",
+     "docstring": "/-- Dropping `0 \u2264 dt` from `window_step` is false (`n = 1`, `B = 1`, `dt = -1`: head `3`). -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 236,
+     "modifiers": [],
+     "name": "false_window_step_no_dt",
+     "private": false,
+     "signature_verbatim": "theorem false_window_step_no_dt :\n    \u00ac (\u2200 (n d : \u2115) (dt M : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d) (v : \u2115 \u2192 Fin n \u2192 \u211d) (_hdt : True)\n      (_hB : \u2200 i j, 0 \u2264 B i j) (_hrow : \u2200 i, dt * row n B i \u2264 1) (_hM : 0 \u2264 M)\n      (_hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M),\n      \u2200 k, k \u2264 d \u2192 \u2200 i, |linearStep n d dt B v k i| \u2264 M)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (\u2200 (n d : \u2115) (dt M : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d) (v : \u2115 \u2192 Fin n \u2192 \u211d) (_hdt : 0 \u2264 dt)\n      (_hB : \u2200 i j, 0 \u2264 B i j) (_hrow : True) (_hM : 0 \u2264 M)\n      (_hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M),\n      \u2200 t k, k \u2264 d \u2192 \u2200 i, |iterate n d dt B v t k i| \u2264 M)",
+     "docstring": "/-- Dropping the row condition from `window_all_steps` is false (`n = 1`, `B = 2`, `dt = 1`,\n`t = 1`: head `-3`). Audit note N5. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 249,
+     "modifiers": [],
+     "name": "false_window_all_no_row",
+     "private": false,
+     "signature_verbatim": "theorem false_window_all_no_row :\n    \u00ac (\u2200 (n d : \u2115) (dt M : \u211d) (B : Fin n \u2192 Fin n \u2192 \u211d) (v : \u2115 \u2192 Fin n \u2192 \u211d) (_hdt : 0 \u2264 dt)\n      (_hB : \u2200 i j, 0 \u2264 B i j) (_hrow : True) (_hM : 0 \u2264 M)\n      (_hv : \u2200 k, k \u2264 d \u2192 \u2200 i, |v k i| \u2264 M),\n      \u2200 t k, k \u2264 d \u2192 \u2200 i, |iterate n d dt B v t k i| \u2264 M)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    }
+   ],
+   "git_blob": "0408e08e65a2c3ce3223bd99cb695de8265a4a9b",
+   "imports": [
+    "import AIEFGateCore.EngineStepRef"
+   ],
+   "module": "HeteroStepRef",
+   "path": "lean/AIEFGateCore/AIEFGateCore/HeteroStepRef.lean",
+   "print_eval_lines": [
+    {
+     "line": 179,
+     "text": "#print axioms agrees_main"
+    },
+    {
+     "line": 180,
+     "text": "#print axioms weighted_head_derivative"
+    },
+    {
+     "line": 181,
+     "text": "#print axioms weighted_step_derivative"
+    },
+    {
+     "line": 182,
+     "text": "#print axioms window_step"
+    },
+    {
+     "line": 183,
+     "text": "#print axioms window_all_steps"
+    },
+    {
+     "line": 184,
+     "text": "#print axioms guard_row_bound"
+    },
+    {
+     "line": 185,
+     "text": "#print axioms growth_witness"
+    },
+    {
+     "line": 260,
+     "text": "#print axioms false_window_all_no_row"
+    },
+    {
+     "line": 261,
+     "text": "#print axioms probe_linearStep_values"
+    },
+    {
+     "line": 262,
+     "text": "#print axioms probe_phaseHeadW_value"
+    },
+    {
+     "line": 263,
+     "text": "#print axioms false_window_step_no_row"
+    },
+    {
+     "line": 264,
+     "text": "#print axioms false_window_step_no_nonneg"
+    },
+    {
+     "line": 265,
+     "text": "#print axioms false_window_step_no_dt"
+    }
+   ],
+   "print_mentions_in_comments": [],
+   "private_decl_count": 0,
+   "private_decls": [],
+   "sha256": "3993695b87077e8fa820994aad874173f67626a7e0c2862ac8dd461f60a78c79",
+   "total_lines": 268,
+   "variable_lines": []
+  },
+  "QueueComposition": {
+   "counts": {
+    "def": 2,
+    "theorem": 8
+   },
+   "declarations": [
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(s : ReachableQueue.State n d)"
+     ],
+     "conclusion_heuristic": "MatrixPhaseBridge.State n",
+     "docstring": "/-- Finite oldest-first queue viewed as the earlier newest-first abstract state.\nThe arbitrary zero tail is never observed in retained slots. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 28,
+     "modifiers": [],
+     "name": "abstractState",
+     "private": false,
+     "signature_verbatim": "def abstractState (n d : \u2115) (s : ReachableQueue.State n d) : MatrixPhaseBridge.State n",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(s : ReachableQueue.State n d)",
+      "(h : ReachableQueue.Consistent n d s)"
+     ],
+     "conclusion_heuristic": "MatrixPhaseBridge.Consistent n (abstractState n d s)",
+     "docstring": "/-- Translate the finite queue invariant to the exact hypothesis used by the bridge. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 32,
+     "modifiers": [],
+     "name": "consistent_transfer",
+     "private": false,
+     "signature_verbatim": "theorem consistent_transfer (n d : \u2115) (s : ReachableQueue.State n d)\n    (h : ReachableQueue.Consistent n d s) :\n    MatrixPhaseBridge.Consistent n (abstractState n d s)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(theta : Fin n \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "ReachableQueue.State n d",
+     "docstring": "/-- Standard initial history contains d+1 copies of the initial theta. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 39,
+     "modifiers": [],
+     "name": "initState",
+     "private": false,
+     "signature_verbatim": "def initState (n d : \u2115) (theta : Fin n \u2192 \u211d) : ReachableQueue.State n d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(theta : Fin n \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "ReachableQueue.Consistent n d (initState n d theta)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 42,
+     "modifiers": [],
+     "name": "initialized_consistent",
+     "private": false,
+     "signature_verbatim": "theorem initialized_consistent (n d : \u2115) (theta : Fin n \u2192 \u211d) :\n    ReachableQueue.Consistent n d (initState n d theta)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d k : \u2115)",
+      "(dt omega : \u211d)",
+      "(W : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(s : ReachableQueue.State n d)",
+      "(hk : k \u2264 d)",
+      "(i : Fin n)"
+     ],
+     "conclusion_heuristic": "ReachableQueue.view n d (ReachableQueue.step n d dt omega W s) \u27e8k, by omega\u27e9 i =\n      (MatrixPhaseBridge.engineStep n d dt omega W (abstractState n d s)).history k i",
+     "docstring": "/-- The finite and unbounded models agree on retained queue slots after one step. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 48,
+     "modifiers": [],
+     "name": "finite_abstract_step",
+     "private": false,
+     "signature_verbatim": "theorem finite_abstract_step (n d k : \u2115) (dt omega : \u211d)\n    (W : Fin n \u2192 Fin n \u2192 \u211d) (s : ReachableQueue.State n d) (hk : k \u2264 d)\n    (i : Fin n) :\n    ReachableQueue.view n d (ReachableQueue.step n d dt omega W s) \u27e8k, by omega\u27e9 i =\n      (MatrixPhaseBridge.engineStep n d dt omega W (abstractState n d s)).history k i",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d k t : \u2115)",
+      "(dt omega : \u211d)",
+      "(W : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(theta : Fin n \u2192 \u211d)",
+      "(hd : 0 < d)",
+      "(hk : k \u2264 d)",
+      "(i : Fin n)"
+     ],
+     "conclusion_heuristic": "let s := ReachableQueue.iterate n d\n      (fun x => (ReachableQueue.step n d dt omega W x).theta) t (initState n d theta)\n    MatrixPhaseBridge.Consistent n (abstractState n d s) \u2227\n      (ReachableQueue.view n d (ReachableQueue.step n d dt omega W s)\n        \u27e8k, by omega\u27e9 i : Real.Angle) =\n      (MatrixPhaseBridge.matrixStep n d dt omega W\n        (MatrixPhaseBridge.refInput n (abstractState n d s)) k i : Real.Angle)",
+     "docstring": "/-- Starting with a constant finite queue, every fixed-W iterate satisfies the\nold bridge hypothesis and the following step agrees with the matrix reference\non every retained circle coordinate. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 69,
+     "modifiers": [],
+     "name": "initialized_trajectory_bridge",
+     "private": false,
+     "signature_verbatim": "theorem initialized_trajectory_bridge (n d k t : \u2115) (dt omega : \u211d)\n    (W : Fin n \u2192 Fin n \u2192 \u211d) (theta : Fin n \u2192 \u211d) (hd : 0 < d) (hk : k \u2264 d)\n    (i : Fin n) :\n    let s := ReachableQueue.iterate n d\n      (fun x => (ReachableQueue.step n d dt omega W x).theta) t (initState n d theta)\n    MatrixPhaseBridge.Consistent n (abstractState n d s) \u2227\n      (ReachableQueue.view n d (ReachableQueue.step n d dt omega W s)\n        \u27e8k, by omega\u27e9 i : Real.Angle) =\n      (MatrixPhaseBridge.matrixStep n d dt omega W\n        (MatrixPhaseBridge.refInput n (abstractState n d s)) k i : Real.Angle)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "(abstractState 1 1 ReachableQueue.probeState).history 0 0 = 1 \u2227\n      (abstractState 1 1 ReachableQueue.probeState).history 1 0 = 0",
+     "docstring": "/-- The abstract view is newest-first: lag 0 is the newest finite slot `1`, the unobserved tail\n`0`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 97,
+     "modifiers": [],
+     "name": "probe_abstractState_values",
+     "private": false,
+     "signature_verbatim": "theorem probe_abstractState_values :\n    (abstractState 1 1 ReachableQueue.probeState).history 0 0 = 1 \u2227\n      (abstractState 1 1 ReachableQueue.probeState).history 1 0 = 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "(initState 1 1 (fun _ => 2)).history 1 0 = 2 \u2227 (initState 1 1 (fun _ => 2)).theta 0 = 2",
+     "docstring": "/-- The initial queue holds `d + 1` copies of the initial phase. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 104,
+     "modifiers": [],
+     "name": "probe_initState_values",
+     "private": false,
+     "signature_verbatim": "theorem probe_initState_values :\n    (initState 1 1 (fun _ => 2)).history 1 0 = 2 \u2227 (initState 1 1 (fun _ => 2)).theta 0 = 2",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (\u2200 (n d : \u2115) (s : ReachableQueue.State n d) (_h : True),\n      MatrixPhaseBridge.Consistent n (abstractState n d s))",
+     "docstring": "/-- Dropping the queue invariant from `consistent_transfer` is false (`ReachableQueue.bad`). -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 109,
+     "modifiers": [],
+     "name": "false_transfer_no_consistent",
+     "private": false,
+     "signature_verbatim": "theorem false_transfer_no_consistent :\n    \u00ac (\u2200 (n d : \u2115) (s : ReachableQueue.State n d) (_h : True),\n      MatrixPhaseBridge.Consistent n (abstractState n d s))",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (\u2200 (n d k : \u2115) (dt omega : \u211d) (W : Fin n \u2192 Fin n \u2192 \u211d) (s : ReachableQueue.State n d)\n      (hk : k \u2264 d) (i : Fin n),\n      ReachableQueue.view n d (ReachableQueue.step n d dt omega W s) \u27e8k, by omega\u27e9 i =\n        (MatrixPhaseBridge.engineStep n d dt omega W (abstractState n d s)).history 0 i)",
+     "docstring": "/-- `finite_abstract_step` reading slot `0` of the unbounded step instead of slot `k` is false\n(`probeState`, `dt = 0`, `k = 1`: the retained lag-1 value `1` against the new head `0`). Audit\nnote N5. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 121,
+     "modifiers": [],
+     "name": "false_finite_step_head_slot",
+     "private": false,
+     "signature_verbatim": "theorem false_finite_step_head_slot :\n    \u00ac (\u2200 (n d k : \u2115) (dt omega : \u211d) (W : Fin n \u2192 Fin n \u2192 \u211d) (s : ReachableQueue.State n d)\n      (hk : k \u2264 d) (i : Fin n),\n      ReachableQueue.view n d (ReachableQueue.step n d dt omega W s) \u27e8k, by omega\u27e9 i =\n        (MatrixPhaseBridge.engineStep n d dt omega W (abstractState n d s)).history 0 i)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    }
+   ],
+   "git_blob": "e273dcbc3df46e59314bc6ba76f9c0b474f4a878",
+   "imports": [
+    "import AIEFGateCore.MatrixPhaseBridge",
+    "import AIEFGateCore.ReachableQueue"
+   ],
+   "module": "QueueComposition",
+   "path": "lean/AIEFGateCore/AIEFGateCore/QueueComposition.lean",
+   "print_eval_lines": [
+    {
+     "line": 90,
+     "text": "#print axioms finite_abstract_step"
+    },
+    {
+     "line": 91,
+     "text": "#print axioms initialized_trajectory_bridge"
+    },
+    {
+     "line": 132,
+     "text": "#print axioms false_finite_step_head_slot"
+    },
+    {
+     "line": 133,
+     "text": "#print axioms probe_abstractState_values"
+    },
+    {
+     "line": 134,
+     "text": "#print axioms probe_initState_values"
+    },
+    {
+     "line": 135,
+     "text": "#print axioms false_transfer_no_consistent"
+    },
+    {
+     "line": 137,
+     "text": "#print axioms consistent_transfer"
+    },
+    {
+     "line": 138,
+     "text": "#print axioms initialized_consistent"
+    }
+   ],
+   "print_mentions_in_comments": [
+    {
+     "line": 136,
+     "text": "-- deposit theorems that had no `#print"
+    }
+   ],
+   "private_decl_count": 0,
+   "private_decls": [],
+   "sha256": "73d21ee7511a111895caddadb3ff8ecd14619dc07e521c206e7090a8d71fab6c",
+   "total_lines": 140,
+   "variable_lines": []
+  },
+  "ReachableQueue": {
+   "counts": {
+    "def": 11,
+    "structure": 1,
+    "theorem": 11
+   },
+   "declarations": [
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "structure State (n d : \u2115)",
+     "docstring": "/-- Engine-order queue: index 0 is oldest; index d is newest. -/",
+     "end_rule": "where",
+     "kind": "structure",
+     "line": 27,
+     "modifiers": [],
+     "name": "State",
+     "private": false,
+     "signature_verbatim": "structure State (n d : \u2115)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(d : \u2115)"
+     ],
+     "conclusion_heuristic": "Fin (d + 1)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 31,
+     "modifiers": [],
+     "name": "newestIndex",
+     "private": false,
+     "signature_verbatim": "def newestIndex (d : \u2115) : Fin (d + 1)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(d : \u2115)"
+     ],
+     "conclusion_heuristic": "Fin (d + 1)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 32,
+     "modifiers": [],
+     "name": "reverseIndex",
+     "private": false,
+     "signature_verbatim": "def reverseIndex (d : \u2115) (k : Fin (d + 1)) : Fin (d + 1)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(s : State n d)",
+      "(i : Fin n)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 35,
+     "modifiers": [],
+     "name": "view",
+     "private": false,
+     "signature_verbatim": "def view (n d : \u2115) (s : State n d) (k : Fin (d + 1)) (i : Fin n) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(s : State n d)"
+     ],
+     "conclusion_heuristic": "Prop",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 38,
+     "modifiers": [],
+     "name": "Consistent",
+     "private": false,
+     "signature_verbatim": "def Consistent (n d : \u2115) (s : State n d) : Prop",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(s : State n d)",
+      "(out : Fin n \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "State n d",
+     "docstring": "/-- Drop oldest and append next theta. The input next theta can be any function;\nthis is stronger than restricting to a particular weight or phase rule. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 43,
+     "modifiers": [],
+     "name": "shift",
+     "private": false,
+     "signature_verbatim": "def shift (n d : \u2115) (s : State n d) (out : Fin n \u2192 \u211d) : State n d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(s : State n d)",
+      "(out : Fin n \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "Consistent n d (shift n d s out)",
+     "docstring": "/-- The appended value makes even an inconsistent input consistent after one step. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 48,
+     "modifiers": [],
+     "name": "shift_consistent",
+     "private": false,
+     "signature_verbatim": "theorem shift_consistent (n d : \u2115) (s : State n d) (out : Fin n \u2192 \u211d) :\n    Consistent n d (shift n d s out)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(next : State n d \u2192 Fin n \u2192 \u211d)"
+     ],
+     "conclusion_heuristic": "\u2115 \u2192 State n d \u2192 State n d\n  | 0, s => s\n  | t + 1, s => iterate n d next t (shift n d s (next s))",
+     "docstring": "/-- State-dependent steps preserve consistency for arbitrary numbers of steps. -/",
+     "end_rule": "next-decl",
+     "kind": "def",
+     "line": 54,
+     "modifiers": [],
+     "name": "iterate",
+     "private": false,
+     "signature_verbatim": "def iterate (n d : \u2115) (next : State n d \u2192 Fin n \u2192 \u211d) : \u2115 \u2192 State n d \u2192 State n d\n  | 0, s => s\n  | t + 1, s => iterate n d next t (shift n d s (next s))",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(next : State n d \u2192 Fin n \u2192 \u211d)",
+      "(s : State n d)",
+      "(h : Consistent n d s)",
+      "(t : \u2115)"
+     ],
+     "conclusion_heuristic": "Consistent n d (iterate n d next t s)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 58,
+     "modifiers": [],
+     "name": "reachable_consistent",
+     "private": false,
+     "signature_verbatim": "theorem reachable_consistent (n d : \u2115) (next : State n d \u2192 Fin n \u2192 \u211d)\n    (s : State n d) (h : Consistent n d s) (t : \u2115) :\n    Consistent n d (iterate n d next t s)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(s : State n d)",
+      "(out : Fin n \u2192 \u211d)",
+      "(hk : k.val > 0)",
+      "(i : Fin n)"
+     ],
+     "conclusion_heuristic": "view n d (shift n d s out) k i =\n      view n d s \u27e8k.val - 1, by have := k.isLt; omega\u27e9 i",
+     "docstring": "/-- Newest-first shift at every nonzero retained lag. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 66,
+     "modifiers": [],
+     "name": "view_shift",
+     "private": false,
+     "signature_verbatim": "theorem view_shift (n d : \u2115) (s : State n d) (out : Fin n \u2192 \u211d)\n    (k : Fin (d + 1)) (hk : k.val > 0) (i : Fin n) :\n    view n d (shift n d s out) k i =\n      view n d s \u27e8k.val - 1, by have := k.isLt; omega\u27e9 i",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt omega : \u211d)",
+      "(W : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(s : State n d)",
+      "(i : Fin n)"
+     ],
+     "conclusion_heuristic": "\u211d",
+     "docstring": "/-- Matrix head uses oldest stored phase and current theta, as in the engine. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 78,
+     "modifiers": [
+      "noncomputable"
+     ],
+     "name": "head",
+     "private": false,
+     "signature_verbatim": "noncomputable def head (n d : \u2115) (dt omega : \u211d) (W : Fin n \u2192 Fin n \u2192 \u211d)\n    (s : State n d) (i : Fin n) : \u211d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt omega : \u211d)",
+      "(W : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(s : State n d)"
+     ],
+     "conclusion_heuristic": "State n d",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 83,
+     "modifiers": [
+      "noncomputable"
+     ],
+     "name": "step",
+     "private": false,
+     "signature_verbatim": "noncomputable def step (n d : \u2115) (dt omega : \u211d) (W : Fin n \u2192 Fin n \u2192 \u211d)\n    (s : State n d) : State n d",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [
+      "(n d : \u2115)",
+      "(dt omega : \u211d)",
+      "(W : Fin n \u2192 Fin n \u2192 \u211d)",
+      "(s : State n d)",
+      "(h : Consistent n d s)",
+      "(t : \u2115)"
+     ],
+     "conclusion_heuristic": "Consistent n d (iterate n d (fun x => (step n d dt omega W x).theta) t s)",
+     "docstring": "",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 87,
+     "modifiers": [],
+     "name": "step_reachable_consistent",
+     "private": false,
+     "signature_verbatim": "theorem step_reachable_consistent (n d : \u2115) (dt omega : \u211d)\n    (W : Fin n \u2192 Fin n \u2192 \u211d) (s : State n d) (h : Consistent n d s) (t : \u2115) :\n    Consistent n d (iterate n d (fun x => (step n d dt omega W x).theta) t s)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "State 1 1",
+     "docstring": "/-- An inconsistent finite initial history: current phase zero, newest \u03c0. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 93,
+     "modifiers": [
+      "noncomputable"
+     ],
+     "name": "bad",
+     "private": false,
+     "signature_verbatim": "noncomputable def bad : State 1 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "(view 1 1 (step 1 1 1 0 (fun _ _ => 0) bad) 1 0 : Real.Angle) \u2260\n    (EngineStepRef.phaseStep 1 1 1 0 0\n      (fun k _ => if k = 0 then 0 else Real.pi) 1 0 : Real.Angle)",
+     "docstring": "/-- At lag one the actual retained newest value differs from the reference\nthat substitutes theta in slot zero. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 97,
+     "modifiers": [],
+     "name": "bad_breaks_reference",
+     "private": false,
+     "signature_verbatim": "theorem bad_breaks_reference :\n    (view 1 1 (step 1 1 1 0 (fun _ _ => 0) bad) 1 0 : Real.Angle) \u2260\n    (EngineStepRef.phaseStep 1 1 1 0 0\n      (fun k _ => if k = 0 then 0 else Real.pi) 1 0 : Real.Angle)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "State 1 1",
+     "docstring": "/-- One node, `d = 1`: current phase `0`, slot `j` holds `j` (oldest `0`, newest `1`). -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 114,
+     "modifiers": [],
+     "name": "probeState",
+     "private": false,
+     "signature_verbatim": "def probeState : State 1 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "State 1 1",
+     "docstring": "/-- One node, `d = 1`: current phase `0`, oldest slot `\u03c0/2`, newest slot `0`. -/",
+     "end_rule": ":=",
+     "kind": "def",
+     "line": 117,
+     "modifiers": [
+      "noncomputable"
+     ],
+     "name": "probeQ",
+     "private": false,
+     "signature_verbatim": "noncomputable def probeQ : State 1 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "(shift 1 1 probeState (fun _ => 5)).history 1 0 = 5 \u2227\n      (shift 1 1 probeState (fun _ => 5)).history 0 0 = 1",
+     "docstring": "/-- Shifting in `5`: the newest slot is `5`, the oldest takes the old newest `1`. An unshifted queue\ngives oldest `0`; not appending gives newest `1`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 122,
+     "modifiers": [],
+     "name": "probe_shift_values",
+     "private": false,
+     "signature_verbatim": "theorem probe_shift_values :\n    (shift 1 1 probeState (fun _ => 5)).history 1 0 = 5 \u2227\n      (shift 1 1 probeState (fun _ => 5)).history 0 0 = 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "view 1 1 probeState 0 0 = 1 \u2227 view 1 1 probeState 1 0 = 0",
+     "docstring": "/-- The newest-first view reads slot `d - k`: lag 0 is the newest `1`, lag 1 the oldest `0`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 128,
+     "modifiers": [],
+     "name": "probe_view_values",
+     "private": false,
+     "signature_verbatim": "theorem probe_view_values : view 1 1 probeState 0 0 = 1 \u2227 view 1 1 probeState 1 0 = 0",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "head 1 1 1 0 (fun _ _ => 1) probeQ 0 = 1",
+     "docstring": "/-- The head reads the OLDEST slot: `0 + 1\u00b7(0 + 1\u00b7sin(\u03c0/2 - 0)) = 1`; the newest slot gives `0`. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 132,
+     "modifiers": [],
+     "name": "probe_head_value",
+     "private": false,
+     "signature_verbatim": "theorem probe_head_value : head 1 1 1 0 (fun _ _ => 1) probeQ 0 = 1",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (\u2200 (n d : \u2115) (next : State n d \u2192 Fin n \u2192 \u211d) (s : State n d) (_h : True) (t : \u2115),\n      Consistent n d (iterate n d next t s))",
+     "docstring": "/-- Dropping consistency from `reachable_consistent` is false (`bad`, `t = 0`). -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 136,
+     "modifiers": [],
+     "name": "false_reachable_no_consistent",
+     "private": false,
+     "signature_verbatim": "theorem false_reachable_no_consistent :\n    \u00ac (\u2200 (n d : \u2115) (next : State n d \u2192 Fin n \u2192 \u211d) (s : State n d) (_h : True) (t : \u2115),\n      Consistent n d (iterate n d next t s))",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (\u2200 (n d : \u2115) (s : State n d) (out : Fin n \u2192 \u211d) (k : Fin (d + 1)) (_hk : True) (i : Fin n),\n      view n d (shift n d s out) k i = view n d s \u27e8k.val - 1, by have := k.isLt; omega\u27e9 i)",
+     "docstring": "/-- Dropping `0 < k` from `view_shift` is false (`k = 0`: the newest slot is the appended `5`). -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 145,
+     "modifiers": [],
+     "name": "false_view_shift_no_pos",
+     "private": false,
+     "signature_verbatim": "theorem false_view_shift_no_pos :\n    \u00ac (\u2200 (n d : \u2115) (s : State n d) (out : Fin n \u2192 \u211d) (k : Fin (d + 1)) (_hk : True) (i : Fin n),\n      view n d (shift n d s out) k i = view n d s \u27e8k.val - 1, by have := k.isLt; omega\u27e9 i)",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    },
+    {
+     "binders_heuristic": [],
+     "conclusion_heuristic": "\u00ac (\u2200 (n d : \u2115) (dt omega : \u211d) (W : Fin n \u2192 Fin n \u2192 \u211d) (s : State n d) (_h : True) (t : \u2115),\n      Consistent n d (iterate n d (fun x => (step n d dt omega W x).theta) t s))",
+     "docstring": "/-- Dropping consistency from `step_reachable_consistent` is false (`bad`, `t = 0`). Audit note\nN5. -/",
+     "end_rule": ":=",
+     "kind": "theorem",
+     "line": 154,
+     "modifiers": [],
+     "name": "false_step_reachable_no_consistent",
+     "private": false,
+     "signature_verbatim": "theorem false_step_reachable_no_consistent :\n    \u00ac (\u2200 (n d : \u2115) (dt omega : \u211d) (W : Fin n \u2192 Fin n \u2192 \u211d) (s : State n d) (_h : True) (t : \u2115),\n      Consistent n d (iterate n d (fun x => (step n d dt omega W x).theta) t s))",
+     "verified": true,
+     "verify_method": "comment-blanked"
+    }
+   ],
+   "git_blob": "ff56780bd374fd039f2163593c9cb583e29d07a8",
+   "imports": [
+    "import AIEFGateCore.EngineStepRef",
+    "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle"
+   ],
+   "module": "ReachableQueue",
+   "path": "lean/AIEFGateCore/AIEFGateCore/ReachableQueue.lean",
+   "print_eval_lines": [
+    {
+     "line": 103,
+     "text": "#print axioms bad_breaks_reference"
+    },
+    {
+     "line": 104,
+     "text": "#print axioms shift_consistent"
+    },
+    {
+     "line": 105,
+     "text": "#print axioms reachable_consistent"
+    },
+    {
+     "line": 106,
+     "text": "#print axioms view_shift"
+    },
+    {
+     "line": 107,
+     "text": "#print axioms step_reachable_consistent"
+    },
+    {
+     "line": 162,
+     "text": "#print axioms false_step_reachable_no_consistent"
+    },
+    {
+     "line": 163,
+     "text": "#print axioms probe_shift_values"
+    },
+    {
+     "line": 164,
+     "text": "#print axioms probe_view_values"
+    },
+    {
+     "line": 165,
+     "text": "#print axioms probe_head_value"
+    },
+    {
+     "line": 166,
+     "text": "#print axioms false_reachable_no_consistent"
+    },
+    {
+     "line": 167,
+     "text": "#print axioms false_view_shift_no_pos"
+    }
+   ],
+   "print_mentions_in_comments": [],
+   "private_decl_count": 0,
+   "private_decls": [],
+   "sha256": "358b2a7b4345485cec0474eb047c8acb78a5eac94d7285e0e6ef9b8ddfadaaac",
+   "total_lines": 169,
+   "variable_lines": []
+  }
+ }
+}
