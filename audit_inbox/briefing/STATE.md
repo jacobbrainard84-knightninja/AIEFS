@@ -18,6 +18,7 @@ Times are GMT. The usage week began Friday 2026-12-11 19:02 GMT and resets Frida
 - **Needs owner:** relay of the 2026-12-05 Lead directions to Integrator_02 and AIC02 if not yet done; Arena intake acceptance and any remaining wording items from the 2026-12-04 section.
 - **This refresh edited:** the banner week in every briefing file and this section of STATE.md. The 2026-12-04 section is kept below as superseded, not rewritten.
 - **2026-12-11 19:45 GMT (time from `date -u`): AS-26 done. AIC02 DIRECTION-01 check of Integrator_01 Wave 4 lifted byte-identical (5 files) at `37001cd`; Lead REVIEW-1 written as `Arena_Integrator_Checker_02/Lead Direction/2026-12-11_REVIEW-1_check01-int01-wave4.md`: ACCEPT, CLEAN WITH NOTES, checker score B+. All reported results re-verified; D-1 is a true source note but not a worker fault; stale 'Part A NOT COMPLETE' relay noted (later segments superseded it). TRIAGE SUB-2026-12-11-AIC02-CHK01. Second Auditor check pending.**
+- **2026-12-11 19:45 GMT (time from `date -u`): REVIEW-1a addendum to AIC02 REVIEW-1 (AS-26): REVIEW-7 N1-N4 depth gaps in Integrator_01 Wave 4 were not raised by AIC02; checker score revised B+ to B; verdict unchanged (ACCEPT, CLEAN WITH NOTES). Add-only.**
 
 ## Superseded: current state, 2026-12-04 19:45 GMT — weekly refresh by Auditor 002 (Lead Auditor) (snapshot; `git log origin/main`, `gh pr list`, branch counts at 19:45 GMT; re-run before citing)
 
