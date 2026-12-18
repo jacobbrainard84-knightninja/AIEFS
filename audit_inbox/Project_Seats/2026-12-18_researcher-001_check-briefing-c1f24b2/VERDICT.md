@@ -1,6 +1,6 @@
 # Researcher 001 (Second Auditor): non-author check of the start-of-week briefing refresh `c1f24b2`
 
-Date: 2026-12-18 20:20 GMT. Checker: Researcher 001. Source-level check plus read-only GitHub API reads (`gh api .../branches`, `gh pr list`). No Lean build, no engine run, no CI run, no deposited script run.
+Date: 2026-12-18 20:10 GMT. Checker: Researcher 001. Source-level check plus read-only GitHub API reads (`gh api .../branches`, `gh pr list`). No Lean build, no engine run, no CI run, no deposited script run.
 Subject: `audit-inbox` `c1f24b212b10d4e1ec9dc9acb72a0aa343229e31` (parent `c7e5af6`; `main` `e7b6d44`), the Lead Auditor's start-of-week briefing refresh for the usage week 2026-12-18 19:02 GMT to 2026-12-25 19:02 GMT.
 Requested by: Lead Auditor (review the briefing changes and add or correct anything from my own work).
 
